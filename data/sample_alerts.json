@@ -1,0 +1,80 @@
+[
+  {
+    "alert_id": "demo-001",
+    "timestamp": "2026-09-16T10:00:00Z",
+    "source": "wazuh",
+    "event_type": "failed_login",
+    "severity": "medium",
+    "host": "workstation-07",
+    "user": "alice",
+    "source_ip": "192.168.1.20",
+    "destination_ip": "10.0.0.10",
+    "message": "Failed login for alice from 192.168.1.20",
+    "scenario": "demo"
+  },
+  {
+    "alert_id": "demo-001",
+    "timestamp": "2026-09-16T10:00:00Z",
+    "source": "wazuh",
+    "event_type": "failed_login",
+    "severity": "medium",
+    "host": "workstation-07",
+    "user": "alice",
+    "source_ip": "192.168.1.20",
+    "destination_ip": "10.0.0.10",
+    "message": "Failed login for alice from 192.168.1.20",
+    "scenario": "demo"
+  },
+  {
+    "alert_id": "demo-002",
+    "timestamp": "2026-09-16T10:04:00Z",
+    "source": "wazuh",
+    "event_type": "powershell",
+    "severity": "high",
+    "host": "workstation-07",
+    "user": "alice",
+    "source_ip": "192.168.1.20",
+    "destination_ip": "10.0.0.10",
+    "message": "Suspicious PowerShell command launched by alice",
+    "scenario": "demo"
+  },
+  {
+    "alert_id": "demo-003",
+    "timestamp": "2026-09-16T10:09:00Z",
+    "source": "wazuh",
+    "event_type": "registry",
+    "severity": "high",
+    "host": "workstation-07",
+    "user": "alice",
+    "source_ip": "192.168.1.20",
+    "destination_ip": null,
+    "message": "Registry Run key modified after command execution",
+    "scenario": "demo"
+  },
+  {
+    "alert_id": "demo-004",
+    "timestamp": "2026-09-16T10:12:00Z",
+    "source": "wazuh",
+    "event_type": "new_user",
+    "severity": "medium",
+    "host": "workstation-07",
+    "user": "alice",
+    "source_ip": null,
+    "destination_ip": null,
+    "message": "New local user account created",
+    "scenario": "demo"
+  },
+  {
+    "alert_id": "demo-005",
+    "timestamp": "2026-09-16T11:00:00Z",
+    "source": "wazuh",
+    "event_type": "service_start",
+    "severity": "low",
+    "host": "server-02",
+    "user": "system",
+    "source_ip": null,
+    "destination_ip": null,
+    "message": "Routine service started",
+    "scenario": "demo"
+  }
+]

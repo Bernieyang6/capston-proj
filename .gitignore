@@ -1,1 +1,9 @@
+.venv/
+__pycache__/
+*.py[cod]
+
+# Dataset inputs and generated artifacts stay local.
 data/raw/ait_ads/
+data/processed/
+outputs/
+models/

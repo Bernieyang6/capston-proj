@@ -1,7 +1,7 @@
 # capston-proj
 # AI-Assisted Security Alert Triage System
 
-This capstone project builds a small system that helps a security analyst handle too many security alerts. It reads alerts from multiple intrusion-detection systems, removes duplicates, groups related alerts into possible incidents, predicts the likely attack phase and incident risk with machine learning, and explains the behavior with MITRE ATT&CK techniques.
+This capstone project builds an offline prototype that helps a security analyst triage many alerts. The runnable baseline reads security alerts, normalizes Wazuh and AMiner records, removes only exact duplicates, groups related alerts into possible incidents, ranks them with an explainable rule-based risk score, and gives evidence-backed MITRE ATT&CK explanations. It does **not** train or use ML yet.
 
 The project is a prototype for offline test data. It is **not** a live SOC, antivirus product, or automatic blocking system.
 
@@ -17,7 +17,7 @@ The project will use the [AIT Alert Data Set (AIT-ADS)](https://doi.org/10.5281/
 
 The alerts cover eight multi-step attack scenarios and include normal activity that creates false positives. The documented attack phases include scans, webshell upload, password cracking, remote command execution, privilege escalation, data exfiltration, and stopped services. `labels.csv` provides the start and end times of attack phases for each scenario.
 
-Download the dataset on the desktop training machine when ready; do not commit the download or extracted files to this repository. The Zenodo release contains `ait_ads.zip` (96.2 MB) and `labels.csv`. The [official analysis repository](https://github.com/ait-aecid/alert-data-set) includes examples of turning the alert files into labeled CSV records.
+Raw data belongs in `data/raw/ait_ads/` and is intentionally ignored by Git. The supplied local AIT-ADS files were inspected for this baseline: they are JSON-lines files (one JSON object per line), not JSON arrays. Wazuh records expose `@timestamp`, `agent`, `rule`, `data`, and `full_log`; AMiner records expose `LogData`, `AMiner`, and `AnalysisComponent`. The AMiner mapping uses these observed fields, including parsing its raw audit-log line only for optional user and remote-address evidence. Its observed `AMiner.ID` identifies the reporting system rather than each alert, so alerts without an explicit AMiner alert ID receive a deterministic ID derived from their raw record.
 
 > Dataset limitation: AIT-ADS is synthetic and has only eight scenarios. It is appropriate for evaluating alert correlation and multi-step attack analysis, but results must not be presented as proof that the model will generalize to every real enterprise network.
 
@@ -43,20 +43,18 @@ Remove duplicate alerts
        ↓
 Group related alerts into incidents
        ↓
-Create incident features
+Rank with an explainable rule-based score
        ↓
-ML model predicts attack phase and risk probability
-       ↓
-ATT&CK mapping and explanation
+ATT&CK mapping and evidence
        ↓
 Ranked incident results
 ```
 
-## What is AI in this project?
+## Current baseline and future AI work
 
 Rules are used for predictable jobs, such as removing exact duplicates and grouping alerts with the same user, host, IP address, and close timestamp.
 
-Machine learning is used for **attack-phase classification and risk prediction**. The model receives the alerts in one grouped incident or short time window and predicts whether it is normal/false-positive activity or a known attack phase. The phase prediction, together with severity and evidence, is used to rank the incident's risk.
+The current baseline deliberately has no trained model. Its risk score is a transparent combination of maximum normalized severity, alert count, entity breadth, and supported ATT&CK mappings. A later milestone can add ML for attack-phase classification and risk prediction once time labels and a scenario-level evaluation split are implemented.
 
 Example incident features:
 
@@ -74,10 +72,10 @@ The initial model should be **Logistic Regression** or **LightGBM** using normal
 
 > Important: labels are assigned from AIT-ADS attack-phase time intervals. `false_positive`/normal windows are negative examples; an attack-phase label is a positive class. A risk label should be derived only after the phase is known, using a documented mapping, rather than pretending the dataset contains human analyst risk judgments.
 
-## Suggested project structure
+## Implemented project structure
 
 ```text
-cs4094/
+capston/
 ├── README.md
 ├── requirements.txt
 ├── data/
@@ -88,24 +86,40 @@ cs4094/
 ├── models/                  # Saved trained ML models
 ├── notebooks/               # Optional exploration and experiments
 ├── src/
-│   ├── __init__.py
-│   ├── config.py
-│   ├── load_data.py         # Read and validate alert data
-│   ├── normalize.py         # Standardize timestamps and fields
-│   ├── deduplicate.py       # Remove repeated alerts
-│   ├── correlate.py         # Group alerts into incidents
-│   ├── label.py             # Join AIT-ADS time labels to alert windows
-│   ├── features.py          # Build tabular and sequence features per incident
-│   ├── train.py             # Train and save phase/risk models
-│   ├── predict.py           # Predict incident phase and risk
-│   ├── attack_mapping.py    # Map alert patterns to ATT&CK techniques
-│   ├── summarize.py         # Create evidence-based explanations
-│   └── main.py              # Run the full pipeline
-├── tests/
-│   ├── test_deduplicate.py
-│   ├── test_correlate.py
-│   └── test_features.py
+│   └── triage/
+│       ├── load_data.py     # JSON array / JSON-lines ingestion and filename metadata
+│       ├── normalize.py     # Canonical schema with raw-record retention
+│       ├── deduplicate.py   # Stable exact-only duplicate removal
+│       ├── correlate.py     # 15-minute, shared-entity correlation
+│       ├── summarize.py     # Incident cards, risk, evidence, ATT&CK mapping
+│       └── main.py          # CLI runner
+├── tests/test_pipeline.py
 └── outputs/                 # Generated incident reports
+```
+
+## Run the demo
+
+Use Python 3.11+ (the baseline itself uses only the standard library; `pytest` is for tests):
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+PYTHONPATH=src python -m triage.main --input data/sample_alerts.json --output outputs/demo_incidents.json
+```
+
+The six demo alerts include one exact duplicate. The remaining five produce two incidents: a higher-risk four-alert incident with failed-login and PowerShell evidence, plus an unrelated later event.
+
+Run tests with:
+
+```bash
+PYTHONPATH=src pytest -q
+```
+
+To process an AIT-ADS source file, point the same command at it. For example, `fox_wazuh.json` and `fox_aminer.json` infer `source` and `scenario=fox` from their filenames:
+
+```bash
+PYTHONPATH=src python -m triage.main --input data/raw/ait_ads/fox_wazuh.json --output outputs/fox_wazuh_incidents.json
 ```
 
 ## Alert input format
@@ -198,22 +212,6 @@ ATT&CK mappings should be shown as an explanation. They do not automatically mea
 7. Train Logistic Regression or LightGBM; compare it with a simple rule-based score.
 8. Add a GRU/BiLSTM or small Transformer only after the baseline works.
 9. Add a small Streamlit dashboard only after the command-line pipeline works.
-
-## Setup
-
-This repository does not contain implementation code yet. When the first Python files are added, use Python 3.11 or newer and create a virtual environment:
-
-```bash
-python3 -m venv .venv
-source .venv/bin/activate
-pip install pandas scikit-learn pytest
-```
-
-Later, save dependencies in `requirements.txt` and install them with:
-
-```bash
-pip install -r requirements.txt
-```
 
 ## Evaluation
 
