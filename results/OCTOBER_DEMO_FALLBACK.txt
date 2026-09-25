@@ -1,0 +1,6 @@
+Input: data/raw/ait_ads/fox_wazuh.json (first 1,000 records)
+Loaded: 1,000; exact-unique: 1,000; candidate cards: 44
+Top-ranked card: incident-010; 32 alerts; heuristic risk 58/100 (high); 2022-01-15T03:45:39Z to 2022-01-15T03:47:31Z
+ATT&CK mappings: none
+Risk ingredients: {'maximum_severity': 8, 'alert_volume_points': 20, 'entity_points': 6, 'attack_mapping_points': 0}
+Cards are candidates, not verified incidents; the score is rule-based.

@@ -1,0 +1,137 @@
+{
+  "fox": {
+    "alerts": 473083,
+    "nonempty_windows": 11850,
+    "classes": {
+      "unlabeled": 10417,
+      "service_stop": 1,
+      "dnsteal": 109,
+      "network_scans": 39,
+      "service_scans": 12,
+      "wpscan": 24,
+      "dirb": 1161,
+      "webshell": 2,
+      "cracking": 79,
+      "reverse_shell": 1,
+      "privilege_escalation": 5
+    }
+  },
+  "harrison": {
+    "alerts": 593940,
+    "nonempty_windows": 37148,
+    "classes": {
+      "unlabeled": 34562,
+      "network_scans": 60,
+      "service_scans": 90,
+      "wpscan": 49,
+      "dirb": 1572,
+      "webshell": 6,
+      "cracking": 278,
+      "reverse_shell": 5,
+      "privilege_escalation": 15,
+      "service_stop": 1,
+      "dnsteal": 510
+    }
+  },
+  "russellmitchell": {
+    "alerts": 45510,
+    "nonempty_windows": 6160,
+    "classes": {
+      "unlabeled": 5950,
+      "network_scans": 7,
+      "service_scans": 14,
+      "dirb": 14,
+      "wpscan": 20,
+      "webshell": 2,
+      "cracking": 12,
+      "reverse_shell": 1,
+      "privilege_escalation": 3,
+      "service_stop": 1,
+      "dnsteal": 136
+    }
+  },
+  "santos": {
+    "alerts": 130769,
+    "nonempty_windows": 24124,
+    "classes": {
+      "unlabeled": 23745,
+      "service_stop": 1,
+      "dnsteal": 163,
+      "network_scans": 9,
+      "service_scans": 9,
+      "dirb": 12,
+      "wpscan": 22,
+      "webshell": 5,
+      "cracking": 147,
+      "reverse_shell": 2,
+      "privilege_escalation": 9
+    }
+  },
+  "shaw": {
+    "alerts": 70571,
+    "nonempty_windows": 11462,
+    "classes": {
+      "unlabeled": 11282,
+      "service_stop": 1,
+      "dnsteal": 33,
+      "network_scans": 2,
+      "service_scans": 2,
+      "wpscan": 10,
+      "dirb": 13,
+      "webshell": 1,
+      "cracking": 108,
+      "reverse_shell": 3,
+      "privilege_escalation": 7
+    }
+  },
+  "wardbeck": {
+    "alerts": 90990,
+    "nonempty_windows": 13152,
+    "classes": {
+      "unlabeled": 12963,
+      "service_stop": 1,
+      "dnsteal": 12,
+      "network_scans": 1,
+      "service_scans": 7,
+      "wpscan": 11,
+      "dirb": 14,
+      "webshell": 6,
+      "cracking": 129,
+      "reverse_shell": 2,
+      "privilege_escalation": 6
+    }
+  },
+  "wheeler": {
+    "alerts": 616144,
+    "nonempty_windows": 23894,
+    "classes": {
+      "unlabeled": 22766,
+      "service_stop": 1,
+      "dnsteal": 69,
+      "network_scans": 24,
+      "service_scans": 9,
+      "dirb": 984,
+      "wpscan": 29,
+      "webshell": 3,
+      "reverse_shell": 3,
+      "privilege_escalation": 6
+    }
+  },
+  "wilson": {
+    "alerts": 634229,
+    "nonempty_windows": 30235,
+    "classes": {
+      "unlabeled": 28320,
+      "service_stop": 1,
+      "dnsteal": 448,
+      "network_scans": 7,
+      "service_scans": 11,
+      "dirb": 1203,
+      "wpscan": 22,
+      "webshell": 5,
+      "cracking": 206,
+      "reverse_shell": 3,
+      "privilege_escalation": 9
+    }
+  }
+}

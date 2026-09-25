@@ -1,7 +1,7 @@
 # capston-proj
 # AI-Assisted Security Alert Triage System
 
-This capstone project builds an offline prototype that helps a security analyst triage many alerts. The runnable baseline reads security alerts, normalizes Wazuh and AMiner records, removes only exact duplicates, groups related alerts into possible incidents, ranks them with an explainable rule-based risk score, and gives evidence-backed MITRE ATT&CK explanations. It does **not** train or use ML yet.
+This capstone project builds an offline prototype that helps a security analyst triage many alerts. The incident pipeline reads security alerts, normalizes Wazuh and AMiner records, removes only exact duplicates, groups related alerts into possible incidents, ranks them with an explainable rule-based risk score, and gives evidence-backed MITRE ATT&CK explanations. A separate Logistic Regression experiment predicts attack-time proxy phases for one-second alert windows; it does not change the incident risk score.
 
 The project is a prototype for offline test data. It is **not** a live SOC, antivirus product, or automatic blocking system.
 
@@ -65,13 +65,13 @@ ATT&CK mapping and evidence
 Ranked incident results
 ```
 
-## Current baseline and future AI work
+## Current baselines
 
 Rules are used for predictable jobs, such as removing exact duplicates and grouping alerts with the same user, host, IP address, and close timestamp.
 
-The current baseline deliberately has no trained model. Its risk score is a transparent combination of maximum normalized severity, alert count, entity breadth, and supported ATT&CK mappings. A later milestone can add ML for attack-phase classification and risk prediction once time labels and a scenario-level evaluation split are implemented.
+The incident risk score remains a rule-based heuristic: it combines maximum normalized severity, alert count, entity breadth, and supported ATT&CK mappings. It is not a trained prediction. The first trained baseline is a separate, class-balanced Logistic Regression on completed one-second alert windows. It uses only current-window counts of source, severity, and coarse event type. Eight folds hold out an entire scenario, including both Wazuh and AMiner. The full incident audit, features, fold results, confusion matrices, comparison with a fixed alert-count rule, and limitations are in the [October baseline report](results/OCTOBER_BASELINE.md).
 
-Example incident features:
+Illustrative incident metadata (these are not inputs to the trained window model):
 
 | Feature | Example value |
 | --- | --- |
@@ -83,7 +83,7 @@ Example incident features:
 | `severity_statistics` | `max=high, mean=2.7` |
 | `ordered_alert_types` | `scan → webshell → command execution` |
 
-The initial model should be **Logistic Regression** or **LightGBM** using normalized, aggregated alert features because these models are fast and explainable. A GRU, BiLSTM, or small Transformer can be added to test whether alert ordering improves attack-phase prediction.
+The window model is a first explainable experiment. Sequence models or richer features should only be considered after validating the proxy labels and diagnosing the weak classes in the held-out-scenario results.
 
 > Important: `labels.csv` only marks attack-phase time intervals. Its lack of a match does not prove an alert or window is a false positive. A risk label needs its own documented mapping; the dataset does not contain human analyst risk judgments.
 
@@ -96,9 +96,9 @@ capston/
 ├── data/
 │   ├── raw/                 # Original CSV or JSON alert files
 │   │   └── ait_ads/         # Downloaded AIT-ADS files (keep out of Git)
-│   ├── processed/           # Normalized, labeled alerts and grouped incidents
+│   ├── processed/           # Generated one-second window features (Git-ignored)
 │   └── sample_alerts.json   # Small demo dataset
-├── models/                  # Saved trained ML models
+├── models/                  # Optional local model artifacts (Git-ignored)
 ├── notebooks/               # Optional exploration and experiments
 ├── src/
 │   └── triage/
@@ -108,18 +108,24 @@ capston/
 │       ├── audit.py         # Streaming record and missing-field counts
 │       ├── deduplicate.py   # Stable exact-only duplicate removal
 │       ├── correlate.py     # 15-minute, shared-entity correlation
+│       ├── ml_features.py   # Current-window, fixed-vocabulary features
 │       ├── summarize.py     # Incident cards, risk, evidence, ATT&CK mapping
 │       └── main.py          # CLI runner
 ├── scripts/benchmark_correlation.py
+├── scripts/analyze_incidents.py
+├── scripts/build_window_features.py
+├── scripts/train_baseline.py
+├── results/                 # Reproducible incident audit and ML fold results
 ├── tests/test_pipeline.py
 ├── tests/test_ait_ads.py
 ├── tests/test_correlation.py
+├── tests/test_ml_features.py
 └── outputs/                 # Generated incident reports
 ```
 
 ## Run the demo
 
-Use Python 3.11+ (the baseline itself uses only the standard library; `pytest` is for tests):
+Use Python 3.12 for the pinned ML dependencies. The incident pipeline itself uses only the standard library:
 
 ```bash
 python3 -m venv .venv
@@ -239,9 +245,22 @@ The local `labels.csv` has columns `scenario,attack,start,end`: 79 attack-phase 
 
 These names are **time-interval proxy classes**, not verified per-alert attack attribution. The [dataset record](https://zenodo.org/records/8263181) says `labels.csv` marks attack-phase times. The [authors' paper, section 3.4](https://www.skopik.at/ait/2024_cset.pdf) explains that benign alerts can occur *inside* attack intervals and delayed attack-related alerts can occur *outside* them. The [authors' analysis repository](https://github.com/ait-aecid/alert-data-set) distinguishes `time_label` from a more precise `event_label` that requires the original labeled log and network data. Thus records outside the intervals remain `unlabeled` in this project, not a supervised benign class. Even where the authors' time-label analysis calls them false positives, this project does not use that proxy as verified benign ground truth.
 
-For a first phase model, use leave-one-scenario-out evaluation: hold out all Wazuh and AMiner alerts from one scenario, train on the other seven, and rotate through the eight scenarios. Choose features and hyperparameters only within training scenarios; do not use scenario IDs, absolute timestamps that identify scenarios, future alerts, or labels as features. Exclude unmatched records from supervised phase-loss calculation and report their count separately. The `dirb` interval contains 1,691,090 of 1,764,581 matched alerts (95.8%), so report class support and per-class metrics rather than relying on overall accuracy. For a card or fixed window that overlaps several phases, retain the set of interval names or mark it mixed; do not force a single phase without a documented rule.
+The October baseline uses leave-one-scenario-out evaluation: each fold holds out both Wazuh and AMiner from one scenario. Its unit is a nonempty one-second UTC window, labeled only when the entire window lies inside exactly one interval. Unmatched windows remain unlabeled. Scenario IDs, absolute timestamps, future alerts, labels, and incident scores are excluded from features. Large correlated cards can span several phases; the window builder uses each alert's own timestamp and never forces a card-level phase. The [October baseline report](results/OCTOBER_BASELINE.md) gives support and metrics for every class and fold.
 
 Available with `labels.csv` alone: alert reduction, scenario-isolation checks, descriptive phase-interval coverage and time to first card, and confusion matrices / per-class precision, recall, and macro F1 **against the interval proxy among matched records only**. Report those classification metrics as interval agreement, with support by class and scenario. Coverage and latency do not establish that a card represents attack activity. Verified alert-level attack detection precision or false-positive rate, incident grouping accuracy, and risk-ranking accuracy cannot be computed from `labels.csv` alone: it lacks verified benign alert labels, incident IDs, and analyst risk judgments. Event-level evaluation requires the original event labels and matching source logs described by the authors.
+
+### Reproduce the October window experiment
+
+After the full correlation outputs exist, run:
+
+```bash
+PYTHONPATH=src .venv/bin/python scripts/analyze_incidents.py
+PYTHONPATH=src .venv/bin/python scripts/build_window_features.py
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 PYTHONPATH=src .venv/bin/python scripts/train_baseline.py
+PYTHONPATH=src .venv/bin/pytest -q
+```
+
+The run audited 5,411 cards, produced 158,025 nonempty windows (8,020 proxy-labeled and 150,005 unlabeled), and evaluated all eight held-out scenarios. Pooled out-of-scenario macro F1 against the time proxy was **0.390** for Logistic Regression and **0.160** for the fixed alert-count rule. These figures measure agreement with selected attack-time intervals, not verified detection accuracy. See [per-class support, precision, recall, fold scores, and confusion matrices](results/OCTOBER_BASELINE.md).
 
 ## Training hardware
 
@@ -266,9 +285,9 @@ ATT&CK mappings should be shown as an explanation. They do not automatically mea
 
 ## Recommended next milestones
 
-1. Build a scenario-held-out feature table using the interval proxy classes and report class support per fold.
-2. Decide how to represent cards spanning multiple phases before training card-level targets.
-3. Compare a first trained model with the existing rule-based risk score for the October report and demo, keeping their outputs distinct.
+1. Investigate the poor held-out agreement for `cracking`, `reverse_shell`, `webshell`, and `network_scans`, including whether their one-second windows contain distinguishable alert evidence.
+2. Obtain the authors' event-level labels and matching source logs, if available, before evaluating verified maliciousness or benign false positives.
+3. Prepare an October demo that shows the rule-based incident cards alongside the separate window model and clearly labels every metric as attack-time proxy agreement.
 
 ## Non-goals
 

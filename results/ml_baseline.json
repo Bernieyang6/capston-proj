@@ -1,0 +1,6192 @@
+{
+  "method": "one-second nonempty windows; labels only when window fully inside one attack interval",
+  "classes": [
+    "cracking",
+    "dirb",
+    "dnsteal",
+    "network_scans",
+    "privilege_escalation",
+    "reverse_shell",
+    "service_scans",
+    "service_stop",
+    "webshell",
+    "wpscan"
+  ],
+  "feature_names": [
+    "alert_count",
+    "source_wazuh",
+    "source_aminer",
+    "source_other",
+    "severity_unknown",
+    "severity_low",
+    "severity_medium",
+    "severity_high",
+    "severity_critical",
+    "type_failed_login",
+    "type_successful_login",
+    "type_powershell",
+    "type_registry",
+    "type_new_user",
+    "type_web_server",
+    "type_multiple_web_server",
+    "type_suricata_tls",
+    "type_et_info",
+    "type_et_policy",
+    "type_aminer_detector",
+    "type_other"
+  ],
+  "model": "log1p counts -> train-fold StandardScaler -> balanced multinomial LogisticRegression(C=1, lbfgs, max_iter=5000, random_state=0)",
+  "rule": "if alert_count >= 10 then training-fold majority of that branch, else below-10 majority; alphabetical tie break",
+  "versions": {
+    "python": "3.12.14",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "scikit_learn": "1.9.1"
+  },
+  "windows_sha256": "27d576930364c5c14d108c9bfd58c2e7afdb69ca53da678a00af97a169794617",
+  "window_population": {
+    "unlabeled": 150005,
+    "service_stop": 8,
+    "dnsteal": 1480,
+    "network_scans": 149,
+    "service_scans": 154,
+    "wpscan": 187,
+    "dirb": 4973,
+    "webshell": 30,
+    "cracking": 959,
+    "reverse_shell": 20,
+    "privilege_escalation": 60
+  },
+  "folds": [
+    {
+      "held_out_scenario": "fox",
+      "train_windows": 6587,
+      "test_windows": 1433,
+      "missing_test_classes": [],
+      "model": {
+        "n": 1433,
+        "correct": 1296,
+        "macro_f1_present_classes": 0.432984,
+        "per_class": {
+          "cracking": {
+            "support": 79,
+            "predicted": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "dirb": {
+            "support": 1161,
+            "predicted": 1160,
+            "precision": 1.0,
+            "recall": 0.999139,
+            "f1": 0.999569
+          },
+          "dnsteal": {
+            "support": 109,
+            "predicted": 179,
+            "precision": 0.52514,
+            "recall": 0.862385,
+            "f1": 0.652778
+          },
+          "network_scans": {
+            "support": 39,
+            "predicted": 26,
+            "precision": 0.346154,
+            "recall": 0.230769,
+            "f1": 0.276923
+          },
+          "privilege_escalation": {
+            "support": 5,
+            "predicted": 2,
+            "precision": 0.5,
+            "recall": 0.2,
+            "f1": 0.285714
+          },
+          "reverse_shell": {
+            "support": 1,
+            "predicted": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "service_scans": {
+            "support": 12,
+            "predicted": 8,
+            "precision": 0.875,
+            "recall": 0.583333,
+            "f1": 0.7
+          },
+          "service_stop": {
+            "support": 1,
+            "predicted": 5,
+            "precision": 0.2,
+            "recall": 1.0,
+            "f1": 0.333333
+          },
+          "webshell": {
+            "support": 2,
+            "predicted": 30,
+            "precision": 0.066667,
+            "recall": 1.0,
+            "f1": 0.125
+          },
+          "wpscan": {
+            "support": 24,
+            "predicted": 22,
+            "precision": 1.0,
+            "recall": 0.916667,
+            "f1": 0.956522
+          }
+        },
+        "confusion_matrix": [
+          [
+            0,
+            0,
+            49,
+            17,
+            1,
+            0,
+            1,
+            0,
+            11,
+            0
+          ],
+          [
+            0,
+            1160,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            94,
+            0,
+            0,
+            1,
+            0,
+            2,
+            12,
+            0
+          ],
+          [
+            0,
+            0,
+            29,
+            9,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            2,
+            0,
+            1,
+            0,
+            0,
+            0,
+            2,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            2,
+            0,
+            0,
+            0,
+            7,
+            2,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2,
+            0
+          ],
+          [
+            0,
+            0,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            22
+          ]
+        ]
+      },
+      "rule": {
+        "n": 1433,
+        "correct": 1268,
+        "macro_f1_present_classes": 0.164023,
+        "per_class": {
+          "cracking": {
+            "support": 79,
+            "predicted": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "dirb": {
+            "support": 1161,
+            "predicted": 1217,
+            "precision": 0.953164,
+            "recall": 0.999139,
+            "f1": 0.97561
+          },
+          "dnsteal": {
+            "support": 109,
+            "predicted": 216,
+            "precision": 0.5,
+            "recall": 0.990826,
+            "f1": 0.664615
+          },
+          "network_scans": {
+            "support": 39,
+            "predicted": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "privilege_escalation": {
+            "support": 5,
+            "predicted": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "reverse_shell": {
+            "support": 1,
+            "predicted": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "service_scans": {
+            "support": 12,
+            "predicted": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "service_stop": {
+            "support": 1,
+            "predicted": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "webshell": {
+            "support": 2,
+            "predicted": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "wpscan": {
+            "support": 24,
+            "predicted": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        },
+        "confusion_matrix": [
+          [
+            0,
+            18,
+            61,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1160,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            108,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            11,
+            28,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            5,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            7,
+            5,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            20,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "rule_definition": {
+        "threshold": 10,
+        "below": "dnsteal",
+        "at_or_above": "dirb",
+        "training_branch_support": {
+          "below": 2284,
+          "at_or_above": 4303
+        }
+      },
+      "model_iterations": 383,
+      "model_top_coefficients": {
+        "cracking": {
+          "positive": [
+            [
+              "severity_low",
+              1.43712
+            ],
+            [
+              "type_et_policy",
+              0.22759
+            ],
+            [
+              "severity_medium",
+              0.12909
+            ]
+          ],
+          "negative": [
+            [
+              "source_wazuh",
+              -1.35447
+            ],
+            [
+              "severity_high",
+              -0.67672
+            ],
+            [
+              "severity_unknown",
+              -0.46791
+            ]
+          ]
+        },
+        "dirb": {
+          "positive": [
+            [
+              "source_wazuh",
+              3.30717
+            ],
+            [
+              "type_multiple_web_server",
+              3.13873
+            ],
+            [
+              "type_web_server",
+              3.00247
+            ]
+          ],
+          "negative": [
+            [
+              "severity_low",
+              -1.75762
+            ],
+            [
+              "type_suricata_tls",
+              -0.86668
+            ],
+            [
+              "severity_unknown",
+              -0.74339
+            ]
+          ]
+        },
+        "dnsteal": {
+          "positive": [
+            [
+              "severity_low",
+              1.57017
+            ],
+            [
+              "type_failed_login",
+              0.39931
+            ],
+            [
+              "type_suricata_tls",
+              0.21932
+            ]
+          ],
+          "negative": [
+            [
+              "alert_count",
+              -1.07178
+            ],
+            [
+              "source_aminer",
+              -0.99241
+            ],
+            [
+              "severity_unknown",
+              -0.99241
+            ]
+          ]
+        },
+        "network_scans": {
+          "positive": [
+            [
+              "severity_low",
+              1.67
+            ],
+            [
+              "type_other",
+              0.76357
+            ],
+            [
+              "type_suricata_tls",
+              0.60572
+            ]
+          ],
+          "negative": [
+            [
+              "source_wazuh",
+              -2.51259
+            ],
+            [
+              "alert_count",
+              -1.51037
+            ],
+            [
+              "severity_high",
+              -0.63346
+            ]
+          ]
+        },
+        "privilege_escalation": {
+          "positive": [
+            [
+              "type_other",
+              3.46389
+            ],
+            [
+              "source_wazuh",
+              1.01747
+            ],
+            [
+              "type_aminer_detector",
+              0.7967
+            ]
+          ],
+          "negative": [
+            [
+              "severity_high",
+              -2.91706
+            ],
+            [
+              "type_web_server",
+              -2.04593
+            ],
+            [
+              "severity_medium",
+              -1.91235
+            ]
+          ]
+        },
+        "reverse_shell": {
+          "positive": [
+            [
+              "severity_low",
+              2.31707
+            ],
+            [
+              "severity_high",
+              1.34279
+            ],
+            [
+              "severity_medium",
+              0.93492
+            ]
+          ],
+          "negative": [
+            [
+              "source_wazuh",
+              -2.56544
+            ],
+            [
+              "alert_count",
+              -1.57273
+            ],
+            [
+              "type_web_server",
+              -0.97755
+            ]
+          ]
+        },
+        "service_scans": {
+          "positive": [
+            [
+              "alert_count",
+              6.10976
+            ],
+            [
+              "type_other",
+              2.00937
+            ],
+            [
+              "severity_medium",
+              1.40047
+            ]
+          ],
+          "negative": [
+            [
+              "severity_low",
+              -2.48093
+            ],
+            [
+              "type_multiple_web_server",
+              -1.50879
+            ],
+            [
+              "type_suricata_tls",
+              -0.6311
+            ]
+          ]
+        },
+        "service_stop": {
+          "positive": [
+            [
+              "type_et_info",
+              2.53508
+            ],
+            [
+              "type_aminer_detector",
+              2.10701
+            ],
+            [
+              "source_aminer",
+              2.10701
+            ]
+          ],
+          "negative": [
+            [
+              "alert_count",
+              -5.74762
+            ],
+            [
+              "source_wazuh",
+              -1.92593
+            ],
+            [
+              "type_other",
+              -1.86539
+            ]
+          ]
+        },
+        "webshell": {
+          "positive": [
+            [
+              "type_suricata_tls",
+              1.26826
+            ],
+            [
+              "severity_low",
+              0.84265
+            ],
+            [
+              "severity_high",
+              0.80196
+            ]
+          ],
+          "negative": [
+            [
+              "severity_medium",
+              -3.40707
+            ],
+            [
+              "type_other",
+              -1.34712
+            ],
+            [
+              "type_web_server",
+              -1.15036
+            ]
+          ]
+        },
+        "wpscan": {
+          "positive": [
+            [
+              "source_wazuh",
+              6.19419
+            ],
+            [
+              "alert_count",
+              3.01644
+            ],
+            [
+              "type_web_server",
+              2.16812
+            ]
+          ],
+          "negative": [
+            [
+              "type_other",
+              -1.99033
+            ],
+            [
+              "type_multiple_web_server",
+              -1.8825
+            ],
+            [
+              "type_et_info",
+              -0.8015
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "held_out_scenario": "harrison",
+      "train_windows": 5434,
+      "test_windows": 2586,
+      "missing_test_classes": [],
+      "model": {
+        "n": 2586,
+        "correct": 1979,
+        "macro_f1_present_classes": 0.332519,
+        "per_class": {
+          "cracking": {
+            "support": 278,
+            "predicted": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "dirb": {
+            "support": 1572,
+            "predicted": 1564,
+            "precision": 1.0,
+            "recall": 0.994911,
+            "f1": 0.997449
+          },
+          "dnsteal": {
+            "support": 510,
+            "predicted": 475,
+            "precision": 0.736842,
+            "recall": 0.686275,
+            "f1": 0.71066
+          },
+          "network_scans": {
+            "support": 60,
+            "predicted": 113,
+            "precision": 0.053097,
+            "recall": 0.1,
+            "f1": 0.069364
+          },
+          "privilege_escalation": {
+            "support": 15,
+            "predicted": 5,
+            "precision": 1.0,
+            "recall": 0.333333,
+            "f1": 0.5
+          },
+          "reverse_shell": {
+            "support": 5,
+            "predicted": 246,
+            "precision": 0.00813,
+            "recall": 0.4,
+            "f1": 0.015936
+          },
+          "service_scans": {
+            "support": 90,
+            "predicted": 5,
+            "precision": 1.0,
+            "recall": 0.055556,
+            "f1": 0.105263
+          },
+          "service_stop": {
+            "support": 1,
+            "predicted": 4,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "webshell": {
+            "support": 6,
+            "predicted": 122,
+            "precision": 0.008197,
+            "recall": 0.166667,
+            "f1": 0.015625
+          },
+          "wpscan": {
+            "support": 49,
+            "predicted": 52,
+            "precision": 0.884615,
+            "recall": 0.938776,
+            "f1": 0.910891
+          }
+        },
+        "confusion_matrix": [
+          [
+            0,
+            0,
+            86,
+            15,
+            0,
+            147,
+            0,
+            1,
+            29,
+            0
+          ],
+          [
+            0,
+            1564,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            6
+          ],
+          [
+            0,
+            0,
+            350,
+            75,
+            0,
+            3,
+            0,
+            1,
+            81,
+            0
+          ],
+          [
+            0,
+            0,
+            12,
+            6,
+            0,
+            39,
+            0,
+            0,
+            3,
+            0
+          ],
+          [
+            0,
+            0,
+            6,
+            0,
+            5,
+            3,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0,
+            0,
+            2,
+            0,
+            0,
+            2,
+            0
+          ],
+          [
+            0,
+            0,
+            18,
+            13,
+            0,
+            47,
+            5,
+            1,
+            6,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            2,
+            0,
+            2,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            2,
+            0,
+            1,
+            0,
+            0,
+            0,
+            46
+          ]
+        ]
+      },
+      "rule": {
+        "n": 2586,
+        "correct": 2017,
+        "macro_f1_present_classes": 0.160281,
+        "per_class": {
+          "cracking": {
+            "support": 278,
+            "predicted": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "dirb": {
+            "support": 1572,
+            "predicted": 1716,
+            "precision": 0.914918,
+            "recall": 0.998728,
+            "f1": 0.954988
+          },
+          "dnsteal": {
+            "support": 510,
+            "predicted": 870,
+            "precision": 0.513793,
+            "recall": 0.876471,
+            "f1": 0.647826
+          },
+          "network_scans": {
+            "support": 60,
+            "predicted": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "privilege_escalation": {
+            "support": 15,
+            "predicted": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "reverse_shell": {
+            "support": 5,
+            "predicted": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "service_scans": {
+            "support": 90,
+            "predicted": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "service_stop": {
+            "support": 1,
+            "predicted": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "webshell": {
+            "support": 6,
+            "predicted": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "wpscan": {
+            "support": 49,
+            "predicted": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        },
+        "confusion_matrix": [
+          [
+            0,
+            12,
+            266,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1570,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            63,
+            447,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            6,
+            54,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            4,
+            11,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            5,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            16,
+            74,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            5,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            44,
+            5,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "rule_definition": {
+        "threshold": 10,
+        "below": "dnsteal",
+        "at_or_above": "dirb",
+        "training_branch_support": {
+          "below": 1630,
+          "at_or_above": 3804
+        }
+      },
+      "model_iterations": 408,
+      "model_top_coefficients": {
+        "cracking": {
+          "positive": [
+            [
+              "severity_low",
+              1.5746
+            ],
+            [
+              "type_other",
+              0.41316
+            ],
+            [
+              "type_failed_login",
+              0.30608
+            ]
+          ],
+          "negative": [
+            [
+              "source_wazuh",
+              -2.0204
+            ],
+            [
+              "severity_high",
+              -1.22891
+            ],
+            [
+              "alert_count",
+              -0.79866
+            ]
+          ]
+        },
+        "dirb": {
+          "positive": [
+            [
+              "source_wazuh",
+              3.53307
+            ],
+            [
+              "type_multiple_web_server",
+              3.50004
+            ],
+            [
+              "type_web_server",
+              3.05751
+            ]
+          ],
+          "negative": [
+            [
+              "severity_low",
+              -2.27209
+            ],
+            [
+              "type_suricata_tls",
+              -0.66563
+            ],
+            [
+              "severity_unknown",
+              -0.51209
+            ]
+          ]
+        },
+        "dnsteal": {
+          "positive": [
+            [
+              "severity_low",
+              1.60711
+            ],
+            [
+              "type_failed_login",
+              0.33868
+            ],
+            [
+              "type_et_info",
+              0.32662
+            ]
+          ],
+          "negative": [
+            [
+              "severity_high",
+              -1.20213
+            ],
+            [
+              "alert_count",
+              -1.07642
+            ],
+            [
+              "severity_medium",
+              -0.91437
+            ]
+          ]
+        },
+        "network_scans": {
+          "positive": [
+            [
+              "severity_low",
+              1.88551
+            ],
+            [
+              "type_other",
+              0.69185
+            ],
+            [
+              "type_et_info",
+              0.40724
+            ]
+          ],
+          "negative": [
+            [
+              "source_wazuh",
+              -2.24255
+            ],
+            [
+              "severity_high",
+              -1.99788
+            ],
+            [
+              "alert_count",
+              -0.75361
+            ]
+          ]
+        },
+        "privilege_escalation": {
+          "positive": [
+            [
+              "type_other",
+              3.84335
+            ],
+            [
+              "type_aminer_detector",
+              1.02955
+            ],
+            [
+              "source_aminer",
+              1.02955
+            ]
+          ],
+          "negative": [
+            [
+              "severity_high",
+              -4.41845
+            ],
+            [
+              "alert_count",
+              -3.43225
+            ],
+            [
+              "severity_medium",
+              -1.63612
+            ]
+          ]
+        },
+        "reverse_shell": {
+          "positive": [
+            [
+              "severity_high",
+              3.01519
+            ],
+            [
+              "severity_low",
+              2.1695
+            ],
+            [
+              "type_et_info",
+              0.56666
+            ]
+          ],
+          "negative": [
+            [
+              "alert_count",
+              -2.16304
+            ],
+            [
+              "source_wazuh",
+              -1.60621
+            ],
+            [
+              "type_web_server",
+              -1.31664
+            ]
+          ]
+        },
+        "service_scans": {
+          "positive": [
+            [
+              "alert_count",
+              4.89189
+            ],
+            [
+              "severity_medium",
+              4.16581
+            ],
+            [
+              "severity_high",
+              2.19045
+            ]
+          ],
+          "negative": [
+            [
+              "type_multiple_web_server",
+              -2.36848
+            ],
+            [
+              "severity_low",
+              -2.14626
+            ],
+            [
+              "source_wazuh",
+              -1.14537
+            ]
+          ]
+        },
+        "service_stop": {
+          "positive": [
+            [
+              "type_aminer_detector",
+              0.87199
+            ],
+            [
+              "severity_unknown",
+              0.87199
+            ],
+            [
+              "source_aminer",
+              0.87199
+            ]
+          ],
+          "negative": [
+            [
+              "source_wazuh",
+              -2.14612
+            ],
+            [
+              "type_other",
+              -1.94557
+            ],
+            [
+              "severity_low",
+              -1.31815
+            ]
+          ]
+        },
+        "webshell": {
+          "positive": [
+            [
+              "type_suricata_tls",
+              1.70972
+            ],
+            [
+              "severity_low",
+              0.80439
+            ],
+            [
+              "severity_high",
+              0.25999
+            ]
+          ],
+          "negative": [
+            [
+              "severity_medium",
+              -4.26539
+            ],
+            [
+              "type_web_server",
+              -2.06134
+            ],
+            [
+              "source_wazuh",
+              -1.57914
+            ]
+          ]
+        },
+        "wpscan": {
+          "positive": [
+            [
+              "source_wazuh",
+              7.19278
+            ],
+            [
+              "type_web_server",
+              2.76757
+            ],
+            [
+              "alert_count",
+              2.31641
+            ]
+          ],
+          "negative": [
+            [
+              "type_other",
+              -1.83022
+            ],
+            [
+              "type_multiple_web_server",
+              -0.99189
+            ],
+            [
+              "type_suricata_tls",
+              -0.856
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "held_out_scenario": "russellmitchell",
+      "train_windows": 7810,
+      "test_windows": 210,
+      "missing_test_classes": [],
+      "model": {
+        "n": 210,
+        "correct": 143,
+        "macro_f1_present_classes": 0.450011,
+        "per_class": {
+          "cracking": {
+            "support": 12,
+            "predicted": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "dirb": {
+            "support": 14,
+            "predicted": 13,
+            "precision": 1.0,
+            "recall": 0.928571,
+            "f1": 0.962963
+          },
+          "dnsteal": {
+            "support": 136,
+            "predicted": 99,
+            "precision": 0.979798,
+            "recall": 0.713235,
+            "f1": 0.825532
+          },
+          "network_scans": {
+            "support": 7,
+            "predicted": 15,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "privilege_escalation": {
+            "support": 3,
+            "predicted": 8,
+            "precision": 0.375,
+            "recall": 1.0,
+            "f1": 0.545455
+          },
+          "reverse_shell": {
+            "support": 1,
+            "predicted": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "service_scans": {
+            "support": 14,
+            "predicted": 8,
+            "precision": 1.0,
+            "recall": 0.571429,
+            "f1": 0.727273
+          },
+          "service_stop": {
+            "support": 1,
+            "predicted": 4,
+            "precision": 0.25,
+            "recall": 1.0,
+            "f1": 0.4
+          },
+          "webshell": {
+            "support": 2,
+            "predicted": 43,
+            "precision": 0.046512,
+            "recall": 1.0,
+            "f1": 0.088889
+          },
+          "wpscan": {
+            "support": 20,
+            "predicted": 20,
+            "precision": 0.95,
+            "recall": 0.95,
+            "f1": 0.95
+          }
+        },
+        "confusion_matrix": [
+          [
+            0,
+            0,
+            1,
+            0,
+            1,
+            0,
+            0,
+            0,
+            10,
+            0
+          ],
+          [
+            0,
+            13,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            97,
+            15,
+            0,
+            0,
+            0,
+            0,
+            24,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            6,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            3,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            4,
+            0,
+            8,
+            2,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            19
+          ]
+        ]
+      },
+      "rule": {
+        "n": 210,
+        "correct": 138,
+        "macro_f1_present_classes": 0.126433,
+        "per_class": {
+          "cracking": {
+            "support": 12,
+            "predicted": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "dirb": {
+            "support": 14,
+            "predicted": 53,
+            "precision": 0.264151,
+            "recall": 1.0,
+            "f1": 0.41791
+          },
+          "dnsteal": {
+            "support": 136,
+            "predicted": 157,
+            "precision": 0.789809,
+            "recall": 0.911765,
+            "f1": 0.846416
+          },
+          "network_scans": {
+            "support": 7,
+            "predicted": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "privilege_escalation": {
+            "support": 3,
+            "predicted": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "reverse_shell": {
+            "support": 1,
+            "predicted": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "service_scans": {
+            "support": 14,
+            "predicted": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "service_stop": {
+            "support": 1,
+            "predicted": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "webshell": {
+            "support": 2,
+            "predicted": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "wpscan": {
+            "support": 20,
+            "predicted": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        },
+        "confusion_matrix": [
+          [
+            0,
+            0,
+            12,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            14,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            12,
+            124,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            7,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            10,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            16,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "rule_definition": {
+        "threshold": 10,
+        "below": "dnsteal",
+        "at_or_above": "dirb",
+        "training_branch_support": {
+          "below": 2343,
+          "at_or_above": 5467
+        }
+      },
+      "model_iterations": 464,
+      "model_top_coefficients": {
+        "cracking": {
+          "positive": [
+            [
+              "severity_low",
+              1.45587
+            ],
+            [
+              "type_failed_login",
+              0.28583
+            ],
+            [
+              "severity_medium",
+              0.28087
+            ]
+          ],
+          "negative": [
+            [
+              "source_wazuh",
+              -1.49657
+            ],
+            [
+              "alert_count",
+              -0.58664
+            ],
+            [
+              "source_aminer",
+              -0.4548
+            ]
+          ]
+        },
+        "dirb": {
+          "positive": [
+            [
+              "source_wazuh",
+              3.3062
+            ],
+            [
+              "type_multiple_web_server",
+              3.15884
+            ],
+            [
+              "type_web_server",
+              2.92117
+            ]
+          ],
+          "negative": [
+            [
+              "severity_low",
+              -1.91118
+            ],
+            [
+              "source_aminer",
+              -0.79495
+            ],
+            [
+              "severity_unknown",
+              -0.79495
+            ]
+          ]
+        },
+        "dnsteal": {
+          "positive": [
+            [
+              "severity_low",
+              1.63026
+            ],
+            [
+              "type_failed_login",
+              0.34013
+            ],
+            [
+              "type_suricata_tls",
+              0.29851
+            ]
+          ],
+          "negative": [
+            [
+              "alert_count",
+              -1.31393
+            ],
+            [
+              "source_wazuh",
+              -1.03997
+            ],
+            [
+              "source_aminer",
+              -0.90821
+            ]
+          ]
+        },
+        "network_scans": {
+          "positive": [
+            [
+              "severity_low",
+              1.40142
+            ],
+            [
+              "alert_count",
+              0.7282
+            ],
+            [
+              "type_other",
+              0.35807
+            ]
+          ],
+          "negative": [
+            [
+              "source_wazuh",
+              -0.94611
+            ],
+            [
+              "severity_high",
+              -0.82469
+            ],
+            [
+              "severity_medium",
+              -0.73057
+            ]
+          ]
+        },
+        "privilege_escalation": {
+          "positive": [
+            [
+              "type_other",
+              3.32202
+            ],
+            [
+              "source_wazuh",
+              1.05775
+            ],
+            [
+              "type_aminer_detector",
+              0.83725
+            ]
+          ],
+          "negative": [
+            [
+              "severity_high",
+              -3.30154
+            ],
+            [
+              "alert_count",
+              -2.63534
+            ],
+            [
+              "type_web_server",
+              -1.97021
+            ]
+          ]
+        },
+        "reverse_shell": {
+          "positive": [
+            [
+              "severity_low",
+              2.7301
+            ],
+            [
+              "severity_medium",
+              1.63356
+            ],
+            [
+              "severity_high",
+              1.61792
+            ]
+          ],
+          "negative": [
+            [
+              "alert_count",
+              -4.36194
+            ],
+            [
+              "source_wazuh",
+              -2.59213
+            ],
+            [
+              "type_web_server",
+              -0.91655
+            ]
+          ]
+        },
+        "service_scans": {
+          "positive": [
+            [
+              "alert_count",
+              7.81142
+            ],
+            [
+              "type_other",
+              2.03684
+            ],
+            [
+              "severity_high",
+              1.08531
+            ]
+          ],
+          "negative": [
+            [
+              "severity_low",
+              -2.70604
+            ],
+            [
+              "type_multiple_web_server",
+              -1.89305
+            ],
+            [
+              "source_wazuh",
+              -1.13649
+            ]
+          ]
+        },
+        "service_stop": {
+          "positive": [
+            [
+              "type_et_info",
+              2.46193
+            ],
+            [
+              "type_aminer_detector",
+              2.21829
+            ],
+            [
+              "source_aminer",
+              2.21829
+            ]
+          ],
+          "negative": [
+            [
+              "alert_count",
+              -5.34638
+            ],
+            [
+              "source_wazuh",
+              -1.99351
+            ],
+            [
+              "type_other",
+              -1.88625
+            ]
+          ]
+        },
+        "webshell": {
+          "positive": [
+            [
+              "type_suricata_tls",
+              1.36395
+            ],
+            [
+              "severity_high",
+              0.99149
+            ],
+            [
+              "severity_low",
+              0.9105
+            ]
+          ],
+          "negative": [
+            [
+              "severity_medium",
+              -3.66819
+            ],
+            [
+              "source_wazuh",
+              -1.55323
+            ],
+            [
+              "type_web_server",
+              -1.16909
+            ]
+          ]
+        },
+        "wpscan": {
+          "positive": [
+            [
+              "source_wazuh",
+              6.39406
+            ],
+            [
+              "alert_count",
+              3.39333
+            ],
+            [
+              "type_web_server",
+              1.97767
+            ]
+          ],
+          "negative": [
+            [
+              "type_other",
+              -2.07181
+            ],
+            [
+              "type_multiple_web_server",
+              -1.65062
+            ],
+            [
+              "type_et_info",
+              -0.7798
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "held_out_scenario": "santos",
+      "train_windows": 7641,
+      "test_windows": 379,
+      "missing_test_classes": [],
+      "model": {
+        "n": 379,
+        "correct": 182,
+        "macro_f1_present_classes": 0.428519,
+        "per_class": {
+          "cracking": {
+            "support": 147,
+            "predicted": 1,
+            "precision": 1.0,
+            "recall": 0.006803,
+            "f1": 0.013514
+          },
+          "dirb": {
+            "support": 12,
+            "predicted": 12,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "dnsteal": {
+            "support": 163,
+            "predicted": 257,
+            "precision": 0.529183,
+            "recall": 0.834356,
+            "f1": 0.647619
+          },
+          "network_scans": {
+            "support": 9,
+            "predicted": 31,
+            "precision": 0.064516,
+            "recall": 0.222222,
+            "f1": 0.1
+          },
+          "privilege_escalation": {
+            "support": 9,
+            "predicted": 5,
+            "precision": 0.8,
+            "recall": 0.444444,
+            "f1": 0.571429
+          },
+          "reverse_shell": {
+            "support": 2,
+            "predicted": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "service_scans": {
+            "support": 9,
+            "predicted": 6,
+            "precision": 0.666667,
+            "recall": 0.444444,
+            "f1": 0.533333
+          },
+          "service_stop": {
+            "support": 1,
+            "predicted": 4,
+            "precision": 0.25,
+            "recall": 1.0,
+            "f1": 0.4
+          },
+          "webshell": {
+            "support": 5,
+            "predicted": 42,
+            "precision": 0.02381,
+            "recall": 0.2,
+            "f1": 0.042553
+          },
+          "wpscan": {
+            "support": 22,
+            "predicted": 21,
+            "precision": 1.0,
+            "recall": 0.954545,
+            "f1": 0.976744
+          }
+        },
+        "confusion_matrix": [
+          [
+            1,
+            0,
+            108,
+            18,
+            0,
+            0,
+            1,
+            0,
+            19,
+            0
+          ],
+          [
+            0,
+            12,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            136,
+            10,
+            1,
+            0,
+            1,
+            0,
+            15,
+            0
+          ],
+          [
+            0,
+            0,
+            5,
+            2,
+            0,
+            0,
+            0,
+            0,
+            2,
+            0
+          ],
+          [
+            0,
+            0,
+            4,
+            0,
+            4,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            4,
+            1,
+            3,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            3,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            21
+          ]
+        ]
+      },
+      "rule": {
+        "n": 379,
+        "correct": 161,
+        "macro_f1_present_classes": 0.092185,
+        "per_class": {
+          "cracking": {
+            "support": 147,
+            "predicted": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "dirb": {
+            "support": 12,
+            "predicted": 71,
+            "precision": 0.169014,
+            "recall": 1.0,
+            "f1": 0.289157
+          },
+          "dnsteal": {
+            "support": 163,
+            "predicted": 308,
+            "precision": 0.483766,
+            "recall": 0.91411,
+            "f1": 0.632696
+          },
+          "network_scans": {
+            "support": 9,
+            "predicted": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "privilege_escalation": {
+            "support": 9,
+            "predicted": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "reverse_shell": {
+            "support": 2,
+            "predicted": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "service_scans": {
+            "support": 9,
+            "predicted": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "service_stop": {
+            "support": 1,
+            "predicted": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "webshell": {
+            "support": 5,
+            "predicted": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "wpscan": {
+            "support": 22,
+            "predicted": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        },
+        "confusion_matrix": [
+          [
+            0,
+            18,
+            129,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            12,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            14,
+            149,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            2,
+            7,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            3,
+            6,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            3,
+            6,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            5,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            19,
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "rule_definition": {
+        "threshold": 10,
+        "below": "dnsteal",
+        "at_or_above": "dirb",
+        "training_branch_support": {
+          "below": 2192,
+          "at_or_above": 5449
+        }
+      },
+      "model_iterations": 490,
+      "model_top_coefficients": {
+        "cracking": {
+          "positive": [
+            [
+              "severity_low",
+              1.39019
+            ],
+            [
+              "type_failed_login",
+              0.24187
+            ],
+            [
+              "type_et_policy",
+              0.20555
+            ]
+          ],
+          "negative": [
+            [
+              "source_wazuh",
+              -1.3226
+            ],
+            [
+              "severity_high",
+              -0.63542
+            ],
+            [
+              "severity_unknown",
+              -0.42871
+            ]
+          ]
+        },
+        "dirb": {
+          "positive": [
+            [
+              "source_wazuh",
+              3.27514
+            ],
+            [
+              "type_multiple_web_server",
+              3.09101
+            ],
+            [
+              "type_web_server",
+              2.98422
+            ]
+          ],
+          "negative": [
+            [
+              "severity_low",
+              -1.85061
+            ],
+            [
+              "source_aminer",
+              -0.77489
+            ],
+            [
+              "severity_unknown",
+              -0.77489
+            ]
+          ]
+        },
+        "dnsteal": {
+          "positive": [
+            [
+              "severity_low",
+              1.64031
+            ],
+            [
+              "type_multiple_web_server",
+              0.32335
+            ],
+            [
+              "type_suricata_tls",
+              0.30084
+            ]
+          ],
+          "negative": [
+            [
+              "alert_count",
+              -1.20103
+            ],
+            [
+              "source_wazuh",
+              -0.98911
+            ],
+            [
+              "source_aminer",
+              -0.96938
+            ]
+          ]
+        },
+        "network_scans": {
+          "positive": [
+            [
+              "severity_low",
+              1.76978
+            ],
+            [
+              "type_other",
+              0.76871
+            ],
+            [
+              "type_suricata_tls",
+              0.37983
+            ]
+          ],
+          "negative": [
+            [
+              "source_wazuh",
+              -2.19388
+            ],
+            [
+              "alert_count",
+              -1.03205
+            ],
+            [
+              "severity_high",
+              -0.69153
+            ]
+          ]
+        },
+        "privilege_escalation": {
+          "positive": [
+            [
+              "type_other",
+              3.5241
+            ],
+            [
+              "source_wazuh",
+              1.44839
+            ],
+            [
+              "type_aminer_detector",
+              0.8977
+            ]
+          ],
+          "negative": [
+            [
+              "severity_high",
+              -2.71617
+            ],
+            [
+              "alert_count",
+              -2.56063
+            ],
+            [
+              "type_web_server",
+              -2.1682
+            ]
+          ]
+        },
+        "reverse_shell": {
+          "positive": [
+            [
+              "severity_low",
+              2.21605
+            ],
+            [
+              "severity_high",
+              1.46333
+            ],
+            [
+              "severity_medium",
+              1.04939
+            ]
+          ],
+          "negative": [
+            [
+              "source_wazuh",
+              -2.52313
+            ],
+            [
+              "alert_count",
+              -1.17969
+            ],
+            [
+              "type_web_server",
+              -1.07611
+            ]
+          ]
+        },
+        "service_scans": {
+          "positive": [
+            [
+              "alert_count",
+              7.04286
+            ],
+            [
+              "type_other",
+              2.12584
+            ],
+            [
+              "severity_medium",
+              1.31241
+            ]
+          ],
+          "negative": [
+            [
+              "severity_low",
+              -2.6001
+            ],
+            [
+              "type_multiple_web_server",
+              -2.10721
+            ],
+            [
+              "source_wazuh",
+              -0.73962
+            ]
+          ]
+        },
+        "service_stop": {
+          "positive": [
+            [
+              "type_et_info",
+              2.42051
+            ],
+            [
+              "type_aminer_detector",
+              2.22733
+            ],
+            [
+              "source_aminer",
+              2.22733
+            ]
+          ],
+          "negative": [
+            [
+              "alert_count",
+              -6.01071
+            ],
+            [
+              "source_wazuh",
+              -1.87144
+            ],
+            [
+              "type_other",
+              -1.74375
+            ]
+          ]
+        },
+        "webshell": {
+          "positive": [
+            [
+              "type_suricata_tls",
+              1.38779
+            ],
+            [
+              "severity_low",
+              0.94963
+            ],
+            [
+              "severity_high",
+              0.67868
+            ]
+          ],
+          "negative": [
+            [
+              "severity_medium",
+              -2.76111
+            ],
+            [
+              "source_wazuh",
+              -1.52604
+            ],
+            [
+              "type_other",
+              -1.49556
+            ]
+          ]
+        },
+        "wpscan": {
+          "positive": [
+            [
+              "source_wazuh",
+              6.4423
+            ],
+            [
+              "alert_count",
+              3.15301
+            ],
+            [
+              "type_web_server",
+              2.08213
+            ]
+          ],
+          "negative": [
+            [
+              "type_other",
+              -2.05058
+            ],
+            [
+              "type_multiple_web_server",
+              -1.90865
+            ],
+            [
+              "type_suricata_tls",
+              -0.85226
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "held_out_scenario": "shaw",
+      "train_windows": 7840,
+      "test_windows": 180,
+      "missing_test_classes": [],
+      "model": {
+        "n": 180,
+        "correct": 56,
+        "macro_f1_present_classes": 0.324051,
+        "per_class": {
+          "cracking": {
+            "support": 108,
+            "predicted": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "dirb": {
+            "support": 13,
+            "predicted": 13,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "dnsteal": {
+            "support": 33,
+            "predicted": 96,
+            "precision": 0.270833,
+            "recall": 0.787879,
+            "f1": 0.403101
+          },
+          "network_scans": {
+            "support": 2,
+            "predicted": 9,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "privilege_escalation": {
+            "support": 7,
+            "predicted": 8,
+            "precision": 0.625,
+            "recall": 0.714286,
+            "f1": 0.666667
+          },
+          "reverse_shell": {
+            "support": 3,
+            "predicted": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "service_scans": {
+            "support": 2,
+            "predicted": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "service_stop": {
+            "support": 1,
+            "predicted": 12,
+            "precision": 0.083333,
+            "recall": 1.0,
+            "f1": 0.153846
+          },
+          "webshell": {
+            "support": 1,
+            "predicted": 30,
+            "precision": 0.033333,
+            "recall": 1.0,
+            "f1": 0.064516
+          },
+          "wpscan": {
+            "support": 10,
+            "predicted": 11,
+            "precision": 0.909091,
+            "recall": 1.0,
+            "f1": 0.952381
+          }
+        },
+        "confusion_matrix": [
+          [
+            0,
+            0,
+            66,
+            9,
+            2,
+            0,
+            1,
+            10,
+            19,
+            1
+          ],
+          [
+            0,
+            13,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            26,
+            0,
+            0,
+            0,
+            0,
+            0,
+            7,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            2,
+            0,
+            5,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            10
+          ]
+        ]
+      },
+      "rule": {
+        "n": 180,
+        "correct": 46,
+        "macro_f1_present_classes": 0.092191,
+        "per_class": {
+          "cracking": {
+            "support": 108,
+            "predicted": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "dirb": {
+            "support": 13,
+            "predicted": 34,
+            "precision": 0.382353,
+            "recall": 1.0,
+            "f1": 0.553191
+          },
+          "dnsteal": {
+            "support": 33,
+            "predicted": 146,
+            "precision": 0.226027,
+            "recall": 1.0,
+            "f1": 0.368715
+          },
+          "network_scans": {
+            "support": 2,
+            "predicted": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "privilege_escalation": {
+            "support": 7,
+            "predicted": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "reverse_shell": {
+            "support": 3,
+            "predicted": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "service_scans": {
+            "support": 2,
+            "predicted": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "service_stop": {
+            "support": 1,
+            "predicted": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "webshell": {
+            "support": 1,
+            "predicted": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "wpscan": {
+            "support": 10,
+            "predicted": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        },
+        "confusion_matrix": [
+          [
+            0,
+            11,
+            97,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            13,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            33,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            2,
+            5,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            8,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "rule_definition": {
+        "threshold": 10,
+        "below": "dnsteal",
+        "at_or_above": "dirb",
+        "training_branch_support": {
+          "below": 2354,
+          "at_or_above": 5486
+        }
+      },
+      "model_iterations": 482,
+      "model_top_coefficients": {
+        "cracking": {
+          "positive": [
+            [
+              "severity_low",
+              1.39994
+            ],
+            [
+              "severity_medium",
+              0.57318
+            ],
+            [
+              "type_other",
+              0.499
+            ]
+          ],
+          "negative": [
+            [
+              "source_wazuh",
+              -1.86815
+            ],
+            [
+              "alert_count",
+              -1.31175
+            ],
+            [
+              "source_aminer",
+              -0.64607
+            ]
+          ]
+        },
+        "dirb": {
+          "positive": [
+            [
+              "source_wazuh",
+              3.49899
+            ],
+            [
+              "type_multiple_web_server",
+              3.34515
+            ],
+            [
+              "type_web_server",
+              3.10622
+            ]
+          ],
+          "negative": [
+            [
+              "severity_low",
+              -1.99334
+            ],
+            [
+              "type_suricata_tls",
+              -0.7555
+            ],
+            [
+              "severity_unknown",
+              -0.69633
+            ]
+          ]
+        },
+        "dnsteal": {
+          "positive": [
+            [
+              "severity_low",
+              1.68891
+            ],
+            [
+              "type_failed_login",
+              0.33935
+            ],
+            [
+              "type_suricata_tls",
+              0.27979
+            ]
+          ],
+          "negative": [
+            [
+              "alert_count",
+              -1.14794
+            ],
+            [
+              "source_wazuh",
+              -1.1409
+            ],
+            [
+              "severity_high",
+              -0.85224
+            ]
+          ]
+        },
+        "network_scans": {
+          "positive": [
+            [
+              "severity_low",
+              1.77164
+            ],
+            [
+              "type_other",
+              0.9708
+            ],
+            [
+              "type_suricata_tls",
+              0.42014
+            ]
+          ],
+          "negative": [
+            [
+              "alert_count",
+              -2.09045
+            ],
+            [
+              "source_wazuh",
+              -1.64297
+            ],
+            [
+              "source_aminer",
+              -1.18084
+            ]
+          ]
+        },
+        "privilege_escalation": {
+          "positive": [
+            [
+              "type_other",
+              3.51714
+            ],
+            [
+              "source_wazuh",
+              1.15896
+            ],
+            [
+              "type_aminer_detector",
+              1.0121
+            ]
+          ],
+          "negative": [
+            [
+              "alert_count",
+              -2.97615
+            ],
+            [
+              "severity_high",
+              -2.91991
+            ],
+            [
+              "severity_medium",
+              -1.89353
+            ]
+          ]
+        },
+        "reverse_shell": {
+          "positive": [
+            [
+              "severity_low",
+              2.36242
+            ],
+            [
+              "severity_high",
+              1.37724
+            ],
+            [
+              "severity_medium",
+              1.22713
+            ]
+          ],
+          "negative": [
+            [
+              "source_wazuh",
+              -2.71486
+            ],
+            [
+              "type_web_server",
+              -1.17593
+            ],
+            [
+              "alert_count",
+              -0.84385
+            ]
+          ]
+        },
+        "service_scans": {
+          "positive": [
+            [
+              "alert_count",
+              7.54868
+            ],
+            [
+              "type_other",
+              1.72261
+            ],
+            [
+              "severity_medium",
+              1.51606
+            ]
+          ],
+          "negative": [
+            [
+              "severity_low",
+              -2.45954
+            ],
+            [
+              "type_multiple_web_server",
+              -1.61069
+            ],
+            [
+              "type_suricata_tls",
+              -0.74969
+            ]
+          ]
+        },
+        "service_stop": {
+          "positive": [
+            [
+              "type_et_info",
+              2.41787
+            ],
+            [
+              "type_aminer_detector",
+              2.35081
+            ],
+            [
+              "source_aminer",
+              2.35081
+            ]
+          ],
+          "negative": [
+            [
+              "alert_count",
+              -5.64476
+            ],
+            [
+              "source_wazuh",
+              -2.02545
+            ],
+            [
+              "type_other",
+              -1.84809
+            ]
+          ]
+        },
+        "webshell": {
+          "positive": [
+            [
+              "type_suricata_tls",
+              1.34342
+            ],
+            [
+              "severity_low",
+              0.79702
+            ],
+            [
+              "severity_high",
+              0.53769
+            ]
+          ],
+          "negative": [
+            [
+              "severity_medium",
+              -3.77413
+            ],
+            [
+              "type_web_server",
+              -1.3792
+            ],
+            [
+              "type_other",
+              -1.26068
+            ]
+          ]
+        },
+        "wpscan": {
+          "positive": [
+            [
+              "source_wazuh",
+              6.72648
+            ],
+            [
+              "alert_count",
+              3.44664
+            ],
+            [
+              "type_web_server",
+              2.15921
+            ]
+          ],
+          "negative": [
+            [
+              "type_other",
+              -2.23466
+            ],
+            [
+              "type_multiple_web_server",
+              -1.70314
+            ],
+            [
+              "type_et_info",
+              -0.82148
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "held_out_scenario": "wardbeck",
+      "train_windows": 7831,
+      "test_windows": 189,
+      "missing_test_classes": [],
+      "model": {
+        "n": 189,
+        "correct": 35,
+        "macro_f1_present_classes": 0.357339,
+        "per_class": {
+          "cracking": {
+            "support": 129,
+            "predicted": 2,
+            "precision": 1.0,
+            "recall": 0.015504,
+            "f1": 0.030534
+          },
+          "dirb": {
+            "support": 14,
+            "predicted": 14,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "dnsteal": {
+            "support": 12,
+            "predicted": 109,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "network_scans": {
+            "support": 1,
+            "predicted": 10,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "privilege_escalation": {
+            "support": 6,
+            "predicted": 8,
+            "precision": 0.5,
+            "recall": 0.666667,
+            "f1": 0.571429
+          },
+          "reverse_shell": {
+            "support": 2,
+            "predicted": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "service_scans": {
+            "support": 7,
+            "predicted": 5,
+            "precision": 0.6,
+            "recall": 0.428571,
+            "f1": 0.5
+          },
+          "service_stop": {
+            "support": 1,
+            "predicted": 3,
+            "precision": 0.333333,
+            "recall": 1.0,
+            "f1": 0.5
+          },
+          "webshell": {
+            "support": 6,
+            "predicted": 29,
+            "precision": 0.103448,
+            "recall": 0.5,
+            "f1": 0.171429
+          },
+          "wpscan": {
+            "support": 11,
+            "predicted": 9,
+            "precision": 0.888889,
+            "recall": 0.727273,
+            "f1": 0.8
+          }
+        },
+        "confusion_matrix": [
+          [
+            2,
+            0,
+            101,
+            10,
+            0,
+            0,
+            0,
+            0,
+            16,
+            0
+          ],
+          [
+            0,
+            14,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            2,
+            0,
+            0,
+            0,
+            10,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0,
+            4,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            3,
+            2,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            3,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1,
+            0,
+            0,
+            8
+          ]
+        ]
+      },
+      "rule": {
+        "n": 189,
+        "correct": 26,
+        "macro_f1_present_classes": 0.067645,
+        "per_class": {
+          "cracking": {
+            "support": 129,
+            "predicted": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "dirb": {
+            "support": 14,
+            "predicted": 39,
+            "precision": 0.358974,
+            "recall": 1.0,
+            "f1": 0.528302
+          },
+          "dnsteal": {
+            "support": 12,
+            "predicted": 150,
+            "precision": 0.08,
+            "recall": 1.0,
+            "f1": 0.148148
+          },
+          "network_scans": {
+            "support": 1,
+            "predicted": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "privilege_escalation": {
+            "support": 6,
+            "predicted": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "reverse_shell": {
+            "support": 2,
+            "predicted": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "service_scans": {
+            "support": 7,
+            "predicted": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "service_stop": {
+            "support": 1,
+            "predicted": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "webshell": {
+            "support": 6,
+            "predicted": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "wpscan": {
+            "support": 11,
+            "predicted": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        },
+        "confusion_matrix": [
+          [
+            0,
+            12,
+            117,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            14,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            12,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            2,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            5,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            6,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            6,
+            5,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "rule_definition": {
+        "threshold": 10,
+        "below": "dnsteal",
+        "at_or_above": "dirb",
+        "training_branch_support": {
+          "below": 2350,
+          "at_or_above": 5481
+        }
+      },
+      "model_iterations": 515,
+      "model_top_coefficients": {
+        "cracking": {
+          "positive": [
+            [
+              "severity_low",
+              1.35908
+            ],
+            [
+              "severity_medium",
+              0.44266
+            ],
+            [
+              "type_failed_login",
+              0.2884
+            ]
+          ],
+          "negative": [
+            [
+              "source_wazuh",
+              -1.48319
+            ],
+            [
+              "severity_high",
+              -0.48407
+            ],
+            [
+              "severity_unknown",
+              -0.44376
+            ]
+          ]
+        },
+        "dirb": {
+          "positive": [
+            [
+              "source_wazuh",
+              3.33978
+            ],
+            [
+              "type_multiple_web_server",
+              3.18501
+            ],
+            [
+              "type_web_server",
+              3.04891
+            ]
+          ],
+          "negative": [
+            [
+              "severity_low",
+              -2.04871
+            ],
+            [
+              "source_aminer",
+              -0.81339
+            ],
+            [
+              "severity_unknown",
+              -0.81339
+            ]
+          ]
+        },
+        "dnsteal": {
+          "positive": [
+            [
+              "severity_low",
+              1.65714
+            ],
+            [
+              "type_failed_login",
+              0.34195
+            ],
+            [
+              "type_multiple_web_server",
+              0.21424
+            ]
+          ],
+          "negative": [
+            [
+              "alert_count",
+              -1.17479
+            ],
+            [
+              "source_aminer",
+              -1.06941
+            ],
+            [
+              "severity_unknown",
+              -1.06941
+            ]
+          ]
+        },
+        "network_scans": {
+          "positive": [
+            [
+              "severity_low",
+              1.74531
+            ],
+            [
+              "type_other",
+              0.75607
+            ],
+            [
+              "type_suricata_tls",
+              0.32607
+            ]
+          ],
+          "negative": [
+            [
+              "source_wazuh",
+              -2.0459
+            ],
+            [
+              "alert_count",
+              -0.78136
+            ],
+            [
+              "severity_high",
+              -0.74892
+            ]
+          ]
+        },
+        "privilege_escalation": {
+          "positive": [
+            [
+              "type_other",
+              3.41393
+            ],
+            [
+              "source_wazuh",
+              1.18622
+            ],
+            [
+              "type_aminer_detector",
+              0.84041
+            ]
+          ],
+          "negative": [
+            [
+              "severity_high",
+              -2.61529
+            ],
+            [
+              "alert_count",
+              -2.53316
+            ],
+            [
+              "severity_medium",
+              -2.00676
+            ]
+          ]
+        },
+        "reverse_shell": {
+          "positive": [
+            [
+              "severity_low",
+              2.44295
+            ],
+            [
+              "severity_high",
+              1.52635
+            ],
+            [
+              "severity_medium",
+              1.3812
+            ]
+          ],
+          "negative": [
+            [
+              "source_wazuh",
+              -2.83632
+            ],
+            [
+              "alert_count",
+              -1.92273
+            ],
+            [
+              "type_web_server",
+              -1.13219
+            ]
+          ]
+        },
+        "service_scans": {
+          "positive": [
+            [
+              "alert_count",
+              6.63826
+            ],
+            [
+              "type_other",
+              2.06002
+            ],
+            [
+              "severity_medium",
+              1.36579
+            ]
+          ],
+          "negative": [
+            [
+              "severity_low",
+              -2.4866
+            ],
+            [
+              "type_multiple_web_server",
+              -1.40917
+            ],
+            [
+              "type_suricata_tls",
+              -0.69997
+            ]
+          ]
+        },
+        "service_stop": {
+          "positive": [
+            [
+              "type_et_info",
+              2.42416
+            ],
+            [
+              "type_aminer_detector",
+              2.25783
+            ],
+            [
+              "source_aminer",
+              2.25783
+            ]
+          ],
+          "negative": [
+            [
+              "alert_count",
+              -5.44304
+            ],
+            [
+              "source_wazuh",
+              -1.97319
+            ],
+            [
+              "type_other",
+              -1.95435
+            ]
+          ]
+        },
+        "webshell": {
+          "positive": [
+            [
+              "type_suricata_tls",
+              1.32585
+            ],
+            [
+              "severity_low",
+              0.71618
+            ],
+            [
+              "alert_count",
+              0.42082
+            ]
+          ],
+          "negative": [
+            [
+              "severity_medium",
+              -3.53898
+            ],
+            [
+              "type_web_server",
+              -1.27445
+            ],
+            [
+              "type_other",
+              -1.21532
+            ]
+          ]
+        },
+        "wpscan": {
+          "positive": [
+            [
+              "source_wazuh",
+              6.61657
+            ],
+            [
+              "alert_count",
+              2.68665
+            ],
+            [
+              "type_web_server",
+              2.60778
+            ]
+          ],
+          "negative": [
+            [
+              "type_other",
+              -2.16764
+            ],
+            [
+              "type_multiple_web_server",
+              -2.01561
+            ],
+            [
+              "type_et_info",
+              -0.77491
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "held_out_scenario": "wheeler",
+      "train_windows": 6892,
+      "test_windows": 1128,
+      "missing_test_classes": [
+        "cracking"
+      ],
+      "model": {
+        "n": 1128,
+        "correct": 1074,
+        "macro_f1_present_classes": 0.534094,
+        "per_class": {
+          "cracking": {
+            "support": 0,
+            "predicted": 2,
+            "precision": null,
+            "recall": null,
+            "f1": null
+          },
+          "dirb": {
+            "support": 984,
+            "predicted": 980,
+            "precision": 1.0,
+            "recall": 0.995935,
+            "f1": 0.997963
+          },
+          "dnsteal": {
+            "support": 69,
+            "predicted": 66,
+            "precision": 0.727273,
+            "recall": 0.695652,
+            "f1": 0.711111
+          },
+          "network_scans": {
+            "support": 24,
+            "predicted": 10,
+            "precision": 0.7,
+            "recall": 0.291667,
+            "f1": 0.411765
+          },
+          "privilege_escalation": {
+            "support": 6,
+            "predicted": 5,
+            "precision": 0.8,
+            "recall": 0.666667,
+            "f1": 0.727273
+          },
+          "reverse_shell": {
+            "support": 3,
+            "predicted": 2,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "service_scans": {
+            "support": 9,
+            "predicted": 17,
+            "precision": 0.352941,
+            "recall": 0.666667,
+            "f1": 0.461538
+          },
+          "service_stop": {
+            "support": 1,
+            "predicted": 5,
+            "precision": 0.2,
+            "recall": 1.0,
+            "f1": 0.333333
+          },
+          "webshell": {
+            "support": 3,
+            "predicted": 14,
+            "precision": 0.142857,
+            "recall": 0.666667,
+            "f1": 0.235294
+          },
+          "wpscan": {
+            "support": 29,
+            "predicted": 27,
+            "precision": 0.962963,
+            "recall": 0.896552,
+            "f1": 0.928571
+          }
+        },
+        "confusion_matrix": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            2,
+            980,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            48,
+            3,
+            1,
+            1,
+            5,
+            1,
+            10,
+            0
+          ],
+          [
+            0,
+            0,
+            13,
+            7,
+            0,
+            1,
+            3,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            2,
+            0,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            2,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            6,
+            3,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2,
+            0
+          ],
+          [
+            0,
+            0,
+            2,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            26
+          ]
+        ]
+      },
+      "rule": {
+        "n": 1128,
+        "correct": 1045,
+        "macro_f1_present_classes": 0.192919,
+        "per_class": {
+          "cracking": {
+            "support": 0,
+            "predicted": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null
+          },
+          "dirb": {
+            "support": 984,
+            "predicted": 1037,
+            "precision": 0.948891,
+            "recall": 1.0,
+            "f1": 0.973775
+          },
+          "dnsteal": {
+            "support": 69,
+            "predicted": 91,
+            "precision": 0.67033,
+            "recall": 0.884058,
+            "f1": 0.7625
+          },
+          "network_scans": {
+            "support": 24,
+            "predicted": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "privilege_escalation": {
+            "support": 6,
+            "predicted": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "reverse_shell": {
+            "support": 3,
+            "predicted": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "service_scans": {
+            "support": 9,
+            "predicted": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "service_stop": {
+            "support": 1,
+            "predicted": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "webshell": {
+            "support": 3,
+            "predicted": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "wpscan": {
+            "support": 29,
+            "predicted": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        },
+        "confusion_matrix": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            984,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            8,
+            61,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            10,
+            14,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            2,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            7,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            25,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "rule_definition": {
+        "threshold": 10,
+        "below": "dnsteal",
+        "at_or_above": "dirb",
+        "training_branch_support": {
+          "below": 2409,
+          "at_or_above": 4483
+        }
+      },
+      "model_iterations": 446,
+      "model_top_coefficients": {
+        "cracking": {
+          "positive": [
+            [
+              "severity_low",
+              1.37377
+            ],
+            [
+              "severity_medium",
+              0.46489
+            ],
+            [
+              "type_suricata_tls",
+              0.29905
+            ]
+          ],
+          "negative": [
+            [
+              "source_wazuh",
+              -1.57159
+            ],
+            [
+              "severity_high",
+              -0.55293
+            ],
+            [
+              "severity_unknown",
+              -0.45126
+            ]
+          ]
+        },
+        "dirb": {
+          "positive": [
+            [
+              "source_wazuh",
+              3.26623
+            ],
+            [
+              "type_multiple_web_server",
+              3.09802
+            ],
+            [
+              "type_web_server",
+              2.96709
+            ]
+          ],
+          "negative": [
+            [
+              "severity_low",
+              -1.71741
+            ],
+            [
+              "source_aminer",
+              -0.67679
+            ],
+            [
+              "severity_unknown",
+              -0.67679
+            ]
+          ]
+        },
+        "dnsteal": {
+          "positive": [
+            [
+              "severity_low",
+              1.44422
+            ],
+            [
+              "type_suricata_tls",
+              0.4172
+            ],
+            [
+              "type_failed_login",
+              0.29798
+            ]
+          ],
+          "negative": [
+            [
+              "type_et_info",
+              -1.17865
+            ],
+            [
+              "source_aminer",
+              -1.06251
+            ],
+            [
+              "type_aminer_detector",
+              -1.06251
+            ]
+          ]
+        },
+        "network_scans": {
+          "positive": [
+            [
+              "severity_low",
+              1.60097
+            ],
+            [
+              "type_other",
+              0.44904
+            ],
+            [
+              "type_suricata_tls",
+              0.39091
+            ]
+          ],
+          "negative": [
+            [
+              "source_wazuh",
+              -1.69141
+            ],
+            [
+              "source_aminer",
+              -0.51674
+            ],
+            [
+              "severity_unknown",
+              -0.51674
+            ]
+          ]
+        },
+        "privilege_escalation": {
+          "positive": [
+            [
+              "type_other",
+              3.62611
+            ],
+            [
+              "type_aminer_detector",
+              0.9168
+            ],
+            [
+              "source_aminer",
+              0.9168
+            ]
+          ],
+          "negative": [
+            [
+              "alert_count",
+              -3.36732
+            ],
+            [
+              "severity_high",
+              -2.22445
+            ],
+            [
+              "severity_medium",
+              -1.8865
+            ]
+          ]
+        },
+        "reverse_shell": {
+          "positive": [
+            [
+              "severity_low",
+              1.81104
+            ],
+            [
+              "type_suricata_tls",
+              0.63719
+            ],
+            [
+              "severity_high",
+              0.20895
+            ]
+          ],
+          "negative": [
+            [
+              "alert_count",
+              -1.87538
+            ],
+            [
+              "type_web_server",
+              -1.52782
+            ],
+            [
+              "type_other",
+              -1.03053
+            ]
+          ]
+        },
+        "service_scans": {
+          "positive": [
+            [
+              "alert_count",
+              6.89978
+            ],
+            [
+              "severity_medium",
+              2.40975
+            ],
+            [
+              "type_other",
+              2.17569
+            ]
+          ],
+          "negative": [
+            [
+              "severity_low",
+              -2.19347
+            ],
+            [
+              "source_wazuh",
+              -1.85811
+            ],
+            [
+              "type_multiple_web_server",
+              -1.7589
+            ]
+          ]
+        },
+        "service_stop": {
+          "positive": [
+            [
+              "type_et_info",
+              2.29748
+            ],
+            [
+              "type_aminer_detector",
+              2.09031
+            ],
+            [
+              "source_aminer",
+              2.09031
+            ]
+          ],
+          "negative": [
+            [
+              "alert_count",
+              -5.40935
+            ],
+            [
+              "source_wazuh",
+              -1.95659
+            ],
+            [
+              "type_other",
+              -1.8761
+            ]
+          ]
+        },
+        "webshell": {
+          "positive": [
+            [
+              "type_suricata_tls",
+              1.52133
+            ],
+            [
+              "severity_low",
+              0.82973
+            ],
+            [
+              "severity_high",
+              0.82929
+            ]
+          ],
+          "negative": [
+            [
+              "severity_medium",
+              -3.47706
+            ],
+            [
+              "source_wazuh",
+              -1.39765
+            ],
+            [
+              "type_web_server",
+              -1.36224
+            ]
+          ]
+        },
+        "wpscan": {
+          "positive": [
+            [
+              "source_wazuh",
+              5.72321
+            ],
+            [
+              "type_web_server",
+              2.76835
+            ],
+            [
+              "alert_count",
+              2.48154
+            ]
+          ],
+          "negative": [
+            [
+              "type_multiple_web_server",
+              -1.79201
+            ],
+            [
+              "type_other",
+              -1.7559
+            ],
+            [
+              "type_et_info",
+              -0.63256
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "held_out_scenario": "wilson",
+      "train_windows": 6105,
+      "test_windows": 1915,
+      "missing_test_classes": [],
+      "model": {
+        "n": 1915,
+        "correct": 1489,
+        "macro_f1_present_classes": 0.357359,
+        "per_class": {
+          "cracking": {
+            "support": 206,
+            "predicted": 2,
+            "precision": 1.0,
+            "recall": 0.009709,
+            "f1": 0.019231
+          },
+          "dirb": {
+            "support": 1203,
+            "predicted": 1200,
+            "precision": 1.0,
+            "recall": 0.997506,
+            "f1": 0.998752
+          },
+          "dnsteal": {
+            "support": 448,
+            "predicted": 382,
+            "precision": 0.667539,
+            "recall": 0.569196,
+            "f1": 0.614458
+          },
+          "network_scans": {
+            "support": 7,
+            "predicted": 236,
+            "precision": 0.012712,
+            "recall": 0.428571,
+            "f1": 0.024691
+          },
+          "privilege_escalation": {
+            "support": 9,
+            "predicted": 4,
+            "precision": 0.5,
+            "recall": 0.222222,
+            "f1": 0.307692
+          },
+          "reverse_shell": {
+            "support": 3,
+            "predicted": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "service_scans": {
+            "support": 11,
+            "predicted": 22,
+            "precision": 0.318182,
+            "recall": 0.636364,
+            "f1": 0.424242
+          },
+          "service_stop": {
+            "support": 1,
+            "predicted": 6,
+            "precision": 0.166667,
+            "recall": 1.0,
+            "f1": 0.285714
+          },
+          "webshell": {
+            "support": 5,
+            "predicted": 43,
+            "precision": 0.023256,
+            "recall": 0.2,
+            "f1": 0.041667
+          },
+          "wpscan": {
+            "support": 22,
+            "predicted": 20,
+            "precision": 0.9,
+            "recall": 0.818182,
+            "f1": 0.857143
+          }
+        },
+        "confusion_matrix": [
+          [
+            2,
+            0,
+            119,
+            66,
+            0,
+            0,
+            6,
+            0,
+            13,
+            0
+          ],
+          [
+            0,
+            1200,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2
+          ],
+          [
+            0,
+            0,
+            255,
+            160,
+            0,
+            0,
+            4,
+            2,
+            27,
+            0
+          ],
+          [
+            0,
+            0,
+            2,
+            3,
+            0,
+            0,
+            2,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            5,
+            0,
+            2,
+            0,
+            1,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            7,
+            3,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            3,
+            0,
+            0,
+            1,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            2,
+            1,
+            0,
+            1,
+            0,
+            0,
+            18
+          ]
+        ]
+      },
+      "rule": {
+        "n": 1915,
+        "correct": 1572,
+        "macro_f1_present_classes": 0.167201,
+        "per_class": {
+          "cracking": {
+            "support": 206,
+            "predicted": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "dirb": {
+            "support": 1203,
+            "predicted": 1353,
+            "precision": 0.889135,
+            "recall": 1.0,
+            "f1": 0.941315
+          },
+          "dnsteal": {
+            "support": 448,
+            "predicted": 562,
+            "precision": 0.656584,
+            "recall": 0.823661,
+            "f1": 0.730693
+          },
+          "network_scans": {
+            "support": 7,
+            "predicted": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "privilege_escalation": {
+            "support": 9,
+            "predicted": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "reverse_shell": {
+            "support": 3,
+            "predicted": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "service_scans": {
+            "support": 11,
+            "predicted": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "service_stop": {
+            "support": 1,
+            "predicted": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "webshell": {
+            "support": 5,
+            "predicted": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "wpscan": {
+            "support": 22,
+            "predicted": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        },
+        "confusion_matrix": [
+          [
+            0,
+            39,
+            167,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1203,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            79,
+            369,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            3,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            8,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            8,
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            19,
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "rule_definition": {
+        "threshold": 10,
+        "below": "dnsteal",
+        "at_or_above": "dirb",
+        "training_branch_support": {
+          "below": 1938,
+          "at_or_above": 4167
+        }
+      },
+      "model_iterations": 457,
+      "model_top_coefficients": {
+        "cracking": {
+          "positive": [
+            [
+              "severity_low",
+              1.16729
+            ],
+            [
+              "severity_medium",
+              0.43293
+            ],
+            [
+              "type_other",
+              0.28247
+            ]
+          ],
+          "negative": [
+            [
+              "source_wazuh",
+              -1.05153
+            ],
+            [
+              "alert_count",
+              -0.40839
+            ],
+            [
+              "source_aminer",
+              -0.35312
+            ]
+          ]
+        },
+        "dirb": {
+          "positive": [
+            [
+              "source_wazuh",
+              3.20913
+            ],
+            [
+              "type_multiple_web_server",
+              3.17
+            ],
+            [
+              "type_web_server",
+              2.9703
+            ]
+          ],
+          "negative": [
+            [
+              "severity_low",
+              -1.84981
+            ],
+            [
+              "source_aminer",
+              -0.78324
+            ],
+            [
+              "severity_unknown",
+              -0.78324
+            ]
+          ]
+        },
+        "dnsteal": {
+          "positive": [
+            [
+              "severity_low",
+              1.47565
+            ],
+            [
+              "type_other",
+              0.50565
+            ],
+            [
+              "type_failed_login",
+              0.34272
+            ]
+          ],
+          "negative": [
+            [
+              "alert_count",
+              -1.59964
+            ],
+            [
+              "source_wazuh",
+              -1.04486
+            ],
+            [
+              "source_aminer",
+              -0.80339
+            ]
+          ]
+        },
+        "network_scans": {
+          "positive": [
+            [
+              "severity_low",
+              1.34994
+            ],
+            [
+              "type_other",
+              0.54297
+            ],
+            [
+              "type_suricata_tls",
+              0.32136
+            ]
+          ],
+          "negative": [
+            [
+              "source_wazuh",
+              -0.99974
+            ],
+            [
+              "severity_high",
+              -0.95216
+            ],
+            [
+              "severity_medium",
+              -0.54157
+            ]
+          ]
+        },
+        "privilege_escalation": {
+          "positive": [
+            [
+              "type_other",
+              2.96571
+            ],
+            [
+              "source_wazuh",
+              1.20426
+            ],
+            [
+              "type_aminer_detector",
+              0.91795
+            ]
+          ],
+          "negative": [
+            [
+              "severity_high",
+              -2.7819
+            ],
+            [
+              "alert_count",
+              -2.51634
+            ],
+            [
+              "type_web_server",
+              -1.91925
+            ]
+          ]
+        },
+        "reverse_shell": {
+          "positive": [
+            [
+              "severity_low",
+              1.96947
+            ],
+            [
+              "severity_medium",
+              1.27326
+            ],
+            [
+              "type_suricata_tls",
+              0.43322
+            ]
+          ],
+          "negative": [
+            [
+              "source_wazuh",
+              -4.1492
+            ],
+            [
+              "type_web_server",
+              -0.98157
+            ],
+            [
+              "alert_count",
+              -0.96015
+            ]
+          ]
+        },
+        "service_scans": {
+          "positive": [
+            [
+              "alert_count",
+              5.77738
+            ],
+            [
+              "type_other",
+              1.63689
+            ],
+            [
+              "severity_medium",
+              1.44972
+            ]
+          ],
+          "negative": [
+            [
+              "severity_low",
+              -2.07471
+            ],
+            [
+              "type_multiple_web_server",
+              -1.54364
+            ],
+            [
+              "type_suricata_tls",
+              -0.57518
+            ]
+          ]
+        },
+        "service_stop": {
+          "positive": [
+            [
+              "type_et_info",
+              2.60492
+            ],
+            [
+              "type_aminer_detector",
+              2.1386
+            ],
+            [
+              "source_aminer",
+              2.1386
+            ]
+          ],
+          "negative": [
+            [
+              "alert_count",
+              -5.03581
+            ],
+            [
+              "type_other",
+              -1.99605
+            ],
+            [
+              "source_wazuh",
+              -1.92136
+            ]
+          ]
+        },
+        "webshell": {
+          "positive": [
+            [
+              "severity_high",
+              1.2336
+            ],
+            [
+              "type_suricata_tls",
+              1.01887
+            ],
+            [
+              "severity_low",
+              0.586
+            ]
+          ],
+          "negative": [
+            [
+              "severity_medium",
+              -3.72369
+            ],
+            [
+              "type_web_server",
+              -1.20493
+            ],
+            [
+              "source_wazuh",
+              -1.08215
+            ]
+          ]
+        },
+        "wpscan": {
+          "positive": [
+            [
+              "source_wazuh",
+              5.82765
+            ],
+            [
+              "alert_count",
+              2.80685
+            ],
+            [
+              "type_web_server",
+              2.46957
+            ]
+          ],
+          "negative": [
+            [
+              "type_other",
+              -1.97729
+            ],
+            [
+              "type_multiple_web_server",
+              -1.62128
+            ],
+            [
+              "type_et_info",
+              -0.85378
+            ]
+          ]
+        }
+      }
+    }
+  ],
+  "pooled": {
+    "model": {
+      "n": 8020,
+      "correct": 6254,
+      "macro_f1_present_classes": 0.390493,
+      "per_class": {
+        "cracking": {
+          "support": 959,
+          "predicted": 7,
+          "precision": 0.714286,
+          "recall": 0.005214,
+          "f1": 0.010352
+        },
+        "dirb": {
+          "support": 4973,
+          "predicted": 4956,
+          "precision": 1.0,
+          "recall": 0.996582,
+          "f1": 0.998288
+        },
+        "dnsteal": {
+          "support": 1480,
+          "predicted": 1663,
+          "precision": 0.604931,
+          "recall": 0.67973,
+          "f1": 0.640153
+        },
+        "network_scans": {
+          "support": 149,
+          "predicted": 450,
+          "precision": 0.06,
+          "recall": 0.181208,
+          "f1": 0.09015
+        },
+        "privilege_escalation": {
+          "support": 60,
+          "predicted": 45,
+          "precision": 0.622222,
+          "recall": 0.466667,
+          "f1": 0.533333
+        },
+        "reverse_shell": {
+          "support": 20,
+          "predicted": 249,
+          "precision": 0.008032,
+          "recall": 0.1,
+          "f1": 0.01487
+        },
+        "service_scans": {
+          "support": 154,
+          "predicted": 72,
+          "precision": 0.555556,
+          "recall": 0.25974,
+          "f1": 0.353982
+        },
+        "service_stop": {
+          "support": 8,
+          "predicted": 43,
+          "precision": 0.162791,
+          "recall": 0.875,
+          "f1": 0.27451
+        },
+        "webshell": {
+          "support": 30,
+          "predicted": 353,
+          "precision": 0.036827,
+          "recall": 0.433333,
+          "f1": 0.067885
+        },
+        "wpscan": {
+          "support": 187,
+          "predicted": 182,
+          "precision": 0.934066,
+          "recall": 0.909091,
+          "f1": 0.921409
+        }
+      },
+      "confusion_matrix": [
+        [
+          5,
+          0,
+          530,
+          135,
+          4,
+          147,
+          9,
+          11,
+          117,
+          1
+        ],
+        [
+          2,
+          4956,
+          2,
+          1,
+          0,
+          1,
+          1,
+          0,
+          0,
+          10
+        ],
+        [
+          0,
+          0,
+          1006,
+          263,
+          4,
+          5,
+          10,
+          6,
+          186,
+          0
+        ],
+        [
+          0,
+          0,
+          64,
+          27,
+          0,
+          40,
+          5,
+          1,
+          12,
+          0
+        ],
+        [
+          0,
+          0,
+          22,
+          0,
+          28,
+          3,
+          2,
+          2,
+          3,
+          0
+        ],
+        [
+          0,
+          0,
+          6,
+          0,
+          1,
+          2,
+          1,
+          1,
+          9,
+          0
+        ],
+        [
+          0,
+          0,
+          20,
+          15,
+          6,
+          47,
+          40,
+          14,
+          11,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          7,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          8,
+          5,
+          0,
+          2,
+          1,
+          1,
+          13,
+          0
+        ],
+        [
+          0,
+          0,
+          5,
+          4,
+          2,
+          1,
+          3,
+          0,
+          2,
+          170
+        ]
+      ]
+    },
+    "rule": {
+      "n": 8020,
+      "correct": 6273,
+      "macro_f1_present_classes": 0.160207,
+      "per_class": {
+        "cracking": {
+          "support": 959,
+          "predicted": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "dirb": {
+          "support": 4973,
+          "predicted": 5520,
+          "precision": 0.900362,
+          "recall": 0.999397,
+          "f1": 0.947298
+        },
+        "dnsteal": {
+          "support": 1480,
+          "predicted": 2500,
+          "precision": 0.5212,
+          "recall": 0.880405,
+          "f1": 0.654774
+        },
+        "network_scans": {
+          "support": 149,
+          "predicted": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "privilege_escalation": {
+          "support": 60,
+          "predicted": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "reverse_shell": {
+          "support": 20,
+          "predicted": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "service_scans": {
+          "support": 154,
+          "predicted": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "service_stop": {
+          "support": 8,
+          "predicted": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "webshell": {
+          "support": 30,
+          "predicted": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "wpscan": {
+          "support": 187,
+          "predicted": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          0,
+          110,
+          849,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          4970,
+          3,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          177,
+          1303,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          32,
+          117,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          15,
+          45,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          19,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          56,
+          98,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          8,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          2,
+          28,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          157,
+          30,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    }
+  }
+}
