@@ -110,7 +110,10 @@ capston/
 │       ├── correlate.py     # 15-minute, shared-entity correlation
 │       ├── summarize.py     # Incident cards, risk, evidence, ATT&CK mapping
 │       └── main.py          # CLI runner
+├── scripts/benchmark_correlation.py
 ├── tests/test_pipeline.py
+├── tests/test_ait_ads.py
+├── tests/test_correlation.py
 └── outputs/                 # Generated incident reports
 ```
 
@@ -133,32 +136,58 @@ Run tests with:
 PYTHONPATH=src pytest -q
 ```
 
-Use `--max-records` for a bounded real-data smoke test. The full baseline loads all normalized alerts and raw records into memory, and its correlation step is not yet benchmarked for millions of alerts:
+Use `--max-records` for a bounded real-data smoke test. For the full download, pass its directory as input. The runner combines Wazuh and AMiner within each scenario, then frees that scenario before loading the next one. `--max-records` limits each source file when the input is a directory.
 
 ```bash
 PYTHONPATH=src python -m triage.main --input data/raw/ait_ads/fox_wazuh.json --max-records 1000 --output outputs/fox_wazuh_smoke.json
 PYTHONPATH=src python -m triage.main --input data/raw/ait_ads/fox_aminer.json --max-records 1000 --output outputs/fox_aminer_smoke.json
 PYTHONPATH=src python -m triage.audit --max-records 1000
 PYTHONPATH=src python -m triage.audit  # Full streaming validation; does not run correlation
+PYTHONPATH=src python -m triage.main --input data/raw/ait_ads --output outputs/ait_ads
 ```
 
-With the local files, the 1,000-record smoke test produced 44 Wazuh cards from 1,000 unique alerts and 161 AMiner cards from 996 unique alerts (4 exact duplicates). Measured with `/usr/bin/time`, these runs took 0.30 s / 26 MB peak RSS and 0.21 s / 25 MB peak RSS, respectively. These are first-file-prefix examples, not evaluation metrics or a full-scale resource estimate. `PYTHONPATH=src .venv/bin/pytest -q` passed 9 tests.
+With the local files, the 1,000-record smoke test produced 44 Wazuh cards from 1,000 unique alerts and 161 AMiner cards from 996 unique alerts (4 exact duplicates). These are first-file-prefix examples, not detection-quality metrics.
+
+### Correlation behavior and benchmark
+
+An alert connects to another alert only within the same scenario, when both have valid timestamps within the inclusive 15-minute window and share a nonempty value in the **same** field among `host`, `user`, `source_ip`, and `destination_ip`. Connected paths form one incident, so an incident can span more than 15 minutes through intermediate alerts. An alert with no valid timestamp or no entity remains a singleton. Ordering is by UTC timestamp and alert ID, with input order breaking exact ties. The indexed correlator checks only the most recent alert for each `(scenario, field, value)`: consecutive matches give the same connected components as checking every pair. Sorting costs `O(n log n)` and the union step is near linear; memory is `O(n)` for one scenario.
+
+Each benchmark below ran in a fresh process on the first N records of each `fox` file. Runtime covers loading, exact deduplication, and correlation; the correlation-only times show the removed bottleneck. Peak RSS covers all three stages. The before version is the original `correlate.py` from Git HEAD at the start of this task.
+
+```bash
+git show 00bacfafddcf65aa7a636f653014a3f012085ad9:src/triage/correlate.py > /tmp/ait_correlate_before.py
+PYTHONPATH=src python scripts/benchmark_correlation.py --input data/raw/ait_ads/fox_wazuh.json --max-records 10000 --baseline-module /tmp/ait_correlate_before.py
+PYTHONPATH=src python scripts/benchmark_correlation.py --input data/raw/ait_ads/fox_wazuh.json --max-records 10000
+```
+
+| Source | N | Total before / after | Correlation before / after | Peak RSS before / after |
+| --- | ---: | ---: | ---: | ---: |
+| Wazuh | 1,000 | 0.234 / 0.117 s | 0.121 / 0.004 s | 25.4 / 23.3 MiB |
+| Wazuh | 5,000 | 1.876 / 0.617 s | 1.275 / 0.022 s | 57.3 / 53.7 MiB |
+| Wazuh | 10,000 | 4.450 / 1.274 s | 3.216 / 0.088 s | 98.7 / 91.2 MiB |
+| AMiner | 1,000 | 0.144 / 0.104 s | 0.042 / 0.004 s | 21.8 / 22.3 MiB |
+| AMiner | 5,000 | 10.663 / 0.481 s | 10.208 / 0.020 s | 45.3 / 41.1 MiB |
+| AMiner | 10,000 | 50.325 / 0.953 s | 49.403 / 0.039 s | 71.8 / 63.7 MiB |
+
+An additional after-only Wazuh check took 6.732 s and 368 MiB peak RSS for 50,000 records, and 14.148 s and 683 MiB for 100,000. The original quadratic correlator was not run at those sizes. These timings are machine-specific and exclude JSON card serialization.
+
+The complete directory run **succeeded** on this workspace: 2,655,821 loaded records became 2,655,236 exact-unique alerts (585 duplicates) and 5,411 incident cards. Wall time was 423.64 s (7.1 minutes), peak RSS was 4,344,916 KiB (4.14 GiB), and the eight JSON outputs occupied about 807 MiB. Every output file parsed, its evidence count equaled its unique-alert count, and its cards were sorted by the existing rule-based score. This makes the full run practical on this machine. Memory still grows with the largest scenario, and the large evidence files may be inconvenient on smaller machines. The counts and risk scores do not establish detection accuracy.
 
 ### Full streaming audit of the local download
 
 The audit parsed every record without a JSON error or dropping a record. Its counts agree with `wc -l`. For each source and scenario, the number of records missing a normalized ID, valid timestamp, event type, host identifier, or message was **zero**. Source and scenario were verified against the filename and the eight scenarios in `labels.csv`.
 
-| Scenario | Wazuh records | AMiner records |
-| --- | ---: | ---: |
-| fox | 462,523 | 10,581 |
-| harrison | 583,754 | 10,194 |
-| russellmitchell | 41,488 | 4,056 |
-| santos | 126,513 | 4,266 |
-| shaw | 68,539 | 2,243 |
-| wardbeck | 88,204 | 3,053 |
-| wheeler | 603,939 | 12,222 |
-| wilson | 625,303 | 8,943 |
-| **Total** | **2,600,263** | **55,558** |
+| Scenario | Wazuh records | AMiner records | Unique alerts | Cards |
+| --- | ---: | ---: | ---: | ---: |
+| fox | 462,523 | 10,581 | 473,083 | 876 |
+| harrison | 583,754 | 10,194 | 593,940 | 536 |
+| russellmitchell | 41,488 | 4,056 | 45,510 | 506 |
+| santos | 126,513 | 4,266 | 130,769 | 439 |
+| shaw | 68,539 | 2,243 | 70,571 | 840 |
+| wardbeck | 88,204 | 3,053 | 90,990 | 818 |
+| wheeler | 603,939 | 12,222 | 616,144 | 758 |
+| wilson | 625,303 | 8,943 | 634,229 | 638 |
+| **Total** | **2,600,263** | **55,558** | **2,655,236** | **5,411** |
 
 Optional missing fields are substantial and remain missing: Wazuh has 2,598,084 missing users, 286,072 missing source IPs, and 1,985,771 missing destination IPs. AMiner has 55,558 missing native alert IDs (a stable hash is used), 55,558 missing severities, 55,558 missing destination IPs, 54,832 missing source IPs, and 54,297 missing users. The interval join matched 1,717,524 Wazuh records and 47,057 AMiner records; 891,240 records were unmatched and remain unlabeled. Time interval membership is only a phase proxy, not proof that every matched alert is malicious.
 
@@ -204,21 +233,15 @@ AIT-ADS has heterogeneous JSON fields because Wazuh, Suricata, and AMiner emit d
 ]
 ```
 
-## Training labels and split
+## Evaluation protocol
 
-The local `labels.csv` has columns `scenario,attack,start,end`: 79 attack-phase rows for eight scenarios, with Unix-second UTC boundaries. Seven scenarios have ten phase rows; `wheeler` has nine and no `cracking` row. Join each alert using the scenario in its source filename and its normalized event timestamp. `label.py` uses half-open intervals `[start, end)`, so a shared boundary belongs to the next phase. It checks for overlapping intervals. Alerts outside all intervals return `None` (unlabeled); `labels.csv` does not explicitly identify them as normal or false positives. For incident or time-window labels, define a separate policy for windows spanning phases before creating training targets.
+The local `labels.csv` has columns `scenario,attack,start,end`: 79 attack-phase rows for eight scenarios, with Unix-second UTC boundaries. Seven scenarios have ten phase rows; `wheeler` has nine and no `cracking` row. The ten names present are `network_scans`, `service_scans`, `wpscan`, `dirb`, `webshell`, `cracking`, `reverse_shell`, `privilege_escalation`, `service_stop`, and `dnsteal`. Join an alert using its filename scenario and normalized event timestamp. `label.py` uses half-open intervals `[start, end)` and validates that a scenario's intervals do not overlap.
 
-```csv
-scenario,window_start,alert_count,host_count,source_count,phase_label
-fox,2022-01-20T10:00:00Z,12,2,2,service_scans
-fox,2022-01-20T11:00:00Z,1,1,1,unlabeled
-```
+These names are **time-interval proxy classes**, not verified per-alert attack attribution. The [dataset record](https://zenodo.org/records/8263181) says `labels.csv` marks attack-phase times. The [authors' paper, section 3.4](https://www.skopik.at/ait/2024_cset.pdf) explains that benign alerts can occur *inside* attack intervals and delayed attack-related alerts can occur *outside* them. The [authors' analysis repository](https://github.com/ait-aecid/alert-data-set) distinguishes `time_label` from a more precise `event_label` that requires the original labeled log and network data. Thus records outside the intervals remain `unlabeled` in this project, not a supervised benign class. Even where the authors' time-label analysis calls them false positives, this project does not use that proxy as verified benign ground truth.
 
-- Train on complete scenarios and test on a held-out scenario, rather than randomly splitting individual alerts. A random split would leak highly similar alerts from the same attack execution into both training and test sets.
-- Use leave-one-scenario-out validation when practical: train on seven scenarios and test on the eighth, rotating the held-out scenario.
-- Handle class imbalance explicitly with class weights, balanced sampling, and per-class metrics.
+For a first phase model, use leave-one-scenario-out evaluation: hold out all Wazuh and AMiner alerts from one scenario, train on the other seven, and rotate through the eight scenarios. Choose features and hyperparameters only within training scenarios; do not use scenario IDs, absolute timestamps that identify scenarios, future alerts, or labels as features. Exclude unmatched records from supervised phase-loss calculation and report their count separately. The `dirb` interval contains 1,691,090 of 1,764,581 matched alerts (95.8%), so report class support and per-class metrics rather than relying on overall accuracy. For a card or fixed window that overlaps several phases, retain the set of interval names or mark it mixed; do not force a single phase without a documented rule.
 
-Use only features that would be available at prediction time. Do not include the phase label, a future alert, or an analyst's final decision as input features.
+Available with `labels.csv` alone: alert reduction, scenario-isolation checks, descriptive phase-interval coverage and time to first card, and confusion matrices / per-class precision, recall, and macro F1 **against the interval proxy among matched records only**. Report those classification metrics as interval agreement, with support by class and scenario. Coverage and latency do not establish that a card represents attack activity. Verified alert-level attack detection precision or false-positive rate, incident grouping accuracy, and risk-ranking accuracy cannot be computed from `labels.csv` alone: it lacks verified benign alert labels, incident IDs, and analyst risk judgments. Event-level evaluation requires the original event labels and matching source logs described by the authors.
 
 ## Training hardware
 
@@ -241,22 +264,11 @@ An NVIDIA RTX 4070 Super (12 GB VRAM) is sufficient for this project:
 
 ATT&CK mappings should be shown as an explanation. They do not automatically mean an incident is malicious.
 
-## Recommended first milestones
+## Recommended next milestones
 
-1. Benchmark memory and runtime on increasing real-data slices; then make correlation and incident output scalable before running all alerts.
-2. Define a documented policy for unlabeled intervals and windows spanning multiple attack phases, then build a scenario-held-out evaluation set.
-3. Compare a first trained model with the existing rule-based risk score for the October report and demo.
-
-## Evaluation
-
-The final project should report more than model accuracy. Useful measurements are:
-
-- **Alert reduction:** how many raw alerts became fewer incident cards.
-- **Grouping quality:** whether alerts from the same known scenario are grouped correctly.
-- **Phase classification:** macro F1, precision, recall, and a confusion matrix for each attack phase.
-- **Risk ranking:** whether known attack incidents appear near the top of the ranked list.
-- **Scenario generalization:** performance on held-out scenarios, not only random-alert splits.
-- **Explainability:** whether every result points to the alerts and ATT&CK techniques that support it.
+1. Build a scenario-held-out feature table using the interval proxy classes and report class support per fold.
+2. Decide how to represent cards spanning multiple phases before training card-level targets.
+3. Compare a first trained model with the existing rule-based risk score for the October report and demo, keeping their outputs distinct.
 
 ## Non-goals
 

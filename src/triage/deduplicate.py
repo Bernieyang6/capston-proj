@@ -22,5 +22,5 @@ def deduplicate_alerts(alerts: Iterable[Mapping[str, Any]]) -> list[dict[str, An
         fingerprint = alert_fingerprint(alert)
         if fingerprint not in seen:
             seen.add(fingerprint)
-            unique.append(dict(alert))
+            unique.append(alert if isinstance(alert, dict) else dict(alert))
     return unique

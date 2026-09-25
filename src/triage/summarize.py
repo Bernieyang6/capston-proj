@@ -46,7 +46,7 @@ def summarize_incidents(incidents: Iterable[Iterable[Mapping[str, Any]]]) -> lis
     """
     cards: list[dict[str, Any]] = []
     for number, incident in enumerate(incidents, start=1):
-        alerts = [dict(alert) for alert in incident]
+        alerts = list(incident)
         if not alerts:
             continue
         techniques: dict[str, dict[str, Any]] = {}
