@@ -7,7 +7,7 @@ The project is a prototype for offline test data. It is **not** a live SOC, anti
 
 ## Dataset
 
-The project will use the [AIT Alert Data Set (AIT-ADS)](https://doi.org/10.5281/zenodo.8263181) as its primary dataset. AIT-ADS contains 2,655,821 synthetic alerts from three intrusion-detection systems:
+The project uses the [AIT Alert Data Set (AIT-ADS)](https://doi.org/10.5281/zenodo.8263181) as its primary dataset. The local download has 2,655,821 JSON Lines: 2,600,263 in eight `*_wazuh.json` files and 55,558 in eight `*_aminer.json` files. Some Wazuh-wrapped records carry IDS/Suricata alert data; there are no separate Suricata JSON files in this local folder. The dataset's published source breakdown is:
 
 | Source | Alerts |
 | --- | ---: |
@@ -17,7 +17,22 @@ The project will use the [AIT Alert Data Set (AIT-ADS)](https://doi.org/10.5281/
 
 The alerts cover eight multi-step attack scenarios and include normal activity that creates false positives. The documented attack phases include scans, webshell upload, password cracking, remote command execution, privilege escalation, data exfiltration, and stopped services. `labels.csv` provides the start and end times of attack phases for each scenario.
 
-Raw data belongs in `data/raw/ait_ads/` and is intentionally ignored by Git. The supplied local AIT-ADS files were inspected for this baseline: they are JSON-lines files (one JSON object per line), not JSON arrays. Wazuh records expose `@timestamp`, `agent`, `rule`, `data`, and `full_log`; AMiner records expose `LogData`, `AMiner`, and `AnalysisComponent`. The AMiner mapping uses these observed fields, including parsing its raw audit-log line only for optional user and remote-address evidence. Its observed `AMiner.ID` identifies the reporting system rather than each alert, so alerts without an explicit AMiner alert ID receive a deterministic ID derived from their raw record.
+Raw data belongs in `data/raw/ait_ads/` and is ignored by Git. All 16 local Wazuh and AMiner files have one JSON object per line (JSON Lines), not a JSON array. The separate `data/sample_alerts.json` is hand-authored demo data and does not validate the raw parser. The loader also accepts small JSON arrays for the demo; that path uses `json.load` and is not suitable for a very large array.
+
+| Canonical field | Wazuh JSON Lines | AMiner JSON Lines |
+| --- | --- | --- |
+| `alert_id` | `id`; deterministic raw-record hash if absent | Deterministic raw-record hash; `AMiner.ID` is a reporting host, not an alert ID |
+| `timestamp` | `@timestamp` (UTC ISO 8601) | First `LogData.Timestamps` Unix-second value; `DetectionTimestamp` fallback |
+| `source`, `scenario` | `wazuh`, scenario from filename | `aminer`, scenario from filename |
+| `event_type` | Source `event_type` if present; otherwise text-derived from `rule.description`, `full_log`, and groups | `AnalysisComponent.AnalysisComponentType` |
+| `severity` | `rule.level` converted to low/medium/high/critical bands | Unavailable (`null`); detector probability/critical values are not severity |
+| `host` | `predecoder.hostname`, then `agent.ip` or a specific agent name | `AMiner.ID` (reporting host IP) |
+| `user` | Selected `data` user fields | `acct=` or `user=` parsed from `LogData.RawLogData` when present |
+| `source_ip`, `destination_ip` | `data.srcip`/`data.dstip` variants; remove an IPv4 port suffix | `addr=` from raw log if valid IP; destination unavailable |
+| `message` | IDS `data.alert.signature` when present; otherwise `rule.description`, with log fallback | Detector name plus `RawLogData` |
+| `raw` | Full original JSON object | Full original JSON object |
+
+Missing optional fields stay `null`. Some Wazuh `agent.name` values are the generic `wazuh-client`; these are not used as a host when a better identifier is available. Normalized timestamps are UTC seconds; an unparseable timestamp becomes `null` for audit visibility. All 55,558 local AMiner records have exactly one `LogData.Timestamps` value.
 
 > Dataset limitation: AIT-ADS is synthetic and has only eight scenarios. It is appropriate for evaluating alert correlation and multi-step attack analysis, but results must not be presented as proof that the model will generalize to every real enterprise network.
 
@@ -70,7 +85,7 @@ Example incident features:
 
 The initial model should be **Logistic Regression** or **LightGBM** using normalized, aggregated alert features because these models are fast and explainable. A GRU, BiLSTM, or small Transformer can be added to test whether alert ordering improves attack-phase prediction.
 
-> Important: labels are assigned from AIT-ADS attack-phase time intervals. `false_positive`/normal windows are negative examples; an attack-phase label is a positive class. A risk label should be derived only after the phase is known, using a documented mapping, rather than pretending the dataset contains human analyst risk judgments.
+> Important: `labels.csv` only marks attack-phase time intervals. Its lack of a match does not prove an alert or window is a false positive. A risk label needs its own documented mapping; the dataset does not contain human analyst risk judgments.
 
 ## Implemented project structure
 
@@ -87,8 +102,10 @@ capston/
 ├── notebooks/               # Optional exploration and experiments
 ├── src/
 │   └── triage/
-│       ├── load_data.py     # JSON array / JSON-lines ingestion and filename metadata
+│       ├── load_data.py     # JSON Lines ingestion and filename metadata
 │       ├── normalize.py     # Canonical schema with raw-record retention
+│       ├── label.py         # Scenario/time attack-phase interval join
+│       ├── audit.py         # Streaming record and missing-field counts
 │       ├── deduplicate.py   # Stable exact-only duplicate removal
 │       ├── correlate.py     # 15-minute, shared-entity correlation
 │       ├── summarize.py     # Incident cards, risk, evidence, ATT&CK mapping
@@ -116,11 +133,34 @@ Run tests with:
 PYTHONPATH=src pytest -q
 ```
 
-To process an AIT-ADS source file, point the same command at it. For example, `fox_wazuh.json` and `fox_aminer.json` infer `source` and `scenario=fox` from their filenames:
+Use `--max-records` for a bounded real-data smoke test. The full baseline loads all normalized alerts and raw records into memory, and its correlation step is not yet benchmarked for millions of alerts:
 
 ```bash
-PYTHONPATH=src python -m triage.main --input data/raw/ait_ads/fox_wazuh.json --output outputs/fox_wazuh_incidents.json
+PYTHONPATH=src python -m triage.main --input data/raw/ait_ads/fox_wazuh.json --max-records 1000 --output outputs/fox_wazuh_smoke.json
+PYTHONPATH=src python -m triage.main --input data/raw/ait_ads/fox_aminer.json --max-records 1000 --output outputs/fox_aminer_smoke.json
+PYTHONPATH=src python -m triage.audit --max-records 1000
+PYTHONPATH=src python -m triage.audit  # Full streaming validation; does not run correlation
 ```
+
+With the local files, the 1,000-record smoke test produced 44 Wazuh cards from 1,000 unique alerts and 161 AMiner cards from 996 unique alerts (4 exact duplicates). Measured with `/usr/bin/time`, these runs took 0.30 s / 26 MB peak RSS and 0.21 s / 25 MB peak RSS, respectively. These are first-file-prefix examples, not evaluation metrics or a full-scale resource estimate. `PYTHONPATH=src .venv/bin/pytest -q` passed 9 tests.
+
+### Full streaming audit of the local download
+
+The audit parsed every record without a JSON error or dropping a record. Its counts agree with `wc -l`. For each source and scenario, the number of records missing a normalized ID, valid timestamp, event type, host identifier, or message was **zero**. Source and scenario were verified against the filename and the eight scenarios in `labels.csv`.
+
+| Scenario | Wazuh records | AMiner records |
+| --- | ---: | ---: |
+| fox | 462,523 | 10,581 |
+| harrison | 583,754 | 10,194 |
+| russellmitchell | 41,488 | 4,056 |
+| santos | 126,513 | 4,266 |
+| shaw | 68,539 | 2,243 |
+| wardbeck | 88,204 | 3,053 |
+| wheeler | 603,939 | 12,222 |
+| wilson | 625,303 | 8,943 |
+| **Total** | **2,600,263** | **55,558** |
+
+Optional missing fields are substantial and remain missing: Wazuh has 2,598,084 missing users, 286,072 missing source IPs, and 1,985,771 missing destination IPs. AMiner has 55,558 missing native alert IDs (a stable hash is used), 55,558 missing severities, 55,558 missing destination IPs, 54,832 missing source IPs, and 54,297 missing users. The interval join matched 1,717,524 Wazuh records and 47,057 AMiner records; 891,240 records were unmatched and remain unlabeled. Time interval membership is only a phase proxy, not proof that every matched alert is malicious.
 
 ## Alert input format
 
@@ -166,12 +206,12 @@ AIT-ADS has heterogeneous JSON fields because Wazuh, Suricata, and AMiner emit d
 
 ## Training labels and split
 
-Create one training row per correlated incident or fixed time window. Join the window with `labels.csv` by scenario and timestamp. A first version can predict a single `phase_label`; windows outside an attack interval should be labelled `false_positive` or `normal` according to the data documentation.
+The local `labels.csv` has columns `scenario,attack,start,end`: 79 attack-phase rows for eight scenarios, with Unix-second UTC boundaries. Seven scenarios have ten phase rows; `wheeler` has nine and no `cracking` row. Join each alert using the scenario in its source filename and its normalized event timestamp. `label.py` uses half-open intervals `[start, end)`, so a shared boundary belongs to the next phase. It checks for overlapping intervals. Alerts outside all intervals return `None` (unlabeled); `labels.csv` does not explicitly identify them as normal or false positives. For incident or time-window labels, define a separate policy for windows spanning phases before creating training targets.
 
 ```csv
 scenario,window_start,alert_count,host_count,source_count,phase_label
 fox,2022-01-20T10:00:00Z,12,2,2,service_scans
-fox,2022-01-20T11:00:00Z,1,1,1,false_positive
+fox,2022-01-20T11:00:00Z,1,1,1,unlabeled
 ```
 
 - Train on complete scenarios and test on a held-out scenario, rather than randomly splitting individual alerts. A random split would leak highly similar alerts from the same attack execution into both training and test sets.
@@ -203,15 +243,9 @@ ATT&CK mappings should be shown as an explanation. They do not automatically mea
 
 ## Recommended first milestones
 
-1. Create `data/sample_alerts.json` with benign activity and representative attack alerts so the pipeline can be developed before the full download.
-2. Download AIT-ADS on the desktop machine into `data/raw/ait_ads/` and keep it out of Git.
-3. Implement `load_data.py` and source-specific normalization into the canonical schema.
-4. Implement `label.py` to assign time-based attack-phase labels from `labels.csv`.
-5. Implement duplicate removal and correlation by host, IP, alert source, and time window.
-6. Build a scenario-level train/validation/test split and tabular incident features.
-7. Train Logistic Regression or LightGBM; compare it with a simple rule-based score.
-8. Add a GRU/BiLSTM or small Transformer only after the baseline works.
-9. Add a small Streamlit dashboard only after the command-line pipeline works.
+1. Benchmark memory and runtime on increasing real-data slices; then make correlation and incident output scalable before running all alerts.
+2. Define a documented policy for unlabeled intervals and windows spanning multiple attack phases, then build a scenario-held-out evaluation set.
+3. Compare a first trained model with the existing rule-based risk score for the October report and demo.
 
 ## Evaluation
 
@@ -230,6 +264,3 @@ The final project should report more than model accuracy. Useful measurements ar
 - Automatically blocking users, computers, or IP addresses.
 - Claiming the model can detect every unknown attack.
 - Building a full production SOC dashboard.
-
-
-ATT&CK mappings should be shown as an explanation. They do not automatically mean an incident is malicious.

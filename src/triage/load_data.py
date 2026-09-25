@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+from itertools import islice
 from pathlib import Path
 import re
 from typing import Any, Iterator, Mapping
@@ -50,11 +51,14 @@ def iter_raw_records(path: str | Path) -> Iterator[Mapping[str, Any]]:
     raise ValueError(f"No JSON data found in {file_path}")
 
 
-def load_alerts(path: str | Path) -> list[dict[str, Any]]:
-    """Load and normalize alerts, applying metadata inferred from an AIT-ADS filename."""
+def load_alerts(path: str | Path, max_records: int | None = None) -> list[dict[str, Any]]:
+    """Load alerts, optionally bounding memory and work to the first N records."""
+    if max_records is not None and max_records < 1:
+        raise ValueError("max_records must be positive")
     source, scenario = infer_metadata(path)
     alerts = []
-    for record in iter_raw_records(path):
+    records = iter_raw_records(path)
+    for record in islice(records, max_records):
         record_source = source if source != "unknown" else None
         alerts.append(normalize_alert(record, source=record_source, scenario=scenario))
     return alerts

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from datetime import datetime, timezone
 import hashlib
+import ipaddress
 import json
 import re
 from typing import Any, Mapping
@@ -77,7 +78,26 @@ def normalize_timestamp(value: Any) -> str | None:
                 parsed = parsed.astimezone(timezone.utc)
         return parsed.isoformat(timespec="seconds").replace("+00:00", "Z")
     except (OverflowError, TypeError, ValueError):
-        return str(value)
+        return None
+
+
+def _ip(value: Any) -> str | None:
+    """Accept an IP literal, including the IPv4:port form in Wazuh IDS data."""
+    if value in (None, "", "?", "-"):
+        return None
+    text = str(value).strip()
+    try:
+        return str(ipaddress.ip_address(text))
+    except ValueError:
+        pass
+    if text.count(":") == 1:
+        address, port = text.rsplit(":", 1)
+        if port.isdigit():
+            try:
+                return str(ipaddress.ip_address(address))
+            except ValueError:
+                pass
+    return None
 
 
 def _severity_from_wazuh(level: Any) -> str:
@@ -165,20 +185,21 @@ def _normalise_generic(record: Mapping[str, Any], source: str, scenario: str | N
 def _normalise_wazuh(record: Mapping[str, Any], scenario: str | None) -> dict[str, Any]:
     # The final fallbacks also make the CLI usable with already-canonical Wazuh
     # exports such as the bundled demo file.
-    description = _first(record, "rule.description", "data.alert.signature", "description", "message", "decoder.name")
+    description = _first(record, "data.alert.signature", "rule.description", "description", "message", "decoder.name")
     full_log = _first(record, "full_log", "event.original", "message")
     message = _as_text(description or full_log)
     return {
-        "alert_id": _as_text(_first(record, "id", "alert_id", "rule.id")),
+        "alert_id": _as_text(_first(record, "id", "alert_id")) or _derived_alert_id(record, "wazuh"),
         "timestamp": normalize_timestamp(_first(record, "@timestamp", "timestamp", "data.timestamp", "event.created")),
         "source": "wazuh",
         "event_type": _as_text(_first(record, "event_type", "event.type"))
         or _event_type(description, full_log, _get(record, "rule.groups")),
         "severity": _normalise_severity(_first(record, "rule.level", "severity")),
-        "host": _as_text(_first(record, "agent.name", "predecoder.hostname", "host.name", "host")),
+        "host": _as_text(_first(record, "predecoder.hostname", "host.name", "host", "agent.ip"))
+        or (_as_text(_get(record, "agent.name")) if _get(record, "agent.name") != "wazuh-client" else None),
         "user": _as_text(_first(record, "data.dstuser", "data.user", "data.srcuser", "data.audit.user", "user")),
-        "source_ip": _as_text(_first(record, "data.srcip", "data.src_ip", "data.source.ip", "source.ip", "source_ip")),
-        "destination_ip": _as_text(_first(record, "data.dstip", "data.dest_ip", "data.destination.ip")),
+        "source_ip": _ip(_first(record, "data.srcip", "data.src_ip", "data.source.ip", "source.ip", "source_ip")),
+        "destination_ip": _ip(_first(record, "data.dstip", "data.dest_ip", "data.destination.ip", "destination_ip")),
         "message": message,
         "scenario": scenario,
         "raw": dict(record),
@@ -198,13 +219,13 @@ def _normalise_aminer(record: Mapping[str, Any], scenario: str | None) -> dict[s
             _first(record, "LogData.Timestamps", "LogData.DetectionTimestamp", "timestamp", "@timestamp")
         ),
         "source": "aminer",
-        "event_type": _event_type(component, raw_log),
-        # AMiner records expose detector metadata rather than a Wazuh-style level.
-        "severity": _normalise_severity(_get(record, "AnalysisComponent.Severity"), default="medium"),
-        # AIT-ADS AMiner uses AMiner.ID as the reporting system identifier.
+        "event_type": _as_text(_get(record, "AnalysisComponent.AnalysisComponentType")) or _event_type(component, raw_log),
+        # AMiner detector scores are not Wazuh severity levels.
+        "severity": None,
+        # AMiner.ID is the reporting host's IP, not an alert ID.
         "host": _as_text(_get(record, "AMiner.ID")),
         "user": _aminer_value_from_log(raw_log, "acct") or _aminer_value_from_log(raw_log, "user"),
-        "source_ip": remote_address,
+        "source_ip": _ip(remote_address),
         "destination_ip": None,
         "message": message or None,
         "scenario": scenario,
