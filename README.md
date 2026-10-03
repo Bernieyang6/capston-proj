@@ -1,297 +1,450 @@
 # capston-proj
-# AI-Assisted Security Alert Triage System
+# AI-Assisted Security Alert Triage
 
-This capstone project builds an offline prototype that helps a security analyst triage many alerts. The incident pipeline reads security alerts, normalizes Wazuh and AMiner records, removes only exact duplicates, groups related alerts into possible incidents, ranks them with an explainable rule-based risk score, and gives evidence-backed MITRE ATT&CK explanations. A separate Logistic Regression experiment predicts attack-time proxy phases for one-second alert windows; it does not change the incident risk score.
+This capstone project builds an **offline security-alert triage prototype**. It organizes alerts from different detection tools into candidate incident cards, ranks those cards using explicit rules, and preserves supporting alert evidence.
 
-The project is a prototype for offline test data. It is **not** a live SOC, antivirus product, or automatic blocking system.
+A separate machine-learning experiment predicts **attack phases from one-second alert windows**. The current classifier is Logistic Regression. Its predictions are not yet attached to incident cards and do not determine their risk scores.
+
+## Problem and goal
+
+Security analysts receive many individual alerts with different formats and limited context. Related activity may appear in several records, while ordinary activity can also trigger alerts. Reviewing every alert separately makes it difficult to understand what happened and decide what deserves investigation.
+
+The project aims to:
+
+1. Normalize alerts into a common format.
+2. Remove exact duplicate records.
+3. Group related alerts into candidate incidents.
+4. Rank those groups with an explainable priority score.
+5. Investigate whether ML can provide useful attack-phase context.
+
+We have implemented the grouping and ranking pipeline and completed an initial ML experiment. We have not yet measured analyst time saved or verified that every generated group represents a meaningful incident.
+
+## What is implemented
+
+| Component | Current behavior |
+| --- | --- |
+| Input loading | Reads JSON Lines and small JSON demo arrays |
+| Normalization | Handles Wazuh and AMiner schemas, including Suricata alerts wrapped in Wazuh records |
+| Deduplication | Removes identical original JSON objects |
+| Correlation | Groups alerts through shared entities and time within the same scenario |
+| Incident cards | Exports ranked JSON groups containing entities, evidence, score ingredients, and limited ATT&CK annotations |
+| Incident audit | Measures card sizes, durations, and overlap with attack-time intervals |
+| ML features | Creates 21 count features for each nonempty one-second window |
+| ML baseline | Evaluates Logistic Regression against an alert-count rule using eight held-out scenarios |
+| Tests | 18 existing tests passed during verification |
 
 ## Dataset
 
-The project uses the [AIT Alert Data Set (AIT-ADS)](https://doi.org/10.5281/zenodo.8263181) as its primary dataset. The local download has 2,655,821 JSON Lines: 2,600,263 in eight `*_wazuh.json` files and 55,558 in eight `*_aminer.json` files. Some Wazuh-wrapped records carry IDS/Suricata alert data; there are no separate Suricata JSON files in this local folder. The dataset's published source breakdown is:
+The project uses the [AIT Alert Data Set (AIT-ADS)](https://zenodo.org/records/8263181), which contains **2,655,821 alerts across eight synthetic scenarios**.
 
-| Source | Alerts |
+The published detector breakdown is:
+
+| Detector | Alerts |
 | --- | ---: |
 | Wazuh | 2,293,628 |
 | Suricata | 306,635 |
 | AMiner | 55,558 |
 
-The alerts cover eight multi-step attack scenarios and include normal activity that creates false positives. The documented attack phases include scans, webshell upload, password cracking, remote command execution, privilege escalation, data exfiltration, and stopped services. `labels.csv` provides the start and end times of attack phases for each scenario.
+The downloaded alert files are organized as:
 
-Raw data belongs in `data/raw/ait_ads/` and is ignored by Git. All 16 local Wazuh and AMiner files have one JSON object per line (JSON Lines), not a JSON array. The separate `data/sample_alerts.json` is hand-authored demo data and does not validate the raw parser. The loader also accepts small JSON arrays for the demo; that path uses `json.load` and is not suitable for a very large array.
+```text
+data/raw/ait_ads/
+├── fox_wazuh.json
+├── fox_aminer.json
+├── harrison_wazuh.json
+├── harrison_aminer.json
+├── ... other scenario pairs ...
+└── labels.csv
+```
 
-| Canonical field | Wazuh JSON Lines | AMiner JSON Lines |
+Each scenario has one Wazuh file and one AMiner file. **Suricata alerts are included inside the Wazuh files**, rather than supplied as separate files.
+
+The alert files use JSON Lines: each line contains one JSON object. The scenarios contain normal activity alongside multi-step attacks, including scanning, webshell activity, password cracking, privilege escalation, and data exfiltration.
+
+An alert is an observation reported by a detector. It is not automatically a confirmed attack.
+
+### What the records look like
+
+The detectors use different field names:
+
+| Information | Wazuh fields | AMiner fields |
 | --- | --- | --- |
-| `alert_id` | `id`; deterministic raw-record hash if absent | Deterministic raw-record hash; `AMiner.ID` is a reporting host, not an alert ID |
-| `timestamp` | `@timestamp` (UTC ISO 8601) | First `LogData.Timestamps` Unix-second value; `DetectionTimestamp` fallback |
-| `source`, `scenario` | `wazuh`, scenario from filename | `aminer`, scenario from filename |
-| `event_type` | Source `event_type` if present; otherwise text-derived from `rule.description`, `full_log`, and groups | `AnalysisComponent.AnalysisComponentType` |
-| `severity` | `rule.level` converted to low/medium/high/critical bands | Unavailable (`null`); detector probability/critical values are not severity |
-| `host` | `predecoder.hostname`, then `agent.ip` or a specific agent name | `AMiner.ID` (reporting host IP) |
-| `user` | Selected `data` user fields | `acct=` or `user=` parsed from `LogData.RawLogData` when present |
-| `source_ip`, `destination_ip` | `data.srcip`/`data.dstip` variants; remove an IPv4 port suffix | `addr=` from raw log if valid IP; destination unavailable |
-| `message` | IDS `data.alert.signature` when present; otherwise `rule.description`, with log fallback | Detector name plus `RawLogData` |
-| `raw` | Full original JSON object | Full original JSON object |
+| Timestamp | `@timestamp` | `LogData.Timestamps` |
+| Event description | `data.alert.signature`, `rule.description`, or log text | `AnalysisComponent` and `LogData.RawLogData` |
+| Severity | `rule.level` | Unavailable in these records; retained as `null` |
+| Host | Hostname or agent information | `AMiner.ID` |
+| Alert ID | `id`, with a hash fallback | `AMiner.AlertID` when available; otherwise a derived hash |
 
-Missing optional fields stay `null`. Some Wazuh `agent.name` values are the generic `wazuh-client`; these are not used as a host when a better identifier is available. Normalized timestamps are UTC seconds; an unparseable timestamp becomes `null` for audit visibility. All 55,558 local AMiner records have exactly one `LogData.Timestamps` value.
-
-> Dataset limitation: AIT-ADS is synthetic and has only eight scenarios. It is appropriate for evaluating alert correlation and multi-step attack analysis, but results must not be presented as proof that the model will generalize to every real enterprise network.
-
-## Project goal
-
-Given many individual alerts, produce a smaller ranked list of incidents such as:
-
-```text
-Possible Incident: Account Compromise
-Risk: High (91/100)
-ATT&CK: T1110 Brute Force, T1059.001 PowerShell
-Reason: Repeated failed logins were followed by a successful login and a suspicious PowerShell command.
-```
-
-## System flow
-
-```text
-JSON or CSV alerts
-       ↓
-Validate and normalize data
-       ↓
-Remove duplicate alerts
-       ↓
-Group related alerts into incidents
-       ↓
-Rank with an explainable rule-based score
-       ↓
-ATT&CK mapping and evidence
-       ↓
-Ranked incident results
-```
-
-## Current baselines
-
-Rules are used for predictable jobs, such as removing exact duplicates and grouping alerts with the same user, host, IP address, and close timestamp.
-
-The incident risk score remains a rule-based heuristic: it combines maximum normalized severity, alert count, entity breadth, and supported ATT&CK mappings. It is not a trained prediction. The first trained baseline is a separate, class-balanced Logistic Regression on completed one-second alert windows. It uses only current-window counts of source, severity, and coarse event type. Eight folds hold out an entire scenario, including both Wazuh and AMiner. The full incident audit, features, fold results, confusion matrices, comparison with a fixed alert-count rule, and limitations are in the [October baseline report](results/OCTOBER_BASELINE.md).
-
-Illustrative incident metadata (these are not inputs to the trained window model):
-
-| Feature | Example value |
-| --- | --- |
-| `alert_source` | `Wazuh` |
-| `alert_rule_or_name` | `Suricata: Alert - ...` |
-| `host_count` | `2` |
-| `ip_count` | `3` |
-| `alerts_in_5_minutes` | `12` |
-| `severity_statistics` | `max=high, mean=2.7` |
-| `ordered_alert_types` | `scan → webshell → command execution` |
-
-The window model is a first explainable experiment. Sequence models or richer features should only be considered after validating the proxy labels and diagnosing the weak classes in the held-out-scenario results.
-
-> Important: `labels.csv` only marks attack-phase time intervals. Its lack of a match does not prove an alert or window is a false positive. A risk label needs its own documented mapping; the dataset does not contain human analyst risk judgments.
-
-## Implemented project structure
-
-```text
-capston/
-├── README.md
-├── requirements.txt
-├── data/
-│   ├── raw/                 # Original CSV or JSON alert files
-│   │   └── ait_ads/         # Downloaded AIT-ADS files (keep out of Git)
-│   ├── processed/           # Generated one-second window features (Git-ignored)
-│   └── sample_alerts.json   # Small demo dataset
-├── models/                  # Optional local model artifacts (Git-ignored)
-├── notebooks/               # Optional exploration and experiments
-├── src/
-│   └── triage/
-│       ├── load_data.py     # JSON Lines ingestion and filename metadata
-│       ├── normalize.py     # Canonical schema with raw-record retention
-│       ├── label.py         # Scenario/time attack-phase interval join
-│       ├── audit.py         # Streaming record and missing-field counts
-│       ├── deduplicate.py   # Stable exact-only duplicate removal
-│       ├── correlate.py     # 15-minute, shared-entity correlation
-│       ├── ml_features.py   # Current-window, fixed-vocabulary features
-│       ├── summarize.py     # Incident cards, risk, evidence, ATT&CK mapping
-│       └── main.py          # CLI runner
-├── scripts/benchmark_correlation.py
-├── scripts/analyze_incidents.py
-├── scripts/build_window_features.py
-├── scripts/train_baseline.py
-├── results/                 # Reproducible incident audit and ML fold results
-├── tests/test_pipeline.py
-├── tests/test_ait_ads.py
-├── tests/test_correlation.py
-├── tests/test_ml_features.py
-└── outputs/                 # Generated incident reports
-```
-
-## Run the demo
-
-Use Python 3.12 for the pinned ML dependencies. The incident pipeline itself uses only the standard library:
-
-```bash
-python3 -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
-PYTHONPATH=src python -m triage.main --input data/sample_alerts.json --output outputs/demo_incidents.json
-```
-
-The six demo alerts include one exact duplicate. The remaining five produce two incidents: a higher-risk four-alert incident with failed-login and PowerShell evidence, plus an unrelated later event.
-
-Run tests with:
-
-```bash
-PYTHONPATH=src pytest -q
-```
-
-Use `--max-records` for a bounded real-data smoke test. For the full download, pass its directory as input. The runner combines Wazuh and AMiner within each scenario, then frees that scenario before loading the next one. `--max-records` limits each source file when the input is a directory.
-
-```bash
-PYTHONPATH=src python -m triage.main --input data/raw/ait_ads/fox_wazuh.json --max-records 1000 --output outputs/fox_wazuh_smoke.json
-PYTHONPATH=src python -m triage.main --input data/raw/ait_ads/fox_aminer.json --max-records 1000 --output outputs/fox_aminer_smoke.json
-PYTHONPATH=src python -m triage.audit --max-records 1000
-PYTHONPATH=src python -m triage.audit  # Full streaming validation; does not run correlation
-PYTHONPATH=src python -m triage.main --input data/raw/ait_ads --output outputs/ait_ads
-```
-
-With the local files, the 1,000-record smoke test produced 44 Wazuh cards from 1,000 unique alerts and 161 AMiner cards from 996 unique alerts (4 exact duplicates). These are first-file-prefix examples, not detection-quality metrics.
-
-### Correlation behavior and benchmark
-
-An alert connects to another alert only within the same scenario, when both have valid timestamps within the inclusive 15-minute window and share a nonempty value in the **same** field among `host`, `user`, `source_ip`, and `destination_ip`. Connected paths form one incident, so an incident can span more than 15 minutes through intermediate alerts. An alert with no valid timestamp or no entity remains a singleton. Ordering is by UTC timestamp and alert ID, with input order breaking exact ties. The indexed correlator checks only the most recent alert for each `(scenario, field, value)`: consecutive matches give the same connected components as checking every pair. Sorting costs `O(n log n)` and the union step is near linear; memory is `O(n)` for one scenario.
-
-Each benchmark below ran in a fresh process on the first N records of each `fox` file. Runtime covers loading, exact deduplication, and correlation; the correlation-only times show the removed bottleneck. Peak RSS covers all three stages. The before version is the original `correlate.py` from Git HEAD at the start of this task.
-
-```bash
-git show 00bacfafddcf65aa7a636f653014a3f012085ad9:src/triage/correlate.py > /tmp/ait_correlate_before.py
-PYTHONPATH=src python scripts/benchmark_correlation.py --input data/raw/ait_ads/fox_wazuh.json --max-records 10000 --baseline-module /tmp/ait_correlate_before.py
-PYTHONPATH=src python scripts/benchmark_correlation.py --input data/raw/ait_ads/fox_wazuh.json --max-records 10000
-```
-
-| Source | N | Total before / after | Correlation before / after | Peak RSS before / after |
-| --- | ---: | ---: | ---: | ---: |
-| Wazuh | 1,000 | 0.234 / 0.117 s | 0.121 / 0.004 s | 25.4 / 23.3 MiB |
-| Wazuh | 5,000 | 1.876 / 0.617 s | 1.275 / 0.022 s | 57.3 / 53.7 MiB |
-| Wazuh | 10,000 | 4.450 / 1.274 s | 3.216 / 0.088 s | 98.7 / 91.2 MiB |
-| AMiner | 1,000 | 0.144 / 0.104 s | 0.042 / 0.004 s | 21.8 / 22.3 MiB |
-| AMiner | 5,000 | 10.663 / 0.481 s | 10.208 / 0.020 s | 45.3 / 41.1 MiB |
-| AMiner | 10,000 | 50.325 / 0.953 s | 49.403 / 0.039 s | 71.8 / 63.7 MiB |
-
-An additional after-only Wazuh check took 6.732 s and 368 MiB peak RSS for 50,000 records, and 14.148 s and 683 MiB for 100,000. The original quadratic correlator was not run at those sizes. These timings are machine-specific and exclude JSON card serialization.
-
-The complete directory run **succeeded** on this workspace: 2,655,821 loaded records became 2,655,236 exact-unique alerts (585 duplicates) and 5,411 incident cards. Wall time was 423.64 s (7.1 minutes), peak RSS was 4,344,916 KiB (4.14 GiB), and the eight JSON outputs occupied about 807 MiB. Every output file parsed, its evidence count equaled its unique-alert count, and its cards were sorted by the existing rule-based score. This makes the full run practical on this machine. Memory still grows with the largest scenario, and the large evidence files may be inconvenient on smaller machines. The counts and risk scores do not establish detection accuracy.
-
-### Full streaming audit of the local download
-
-The audit parsed every record without a JSON error or dropping a record. Its counts agree with `wc -l`. For each source and scenario, the number of records missing a normalized ID, valid timestamp, event type, host identifier, or message was **zero**. Source and scenario were verified against the filename and the eight scenarios in `labels.csv`.
-
-| Scenario | Wazuh records | AMiner records | Unique alerts | Cards |
-| --- | ---: | ---: | ---: | ---: |
-| fox | 462,523 | 10,581 | 473,083 | 876 |
-| harrison | 583,754 | 10,194 | 593,940 | 536 |
-| russellmitchell | 41,488 | 4,056 | 45,510 | 506 |
-| santos | 126,513 | 4,266 | 130,769 | 439 |
-| shaw | 68,539 | 2,243 | 70,571 | 840 |
-| wardbeck | 88,204 | 3,053 | 90,990 | 818 |
-| wheeler | 603,939 | 12,222 | 616,144 | 758 |
-| wilson | 625,303 | 8,943 | 634,229 | 638 |
-| **Total** | **2,600,263** | **55,558** | **2,655,236** | **5,411** |
-
-Optional missing fields are substantial and remain missing: Wazuh has 2,598,084 missing users, 286,072 missing source IPs, and 1,985,771 missing destination IPs. AMiner has 55,558 missing native alert IDs (a stable hash is used), 55,558 missing severities, 55,558 missing destination IPs, 54,832 missing source IPs, and 54,297 missing users. The interval join matched 1,717,524 Wazuh records and 47,057 AMiner records; 891,240 records were unmatched and remain unlabeled. Time interval membership is only a phase proxy, not proof that every matched alert is malicious.
-
-## Alert input format
-
-AIT-ADS has heterogeneous JSON fields because Wazuh, Suricata, and AMiner emit different alert formats. Normalize every raw alert to one canonical schema before deduplication, correlation, or training. Keep the raw JSON unchanged for traceability.
+For example, the anonymized Wazuh test fixture includes:
 
 ```json
-[
-  {
-    "alert_id": "wazuh-a001",
-    "timestamp": "2026-09-16T10:01:00Z",
-    "user": "bob",
-    "host": "workstation-07",
-    "source_ip": "192.168.1.20",
-    "source": "wazuh",
-    "event_type": "failed_login",
-    "severity": "medium",
-    "message": "Login attempt failed"
+{
+  "id": "1686151580.106246",
+  "@timestamp": "2022-01-15T03:45:39.681006Z",
+  "agent": {
+    "ip": "10.35.32.1",
+    "name": "wazuh-client"
   },
-  {
-    "alert_id": "a002",
-    "timestamp": "2026-09-16T10:05:00Z",
-    "user": "bob",
-    "host": "workstation-07",
-    "source_ip": "192.168.1.20",
-    "source": "wazuh",
-    "event_type": "successful_login",
-    "severity": "medium",
-    "message": "Login succeeded"
+  "rule": {
+    "level": 6,
+    "description": "IDS event."
   },
-  {
-    "alert_id": "a003",
-    "timestamp": "2026-09-16T10:07:00Z",
-    "user": "bob",
-    "host": "workstation-07",
-    "source_ip": "192.168.1.20",
-    "source": "wazuh",
-    "event_type": "powershell",
-    "severity": "high",
-    "message": "Suspicious PowerShell command"
+  "data": {
+    "srcip": "192.0.2.4",
+    "dstip": "198.51.100.85:80"
   }
-]
+}
 ```
 
-## Evaluation protocol
+Normalization converts its timestamp to whole-second UTC, maps severity to `medium`, and removes the port from the destination IP.
 
-The local `labels.csv` has columns `scenario,attack,start,end`: 79 attack-phase rows for eight scenarios, with Unix-second UTC boundaries. Seven scenarios have ten phase rows; `wheeler` has nine and no `cracking` row. The ten names present are `network_scans`, `service_scans`, `wpscan`, `dirb`, `webshell`, `cracking`, `reverse_shell`, `privilege_escalation`, `service_stop`, and `dnsteal`. Join an alert using its filename scenario and normalized event timestamp. `label.py` uses half-open intervals `[start, end)` and validates that a scenario's intervals do not overlap.
+The common alert schema contains:
 
-These names are **time-interval proxy classes**, not verified per-alert attack attribution. The [dataset record](https://zenodo.org/records/8263181) says `labels.csv` marks attack-phase times. The [authors' paper, section 3.4](https://www.skopik.at/ait/2024_cset.pdf) explains that benign alerts can occur *inside* attack intervals and delayed attack-related alerts can occur *outside* them. The [authors' analysis repository](https://github.com/ait-aecid/alert-data-set) distinguishes `time_label` from a more precise `event_label` that requires the original labeled log and network data. Thus records outside the intervals remain `unlabeled` in this project, not a supervised benign class. Even where the authors' time-label analysis calls them false positives, this project does not use that proxy as verified benign ground truth.
+```text
+alert_id, timestamp, source, event_type, severity,
+host, user, source_ip, destination_ip,
+message, scenario, raw
+```
 
-The October baseline uses leave-one-scenario-out evaluation: each fold holds out both Wazuh and AMiner from one scenario. Its unit is a nonempty one-second UTC window, labeled only when the entire window lies inside exactly one interval. Unmatched windows remain unlabeled. Scenario IDs, absolute timestamps, future alerts, labels, and incident scores are excluded from features. Large correlated cards can span several phases; the window builder uses each alert's own timestamp and never forces a card-level phase. The [October baseline report](results/OCTOBER_BASELINE.md) gives support and metrics for every class and fold.
+Missing information stays missing. AMiner detector values are not converted into invented Wazuh severity levels.
 
-Available with `labels.csv` alone: alert reduction, scenario-isolation checks, descriptive phase-interval coverage and time to first card, and confusion matrices / per-class precision, recall, and macro F1 **against the interval proxy among matched records only**. Report those classification metrics as interval agreement, with support by class and scenario. Coverage and latency do not establish that a card represents attack activity. Verified alert-level attack detection precision or false-positive rate, incident grouping accuracy, and risk-ranking accuracy cannot be computed from `labels.csv` alone: it lacks verified benign alert labels, incident IDs, and analyst risk judgments. Event-level evaluation requires the original event labels and matching source logs described by the authors.
+### What `labels.csv` means
 
-### Reproduce the October window experiment
+The label file has 79 attack-phase intervals:
 
-After the full correlation outputs exist, run:
+```text
+scenario,attack,start,end
+```
+
+`start` and `end` are Unix-second UTC boundaries. They describe when a phase occurred in a scenario.
+
+These are **attack-time proxy labels**. An unrelated alert can occur during an attack interval, and an attack-related alert can arrive outside it. Alerts and windows outside the intervals remain **unlabeled**, rather than being assigned a benign class.
+
+## Workflow
+
+```text
+Wazuh and AMiner alert files
+                 |
+                 v
+Normalize fields and timestamps
+                 |
+                 v
+Remove exact duplicate raw records
+                 |
+                 v
+Correlate alerts by scenario, entity, and time
+                 |
+                 v
+Ranked incident cards with evidence
+                 |
+                 +--> Audit grouping quality
+                 |
+                 +--> Re-bin retained evidence by its own timestamp
+                              |
+                              v
+                    One-second feature rows
+                              |
+                              v
+                    Attack-time proxy labels
+                              |
+                              v
+                    Offline ML evaluation
+```
+
+The ML feature builder reads alert evidence from the card outputs, but **card boundaries do not define ML samples**. Alerts are regrouped by their individual timestamps.
+
+## What is an incident card?
+
+An **incident card is a JSON summary of one candidate group of related alerts**.
+
+Each card contains:
+
+- Incident ID and start/end times.
+- Number of retained alerts.
+- Observed hosts, users, and source/destination IPs.
+- Rule-based risk score and category.
+- Numeric ingredients explaining the score.
+- Limited MITRE ATT&CK annotations with supporting alert IDs.
+- Per-alert evidence: ID, timestamp, source, event type, severity, and message.
+
+The current cards are structured JSON outputs. An interactive review interface is future work.
+
+Full raw objects are retained during normalization, but they are not embedded in exported cards. Recovering a complete original record requires the source data.
+
+### How alerts are grouped
+
+Two alerts can connect when they:
+
+1. Belong to the same scenario.
+2. Share a nonempty value in the same entity field: `host`, `user`, `source_ip`, or `destination_ip`.
+3. Occur at most 15 minutes apart.
+
+Connected alerts form a group. An indexed union-find implementation avoids checking every pair of alerts in a dense window.
+
+**The 15-minute limit applies to individual links, not the total duration of a card.** A chain of qualifying links can therefore create a card spanning hours or days. The current audit shows that this needs improvement.
+
+### Example from the working demo
+
+The hand-authored demo contains six records, including one exact duplicate. After deduplication, five alerts produce two cards.
+
+Four alerts concerning Alice’s workstation occur between 10:00 and 10:12:
+
+```text
+10:00  Failed login
+10:04  PowerShell activity
+10:09  Registry modification
+10:12  New user account
+```
+
+An abbreviated output card is:
+
+```json
+{
+  "incident_id": "incident-001",
+  "risk_score": 82,
+  "risk_level": "critical",
+  "alert_count": 4,
+  "time_start": "2026-09-16T10:00:00Z",
+  "time_end": "2026-09-16T10:12:00Z",
+  "entities": {
+    "host": ["workstation-07"],
+    "user": ["alice"],
+    "source_ip": ["192.168.1.20"],
+    "destination_ip": ["10.0.0.10"]
+  },
+  "risk_reason": {
+    "maximum_severity": 8,
+    "alert_volume_points": 12,
+    "entity_points": 8,
+    "attack_mapping_points": 30
+  }
+}
+```
+
+The complete card also includes evidence and ATT&CK annotations. An unrelated service-start alert forms the second card, with a score of 12.
+
+This demonstrates the pipeline’s behavior; it is not a measured attack-detection result.
+
+## How card risk is calculated
+
+The implemented score is:
+
+```text
+R = min(100,
+        4*S
+        + min(20, 4*(n-1))
+        + min(10, 2*E)
+        + min(30, 10*T))
+```
+
+Where:
+
+| Variable | Meaning |
+| --- | --- |
+| `S` | Highest severity value: unknown/null=1, low=2, medium=5, high=8, critical=10 |
+| `n` | Number of retained alerts |
+| `E` | Number of nonempty entity field types among host, user, source IP, and destination IP |
+| `T` | Number of distinct matched ATT&CK technique IDs |
+
+Entity points count **available field types**, not distinct entities or evidence that those entities corroborate an attack.
+
+Risk categories are:
+
+```text
+Low:       below 25
+Medium:    25–49
+High:      50–74
+Critical:  75 or above
+```
+
+The demo card scores:
+
+```text
+4*8 + 12 + 8 + 30 = 82
+```
+
+The score is a manually defined priority heuristic. **82/100 does not mean an 82% probability of attack.**
+
+### Implemented ATT&CK annotations
+
+| Event/message marker | Annotation |
+| --- | --- |
+| Failed login | T1110 — Brute Force |
+| PowerShell | T1059.001 — PowerShell |
+| New user | T1136 — Create Account |
+| Registry | T1112 — Modify Registry |
+
+These are simple marker matches. For example, a failed-login marker can receive T1110 without establishing that a brute-force attack occurred.
+
+## What machine learning currently does
+
+The current experiment classifies attack phases using **nonempty, nonoverlapping one-second UTC windows**.
+
+Each row contains 21 features:
+
+| Feature group | Count |
+| --- | ---: |
+| Total alert count | 1 |
+| Source counts: Wazuh, AMiner, other | 3 |
+| Severity counts | 5 |
+| Coarse event-family counts | 12 |
+
+Wrapped Suricata records count under `source_wazuh`; the current schema has no separate `source_suricata` feature.
+
+For the demo’s first second, the nonzero values are:
+
+```text
+alert_count = 1
+source_wazuh = 1
+severity_medium = 1
+type_failed_login = 1
+```
+
+The other 17 values are zero.
+
+A training label is assigned only when the entire second falls within one scenario-specific attack interval. Scenario IDs, absolute timestamps, alert IDs, entity values, messages, card risk scores, and future alerts are excluded from model features.
+
+Training is offline. The script writes evaluation results; it does not currently save a deployed classifier.
+
+### Evaluation protocol
+
+Eight leave-one-scenario-out folds are used:
+
+- Train on seven scenarios.
+- Test on the remaining scenario.
+- Hold out both Wazuh and AMiner together.
+- Fit preprocessing using training data only.
+
+The model applies `log1p` to counts, standardizes them, and fits class-balanced multinomial Logistic Regression.
+
+The comparison baseline uses a threshold of ten alerts. Each branch predicts the majority phase learned from the training scenarios. This phase-classification rule is separate from the incident risk rules.
+
+## Current results
+
+### Incident grouping
+
+Saved incident-audit results show:
+
+| Measure | Result |
+| --- | ---: |
+| Retained alert evidence records | 2,655,236 |
+| Candidate incident cards | 5,411 |
+| Median alerts per card | 2 |
+| Largest card | 546,609 alerts |
+| Longest card duration | 106.325 hours |
+| Alerts contained in the four largest cards | 70.9% |
+
+The main grouping problem is **over-merging through transitive links**. A smaller card count does not demonstrate a proportional reduction in analyst workload when individual cards contain hundreds of thousands of alerts.
+
+### Attack-phase classification
+
+| Window population | Count |
+| --- | ---: |
+| Nonempty one-second windows | 158,025 |
+| Proxy-labeled windows used for evaluation | 8,020 |
+| Unlabeled windows excluded from fitting/scoring | 150,005 |
+
+| Model | Pooled macro F1 | Accuracy |
+| --- | ---: | ---: |
+| Logistic Regression | 0.390 | 78.0% |
+| Alert-count rule | 0.160 | 78.2% |
+
+Logistic Regression improves **macro F1**, which gives each phase equal weight. It does not improve overall accuracy.
+
+| Phase | Labeled windows | Correct LR predictions | LR F1 |
+| --- | ---: | ---: | ---: |
+| cracking | 959 | 5 | 0.010 |
+| dirb | 4,973 | 4,956 | 0.998 |
+| dnsteal | 1,480 | 1,006 | 0.640 |
+| network_scans | 149 | 27 | 0.090 |
+| privilege_escalation | 60 | 28 | 0.533 |
+| reverse_shell | 20 | 2 | 0.015 |
+| service_scans | 154 | 40 | 0.354 |
+| service_stop | 8 | 7 | 0.275 |
+| webshell | 30 | 13 | 0.068 |
+| wpscan | 187 | 170 | 0.921 |
+
+The model performs well on some phases and poorly on others. `dirb` accounts for 62.0% of labeled windows, while several phases have very few examples.
+
+These metrics measure **agreement with attack-time proxy labels among selected windows**. They do not establish malicious-alert detection accuracy, a benign false-positive rate, or incident-ranking correctness.
+
+Detailed evidence is stored in:
+
+```text
+results/incident_audit.json
+results/window_support.json
+results/ml_baseline.json
+results/OCTOBER_BASELINE.md
+```
+
+The code, saved-result consistency, demo output, and tests were checked. The full-data experiment was not regenerated during documentation verification.
+
+## Run the project
+
+Run commands from the repository root.
+
+### Setup, demo, and tests
+
+Use Python 3.12 for the pinned dependencies:
 
 ```bash
-PYTHONPATH=src .venv/bin/python scripts/analyze_incidents.py
-PYTHONPATH=src .venv/bin/python scripts/build_window_features.py
-OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 PYTHONPATH=src .venv/bin/python scripts/train_baseline.py
+python3.12 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+
+PYTHONPATH=src .venv/bin/python -m triage.main \
+  --input data/sample_alerts.json \
+  --output outputs/demo_incidents.json
+
 PYTHONPATH=src .venv/bin/pytest -q
 ```
 
-The run audited 5,411 cards, produced 158,025 nonempty windows (8,020 proxy-labeled and 150,005 unlabeled), and evaluated all eight held-out scenarios. Pooled out-of-scenario macro F1 against the time proxy was **0.390** for Logistic Regression and **0.160** for the fixed alert-count rule. These figures measure agreement with selected attack-time intervals, not verified detection accuracy. See [per-class support, precision, recall, fold scores, and confusion matrices](results/OCTOBER_BASELINE.md).
+### Process AIT-ADS and reproduce the ML experiment
 
-## Training hardware
+Download the paired scenario files and `labels.csv` into `data/raw/ait_ads/`, then run:
 
-An NVIDIA RTX 4070 Super (12 GB VRAM) is sufficient for this project:
+```bash
+PYTHONPATH=src .venv/bin/python -m triage.main \
+  --input data/raw/ait_ads \
+  --output outputs/ait_ads
 
-- Logistic Regression, LightGBM, and CatBoost should train comfortably.
-- GRU or BiLSTM sequence models are appropriate and should fit with ordinary mini-batches.
-- A small Transformer is feasible; start with 4–6 layers, hidden size 256, and batch size 16 or 32, then tune for GPU memory.
-- Do not train a large language model from scratch. The dataset is large enough for alert modeling but is not a foundation-model training corpus.
+PYTHONPATH=src .venv/bin/python scripts/analyze_incidents.py
 
-## Initial ATT&CK mappings
+PYTHONPATH=src .venv/bin/python scripts/build_window_features.py
 
-| Alert pattern | MITRE ATT&CK technique |
-| --- | --- |
-| Many failed logins in a short time | `T1110 - Brute Force` |
-| Suspicious PowerShell command | `T1059.001 - PowerShell` |
-| New user account created | `T1136 - Create Account` |
-| Large local file collection | `T1005 - Data from Local System` |
-| Windows Registry modified | `T1112 - Modify Registry` |
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 PYTHONPATH=src \
+  .venv/bin/python scripts/train_baseline.py
+```
 
-ATT&CK mappings should be shown as an explanation. They do not automatically mean an incident is malicious.
+Directory processing combines both source files within each scenario and processes one scenario at a time.
 
-## Recommended next milestones
+For a bounded smoke test:
 
-1. Investigate the poor held-out agreement for `cracking`, `reverse_shell`, `webshell`, and `network_scans`, including whether their one-second windows contain distinguishable alert evidence.
-2. Obtain the authors' event-level labels and matching source logs, if available, before evaluating verified maliciousness or benign false positives.
-3. Prepare an October demo that shows the rule-based incident cards alongside the separate window model and clearly labels every metric as attack-time proxy agreement.
+```bash
+PYTHONPATH=src .venv/bin/python -m triage.main \
+  --input data/raw/ait_ads/fox_wazuh.json \
+  --max-records 1000 \
+  --output outputs/fox_smoke.json
+```
 
-## Non-goals
+For directory input, `--max-records` limits **each source file**. Bounded outputs cannot reproduce the full-data metrics.
 
-- Connecting to a real company network or SIEM.
-- Automatically blocking users, computers, or IP addresses.
-- Claiming the model can detect every unknown attack.
-- Building a full production SOC dashboard.
+Raw data, generated cards, and window datasets are Git-ignored. A fresh clone can run the demo and tests; full reproduction requires downloading the data.
+
+## Next work
+
+1. **Improve incident boundaries.** Compare maximum card spans, inactivity gaps, and stricter entity links. Measure card size, duration, phase mixing, and retained evidence.
+2. **Compare stronger classifiers.** Keep Logistic Regression as the baseline and evaluate Random Forest and gradient-boosted trees using the same features and held-out scenarios. Tune only within training scenarios.
+3. **Investigate weak phases.** Inspect errors for `cracking`, `reverse_shell`, `webshell`, and `network_scans`; test whether trailing, past-only features provide useful context.
+4. **Strengthen evaluation labels.** Investigate the authors’ event-level labels and matching source data before evaluating confirmed maliciousness.
+5. **Integrate validated phase context into cards.** Match predictions to supporting evidence and allow multiple phases within a card. Current windows aggregate scenario-wide activity, so entity-scoped predictions need evaluation before attributing a phase to a particular host.
+6. **Evaluate analyst usefulness.** Develop a review interface and assess whether the resulting cards help analysts investigate activity.
+
+More complex models may capture nonlinear relationships, but they do not automatically fix ambiguous labels, sparse examples, or oversized incident groups.
+
+## Sources
+
+- [AIT Alert Data Set](https://zenodo.org/records/8263181)
+- [Introducing a New Alert Data Set for Multi-Step Attack Analysis](https://doi.org/10.1145/3675741.3675748)
+- [Authors’ dataset-generation and analysis repository](https://github.com/ait-aecid/alert-data-set)
+
+Documentation checked against project commit `669c03c`.
