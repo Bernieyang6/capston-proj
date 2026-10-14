@@ -27,8 +27,8 @@ We have implemented the grouping and ranking pipeline and completed an initial M
 | Normalization | Handles Wazuh and AMiner schemas, including Suricata alerts wrapped in Wazuh records |
 | Deduplication | Removes identical original JSON objects |
 | Correlation | Selectable original baseline and experimental bounded groups with configurable duration, inactivity and entity matching |
-| Incident cards v2 | Ranked candidate cards with deterministic summaries, chronological evidence references, source locators, score ingredients and supported ATT&CK annotations |
-| Local viewer | Streamlit filters and paginated card/evidence inspection; localhost only |
+| Incident cards v3 | V2 candidate cards plus lossless repeated-observation summaries, counts, time ranges and complete member locators |
+| Local viewer | Streamlit filters; paginated cards, repeated groups and original members; rare-first review and complete timeline; localhost only |
 | Grouping comparison | Baseline versus 15/30/60-minute caps with either entity policy; conservation, concentration and phase diagnostics |
 | Incident audit | Measures card sizes, durations, and overlap with attack-time intervals |
 | ML features | Creates 21 count features for each nonempty one-second window |
@@ -105,7 +105,7 @@ The common alert schema contains:
 ```text
 alert_id, timestamp, source, event_type, severity,
 host, user, source_ip, destination_ip,
-message, scenario, raw
+message, scenario, detector_ids, raw
 ```
 
 Missing information stays missing. AMiner detector values are not converted into invented Wazuh severity levels.
@@ -434,6 +434,8 @@ Raw data, generated cards, and window datasets are Git-ignored. A fresh clone ca
 
 ## Incident Cards v2: run and review
 
+The boundary policies introduced in v2 remain unchanged. Current pipeline commands export v3 cards, preserving these fields and adding the presentation layer described below.
+
 From the repository root, use the existing Python 3.12 environment or create one with the setup commands above. `requirements.txt` includes Streamlit. Internet access is needed to install dependencies; pipeline processing and review operate locally without an LLM or external service.
 
 ```bash
@@ -441,7 +443,7 @@ From the repository root, use the existing Python 3.12 environment or create one
 PYTHONPATH=src .venv/bin/python -m triage.main \
   --input data/sample_alerts.json --policy bounded \
   --max-duration-minutes 15 --inactivity-minutes 15 --entity-policy any \
-  --output outputs/demo_v2.json
+  --output outputs/demo_v3.json
 
 # Local viewer: open http://127.0.0.1:8501 on the machine running Streamlit.
 PYTHONPATH=src .venv/bin/python -m streamlit run src/triage/viewer.py
@@ -450,7 +452,7 @@ PYTHONPATH=src .venv/bin/python -m streamlit run src/triage/viewer.py
 PYTHONPATH=src .venv/bin/python -m pytest -q
 ```
 
-The viewer initially loads `outputs/demo_v2.json`. Enter another local JSON path or output directory in its sidebar. Directory mode loads one scenario file at a time. Scenario, priority, overlapping UTC time range and case-insensitive entity filters operate on all cards in the loaded file. Unknown time ranges can be included explicitly. Card pages contain 10, 25 or 50 rows; entity and evidence pages contain at most 100. Select a card, ATT&CK technique, evidence page and individual alert to inspect all normalized details. Evidence search accepts a native alert ID, unambiguous reference or message substring. Empty outputs and legacy missing fields are supported; legacy native-ID annotations can be ambiguous.
+The viewer initially loads `outputs/demo_v3.json`. Enter another local JSON path or output directory in its sidebar. Directory mode loads one scenario file at a time. Scenario, priority, overlapping UTC time range and case-insensitive entity filters operate on all cards in the loaded file. Unknown time ranges can be included explicitly. Card pages contain 10, 25 or 50 rows; entity and evidence pages contain at most 100. Select a card, ATT&CK technique, evidence page and individual alert to inspect all normalized details. Evidence search accepts a native alert ID, unambiguous reference or message substring. Empty outputs and legacy missing fields are supported; legacy native-ID annotations can be ambiguous.
 
 `.streamlit/config.toml` binds to `127.0.0.1` and disables usage telemetry. On a remote class machine, use an SSH tunnel (`ssh -L 8501:127.0.0.1:8501 your-host`) and open the same local URL. There are no feedback controls, ML predictions, live ingestion or remote APIs in this viewer.
 
@@ -497,7 +499,7 @@ PYTHONPATH=src .venv/bin/python scripts/compare_grouping.py \
 # Generate reviewable full-data cards for a chosen experimental configuration.
 PYTHONPATH=src .venv/bin/python -m triage.main \
   --input data/raw/ait_ads --policy bounded --max-duration-minutes 30 \
-  --inactivity-minutes 15 --entity-policy any --output outputs/ait_ads_v2_30m
+  --inactivity-minutes 15 --entity-policy any --output outputs/ait_ads_v3_30m
 ```
 
 To review the synthetic comparison, enter `outputs/chain/baseline` in the viewer, then switch to `outputs/chain/bounded_15m_any`. Thirteen alerts spaced ten minutes apart become one two-hour baseline card; the 15/30/60-minute caps produce 7/4/2 cards, retaining all thirteen. The ordinary demo remains two cards under all seven settings.
@@ -508,6 +510,95 @@ With `--labels`, diagnostics count card-span interval overlap, evidence overlap,
 
 See [the v2 experiment notes](results/INCIDENT_CARDS_V2.md) and the saved JSON comparisons for actual runs, representative examples and remaining limitations. Raw datasets and complete generated card outputs remain Git-ignored.
 
+## Incident Cards v3: repeated-alert summaries
+
+V3 groups **similar observations within each existing incident** for presentation. These groups are not deduplication and do not claim records describe the same underlying event. Incident boundaries, defaults, original evidence count, priority formula, ATT&CK support and the complete chronological timeline remain unchanged. The original demo still scores 82 and 12.
+
+### Generate cards and try the viewer
+
+Use the Python 3.12 setup above (`.venv/bin/python -m pip install -r requirements.txt`). To see repeated groups and later pages immediately, run the explicitly synthetic demo:
+
+```bash
+PYTHONPATH=src .venv/bin/python scripts/demo_repeated.py
+PYTHONPATH=src .venv/bin/python -m streamlit run src/triage/viewer.py
+```
+
+Open `http://127.0.0.1:8501`. The demo writes `outputs/demo_v3.json`: one incident containing 310 original alerts and 106 observation groups, including a 205-member group and 105 individually accessible observations with different message numbers. Group page 2 and member page 3 demonstrate access beyond the first page. This is a fixture, not a measured real incident.
+
+To generate v3 cards from another source, use the existing pipeline:
+
+```bash
+PYTHONPATH=src .venv/bin/python -m triage.main \
+  --input data/sample_alerts.json --policy bounded --max-duration-minutes 15 \
+  --output outputs/sample_v3.json
+
+PYTHONPATH=src .venv/bin/python -m triage.main \
+  --input data/raw/ait_ads --policy bounded --max-duration-minutes 15 \
+  --output outputs/ait_ads_v3_15m
+```
+
+These commands explicitly choose the experimental 15-minute policy. Omitting boundary options still selects the original baseline; v3 changes presentation only. In the viewer, enter the desired card path or output directory in the sidebar. Existing v2 files still open. For v2 files, enable **Show repeated observations** to compute the presentation locally without modifying the file or inventing absent metadata.
+
+The repeated summary shows the three most frequent signatures, counts and first/last times. Group tables contain at most 100 rows. Use **Rare observations first** or the group page control to reach individual observations. Select a group to inspect its exact fields, representative references, paginated original members and individual alert details. The complete timeline below it remains independent of group selection and retains the existing technique/message filters. The app caches selected-card indexes so pagination does not repeatedly sort or copy the entire evidence array. It still loads one JSON file into memory; it is not a disk-backed viewer.
+
+### Exact matching and additional detector context
+
+The signature contains `source`, `event_type`, `severity`, `host`, `user`, `source_ip`, `destination_ip`, exact `message`, and `detector_ids`. Source and destination roles are distinct. No new text normalization strips numbers, addresses, usernames, case or whitespace. Absent keys and JSON `null` both mean unknown; explicit empty strings remain distinct from unknown. Matching records with missing fields have less observed context, not corroboration of event identity.
+
+Raw-data inspection found these identifiers, now preserved additively in normalized and exported evidence:
+
+| Source field | `detector_ids` key | Meaning |
+| --- | --- | --- |
+| Wazuh `rule.id` | `wazuh_rule` | Rule identifier |
+| Wrapped Suricata `data.alert.gid` | `suricata_gid` | Generator identifier |
+| Wrapped Suricata `data.alert.signature_id` | `suricata_signature` | Signature identifier |
+| Wrapped Suricata `data.alert.rev` | `suricata_revision` | Signature revision |
+| AMiner `AnalysisComponent.AnalysisComponentIdentifier` | `aminer_component` | Component identifier within its configuration, not a globally unique event ID |
+
+Identifiers are strings; unavailable identifiers remain `null`. Wazuh and AMiner use their respective source-specific dictionaries; generic records may supply `detector_ids`, otherwise it is `null`. Identifiers add conservative distinctions and inspection context. They **never replace event type or exact message** to merge more records. The comparison measures how many additional groups these identifiers produce.
+
+The existing normalization of `event_type` and `message` is unchanged. For Wazuh, the canonical message can be a rule description or wrapped signature rather than the entire `full_log`; the existing derived event type can include an 80-character prefix of log content. AMiner messages can contain raw log text, timestamps and session identifiers. Consequently, equal canonical signatures can still have different raw payloads, and message-specific AMiner records often remain separate. Original raw records remain retrievable through source-file/object-position locators and fingerprints. V3 does not reinterpret matching records as one event.
+
+### Additive schema and evidence access
+
+`schema_version` is now 3. V2 fields stay intact. The new fields are `repeated_grouping` (policy and reference conventions), `repeated_group_count`, `repeated_summary`, and `repeated_groups`. Each group stores:
+
+- `group_ref`: full SHA-256 of the canonical exact signature, scoped to its containing card.
+- `fields`: every defining field, including explicit unknown values and full exact message text.
+- `alert_count`, `time_first`, `time_last`, and `unknown_timestamp_count`.
+- `representative_evidence_refs`: first, middle and last member references, with duplicates removed when fewer than three members exist.
+- `member_indices`: chronological, zero-based positions in the unchanged `evidence` array. Every evidence position occurs exactly once across groups.
+
+Example retrieval is `card["evidence"][group["member_indices"][0]]`. `triage.repeated.member_page` resolves only the requested slice. Evidence objects are never copied into groups. Positional membership avoids repeating long reference strings for every alert. If an old file lacks `evidence_ref`, representatives use a card-local `evidence-index:<position>` locator, never the potentially repeated native alert ID. Do not reorder the evidence array after generation without rebuilding these indexes. Shortened message excerpts in the UI/summary are display-only; stored signatures and alert details retain full text.
+
+### Reproduce measurements and inspection
+
+```bash
+# Small existing demo: conservative signatures may yield no row reduction.
+PYTHONPATH=src .venv/bin/python scripts/compare_repeated.py \
+  --input data/sample_alerts.json --cards-dir outputs/v3_demo_comparison \
+  --output results/incident_cards_v3_demo.json
+
+# All sixteen source files; explicit v2-compatible experimental boundaries.
+PYTHONPATH=src .venv/bin/python scripts/compare_repeated.py \
+  --input data/raw/ait_ads --policy bounded --max-duration-minutes 15 \
+  --cards-dir outputs/ait_ads_v3_15m --output results/incident_cards_v3_full.json \
+  --resume
+
+# Inspect a dense card's frequent groups and exact-message separation examples.
+.venv/bin/python scripts/inspect_repeated.py \
+  --cards outputs/ait_ads_v3_15m/fox_incidents.json \
+  --output results/incident_cards_v3_inspection.json
+
+PYTHONPATH=src .venv/bin/python -m pytest -q
+```
+
+The comparison writes complete v3 card outputs, measures original alerts versus displayed groups, the group-size histogram/median/p95/max, row reduction, membership/reference integrity, time spent in grouping/validation/serialization, and actual serialized byte counts. The v2 size comparator includes the same additional detector metadata and uses identical JSON formatting. Its temporary files are removed; the complete v3 files remain under the ignored output directory. **Fewer displayed rows need not produce a smaller JSON file**, because original evidence is retained and the presentation index adds metadata.
+
+Completed scenarios are checkpointed under the output directory. `--resume` reuses matching code/configuration/input and output file signatures; a changed source/configuration/code requires omitting `--resume` to start a new measurement. Interrupted `.partial` outputs are not treated as completed JSON. Wall time sums completed scenario runs and excludes interruption time. `--max-records N` limits each input file and marks the report as limited. No alert-count cutoff exists in the grouping or viewer.
+
+See [results/INCIDENT_CARDS_V3.md](results/INCIDENT_CARDS_V3.md) for actual full-data measurements, dense-card examples, tests and limitations. Row reduction is not evidence of analyst time savings or improved detection. This increment adds no ML, LLM API, live ingestion or feedback controls.
+
 ## Next work
 
 1. **Validate candidate boundaries.** Incident Cards v2 implements caps, stricter links and reproducible comparisons. Review fragmentation and obtain incident-level labels before selecting a production policy.
@@ -515,7 +606,7 @@ See [the v2 experiment notes](results/INCIDENT_CARDS_V2.md) and the saved JSON c
 3. **Investigate weak phases.** Inspect errors for `cracking`, `reverse_shell`, `webshell`, and `network_scans`; test whether trailing, past-only features provide useful context.
 4. **Strengthen evaluation labels.** Investigate the authors’ event-level labels and matching source data before evaluating confirmed maliciousness.
 5. **Integrate validated phase context into cards.** Match predictions to supporting evidence and allow multiple phases within a card. Current windows aggregate scenario-wide activity, so entity-scoped predictions need evaluation before attributing a phase to a particular host.
-6. **Evaluate analyst usefulness.** Use the local v2 review interface to assess whether candidate cards help analysts investigate activity. Analyst feedback is not collected or persisted by this milestone.
+6. **Evaluate analyst usefulness.** Use the local v3 review interface to assess whether candidate cards help analysts investigate activity. Analyst feedback is not collected or persisted by this milestone.
 
 More complex models may capture nonlinear relationships, but they do not automatically fix ambiguous labels, sparse examples, or oversized incident groups.
 
@@ -525,4 +616,4 @@ More complex models may capture nonlinear relationships, but they do not automat
 - [Introducing a New Alert Data Set for Multi-Step Attack Analysis](https://doi.org/10.1145/3675741.3675748)
 - [Authors’ dataset-generation and analysis repository](https://github.com/ait-aecid/alert-data-set)
 
-Historical results originate from commit `669c03c`; the Incident Cards v2 section describes the current local milestone changes.
+Historical results originate from commit `669c03c`; the v2 and v3 sections document the subsequent local milestones.

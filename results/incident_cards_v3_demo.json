@@ -1,0 +1,377 @@
+{
+  "scope": "limited demo, file or prefix",
+  "input": "data/sample_alerts.json",
+  "max_records_per_file": null,
+  "config": {
+    "policy": "bounded",
+    "max_duration_minutes": 15,
+    "inactivity_minutes": 15,
+    "entity_policy": "any"
+  },
+  "loaded_alerts": 6,
+  "original_alerts": 5,
+  "card_count": 2,
+  "displayed_groups": 5,
+  "display_row_reduction": 0.0,
+  "group_sizes": {
+    "median": 1.0,
+    "p95": 1,
+    "max": 1,
+    "histogram": {
+      "1": 5
+    }
+  },
+  "evidence_check": {
+    "passed": true,
+    "duplicate_evidence_refs": 0,
+    "duplicate_group_refs": 0,
+    "count_mismatches": 0,
+    "signature_mismatches": 0,
+    "invalid_group_refs": 0,
+    "invalid_representative_refs": 0,
+    "timestamp_mismatches": 0,
+    "missing_members": 0,
+    "duplicate_members": 0,
+    "card_count_mismatches": 0,
+    "group_count_mismatches": 0
+  },
+  "v2_fields_unchanged": true,
+  "v2_output_bytes": 9098,
+  "v3_output_bytes": 15807,
+  "preparation_seconds": 0.0012251762673258781,
+  "repeated_grouping_seconds": 0.00022862572222948074,
+  "validation_seconds": 0.00021285377442836761,
+  "serialization_seconds": 0.000883961096405983,
+  "wall_seconds": 0.0044420501217246056,
+  "alerts_with_detector_ids": 0,
+  "additional_groups_due_to_detector_ids": 0,
+  "current_invocation_seconds": 0.0076147206127643585,
+  "partitions": [
+    {
+      "scenario": "sample_alerts",
+      "loaded_alerts": 6,
+      "original_alerts": 5,
+      "card_count": 2,
+      "displayed_groups": 5,
+      "display_row_reduction": 0.0,
+      "group_sizes": {
+        "median": 1.0,
+        "p95": 1,
+        "max": 1,
+        "histogram": {
+          "1": 5
+        }
+      },
+      "v2_output_bytes": 9098,
+      "v3_output_bytes": 15807,
+      "preparation_seconds": 0.0012251762673258781,
+      "repeated_grouping_seconds": 0.00022862572222948074,
+      "validation_seconds": 0.00021285377442836761,
+      "serialization_seconds": 0.000883961096405983,
+      "wall_seconds": 0.0044420501217246056,
+      "evidence_check": {
+        "passed": true,
+        "duplicate_evidence_refs": 0,
+        "duplicate_group_refs": 0,
+        "count_mismatches": 0,
+        "signature_mismatches": 0,
+        "invalid_group_refs": 0,
+        "invalid_representative_refs": 0,
+        "timestamp_mismatches": 0,
+        "missing_members": 0,
+        "duplicate_members": 0,
+        "card_count_mismatches": 0,
+        "group_count_mismatches": 0
+      },
+      "evidence_conservation_and_reference_integrity": true,
+      "v2_fields_unchanged": true,
+      "alerts_with_detector_ids": 0,
+      "additional_groups_due_to_detector_ids": 0,
+      "largest_card": {
+        "incident_id": "incident-001",
+        "scenario": "demo",
+        "original_alerts": 4,
+        "displayed_groups": 4,
+        "display_row_reduction": 0.0,
+        "group_sizes": {
+          "median": 1.0,
+          "p95": 1,
+          "max": 1,
+          "histogram": {
+            "1": 4
+          }
+        },
+        "selected_groups": [
+          {
+            "group_ref": "observation-4c8b124a24f80212aae2c06f24863e56d3077c3e2230d6888573adafa891d05e",
+            "fields": {
+              "source": "wazuh",
+              "event_type": "new_user",
+              "severity": "medium",
+              "host": "workstation-07",
+              "user": "alice",
+              "source_ip": null,
+              "destination_ip": null,
+              "message": "New local user account created",
+              "detector_ids": {
+                "wazuh_rule": null,
+                "suricata_gid": null,
+                "suricata_signature": null,
+                "suricata_revision": null
+              }
+            },
+            "alert_count": 1,
+            "time_first": "2026-09-16T10:12:00Z",
+            "time_last": "2026-09-16T10:12:00Z",
+            "unknown_timestamp_count": 0,
+            "representative_evidence_refs": [
+              "evidence-a4411bfae697f0704f346cc2c96104f345afd32aff32dd45de66acda31209e29"
+            ],
+            "representative_details": [
+              {
+                "alert_id": "demo-004",
+                "timestamp": "2026-09-16T10:12:00Z",
+                "scenario": "demo",
+                "source": "wazuh",
+                "event_type": "new_user",
+                "severity": "medium",
+                "message": "New local user account created",
+                "host": "workstation-07",
+                "user": "alice",
+                "source_ip": null,
+                "destination_ip": null,
+                "source_file": "data/sample_alerts.json",
+                "source_record": 5,
+                "raw_fingerprint": "84afcdc18fcc779cd65e3a2d908339d57e1cbf4f85f0cc13b625ad7cdec9f163",
+                "detector_ids": {
+                  "wazuh_rule": null,
+                  "suricata_gid": null,
+                  "suricata_signature": null,
+                  "suricata_revision": null
+                },
+                "evidence_ref": "evidence-a4411bfae697f0704f346cc2c96104f345afd32aff32dd45de66acda31209e29"
+              }
+            ]
+          },
+          {
+            "group_ref": "observation-d52edb9bb07fb4cf09f5bd2f424b0f2b3132efab4c1015047b1320a7c7f43e9c",
+            "fields": {
+              "source": "wazuh",
+              "event_type": "registry",
+              "severity": "high",
+              "host": "workstation-07",
+              "user": "alice",
+              "source_ip": "192.168.1.20",
+              "destination_ip": null,
+              "message": "Registry Run key modified after command execution",
+              "detector_ids": {
+                "wazuh_rule": null,
+                "suricata_gid": null,
+                "suricata_signature": null,
+                "suricata_revision": null
+              }
+            },
+            "alert_count": 1,
+            "time_first": "2026-09-16T10:09:00Z",
+            "time_last": "2026-09-16T10:09:00Z",
+            "unknown_timestamp_count": 0,
+            "representative_evidence_refs": [
+              "evidence-e22e7919d328c4cc9a8a3ec7f40edebeba27998522af5e9aabfded960a4ad366"
+            ],
+            "representative_details": [
+              {
+                "alert_id": "demo-003",
+                "timestamp": "2026-09-16T10:09:00Z",
+                "scenario": "demo",
+                "source": "wazuh",
+                "event_type": "registry",
+                "severity": "high",
+                "message": "Registry Run key modified after command execution",
+                "host": "workstation-07",
+                "user": "alice",
+                "source_ip": "192.168.1.20",
+                "destination_ip": null,
+                "source_file": "data/sample_alerts.json",
+                "source_record": 4,
+                "raw_fingerprint": "68141a702817834718ba493e8fe72db3e842fa1bb904556f60c8c61030b89888",
+                "detector_ids": {
+                  "wazuh_rule": null,
+                  "suricata_gid": null,
+                  "suricata_signature": null,
+                  "suricata_revision": null
+                },
+                "evidence_ref": "evidence-e22e7919d328c4cc9a8a3ec7f40edebeba27998522af5e9aabfded960a4ad366"
+              }
+            ]
+          },
+          {
+            "group_ref": "observation-d941dbf65916475e41f08e90633e9362eecbe5306e10843766c9faf402e63bb1",
+            "fields": {
+              "source": "wazuh",
+              "event_type": "failed_login",
+              "severity": "medium",
+              "host": "workstation-07",
+              "user": "alice",
+              "source_ip": "192.168.1.20",
+              "destination_ip": "10.0.0.10",
+              "message": "Failed login for alice from 192.168.1.20",
+              "detector_ids": {
+                "wazuh_rule": null,
+                "suricata_gid": null,
+                "suricata_signature": null,
+                "suricata_revision": null
+              }
+            },
+            "alert_count": 1,
+            "time_first": "2026-09-16T10:00:00Z",
+            "time_last": "2026-09-16T10:00:00Z",
+            "unknown_timestamp_count": 0,
+            "representative_evidence_refs": [
+              "evidence-0c97362c08b0d920cd0090fe8655908a54b81ee78d8b282605f2a522df12c2f4"
+            ],
+            "representative_details": [
+              {
+                "alert_id": "demo-001",
+                "timestamp": "2026-09-16T10:00:00Z",
+                "scenario": "demo",
+                "source": "wazuh",
+                "event_type": "failed_login",
+                "severity": "medium",
+                "message": "Failed login for alice from 192.168.1.20",
+                "host": "workstation-07",
+                "user": "alice",
+                "source_ip": "192.168.1.20",
+                "destination_ip": "10.0.0.10",
+                "source_file": "data/sample_alerts.json",
+                "source_record": 1,
+                "raw_fingerprint": "ec1512e60bcca98504fc7ad9fa2d7fe7bc0436aa3e44255e484af9fc7ceb37db",
+                "detector_ids": {
+                  "wazuh_rule": null,
+                  "suricata_gid": null,
+                  "suricata_signature": null,
+                  "suricata_revision": null
+                },
+                "evidence_ref": "evidence-0c97362c08b0d920cd0090fe8655908a54b81ee78d8b282605f2a522df12c2f4"
+              }
+            ]
+          },
+          {
+            "group_ref": "observation-ff11a410fe6c617d195c98ae6aadae7ab22da2af68334a517b3ac6f1e399efac",
+            "fields": {
+              "source": "wazuh",
+              "event_type": "powershell",
+              "severity": "high",
+              "host": "workstation-07",
+              "user": "alice",
+              "source_ip": "192.168.1.20",
+              "destination_ip": "10.0.0.10",
+              "message": "Suspicious PowerShell command launched by alice",
+              "detector_ids": {
+                "wazuh_rule": null,
+                "suricata_gid": null,
+                "suricata_signature": null,
+                "suricata_revision": null
+              }
+            },
+            "alert_count": 1,
+            "time_first": "2026-09-16T10:04:00Z",
+            "time_last": "2026-09-16T10:04:00Z",
+            "unknown_timestamp_count": 0,
+            "representative_evidence_refs": [
+              "evidence-0ab15d993a88686e017f077df9e0f47ded575a7e4464e834a801f80fdaf509a7"
+            ],
+            "representative_details": [
+              {
+                "alert_id": "demo-002",
+                "timestamp": "2026-09-16T10:04:00Z",
+                "scenario": "demo",
+                "source": "wazuh",
+                "event_type": "powershell",
+                "severity": "high",
+                "message": "Suspicious PowerShell command launched by alice",
+                "host": "workstation-07",
+                "user": "alice",
+                "source_ip": "192.168.1.20",
+                "destination_ip": "10.0.0.10",
+                "source_file": "data/sample_alerts.json",
+                "source_record": 3,
+                "raw_fingerprint": "3a2f3fc9c1a15f5104a7223d0b38e936eb296c570b60a94ac390a1df131a0699",
+                "detector_ids": {
+                  "wazuh_rule": null,
+                  "suricata_gid": null,
+                  "suricata_signature": null,
+                  "suricata_revision": null
+                },
+                "evidence_ref": "evidence-0ab15d993a88686e017f077df9e0f47ded575a7e4464e834a801f80fdaf509a7"
+              }
+            ]
+          },
+          {
+            "group_ref": "observation-d941dbf65916475e41f08e90633e9362eecbe5306e10843766c9faf402e63bb1",
+            "fields": {
+              "source": "wazuh",
+              "event_type": "failed_login",
+              "severity": "medium",
+              "host": "workstation-07",
+              "user": "alice",
+              "source_ip": "192.168.1.20",
+              "destination_ip": "10.0.0.10",
+              "message": "Failed login for alice from 192.168.1.20",
+              "detector_ids": {
+                "wazuh_rule": null,
+                "suricata_gid": null,
+                "suricata_signature": null,
+                "suricata_revision": null
+              }
+            },
+            "alert_count": 1,
+            "time_first": "2026-09-16T10:00:00Z",
+            "time_last": "2026-09-16T10:00:00Z",
+            "unknown_timestamp_count": 0,
+            "representative_evidence_refs": [
+              "evidence-0c97362c08b0d920cd0090fe8655908a54b81ee78d8b282605f2a522df12c2f4"
+            ],
+            "representative_details": [
+              {
+                "alert_id": "demo-001",
+                "timestamp": "2026-09-16T10:00:00Z",
+                "scenario": "demo",
+                "source": "wazuh",
+                "event_type": "failed_login",
+                "severity": "medium",
+                "message": "Failed login for alice from 192.168.1.20",
+                "host": "workstation-07",
+                "user": "alice",
+                "source_ip": "192.168.1.20",
+                "destination_ip": "10.0.0.10",
+                "source_file": "data/sample_alerts.json",
+                "source_record": 1,
+                "raw_fingerprint": "ec1512e60bcca98504fc7ad9fa2d7fe7bc0436aa3e44255e484af9fc7ceb37db",
+                "detector_ids": {
+                  "wazuh_rule": null,
+                  "suricata_gid": null,
+                  "suricata_signature": null,
+                  "suricata_revision": null
+                },
+                "evidence_ref": "evidence-0c97362c08b0d920cd0090fe8655908a54b81ee78d8b282605f2a522df12c2f4"
+              }
+            ]
+          }
+        ]
+      },
+      "output": "outputs/v3_demo_comparison/sample_alerts_incidents.json",
+      "output_signature": {
+        "path": "/home/ugrads/majors/ybernie/capston/outputs/v3_demo_comparison/sample_alerts_incidents.json",
+        "bytes": 15807,
+        "mtime_ns": 1791973769946149311
+      }
+    }
+  ],
+  "definitions": {
+    "original_alerts": "retained evidence after existing exact deduplication; no new deduplication",
+    "distribution": "group-weighted sizes; median midpoint, p95 nearest rank",
+    "bytes": "actual UTF-8 JSON file bytes, same indent=2 per-card encoder; v2 files temporary, v3 persisted; v2 includes new detector metadata for like-for-like comparison",
+    "runtime": "single measured pass per partition; wall is sum of partition times, excluding interruptions; preparation includes loading through v2 summarization; grouping, validation, serialization measured separately",
+    "limitation": "fewer displayed rows is not measured analyst time savings or better detection"
+  }
+}

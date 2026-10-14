@@ -1,0 +1,13 @@
+{
+  "scope": "actual full Fox output; largest 15-minute candidate card",
+  "input": "outputs/ait_ads_v3_15m/fox_incidents.json",
+  "original_alerts": 259007,
+  "displayed_groups": 13164,
+  "largest_group_members": 17892,
+  "group_ref": "observation-fc7515dedba4f04b4ec4113ff1ec99a38ec018c840d305801e8c23003bcee1e2",
+  "first_group_page_rows": 100,
+  "last_group_member_page": 179,
+  "last_group_member_page_rows": 92,
+  "last_timeline_page_rows": 7,
+  "apptest_passed": true
+}

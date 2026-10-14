@@ -23,6 +23,7 @@ CANONICAL_FIELDS = (
     "message",
     "scenario",
     "raw",
+    "detector_ids",
 )
 
 
@@ -245,4 +246,20 @@ def normalize_alert(
         normalized = _normalise_aminer(record, inferred_scenario)
     else:
         normalized = _normalise_generic(record, inferred_source, inferred_scenario)
+    # Additional observed identity context only: never replace event_type or
+    # exact message text, both of which remain part of the presentation signature.
+    if inferred_source == "wazuh":
+        normalized["detector_ids"] = {
+            name: _as_text(_get(record, path)) for name, path in (
+                ("wazuh_rule", "rule.id"), ("suricata_gid", "data.alert.gid"),
+                ("suricata_signature", "data.alert.signature_id"),
+                ("suricata_revision", "data.alert.rev"),
+            )
+        }
+    elif inferred_source == "aminer":
+        normalized["detector_ids"] = {
+            "aminer_component": _as_text(_get(record, "AnalysisComponent.AnalysisComponentIdentifier"))
+        }
+    else:
+        normalized["detector_ids"] = record.get("detector_ids")
     return {field: normalized.get(field) for field in CANONICAL_FIELDS}

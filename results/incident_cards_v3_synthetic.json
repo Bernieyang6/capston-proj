@@ -1,0 +1,368 @@
+{
+  "scope": "limited demo, file or prefix",
+  "input": "outputs/repeated_demo_alerts.json",
+  "max_records_per_file": null,
+  "config": {
+    "policy": "bounded",
+    "max_duration_minutes": 15,
+    "inactivity_minutes": 15,
+    "entity_policy": "any"
+  },
+  "loaded_alerts": 310,
+  "original_alerts": 310,
+  "card_count": 1,
+  "displayed_groups": 106,
+  "display_row_reduction": 0.6580645161290323,
+  "group_sizes": {
+    "median": 1.0,
+    "p95": 1,
+    "max": 205,
+    "histogram": {
+      "1": 105,
+      "205": 1
+    }
+  },
+  "evidence_check": {
+    "passed": true,
+    "duplicate_evidence_refs": 0,
+    "duplicate_group_refs": 0,
+    "count_mismatches": 0,
+    "signature_mismatches": 0,
+    "invalid_group_refs": 0,
+    "invalid_representative_refs": 0,
+    "timestamp_mismatches": 0,
+    "missing_members": 0,
+    "duplicate_members": 0,
+    "card_count_mismatches": 0,
+    "group_count_mismatches": 0
+  },
+  "v2_fields_unchanged": true,
+  "v2_output_bytes": 282505,
+  "v3_output_bytes": 369429,
+  "preparation_seconds": 0.018544121645390987,
+  "repeated_grouping_seconds": 0.004018062725663185,
+  "validation_seconds": 0.0026928801089525223,
+  "serialization_seconds": 0.013882510364055634,
+  "wall_seconds": 0.05470771715044975,
+  "alerts_with_detector_ids": 0,
+  "additional_groups_due_to_detector_ids": 0,
+  "current_invocation_seconds": 0.05843404121696949,
+  "partitions": [
+    {
+      "scenario": "repeated_demo_alerts",
+      "loaded_alerts": 310,
+      "original_alerts": 310,
+      "card_count": 1,
+      "displayed_groups": 106,
+      "display_row_reduction": 0.6580645161290323,
+      "group_sizes": {
+        "median": 1.0,
+        "p95": 1,
+        "max": 205,
+        "histogram": {
+          "1": 105,
+          "205": 1
+        }
+      },
+      "v2_output_bytes": 282505,
+      "v3_output_bytes": 369429,
+      "preparation_seconds": 0.018544121645390987,
+      "repeated_grouping_seconds": 0.004018062725663185,
+      "validation_seconds": 0.0026928801089525223,
+      "serialization_seconds": 0.013882510364055634,
+      "wall_seconds": 0.05470771715044975,
+      "evidence_check": {
+        "passed": true,
+        "duplicate_evidence_refs": 0,
+        "duplicate_group_refs": 0,
+        "count_mismatches": 0,
+        "signature_mismatches": 0,
+        "invalid_group_refs": 0,
+        "invalid_representative_refs": 0,
+        "timestamp_mismatches": 0,
+        "missing_members": 0,
+        "duplicate_members": 0,
+        "card_count_mismatches": 0,
+        "group_count_mismatches": 0
+      },
+      "evidence_conservation_and_reference_integrity": true,
+      "v2_fields_unchanged": true,
+      "alerts_with_detector_ids": 0,
+      "additional_groups_due_to_detector_ids": 0,
+      "largest_card": {
+        "incident_id": "incident-001",
+        "scenario": "synthetic-repeated-demo",
+        "original_alerts": 310,
+        "displayed_groups": 106,
+        "display_row_reduction": 0.6580645161290323,
+        "group_sizes": {
+          "median": 1.0,
+          "p95": 1,
+          "max": 205,
+          "histogram": {
+            "1": 105,
+            "205": 1
+          }
+        },
+        "selected_groups": [
+          {
+            "group_ref": "observation-4f6ecb80abf7868c538333b4a61bdb77b52adc25ea1a59cc7dd767edee44373f",
+            "fields": {
+              "source": "synthetic",
+              "event_type": "failed_login",
+              "severity": "medium",
+              "host": "demo-host",
+              "user": "alice",
+              "source_ip": "192.0.2.1",
+              "destination_ip": "198.51.100.1",
+              "message": "Failed login for alice: 3 attempts.",
+              "detector_ids": null
+            },
+            "alert_count": 205,
+            "time_first": "2026-01-01T00:00:00Z",
+            "time_last": "2026-01-01T00:03:24Z",
+            "unknown_timestamp_count": 0,
+            "representative_evidence_refs": [
+              "evidence-a7a33c02153a31e428049a6f65bd7153c66f6da1bf9673330bee8e2f59cd7090",
+              "evidence-4b057213bcf2789a4c3b847df0bbef1f1f3e13a3a101a14b845e0d0706fc5bb1",
+              "evidence-02ed7f6a565b93e3783a07a3cac3b3ba1473bf9aab1f47e4034ad2e8f25a0beb"
+            ],
+            "representative_details": [
+              {
+                "alert_id": "synthetic-0000",
+                "timestamp": "2026-01-01T00:00:00Z",
+                "scenario": "synthetic-repeated-demo",
+                "source": "synthetic",
+                "event_type": "failed_login",
+                "severity": "medium",
+                "message": "Failed login for alice: 3 attempts.",
+                "host": "demo-host",
+                "user": "alice",
+                "source_ip": "192.0.2.1",
+                "destination_ip": "198.51.100.1",
+                "source_file": "outputs/repeated_demo_alerts.json",
+                "source_record": 1,
+                "raw_fingerprint": "bf6d11f9cdb4443dab7d45792121a126a29f14830d83f51cd3bd9df2731d7366",
+                "detector_ids": null,
+                "evidence_ref": "evidence-a7a33c02153a31e428049a6f65bd7153c66f6da1bf9673330bee8e2f59cd7090"
+              },
+              {
+                "alert_id": "synthetic-0102",
+                "timestamp": "2026-01-01T00:01:42Z",
+                "scenario": "synthetic-repeated-demo",
+                "source": "synthetic",
+                "event_type": "failed_login",
+                "severity": "medium",
+                "message": "Failed login for alice: 3 attempts.",
+                "host": "demo-host",
+                "user": "alice",
+                "source_ip": "192.0.2.1",
+                "destination_ip": "198.51.100.1",
+                "source_file": "outputs/repeated_demo_alerts.json",
+                "source_record": 103,
+                "raw_fingerprint": "816f12b68d9038f5317d020a15eabd6f8a909c6dcf424c81951e5f39d6e7e347",
+                "detector_ids": null,
+                "evidence_ref": "evidence-4b057213bcf2789a4c3b847df0bbef1f1f3e13a3a101a14b845e0d0706fc5bb1"
+              },
+              {
+                "alert_id": "synthetic-0204",
+                "timestamp": "2026-01-01T00:03:24Z",
+                "scenario": "synthetic-repeated-demo",
+                "source": "synthetic",
+                "event_type": "failed_login",
+                "severity": "medium",
+                "message": "Failed login for alice: 3 attempts.",
+                "host": "demo-host",
+                "user": "alice",
+                "source_ip": "192.0.2.1",
+                "destination_ip": "198.51.100.1",
+                "source_file": "outputs/repeated_demo_alerts.json",
+                "source_record": 205,
+                "raw_fingerprint": "1d799cf630506901eb8b2798ddac37a5162f31f8632ade9684f8fe52db3d446f",
+                "detector_ids": null,
+                "evidence_ref": "evidence-02ed7f6a565b93e3783a07a3cac3b3ba1473bf9aab1f47e4034ad2e8f25a0beb"
+              }
+            ]
+          },
+          {
+            "group_ref": "observation-0016c16b6609cc952ed08332a0887f13a698b4fa4b21d86b9031a3578f92df1e",
+            "fields": {
+              "source": "synthetic",
+              "event_type": "failed_login",
+              "severity": "medium",
+              "host": "demo-host",
+              "user": "alice",
+              "source_ip": "192.0.2.1",
+              "destination_ip": "198.51.100.1",
+              "message": "Failed login for alice: 296 attempts.",
+              "detector_ids": null
+            },
+            "alert_count": 1,
+            "time_first": "2026-01-01T00:04:56Z",
+            "time_last": "2026-01-01T00:04:56Z",
+            "unknown_timestamp_count": 0,
+            "representative_evidence_refs": [
+              "evidence-c59a243fa4e0845362695b2dad287a2f5c847816156209ec681d2d0b25a39c8f"
+            ],
+            "representative_details": [
+              {
+                "alert_id": "synthetic-0296",
+                "timestamp": "2026-01-01T00:04:56Z",
+                "scenario": "synthetic-repeated-demo",
+                "source": "synthetic",
+                "event_type": "failed_login",
+                "severity": "medium",
+                "message": "Failed login for alice: 296 attempts.",
+                "host": "demo-host",
+                "user": "alice",
+                "source_ip": "192.0.2.1",
+                "destination_ip": "198.51.100.1",
+                "source_file": "outputs/repeated_demo_alerts.json",
+                "source_record": 297,
+                "raw_fingerprint": "36f54c6a64363d63e0504432fbc6b39b30394ae7bd510e64df665d8e639ce372",
+                "detector_ids": null,
+                "evidence_ref": "evidence-c59a243fa4e0845362695b2dad287a2f5c847816156209ec681d2d0b25a39c8f"
+              }
+            ]
+          },
+          {
+            "group_ref": "observation-02cf7069e70e131b5bc15cafb380f2fed8d715a2c4e29f0efa5e4234b0aa1329",
+            "fields": {
+              "source": "synthetic",
+              "event_type": "failed_login",
+              "severity": "medium",
+              "host": "demo-host",
+              "user": "alice",
+              "source_ip": "192.0.2.1",
+              "destination_ip": "198.51.100.1",
+              "message": "Failed login for alice: 238 attempts.",
+              "detector_ids": null
+            },
+            "alert_count": 1,
+            "time_first": "2026-01-01T00:03:58Z",
+            "time_last": "2026-01-01T00:03:58Z",
+            "unknown_timestamp_count": 0,
+            "representative_evidence_refs": [
+              "evidence-d85c17e1ca4ac8e4b5bb22545c2805c27c8dc17369f2d84a6edb61d0acf536a3"
+            ],
+            "representative_details": [
+              {
+                "alert_id": "synthetic-0238",
+                "timestamp": "2026-01-01T00:03:58Z",
+                "scenario": "synthetic-repeated-demo",
+                "source": "synthetic",
+                "event_type": "failed_login",
+                "severity": "medium",
+                "message": "Failed login for alice: 238 attempts.",
+                "host": "demo-host",
+                "user": "alice",
+                "source_ip": "192.0.2.1",
+                "destination_ip": "198.51.100.1",
+                "source_file": "outputs/repeated_demo_alerts.json",
+                "source_record": 239,
+                "raw_fingerprint": "328b81a61e908806e81832323048c7aa36792df8edfbe7e4b09282a20490e817",
+                "detector_ids": null,
+                "evidence_ref": "evidence-d85c17e1ca4ac8e4b5bb22545c2805c27c8dc17369f2d84a6edb61d0acf536a3"
+              }
+            ]
+          },
+          {
+            "group_ref": "observation-fee4c79b85bbf31b7b827dea02c3c33a270844c6f603aed36410f9227fac7896",
+            "fields": {
+              "source": "synthetic",
+              "event_type": "failed_login",
+              "severity": "medium",
+              "host": "demo-host",
+              "user": "alice",
+              "source_ip": "192.0.2.1",
+              "destination_ip": "198.51.100.1",
+              "message": "Failed login for alice: 215 attempts.",
+              "detector_ids": null
+            },
+            "alert_count": 1,
+            "time_first": "2026-01-01T00:03:35Z",
+            "time_last": "2026-01-01T00:03:35Z",
+            "unknown_timestamp_count": 0,
+            "representative_evidence_refs": [
+              "evidence-fad71fc39d8b98465ba7e6d44d79fb64f99bed447f229db1de89c31a2c7441bd"
+            ],
+            "representative_details": [
+              {
+                "alert_id": "synthetic-0215",
+                "timestamp": "2026-01-01T00:03:35Z",
+                "scenario": "synthetic-repeated-demo",
+                "source": "synthetic",
+                "event_type": "failed_login",
+                "severity": "medium",
+                "message": "Failed login for alice: 215 attempts.",
+                "host": "demo-host",
+                "user": "alice",
+                "source_ip": "192.0.2.1",
+                "destination_ip": "198.51.100.1",
+                "source_file": "outputs/repeated_demo_alerts.json",
+                "source_record": 216,
+                "raw_fingerprint": "e9f8e236d81db11f9ef87fab0b00b6c3f5b70811d5c0edd81f56b7416796a81a",
+                "detector_ids": null,
+                "evidence_ref": "evidence-fad71fc39d8b98465ba7e6d44d79fb64f99bed447f229db1de89c31a2c7441bd"
+              }
+            ]
+          },
+          {
+            "group_ref": "observation-fe596dfdb0f7bd9db702b9033643184a001405350b69c831d22e4ee7f8813b73",
+            "fields": {
+              "source": "synthetic",
+              "event_type": "failed_login",
+              "severity": "medium",
+              "host": "demo-host",
+              "user": "alice",
+              "source_ip": "192.0.2.1",
+              "destination_ip": "198.51.100.1",
+              "message": "Failed login for alice: 308 attempts.",
+              "detector_ids": null
+            },
+            "alert_count": 1,
+            "time_first": "2026-01-01T00:05:08Z",
+            "time_last": "2026-01-01T00:05:08Z",
+            "unknown_timestamp_count": 0,
+            "representative_evidence_refs": [
+              "evidence-0fca183abe37c8b4d990a8ab5d0c62c818749456abee1d9e86905223f1344c92"
+            ],
+            "representative_details": [
+              {
+                "alert_id": "synthetic-0308",
+                "timestamp": "2026-01-01T00:05:08Z",
+                "scenario": "synthetic-repeated-demo",
+                "source": "synthetic",
+                "event_type": "failed_login",
+                "severity": "medium",
+                "message": "Failed login for alice: 308 attempts.",
+                "host": "demo-host",
+                "user": "alice",
+                "source_ip": "192.0.2.1",
+                "destination_ip": "198.51.100.1",
+                "source_file": "outputs/repeated_demo_alerts.json",
+                "source_record": 309,
+                "raw_fingerprint": "1eeef3b7e05dbe662b0561f8c7fbd75aa114621307e22e96e8e1cef989390904",
+                "detector_ids": null,
+                "evidence_ref": "evidence-0fca183abe37c8b4d990a8ab5d0c62c818749456abee1d9e86905223f1344c92"
+              }
+            ]
+          }
+        ]
+      },
+      "output": "outputs/v3_synthetic_comparison/repeated_demo_alerts_incidents.json",
+      "output_signature": {
+        "path": "/home/ugrads/majors/ybernie/capston/outputs/v3_synthetic_comparison/repeated_demo_alerts_incidents.json",
+        "bytes": 369429,
+        "mtime_ns": 1791973770077160921
+      }
+    }
+  ],
+  "definitions": {
+    "original_alerts": "retained evidence after existing exact deduplication; no new deduplication",
+    "distribution": "group-weighted sizes; median midpoint, p95 nearest rank",
+    "bytes": "actual UTF-8 JSON file bytes, same indent=2 per-card encoder; v2 files temporary, v3 persisted; v2 includes new detector metadata for like-for-like comparison",
+    "runtime": "single measured pass per partition; wall is sum of partition times, excluding interruptions; preparation includes loading through v2 summarization; grouping, validation, serialization measured separately",
+    "limitation": "fewer displayed rows is not measured analyst time savings or better detection"
+  }
+}

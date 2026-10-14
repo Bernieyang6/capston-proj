@@ -6,6 +6,7 @@ import math
 from pathlib import Path
 
 from triage.correlate import ENTITY_FIELDS, _parse_timestamp
+from triage.repeated import add_repeated_groups, chronological_indices, member_page
 
 
 def load_cards(path: str) -> list[dict]:
@@ -41,13 +42,71 @@ def filter_cards(cards: list[dict], scenarios: list[str], priorities: list[str],
     return selected
 
 
+def timeline_selection(evidence: list[dict], order: list[int], mappings: list[dict],
+                       technique: str, query: str) -> list[int]:
+    """Filter locators, never copy full records; the unfiltered path is O(1)."""
+    refs = ids = None
+    if technique != "All evidence":
+        mapping = next(m for m in mappings if m.get("id") == technique)
+        refs = set(mapping.get("evidence_refs") or [])
+        ids = set(mapping.get("evidence_alert_ids") or [])
+    if refs is None and not query:
+        return order
+    return [i for i in order if
+            (refs is None or (evidence[i].get("evidence_ref") in refs if refs else evidence[i].get("alert_id") in ids))
+            and (not query or any(query in str(evidence[i].get(k) or "").casefold()
+                                  for k in ("alert_id", "evidence_ref", "message")))]
+
+
+def render_repeated(st, card: dict, selected: int) -> None:
+    """Render at most 100 groups and 100 member rows, with full detail on request."""
+    groups = card["repeated_groups"]
+    st.write(card["repeated_summary"])
+    if not groups:
+        st.info("This card has no original alerts or observation groups.")
+        return
+    sort_order = st.selectbox("Observation group order", ["Most frequent first", "Rare observations first"], key=f"group-order-{selected}")
+    # Stored order is (-count, ref). Reverse traversal exposes rare observations
+    # without allocating another list of potentially hundreds of thousands.
+    pages = math.ceil(len(groups) / 100)
+    page = int(st.number_input("Observation group page (100 per page)", min_value=1, max_value=pages,
+                               value=1, key=f"group-page-{selected}"))
+    start, end = (page-1)*100, min(page*100, len(groups))
+    indices = list(range(start, end)) if sort_order == "Most frequent first" else [len(groups)-1-i for i in range(start,end)]
+    st.dataframe([{"Group": groups[i]["group_ref"], "Original alerts": groups[i]["alert_count"],
+                   "First": groups[i]["time_first"], "Last": groups[i]["time_last"],
+                   "Source": groups[i]["fields"].get("source"),
+                   "Event type": groups[i]["fields"].get("event_type"),
+                   "Message excerpt": str(groups[i]["fields"].get("message"))[:120]}
+                  for i in indices], hide_index=True)
+    choice = st.selectbox("Inspect observation group on this page", indices,
+                          format_func=lambda i: f"{groups[i]['alert_count']:,} original alerts · {groups[i]['group_ref']}",
+                          key=f"group-choice-{selected}")
+    group = groups[choice]
+    st.write(f"Selected group: {group['alert_count']:,} original alerts. Exact matching fields:")
+    st.json(group["fields"])
+    st.caption(f"Unknown timestamps: {group['unknown_timestamp_count']:,}. Representative evidence references:")
+    st.json(group["representative_evidence_refs"])
+    member_page_number = int(st.number_input("Group member page (100 original alerts per page)", min_value=1,
+                                             max_value=max(1, math.ceil(group['alert_count']/100)), value=1,
+                                             key=f"member-page-{selected}-{group['group_ref']}"))
+    rows = member_page(card, group, member_page_number)
+    st.dataframe([{k: row.get(k) for k in ("timestamp", "alert_id", "source", "event_type", "severity", "evidence_ref")}
+                  for row in rows], hide_index=True)
+    if rows:
+        detail = st.selectbox("Original alert detail within this group page", list(range(len(rows))),
+                              format_func=lambda i: f"{rows[i].get('timestamp') or 'unknown time'} · {rows[i].get('alert_id') or 'unknown ID'} · row {i+1}",
+                              key=f"member-detail-{selected}-{group['group_ref']}")
+        st.json(rows[detail])
+
+
 def main() -> None:
     import streamlit as st
 
     st.set_page_config(page_title="Candidate incident review", layout="wide")
     st.title("Candidate incident review")
     st.caption("Offline prototype • Rule-based priorities are not attack probabilities • ATT&CK marker matches are not confirmed attacks")
-    path_text = st.sidebar.text_input("Card file or directory", "outputs/demo_v2.json")
+    path_text = st.sidebar.text_input("Card file or directory", "outputs/demo_v3.json")
     path = Path(path_text).expanduser()
     if path.is_dir():
         files = sorted(path.glob("*.json"))
@@ -90,7 +149,8 @@ def main() -> None:
     visible = filtered[(page - 1) * page_size:page * page_size]
     st.dataframe([{"ID": c.get("incident_id", "unknown"), "Scenario": scenario_name(c),
                    "Rule-based score / 100": c.get("risk_score"), "Priority": c.get("risk_level"),
-                   "Alerts": c.get("alert_count", len(c.get("evidence") or [])),
+                   "Original alerts": c.get("alert_count", len(c.get("evidence") or [])),
+                   "Displayed groups": c.get("repeated_group_count"),
                    "Start": c.get("time_start"), "End": c.get("time_end"), "Duration (s)": c.get("duration_seconds")}
                   for _, c in visible], hide_index=True)
     selected = st.selectbox("Inspect candidate on this page", [index for index, _ in visible],
@@ -98,6 +158,16 @@ def main() -> None:
     card = cards[selected]
     with st.expander("Candidate summary and evidence", expanded=True):
         st.write(card.get("summary") or "Legacy card: no readable summary was saved. Review the supporting evidence below.")
+        st.caption("Observation groups are a presentation layer. Every original alert remains available; scores and incident boundaries are unchanged.")
+        if st.checkbox("Show repeated observations", value=card.get("schema_version", 2) >= 3, key=f"show-groups-{selected}"):
+            cached_groups = st.cache_resource(max_entries=1)(
+                lambda name, modified, size, index, _card: _card
+                if isinstance(_card.get("repeated_groups"), list) and isinstance(_card.get("repeated_summary"), str)
+                else add_repeated_groups(_card))
+            presentation = cached_groups(str(path.resolve()), stat.st_mtime_ns, stat.st_size, selected, card)
+            if "repeated_groups" not in card:
+                st.info("Legacy file: presentation groups are computed locally from its available fields. The file is unchanged; absent detector identifiers remain unknown.")
+            render_repeated(st, presentation, selected)
         st.write("Score ingredients")
         st.json(card.get("risk_reason") or {})
         st.write("Grouping settings")
@@ -117,21 +187,20 @@ def main() -> None:
         technique = st.selectbox("Timeline technique filter", ["All evidence"] + [m["id"] for m in mappings if m.get("id")], key=f"technique-{selected}")
         query = st.text_input("Evidence ID, reference, or message contains", key=f"query-{selected}").casefold()
         evidence = card.get("evidence") or []
-        if technique != "All evidence":
-            mapping = next(m for m in mappings if m.get("id") == technique)
-            refs = set(mapping.get("evidence_refs") or [])
-            ids = set(mapping.get("evidence_alert_ids") or [])
-            evidence = [a for a in evidence if a.get("evidence_ref") in refs] if refs else [a for a in evidence if a.get("alert_id") in ids]
-            if not refs:
-                st.warning("Legacy annotation uses native IDs only; repeated IDs may be ambiguous.")
-        if query:
-            evidence = [a for a in evidence if any(query in str(a.get(k) or "").casefold() for k in ("alert_id", "evidence_ref", "message"))]
-        evidence = sorted(evidence, key=lambda a: (_parse_timestamp(a.get("timestamp")) is None,
-                          str(_parse_timestamp(a.get("timestamp")) or ""), str(a.get("evidence_ref") or a.get("alert_id") or "")))
-        st.write(f"Chronological evidence timeline: {len(evidence):,} matching alerts; unknown times last.")
+        cached_order = st.cache_resource(max_entries=1)(
+            lambda name, modified, size, index, _evidence: chronological_indices(_evidence))
+        order = cached_order(str(path.resolve()), stat.st_mtime_ns, stat.st_size, selected, evidence)
+        cached_selection = st.cache_resource(max_entries=4)(
+            lambda name, modified, size, index, technique, query, _evidence, _order, _mappings:
+                timeline_selection(_evidence, _order, _mappings, technique, query))
+        selected_indices = cached_selection(str(path.resolve()), stat.st_mtime_ns, stat.st_size, selected,
+                                             technique, query, evidence, order, mappings)
+        if technique != "All evidence" and not next(m for m in mappings if m.get("id") == technique).get("evidence_refs"):
+            st.warning("Legacy annotation uses native IDs only; repeated IDs may be ambiguous.")
+        st.write(f"Complete chronological evidence timeline: {len(selected_indices):,} matching original alerts; unknown times last. Group selection does not filter this timeline.")
         evidence_page = int(st.number_input("Evidence page (100 per page)", min_value=1,
-                                           max_value=max(1, math.ceil(len(evidence) / 100)), value=1, key=f"evidence-{selected}"))
-        rows = evidence[(evidence_page - 1) * 100:evidence_page * 100]
+                                           max_value=max(1, math.ceil(len(selected_indices) / 100)), value=1, key=f"evidence-{selected}"))
+        rows = [evidence[i] for i in selected_indices[(evidence_page - 1) * 100:evidence_page * 100]]
         st.dataframe([{k: a.get(k) for k in ("timestamp", "alert_id", "source", "event_type", "severity", "evidence_ref")} for a in rows], hide_index=True)
         if rows:
             detail = st.selectbox("Alert detail within this evidence page", list(range(len(rows))),

@@ -1,0 +1,254 @@
+{
+  "scenario": "fox",
+  "incident_id": "incident-1010",
+  "original_alerts": 259007,
+  "displayed_groups": 13164,
+  "most_frequent": [
+    {
+      "group_ref": "observation-fc7515dedba4f04b4ec4113ff1ec99a38ec018c840d305801e8c23003bcee1e2",
+      "fields": {
+        "source": "wazuh",
+        "event_type": "multiple_web_server_400_error_codes_from_same_source_ip_172_17_130_196_18_jan_20",
+        "severity": "high",
+        "host": "10.35.35.206",
+        "user": null,
+        "source_ip": "172.17.130.196",
+        "destination_ip": null,
+        "message": "Multiple web server 400 error codes from same source ip.",
+        "detector_ids": {
+          "wazuh_rule": "31151",
+          "suricata_gid": null,
+          "suricata_signature": null,
+          "suricata_revision": null
+        }
+      },
+      "alert_count": 17892,
+      "time_first": "2022-01-18T12:17:52Z",
+      "time_last": "2022-01-18T12:30:17Z",
+      "unknown_timestamp_count": 0,
+      "representative_evidence_refs": [
+        "evidence-abe0af6418bc15be4e3ca8ffebead4b98247953ef158837b4dcc6df3ac51284b",
+        "evidence-3ef5d0ff694aa6ef88c33a1454411ad3e8f2302fe31bfd22865b7b331761189f",
+        "evidence-f696b60749473db9752bd3cafde3ebdcd10d3099ae09b025499527124b79e7ce"
+      ],
+      "first_member": {
+        "alert_id": "1686441512.7131147",
+        "timestamp": "2022-01-18T12:17:52Z",
+        "scenario": "fox",
+        "source": "wazuh",
+        "event_type": "multiple_web_server_400_error_codes_from_same_source_ip_172_17_130_196_18_jan_20",
+        "severity": "high",
+        "message": "Multiple web server 400 error codes from same source ip.",
+        "host": "10.35.35.206",
+        "user": null,
+        "source_ip": "172.17.130.196",
+        "destination_ip": null,
+        "source_file": "data/raw/ait_ads/fox_wazuh.json",
+        "source_record": 35769,
+        "raw_fingerprint": "98e71517f29b7ef69cd40c8a042e0e6c9a3ba15c79cf1d95bbff95d8de37c87c",
+        "detector_ids": {
+          "wazuh_rule": "31151",
+          "suricata_gid": null,
+          "suricata_signature": null,
+          "suricata_revision": null
+        },
+        "evidence_ref": "evidence-abe0af6418bc15be4e3ca8ffebead4b98247953ef158837b4dcc6df3ac51284b"
+      }
+    },
+    {
+      "group_ref": "observation-5474582f6c9127cf6e39e5c6021dd863b32edec32ac5ff481f5b9f31330091c9",
+      "fields": {
+        "source": "wazuh",
+        "event_type": "web_server_400_error_code_172_17_130_196_18_jan_2022_12_21_59_0000_get_wp_conten",
+        "severity": "medium",
+        "host": "10.35.35.206",
+        "user": null,
+        "source_ip": "172.17.130.196",
+        "destination_ip": null,
+        "message": "Web server 400 error code.",
+        "detector_ids": {
+          "wazuh_rule": "31101",
+          "suricata_gid": null,
+          "suricata_signature": null,
+          "suricata_revision": null
+        }
+      },
+      "alert_count": 385,
+      "time_first": "2022-01-18T12:21:59Z",
+      "time_last": "2022-01-18T12:21:59Z",
+      "unknown_timestamp_count": 0,
+      "representative_evidence_refs": [
+        "evidence-0142dee4a96951a2a09c67d7ad2d4fa353951a21c94757ff7983bfdc2b22058b",
+        "evidence-7e0b68c4248937dda9abb05742b6580da5f375e5ca916ddfd8698300339a89da",
+        "evidence-fdc90d0a25a934487aa15b43502d7257486705ba25d4c72b6fff621a59f7a204"
+      ],
+      "first_member": {
+        "alert_id": "1686441760.36422370",
+        "timestamp": "2022-01-18T12:21:59Z",
+        "scenario": "fox",
+        "source": "wazuh",
+        "event_type": "web_server_400_error_code_172_17_130_196_18_jan_2022_12_21_59_0000_get_wp_conten",
+        "severity": "medium",
+        "message": "Web server 400 error code.",
+        "host": "10.35.35.206",
+        "user": null,
+        "source_ip": "172.17.130.196",
+        "destination_ip": null,
+        "source_file": "data/raw/ait_ads/fox_wazuh.json",
+        "source_record": 113535,
+        "raw_fingerprint": "ec62e7238c3aaea7d65d857ce326008193c5701906e24ccf24db2eddd4248f18",
+        "detector_ids": {
+          "wazuh_rule": "31101",
+          "suricata_gid": null,
+          "suricata_signature": null,
+          "suricata_revision": null
+        },
+        "evidence_ref": "evidence-0142dee4a96951a2a09c67d7ad2d4fa353951a21c94757ff7983bfdc2b22058b"
+      }
+    },
+    {
+      "group_ref": "observation-4b3e829d32bee7fcbce97ce555e290826c994dfb595f0b92e4f684da949ea7b0",
+      "fields": {
+        "source": "wazuh",
+        "event_type": "web_server_400_error_code_172_17_130_196_18_jan_2022_12_20_50_0000_get_wp_admin_",
+        "severity": "medium",
+        "host": "10.35.35.206",
+        "user": null,
+        "source_ip": "172.17.130.196",
+        "destination_ip": null,
+        "message": "Web server 400 error code.",
+        "detector_ids": {
+          "wazuh_rule": "31101",
+          "suricata_gid": null,
+          "suricata_signature": null,
+          "suricata_revision": null
+        }
+      },
+      "alert_count": 383,
+      "time_first": "2022-01-18T12:20:50Z",
+      "time_last": "2022-01-18T12:20:50Z",
+      "unknown_timestamp_count": 0,
+      "representative_evidence_refs": [
+        "evidence-005f8de49de0daab760d3fa9617e861e5908a9a8c98fcd9310cae22729eddb90",
+        "evidence-81be8abb3ffc3a226e462ca59cfc24f24cb4450d60c70519cdad7f9a66a73a30",
+        "evidence-fff2283a159ecacbe1cce9eaf922dfe160590d3ac0c31d73bbe7f43673282c3d"
+      ],
+      "first_member": {
+        "alert_id": "1686441692.19920379",
+        "timestamp": "2022-01-18T12:20:50Z",
+        "scenario": "fox",
+        "source": "wazuh",
+        "event_type": "web_server_400_error_code_172_17_130_196_18_jan_2022_12_20_50_0000_get_wp_admin_",
+        "severity": "medium",
+        "message": "Web server 400 error code.",
+        "host": "10.35.35.206",
+        "user": null,
+        "source_ip": "172.17.130.196",
+        "destination_ip": null,
+        "source_file": "data/raw/ait_ads/fox_wazuh.json",
+        "source_record": 88375,
+        "raw_fingerprint": "da9ee08801573e7250d016960419eb8323a8da6a91a17864bc38ff2fa49fdcd6",
+        "detector_ids": {
+          "wazuh_rule": "31101",
+          "suricata_gid": null,
+          "suricata_signature": null,
+          "suricata_revision": null
+        },
+        "evidence_ref": "evidence-005f8de49de0daab760d3fa9617e861e5908a9a8c98fcd9310cae22729eddb90"
+      }
+    }
+  ],
+  "same_other_fields_different_exact_messages": [
+    {
+      "group_ref": "observation-4613735eeee67906eb3a09227bdb3ba01f8f8f6690dcc8e5ae0ae958edbeb31c",
+      "fields": {
+        "source": "aminer",
+        "event_type": "NewMatchPathDetector",
+        "severity": null,
+        "host": "192.168.128.170",
+        "user": "<>,",
+        "source_ip": null,
+        "destination_ip": null,
+        "message": "AMiner: New event type. \u2014 Jan 18 12:17:21 taylorcruz-mail dovecot: imap-login: Disconnected (no auth attempts in 6 secs): user=<>, rip=192.168.130.77, lip=192.168.128.195, TLS handshaking: SSL_accept() failed: error:1417D18C:SSL routines:tls_process_client_hello:version too low, session=<WDtJQNrVaKnAqIJN>",
+        "detector_ids": {
+          "aminer_component": "3"
+        }
+      },
+      "alert_count": 3,
+      "time_first": "2022-01-18T12:17:21Z",
+      "time_last": "2022-01-18T12:17:21Z",
+      "unknown_timestamp_count": 0,
+      "representative_evidence_refs": [
+        "evidence-1eaf33ef5cf519027780aadc983598e68096f889a990d234cefb72b4b7240c92",
+        "evidence-227bcce5c1e18fa08029960669ed11476ed70e0286c32b90ac1b77651c43c89a",
+        "evidence-83397f977c9a589a0da734933b4a67d131f680a7e7612b3b445431e5c9ead8cd"
+      ],
+      "first_member": {
+        "alert_id": "aminer-cfc1a9747ff4a8bf",
+        "timestamp": "2022-01-18T12:17:21Z",
+        "scenario": "fox",
+        "source": "aminer",
+        "event_type": "NewMatchPathDetector",
+        "severity": null,
+        "message": "AMiner: New event type. \u2014 Jan 18 12:17:21 taylorcruz-mail dovecot: imap-login: Disconnected (no auth attempts in 6 secs): user=<>, rip=192.168.130.77, lip=192.168.128.195, TLS handshaking: SSL_accept() failed: error:1417D18C:SSL routines:tls_process_client_hello:version too low, session=<WDtJQNrVaKnAqIJN>",
+        "host": "192.168.128.170",
+        "user": "<>,",
+        "source_ip": null,
+        "destination_ip": null,
+        "source_file": "data/raw/ait_ads/fox_aminer.json",
+        "source_record": 1058,
+        "raw_fingerprint": "cfc1a9747ff4a8bf0be18f585a8a762cd162a17c53c5e65b52e9a48146f9da2f",
+        "detector_ids": {
+          "aminer_component": "3"
+        },
+        "evidence_ref": "evidence-1eaf33ef5cf519027780aadc983598e68096f889a990d234cefb72b4b7240c92"
+      }
+    },
+    {
+      "group_ref": "observation-4b5f0c4198dc5d2f13a22e62c606678797e2bf3059d6f22fec10ea3a04a90953",
+      "fields": {
+        "source": "aminer",
+        "event_type": "NewMatchPathDetector",
+        "severity": null,
+        "host": "192.168.128.170",
+        "user": "<>,",
+        "source_ip": null,
+        "destination_ip": null,
+        "message": "AMiner: New event type. \u2014 Jan 18 12:17:14 taylorcruz-mail dovecot: imap-login: Disconnected (no auth attempts in 0 secs): user=<>, rip=192.168.130.77, lip=192.168.128.195, session=<e0vYP9rVaKrAqIJN>",
+        "detector_ids": {
+          "aminer_component": "3"
+        }
+      },
+      "alert_count": 3,
+      "time_first": "2022-01-18T12:17:14Z",
+      "time_last": "2022-01-18T12:17:14Z",
+      "unknown_timestamp_count": 0,
+      "representative_evidence_refs": [
+        "evidence-0535f0706ff03d3d287716b337b4887bfbaa6aff0db4ccc333bc5e1be09ce8bb",
+        "evidence-250060192c67d6358bd69a54c4f1b06ddfafea46036a2c24cabfeb20a01595dd",
+        "evidence-c4845fcd81b97e6fcd350838003a0cfda0fe80146d44c0d001b475e560d3fd64"
+      ],
+      "first_member": {
+        "alert_id": "aminer-cb5a41d0fb309606",
+        "timestamp": "2022-01-18T12:17:14Z",
+        "scenario": "fox",
+        "source": "aminer",
+        "event_type": "NewMatchPathDetector",
+        "severity": null,
+        "message": "AMiner: New event type. \u2014 Jan 18 12:17:14 taylorcruz-mail dovecot: imap-login: Disconnected (no auth attempts in 0 secs): user=<>, rip=192.168.130.77, lip=192.168.128.195, session=<e0vYP9rVaKrAqIJN>",
+        "host": "192.168.128.170",
+        "user": "<>,",
+        "source_ip": null,
+        "destination_ip": null,
+        "source_file": "data/raw/ait_ads/fox_aminer.json",
+        "source_record": 1023,
+        "raw_fingerprint": "cb5a41d0fb309606d5964462716948353082e2c7cd5c3d006d6f5450b35e21c7",
+        "detector_ids": {
+          "aminer_component": "3"
+        },
+        "evidence_ref": "evidence-0535f0706ff03d3d287716b337b4887bfbaa6aff0db4ccc333bc5e1be09ce8bb"
+      }
+    }
+  ],
+  "interpretation": "Matching canonical observations may have different raw payloads. No claim of identical underlying events."
+}

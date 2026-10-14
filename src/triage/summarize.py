@@ -8,6 +8,7 @@ import json
 from typing import Any, Iterable, Mapping
 
 from .correlate import ENTITY_FIELDS, GroupingConfig, _parse_timestamp
+from .repeated import add_repeated_groups
 
 ATTACK_MAPPINGS = {
     "failed_login": ("T1110", "Brute Force"),
@@ -46,9 +47,10 @@ def _utc(value: datetime | None) -> str | None:
 
 
 def summarize_incidents(
-    incidents: Iterable[Iterable[Mapping[str, Any]]], *, config: GroupingConfig | None = None
+    incidents: Iterable[Iterable[Mapping[str, Any]]], *, config: GroupingConfig | None = None,
+    include_repeated: bool = True,
 ) -> list[dict[str, Any]]:
-    """Preserve legacy fields, adding v2 provenance, summaries and timeline refs.
+    """Preserve v2 fields and scores, adding a separate v3 presentation layer.
 
     Evidence is the complete normalized detail (raw objects remain in source
     files). Timeline refs avoid duplicating messages in large JSON outputs.
@@ -70,7 +72,7 @@ def summarize_incidents(
                 ref = f"evidence-{digest}-{fallback_occurrences[digest]}"
             detail = {field: alert.get(field) for field in (
                 "alert_id", "timestamp", "scenario", "source", "event_type", "severity", "message",
-                *ENTITY_FIELDS, "source_file", "source_record", "raw_fingerprint",
+                *ENTITY_FIELDS, "source_file", "source_record", "raw_fingerprint", "detector_ids",
             )}
             detail["evidence_ref"] = ref
             evidence.append(detail)
@@ -131,4 +133,6 @@ def summarize_incidents(
                             "alert_volume_points": volume_score, "entity_points": entity_score,
                             "attack_mapping_points": technique_score, "cap": 100},
         })
+    if include_repeated:
+        cards = [add_repeated_groups(card) for card in cards]
     return sorted(cards, key=lambda card: (-card["risk_score"], card["time_start"] or "", card["incident_id"]))
