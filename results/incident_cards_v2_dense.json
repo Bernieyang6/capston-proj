@@ -1,0 +1,21 @@
+{
+  "scope": "synthetic simultaneous alerts sharing two fields; not full-data performance",
+  "config": {
+    "policy": "bounded",
+    "max_duration_minutes": 15,
+    "inactivity_minutes": 15,
+    "entity_policy": "two_fields"
+  },
+  "runs": [
+    {
+      "alerts": 10000,
+      "cards": 1,
+      "correlation_seconds": 0.05038626119494438
+    },
+    {
+      "alerts": 100000,
+      "cards": 1,
+      "correlation_seconds": 0.5283235041424632
+    }
+  ]
+}

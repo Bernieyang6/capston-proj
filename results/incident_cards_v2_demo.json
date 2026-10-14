@@ -1,0 +1,953 @@
+{
+  "input": "data/sample_alerts.json",
+  "scope": "limited demo or file prefix",
+  "max_records_per_file": null,
+  "labels": null,
+  "definitions": {
+    "p95": "nearest rank; median uses midpoint",
+    "duration": "valid UTC max minus min; unknown excluded and counted",
+    "runtime": "per-policy correlation only; preparation shared; total wall includes diagnostics and optional exports",
+    "phase_mixing": "scenario-specific half-open interval proxy diagnostic; multiple phases may belong to one incident; unlabeled is not benign",
+    "concentration": "fractions of retained alerts in largest 1, 4, and ceil(1% of card count) cards",
+    "examples": "largest card per partition/policy; selected evidence is first, middle, last; full evidence is never truncated in card exports"
+  },
+  "loaded_alerts": 6,
+  "preparation_seconds": 0.0008598528802394867,
+  "policies": {
+    "baseline": {
+      "config": {
+        "policy": "baseline",
+        "max_duration_minutes": null,
+        "inactivity_minutes": 15,
+        "entity_policy": "any"
+      },
+      "retained_alerts": 5,
+      "card_count": 2,
+      "card_size": {
+        "median": 2.5,
+        "p95": 4,
+        "max": 4
+      },
+      "duration_seconds": {
+        "median": 360.0,
+        "p95": 720.0,
+        "max": 720.0
+      },
+      "concentration": {
+        "largest_1_fraction": 0.8,
+        "largest_4_fraction": 1.0,
+        "largest_1_percent_cards_fraction": 0.8
+      },
+      "correlation_seconds": 7.925834506750107e-05,
+      "evidence_check": {
+        "passed": true,
+        "missing": 0,
+        "unexpected_or_duplicated": 0,
+        "duplicate_input_refs": 0
+      },
+      "timestamp_diagnostics": {
+        "unknown_duration_cards": 0,
+        "invalid_timestamp_alerts": 0
+      },
+      "phase_diagnostics": null,
+      "cards_per_proxy_interval": null
+    },
+    "bounded_15m_any": {
+      "config": {
+        "policy": "bounded",
+        "max_duration_minutes": 15,
+        "inactivity_minutes": 15,
+        "entity_policy": "any"
+      },
+      "retained_alerts": 5,
+      "card_count": 2,
+      "card_size": {
+        "median": 2.5,
+        "p95": 4,
+        "max": 4
+      },
+      "duration_seconds": {
+        "median": 360.0,
+        "p95": 720.0,
+        "max": 720.0
+      },
+      "concentration": {
+        "largest_1_fraction": 0.8,
+        "largest_4_fraction": 1.0,
+        "largest_1_percent_cards_fraction": 0.8
+      },
+      "correlation_seconds": 6.563123315572739e-05,
+      "evidence_check": {
+        "passed": true,
+        "missing": 0,
+        "unexpected_or_duplicated": 0,
+        "duplicate_input_refs": 0
+      },
+      "timestamp_diagnostics": {
+        "unknown_duration_cards": 0,
+        "invalid_timestamp_alerts": 0
+      },
+      "phase_diagnostics": null,
+      "cards_per_proxy_interval": null
+    },
+    "bounded_30m_any": {
+      "config": {
+        "policy": "bounded",
+        "max_duration_minutes": 30,
+        "inactivity_minutes": 15,
+        "entity_policy": "any"
+      },
+      "retained_alerts": 5,
+      "card_count": 2,
+      "card_size": {
+        "median": 2.5,
+        "p95": 4,
+        "max": 4
+      },
+      "duration_seconds": {
+        "median": 360.0,
+        "p95": 720.0,
+        "max": 720.0
+      },
+      "concentration": {
+        "largest_1_fraction": 0.8,
+        "largest_4_fraction": 1.0,
+        "largest_1_percent_cards_fraction": 0.8
+      },
+      "correlation_seconds": 4.949793219566345e-05,
+      "evidence_check": {
+        "passed": true,
+        "missing": 0,
+        "unexpected_or_duplicated": 0,
+        "duplicate_input_refs": 0
+      },
+      "timestamp_diagnostics": {
+        "unknown_duration_cards": 0,
+        "invalid_timestamp_alerts": 0
+      },
+      "phase_diagnostics": null,
+      "cards_per_proxy_interval": null
+    },
+    "bounded_60m_any": {
+      "config": {
+        "policy": "bounded",
+        "max_duration_minutes": 60,
+        "inactivity_minutes": 15,
+        "entity_policy": "any"
+      },
+      "retained_alerts": 5,
+      "card_count": 2,
+      "card_size": {
+        "median": 2.5,
+        "p95": 4,
+        "max": 4
+      },
+      "duration_seconds": {
+        "median": 360.0,
+        "p95": 720.0,
+        "max": 720.0
+      },
+      "concentration": {
+        "largest_1_fraction": 0.8,
+        "largest_4_fraction": 1.0,
+        "largest_1_percent_cards_fraction": 0.8
+      },
+      "correlation_seconds": 4.4967979192733765e-05,
+      "evidence_check": {
+        "passed": true,
+        "missing": 0,
+        "unexpected_or_duplicated": 0,
+        "duplicate_input_refs": 0
+      },
+      "timestamp_diagnostics": {
+        "unknown_duration_cards": 0,
+        "invalid_timestamp_alerts": 0
+      },
+      "phase_diagnostics": null,
+      "cards_per_proxy_interval": null
+    },
+    "bounded_15m_two_fields": {
+      "config": {
+        "policy": "bounded",
+        "max_duration_minutes": 15,
+        "inactivity_minutes": 15,
+        "entity_policy": "two_fields"
+      },
+      "retained_alerts": 5,
+      "card_count": 2,
+      "card_size": {
+        "median": 2.5,
+        "p95": 4,
+        "max": 4
+      },
+      "duration_seconds": {
+        "median": 360.0,
+        "p95": 720.0,
+        "max": 720.0
+      },
+      "concentration": {
+        "largest_1_fraction": 0.8,
+        "largest_4_fraction": 1.0,
+        "largest_1_percent_cards_fraction": 0.8
+      },
+      "correlation_seconds": 4.9853697419166565e-05,
+      "evidence_check": {
+        "passed": true,
+        "missing": 0,
+        "unexpected_or_duplicated": 0,
+        "duplicate_input_refs": 0
+      },
+      "timestamp_diagnostics": {
+        "unknown_duration_cards": 0,
+        "invalid_timestamp_alerts": 0
+      },
+      "phase_diagnostics": null,
+      "cards_per_proxy_interval": null
+    },
+    "bounded_30m_two_fields": {
+      "config": {
+        "policy": "bounded",
+        "max_duration_minutes": 30,
+        "inactivity_minutes": 15,
+        "entity_policy": "two_fields"
+      },
+      "retained_alerts": 5,
+      "card_count": 2,
+      "card_size": {
+        "median": 2.5,
+        "p95": 4,
+        "max": 4
+      },
+      "duration_seconds": {
+        "median": 360.0,
+        "p95": 720.0,
+        "max": 720.0
+      },
+      "concentration": {
+        "largest_1_fraction": 0.8,
+        "largest_4_fraction": 1.0,
+        "largest_1_percent_cards_fraction": 0.8
+      },
+      "correlation_seconds": 4.81288880109787e-05,
+      "evidence_check": {
+        "passed": true,
+        "missing": 0,
+        "unexpected_or_duplicated": 0,
+        "duplicate_input_refs": 0
+      },
+      "timestamp_diagnostics": {
+        "unknown_duration_cards": 0,
+        "invalid_timestamp_alerts": 0
+      },
+      "phase_diagnostics": null,
+      "cards_per_proxy_interval": null
+    },
+    "bounded_60m_two_fields": {
+      "config": {
+        "policy": "bounded",
+        "max_duration_minutes": 60,
+        "inactivity_minutes": 15,
+        "entity_policy": "two_fields"
+      },
+      "retained_alerts": 5,
+      "card_count": 2,
+      "card_size": {
+        "median": 2.5,
+        "p95": 4,
+        "max": 4
+      },
+      "duration_seconds": {
+        "median": 360.0,
+        "p95": 720.0,
+        "max": 720.0
+      },
+      "concentration": {
+        "largest_1_fraction": 0.8,
+        "largest_4_fraction": 1.0,
+        "largest_1_percent_cards_fraction": 0.8
+      },
+      "correlation_seconds": 4.427880048751831e-05,
+      "evidence_check": {
+        "passed": true,
+        "missing": 0,
+        "unexpected_or_duplicated": 0,
+        "duplicate_input_refs": 0
+      },
+      "timestamp_diagnostics": {
+        "unknown_duration_cards": 0,
+        "invalid_timestamp_alerts": 0
+      },
+      "phase_diagnostics": null,
+      "cards_per_proxy_interval": null
+    }
+  },
+  "partitions": [
+    {
+      "partition": "sample_alerts",
+      "loaded": 6,
+      "retained": 5,
+      "preparation_seconds": 0.0008598528802394867,
+      "policies": {
+        "baseline": {
+          "diagnostics": {
+            "invalid_timestamp_alerts": 0
+          },
+          "cards_per_proxy_interval": {},
+          "config": {
+            "policy": "baseline",
+            "max_duration_minutes": null,
+            "inactivity_minutes": 15,
+            "entity_policy": "any"
+          },
+          "correlation_seconds": 7.925834506750107e-05,
+          "evidence_check": {
+            "missing": 0,
+            "unexpected_or_duplicated": 0,
+            "duplicate_input_refs": 0,
+            "passed": true
+          },
+          "largest_card_example": {
+            "scenario": "demo",
+            "alert_count": 4,
+            "duration_seconds": 720.0,
+            "event_types_top5": [
+              [
+                "failed_login",
+                1
+              ],
+              [
+                "powershell",
+                1
+              ],
+              [
+                "registry",
+                1
+              ],
+              [
+                "new_user",
+                1
+              ]
+            ],
+            "entity_counts": {
+              "host": 1,
+              "user": 1,
+              "source_ip": 1,
+              "destination_ip": 1
+            },
+            "selected_evidence": [
+              {
+                "evidence_ref": "evidence-0c97362c08b0d920cd0090fe8655908a54b81ee78d8b282605f2a522df12c2f4",
+                "alert_id": "demo-001",
+                "timestamp": "2026-09-16T10:00:00Z",
+                "source": "wazuh",
+                "event_type": "failed_login",
+                "host": "workstation-07",
+                "user": "alice",
+                "source_ip": "192.168.1.20",
+                "destination_ip": "10.0.0.10",
+                "source_file": "data/sample_alerts.json",
+                "source_record": 1
+              },
+              {
+                "evidence_ref": "evidence-e22e7919d328c4cc9a8a3ec7f40edebeba27998522af5e9aabfded960a4ad366",
+                "alert_id": "demo-003",
+                "timestamp": "2026-09-16T10:09:00Z",
+                "source": "wazuh",
+                "event_type": "registry",
+                "host": "workstation-07",
+                "user": "alice",
+                "source_ip": "192.168.1.20",
+                "destination_ip": null,
+                "source_file": "data/sample_alerts.json",
+                "source_record": 4
+              },
+              {
+                "evidence_ref": "evidence-a4411bfae697f0704f346cc2c96104f345afd32aff32dd45de66acda31209e29",
+                "alert_id": "demo-004",
+                "timestamp": "2026-09-16T10:12:00Z",
+                "source": "wazuh",
+                "event_type": "new_user",
+                "host": "workstation-07",
+                "user": "alice",
+                "source_ip": null,
+                "destination_ip": null,
+                "source_file": "data/sample_alerts.json",
+                "source_record": 5
+              }
+            ]
+          },
+          "baseline_largest_card_fragments": {
+            "cards": 1,
+            "largest_fragment_alerts": 4,
+            "singleton_fragments": 0
+          }
+        },
+        "bounded_15m_any": {
+          "diagnostics": {
+            "invalid_timestamp_alerts": 0
+          },
+          "cards_per_proxy_interval": {},
+          "config": {
+            "policy": "bounded",
+            "max_duration_minutes": 15,
+            "inactivity_minutes": 15,
+            "entity_policy": "any"
+          },
+          "correlation_seconds": 6.563123315572739e-05,
+          "evidence_check": {
+            "missing": 0,
+            "unexpected_or_duplicated": 0,
+            "duplicate_input_refs": 0,
+            "passed": true
+          },
+          "largest_card_example": {
+            "scenario": "demo",
+            "alert_count": 4,
+            "duration_seconds": 720.0,
+            "event_types_top5": [
+              [
+                "failed_login",
+                1
+              ],
+              [
+                "powershell",
+                1
+              ],
+              [
+                "registry",
+                1
+              ],
+              [
+                "new_user",
+                1
+              ]
+            ],
+            "entity_counts": {
+              "host": 1,
+              "user": 1,
+              "source_ip": 1,
+              "destination_ip": 1
+            },
+            "selected_evidence": [
+              {
+                "evidence_ref": "evidence-0c97362c08b0d920cd0090fe8655908a54b81ee78d8b282605f2a522df12c2f4",
+                "alert_id": "demo-001",
+                "timestamp": "2026-09-16T10:00:00Z",
+                "source": "wazuh",
+                "event_type": "failed_login",
+                "host": "workstation-07",
+                "user": "alice",
+                "source_ip": "192.168.1.20",
+                "destination_ip": "10.0.0.10",
+                "source_file": "data/sample_alerts.json",
+                "source_record": 1
+              },
+              {
+                "evidence_ref": "evidence-e22e7919d328c4cc9a8a3ec7f40edebeba27998522af5e9aabfded960a4ad366",
+                "alert_id": "demo-003",
+                "timestamp": "2026-09-16T10:09:00Z",
+                "source": "wazuh",
+                "event_type": "registry",
+                "host": "workstation-07",
+                "user": "alice",
+                "source_ip": "192.168.1.20",
+                "destination_ip": null,
+                "source_file": "data/sample_alerts.json",
+                "source_record": 4
+              },
+              {
+                "evidence_ref": "evidence-a4411bfae697f0704f346cc2c96104f345afd32aff32dd45de66acda31209e29",
+                "alert_id": "demo-004",
+                "timestamp": "2026-09-16T10:12:00Z",
+                "source": "wazuh",
+                "event_type": "new_user",
+                "host": "workstation-07",
+                "user": "alice",
+                "source_ip": null,
+                "destination_ip": null,
+                "source_file": "data/sample_alerts.json",
+                "source_record": 5
+              }
+            ]
+          },
+          "baseline_largest_card_fragments": {
+            "cards": 1,
+            "largest_fragment_alerts": 4,
+            "singleton_fragments": 0
+          }
+        },
+        "bounded_30m_any": {
+          "diagnostics": {
+            "invalid_timestamp_alerts": 0
+          },
+          "cards_per_proxy_interval": {},
+          "config": {
+            "policy": "bounded",
+            "max_duration_minutes": 30,
+            "inactivity_minutes": 15,
+            "entity_policy": "any"
+          },
+          "correlation_seconds": 4.949793219566345e-05,
+          "evidence_check": {
+            "missing": 0,
+            "unexpected_or_duplicated": 0,
+            "duplicate_input_refs": 0,
+            "passed": true
+          },
+          "largest_card_example": {
+            "scenario": "demo",
+            "alert_count": 4,
+            "duration_seconds": 720.0,
+            "event_types_top5": [
+              [
+                "failed_login",
+                1
+              ],
+              [
+                "powershell",
+                1
+              ],
+              [
+                "registry",
+                1
+              ],
+              [
+                "new_user",
+                1
+              ]
+            ],
+            "entity_counts": {
+              "host": 1,
+              "user": 1,
+              "source_ip": 1,
+              "destination_ip": 1
+            },
+            "selected_evidence": [
+              {
+                "evidence_ref": "evidence-0c97362c08b0d920cd0090fe8655908a54b81ee78d8b282605f2a522df12c2f4",
+                "alert_id": "demo-001",
+                "timestamp": "2026-09-16T10:00:00Z",
+                "source": "wazuh",
+                "event_type": "failed_login",
+                "host": "workstation-07",
+                "user": "alice",
+                "source_ip": "192.168.1.20",
+                "destination_ip": "10.0.0.10",
+                "source_file": "data/sample_alerts.json",
+                "source_record": 1
+              },
+              {
+                "evidence_ref": "evidence-e22e7919d328c4cc9a8a3ec7f40edebeba27998522af5e9aabfded960a4ad366",
+                "alert_id": "demo-003",
+                "timestamp": "2026-09-16T10:09:00Z",
+                "source": "wazuh",
+                "event_type": "registry",
+                "host": "workstation-07",
+                "user": "alice",
+                "source_ip": "192.168.1.20",
+                "destination_ip": null,
+                "source_file": "data/sample_alerts.json",
+                "source_record": 4
+              },
+              {
+                "evidence_ref": "evidence-a4411bfae697f0704f346cc2c96104f345afd32aff32dd45de66acda31209e29",
+                "alert_id": "demo-004",
+                "timestamp": "2026-09-16T10:12:00Z",
+                "source": "wazuh",
+                "event_type": "new_user",
+                "host": "workstation-07",
+                "user": "alice",
+                "source_ip": null,
+                "destination_ip": null,
+                "source_file": "data/sample_alerts.json",
+                "source_record": 5
+              }
+            ]
+          },
+          "baseline_largest_card_fragments": {
+            "cards": 1,
+            "largest_fragment_alerts": 4,
+            "singleton_fragments": 0
+          }
+        },
+        "bounded_60m_any": {
+          "diagnostics": {
+            "invalid_timestamp_alerts": 0
+          },
+          "cards_per_proxy_interval": {},
+          "config": {
+            "policy": "bounded",
+            "max_duration_minutes": 60,
+            "inactivity_minutes": 15,
+            "entity_policy": "any"
+          },
+          "correlation_seconds": 4.4967979192733765e-05,
+          "evidence_check": {
+            "missing": 0,
+            "unexpected_or_duplicated": 0,
+            "duplicate_input_refs": 0,
+            "passed": true
+          },
+          "largest_card_example": {
+            "scenario": "demo",
+            "alert_count": 4,
+            "duration_seconds": 720.0,
+            "event_types_top5": [
+              [
+                "failed_login",
+                1
+              ],
+              [
+                "powershell",
+                1
+              ],
+              [
+                "registry",
+                1
+              ],
+              [
+                "new_user",
+                1
+              ]
+            ],
+            "entity_counts": {
+              "host": 1,
+              "user": 1,
+              "source_ip": 1,
+              "destination_ip": 1
+            },
+            "selected_evidence": [
+              {
+                "evidence_ref": "evidence-0c97362c08b0d920cd0090fe8655908a54b81ee78d8b282605f2a522df12c2f4",
+                "alert_id": "demo-001",
+                "timestamp": "2026-09-16T10:00:00Z",
+                "source": "wazuh",
+                "event_type": "failed_login",
+                "host": "workstation-07",
+                "user": "alice",
+                "source_ip": "192.168.1.20",
+                "destination_ip": "10.0.0.10",
+                "source_file": "data/sample_alerts.json",
+                "source_record": 1
+              },
+              {
+                "evidence_ref": "evidence-e22e7919d328c4cc9a8a3ec7f40edebeba27998522af5e9aabfded960a4ad366",
+                "alert_id": "demo-003",
+                "timestamp": "2026-09-16T10:09:00Z",
+                "source": "wazuh",
+                "event_type": "registry",
+                "host": "workstation-07",
+                "user": "alice",
+                "source_ip": "192.168.1.20",
+                "destination_ip": null,
+                "source_file": "data/sample_alerts.json",
+                "source_record": 4
+              },
+              {
+                "evidence_ref": "evidence-a4411bfae697f0704f346cc2c96104f345afd32aff32dd45de66acda31209e29",
+                "alert_id": "demo-004",
+                "timestamp": "2026-09-16T10:12:00Z",
+                "source": "wazuh",
+                "event_type": "new_user",
+                "host": "workstation-07",
+                "user": "alice",
+                "source_ip": null,
+                "destination_ip": null,
+                "source_file": "data/sample_alerts.json",
+                "source_record": 5
+              }
+            ]
+          },
+          "baseline_largest_card_fragments": {
+            "cards": 1,
+            "largest_fragment_alerts": 4,
+            "singleton_fragments": 0
+          }
+        },
+        "bounded_15m_two_fields": {
+          "diagnostics": {
+            "invalid_timestamp_alerts": 0
+          },
+          "cards_per_proxy_interval": {},
+          "config": {
+            "policy": "bounded",
+            "max_duration_minutes": 15,
+            "inactivity_minutes": 15,
+            "entity_policy": "two_fields"
+          },
+          "correlation_seconds": 4.9853697419166565e-05,
+          "evidence_check": {
+            "missing": 0,
+            "unexpected_or_duplicated": 0,
+            "duplicate_input_refs": 0,
+            "passed": true
+          },
+          "largest_card_example": {
+            "scenario": "demo",
+            "alert_count": 4,
+            "duration_seconds": 720.0,
+            "event_types_top5": [
+              [
+                "failed_login",
+                1
+              ],
+              [
+                "powershell",
+                1
+              ],
+              [
+                "registry",
+                1
+              ],
+              [
+                "new_user",
+                1
+              ]
+            ],
+            "entity_counts": {
+              "host": 1,
+              "user": 1,
+              "source_ip": 1,
+              "destination_ip": 1
+            },
+            "selected_evidence": [
+              {
+                "evidence_ref": "evidence-0c97362c08b0d920cd0090fe8655908a54b81ee78d8b282605f2a522df12c2f4",
+                "alert_id": "demo-001",
+                "timestamp": "2026-09-16T10:00:00Z",
+                "source": "wazuh",
+                "event_type": "failed_login",
+                "host": "workstation-07",
+                "user": "alice",
+                "source_ip": "192.168.1.20",
+                "destination_ip": "10.0.0.10",
+                "source_file": "data/sample_alerts.json",
+                "source_record": 1
+              },
+              {
+                "evidence_ref": "evidence-e22e7919d328c4cc9a8a3ec7f40edebeba27998522af5e9aabfded960a4ad366",
+                "alert_id": "demo-003",
+                "timestamp": "2026-09-16T10:09:00Z",
+                "source": "wazuh",
+                "event_type": "registry",
+                "host": "workstation-07",
+                "user": "alice",
+                "source_ip": "192.168.1.20",
+                "destination_ip": null,
+                "source_file": "data/sample_alerts.json",
+                "source_record": 4
+              },
+              {
+                "evidence_ref": "evidence-a4411bfae697f0704f346cc2c96104f345afd32aff32dd45de66acda31209e29",
+                "alert_id": "demo-004",
+                "timestamp": "2026-09-16T10:12:00Z",
+                "source": "wazuh",
+                "event_type": "new_user",
+                "host": "workstation-07",
+                "user": "alice",
+                "source_ip": null,
+                "destination_ip": null,
+                "source_file": "data/sample_alerts.json",
+                "source_record": 5
+              }
+            ]
+          },
+          "baseline_largest_card_fragments": {
+            "cards": 1,
+            "largest_fragment_alerts": 4,
+            "singleton_fragments": 0
+          }
+        },
+        "bounded_30m_two_fields": {
+          "diagnostics": {
+            "invalid_timestamp_alerts": 0
+          },
+          "cards_per_proxy_interval": {},
+          "config": {
+            "policy": "bounded",
+            "max_duration_minutes": 30,
+            "inactivity_minutes": 15,
+            "entity_policy": "two_fields"
+          },
+          "correlation_seconds": 4.81288880109787e-05,
+          "evidence_check": {
+            "missing": 0,
+            "unexpected_or_duplicated": 0,
+            "duplicate_input_refs": 0,
+            "passed": true
+          },
+          "largest_card_example": {
+            "scenario": "demo",
+            "alert_count": 4,
+            "duration_seconds": 720.0,
+            "event_types_top5": [
+              [
+                "failed_login",
+                1
+              ],
+              [
+                "powershell",
+                1
+              ],
+              [
+                "registry",
+                1
+              ],
+              [
+                "new_user",
+                1
+              ]
+            ],
+            "entity_counts": {
+              "host": 1,
+              "user": 1,
+              "source_ip": 1,
+              "destination_ip": 1
+            },
+            "selected_evidence": [
+              {
+                "evidence_ref": "evidence-0c97362c08b0d920cd0090fe8655908a54b81ee78d8b282605f2a522df12c2f4",
+                "alert_id": "demo-001",
+                "timestamp": "2026-09-16T10:00:00Z",
+                "source": "wazuh",
+                "event_type": "failed_login",
+                "host": "workstation-07",
+                "user": "alice",
+                "source_ip": "192.168.1.20",
+                "destination_ip": "10.0.0.10",
+                "source_file": "data/sample_alerts.json",
+                "source_record": 1
+              },
+              {
+                "evidence_ref": "evidence-e22e7919d328c4cc9a8a3ec7f40edebeba27998522af5e9aabfded960a4ad366",
+                "alert_id": "demo-003",
+                "timestamp": "2026-09-16T10:09:00Z",
+                "source": "wazuh",
+                "event_type": "registry",
+                "host": "workstation-07",
+                "user": "alice",
+                "source_ip": "192.168.1.20",
+                "destination_ip": null,
+                "source_file": "data/sample_alerts.json",
+                "source_record": 4
+              },
+              {
+                "evidence_ref": "evidence-a4411bfae697f0704f346cc2c96104f345afd32aff32dd45de66acda31209e29",
+                "alert_id": "demo-004",
+                "timestamp": "2026-09-16T10:12:00Z",
+                "source": "wazuh",
+                "event_type": "new_user",
+                "host": "workstation-07",
+                "user": "alice",
+                "source_ip": null,
+                "destination_ip": null,
+                "source_file": "data/sample_alerts.json",
+                "source_record": 5
+              }
+            ]
+          },
+          "baseline_largest_card_fragments": {
+            "cards": 1,
+            "largest_fragment_alerts": 4,
+            "singleton_fragments": 0
+          }
+        },
+        "bounded_60m_two_fields": {
+          "diagnostics": {
+            "invalid_timestamp_alerts": 0
+          },
+          "cards_per_proxy_interval": {},
+          "config": {
+            "policy": "bounded",
+            "max_duration_minutes": 60,
+            "inactivity_minutes": 15,
+            "entity_policy": "two_fields"
+          },
+          "correlation_seconds": 4.427880048751831e-05,
+          "evidence_check": {
+            "missing": 0,
+            "unexpected_or_duplicated": 0,
+            "duplicate_input_refs": 0,
+            "passed": true
+          },
+          "largest_card_example": {
+            "scenario": "demo",
+            "alert_count": 4,
+            "duration_seconds": 720.0,
+            "event_types_top5": [
+              [
+                "failed_login",
+                1
+              ],
+              [
+                "powershell",
+                1
+              ],
+              [
+                "registry",
+                1
+              ],
+              [
+                "new_user",
+                1
+              ]
+            ],
+            "entity_counts": {
+              "host": 1,
+              "user": 1,
+              "source_ip": 1,
+              "destination_ip": 1
+            },
+            "selected_evidence": [
+              {
+                "evidence_ref": "evidence-0c97362c08b0d920cd0090fe8655908a54b81ee78d8b282605f2a522df12c2f4",
+                "alert_id": "demo-001",
+                "timestamp": "2026-09-16T10:00:00Z",
+                "source": "wazuh",
+                "event_type": "failed_login",
+                "host": "workstation-07",
+                "user": "alice",
+                "source_ip": "192.168.1.20",
+                "destination_ip": "10.0.0.10",
+                "source_file": "data/sample_alerts.json",
+                "source_record": 1
+              },
+              {
+                "evidence_ref": "evidence-e22e7919d328c4cc9a8a3ec7f40edebeba27998522af5e9aabfded960a4ad366",
+                "alert_id": "demo-003",
+                "timestamp": "2026-09-16T10:09:00Z",
+                "source": "wazuh",
+                "event_type": "registry",
+                "host": "workstation-07",
+                "user": "alice",
+                "source_ip": "192.168.1.20",
+                "destination_ip": null,
+                "source_file": "data/sample_alerts.json",
+                "source_record": 4
+              },
+              {
+                "evidence_ref": "evidence-a4411bfae697f0704f346cc2c96104f345afd32aff32dd45de66acda31209e29",
+                "alert_id": "demo-004",
+                "timestamp": "2026-09-16T10:12:00Z",
+                "source": "wazuh",
+                "event_type": "new_user",
+                "host": "workstation-07",
+                "user": "alice",
+                "source_ip": null,
+                "destination_ip": null,
+                "source_file": "data/sample_alerts.json",
+                "source_record": 5
+              }
+            ]
+          },
+          "baseline_largest_card_fragments": {
+            "cards": 1,
+            "largest_fragment_alerts": 4,
+            "singleton_fragments": 0
+          }
+        }
+      }
+    }
+  ],
+  "total_wall_seconds": 0.004083411768078804
+}

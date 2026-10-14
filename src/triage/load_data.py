@@ -58,7 +58,9 @@ def load_alerts(path: str | Path, max_records: int | None = None) -> list[dict[s
     source, scenario = infer_metadata(path)
     alerts = []
     records = iter_raw_records(path)
-    for record in islice(records, max_records):
+    for record_number, record in enumerate(islice(records, max_records), start=1):
         record_source = source if source != "unknown" else None
-        alerts.append(normalize_alert(record, source=record_source, scenario=scenario))
+        alert = normalize_alert(record, source=record_source, scenario=scenario)
+        alert.update(source_file=str(path), source_record=record_number)
+        alerts.append(alert)
     return alerts

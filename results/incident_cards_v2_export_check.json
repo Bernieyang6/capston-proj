@@ -1,0 +1,16 @@
+{
+  "scope": "complete russellmitchell Wazuh file only; does not include paired AMiner alerts",
+  "input": "data/raw/ait_ads/russellmitchell_wazuh.json",
+  "output": "outputs/russellmitchell_wazuh_v2_30m.json",
+  "retained_alerts": 41488,
+  "card_count": 565,
+  "evidence_check": {
+    "missing": 0,
+    "unexpected_or_duplicated": 0,
+    "duplicate_input_refs": 0,
+    "passed": true
+  },
+  "maximum_duration_seconds": 1800.0,
+  "timeline_and_attack_references_valid": true,
+  "streamlit_apptest_load_passed": true
+}

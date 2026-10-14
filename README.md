@@ -26,12 +26,14 @@ We have implemented the grouping and ranking pipeline and completed an initial M
 | Input loading | Reads JSON Lines and small JSON demo arrays |
 | Normalization | Handles Wazuh and AMiner schemas, including Suricata alerts wrapped in Wazuh records |
 | Deduplication | Removes identical original JSON objects |
-| Correlation | Groups alerts through shared entities and time within the same scenario |
-| Incident cards | Exports ranked JSON groups containing entities, evidence, score ingredients, and limited ATT&CK annotations |
+| Correlation | Selectable original baseline and experimental bounded groups with configurable duration, inactivity and entity matching |
+| Incident cards v2 | Ranked candidate cards with deterministic summaries, chronological evidence references, source locators, score ingredients and supported ATT&CK annotations |
+| Local viewer | Streamlit filters and paginated card/evidence inspection; localhost only |
+| Grouping comparison | Baseline versus 15/30/60-minute caps with either entity policy; conservation, concentration and phase diagnostics |
 | Incident audit | Measures card sizes, durations, and overlap with attack-time intervals |
 | ML features | Creates 21 count features for each nonempty one-second window |
 | ML baseline | Evaluates Logistic Regression against an alert-count rule using eight held-out scenarios |
-| Tests | 18 existing tests passed during verification |
+| Tests | Existing pipeline/ML tests plus boundary, conservation, summary and Streamlit interaction tests |
 
 ## Dataset
 
@@ -167,11 +169,11 @@ Each card contains:
 - Limited MITRE ATT&CK annotations with supporting alert IDs.
 - Per-alert evidence: ID, timestamp, source, event type, severity, and message.
 
-The current cards are structured JSON outputs. An interactive review interface is future work.
+Incident Cards v2 adds a local Streamlit review interface. Cards are candidate incidents, not confirmed attacks.
 
-Full raw objects are retained during normalization, but they are not embedded in exported cards. Recovering a complete original record requires the source data.
+Full raw objects are retained during normalization, but are not embedded in exported cards. Each v2 evidence record retains canonical entities, scenario, a SHA-256 `raw_fingerprint`, `source_file`, and 1-based JSON object position `source_record`. Recovering a complete original record requires that local source file. `evidence_ref` hashes the scenario and raw fingerprint, so repeated native alert IDs remain distinguishable. Exact raw duplicates are removed within a scenario; identical payloads in different scenarios remain separate.
 
-### How alerts are grouped
+### Baseline grouping
 
 Two alerts can connect when they:
 
@@ -181,7 +183,7 @@ Two alerts can connect when they:
 
 Connected alerts form a group. An indexed union-find implementation avoids checking every pair of alerts in a dense window.
 
-**The 15-minute limit applies to individual links, not the total duration of a card.** A chain of qualifying links can therefore create a card spanning hours or days. The current audit shows that this needs improvement.
+**The baseline 15-minute limit applies to individual links, not total card duration.** A chain can create a card spanning hours or days. `--policy baseline` preserves this behavior (and remains the compatibility default). The v2 bounded policy below addresses this failure experimentally.
 
 ### Example from the working demo
 
@@ -321,9 +323,9 @@ The comparison baseline uses a threshold of ten alerts. Each branch predicts the
 
 ## Current results
 
-### Incident grouping
+### Historical baseline incident grouping
 
-Saved incident-audit results show:
+The original saved incident-audit results show:
 
 | Measure | Result |
 | --- | ---: |
@@ -377,7 +379,7 @@ results/ml_baseline.json
 results/OCTOBER_BASELINE.md
 ```
 
-The code, saved-result consistency, demo output, and tests were checked. The full-data experiment was not regenerated during documentation verification.
+These historical ML results were not regenerated for Incident Cards v2. The full-data grouping comparison was rerun for v2; see the experiment notes below.
 
 ## Run the project
 
@@ -430,14 +432,90 @@ For directory input, `--max-records` limits **each source file**. Bounded output
 
 Raw data, generated cards, and window datasets are Git-ignored. A fresh clone can run the demo and tests; full reproduction requires downloading the data.
 
+## Incident Cards v2: run and review
+
+From the repository root, use the existing Python 3.12 environment or create one with the setup commands above. `requirements.txt` includes Streamlit. Internet access is needed to install dependencies; pipeline processing and review operate locally without an LLM or external service.
+
+```bash
+# Bounded demo: 15 minutes is an experimental setting, not a validated default.
+PYTHONPATH=src .venv/bin/python -m triage.main \
+  --input data/sample_alerts.json --policy bounded \
+  --max-duration-minutes 15 --inactivity-minutes 15 --entity-policy any \
+  --output outputs/demo_v2.json
+
+# Local viewer: open http://127.0.0.1:8501 on the machine running Streamlit.
+PYTHONPATH=src .venv/bin/python -m streamlit run src/triage/viewer.py
+
+# Existing and new tests, including Streamlit AppTest interactions.
+PYTHONPATH=src .venv/bin/python -m pytest -q
+```
+
+The viewer initially loads `outputs/demo_v2.json`. Enter another local JSON path or output directory in its sidebar. Directory mode loads one scenario file at a time. Scenario, priority, overlapping UTC time range and case-insensitive entity filters operate on all cards in the loaded file. Unknown time ranges can be included explicitly. Card pages contain 10, 25 or 50 rows; entity and evidence pages contain at most 100. Select a card, ATT&CK technique, evidence page and individual alert to inspect all normalized details. Evidence search accepts a native alert ID, unambiguous reference or message substring. Empty outputs and legacy missing fields are supported; legacy native-ID annotations can be ambiguous.
+
+`.streamlit/config.toml` binds to `127.0.0.1` and disables usage telemetry. On a remote class machine, use an SSH tunnel (`ssh -L 8501:127.0.0.1:8501 your-host`) and open the same local URL. There are no feedback controls, ML predictions, live ingestion or remote APIs in this viewer.
+
+### Boundary configuration and tradeoffs
+
+| Option | Behavior |
+| --- | --- |
+| `--policy baseline` | Original connected components with no total-duration cap; any one matching entity field |
+| `--policy bounded` | Requires an explicit `--max-duration-minutes`; rejects merges that exceed the entire component's duration |
+| `--max-duration-minutes 15\|30\|60` | Experimental comparison settings, not validated defaults; any finite nonnegative cap is accepted |
+| `--inactivity-minutes 15` | Maximum gap between matching alerts, inclusive; defaults to legacy `--window-minutes` (15) |
+| `--entity-policy any` | At least one equal nonempty host, user, source IP or destination IP |
+| `--entity-policy two_fields` | At least two equal nonempty entity fields on the same pair of alerts; requires bounded policy |
+
+Both duration and gap thresholds are inclusive, including zero. Input is sorted by UTC time, native ID and stable evidence reference. Each entity key (or pair of keys) indexes only its latest alert. Most recent matching candidates are tried first, with deterministic tie ordering; every union rechecks the full earliest-to-current duration. A rejected merge does not search older components for that key. This is a greedy bounded policy, not an optimal partition or all admissible pairwise links. It can fragment activity near a cap, including alerts that could fit an older group. Complexity is sorting plus at most six indexed lookups/unions per alert, rather than a quadratic all-pairs scan; memory is linear in a scenario's alerts and entity keys.
+
+The gap applies to the matching evidence link. It cannot be extended by unrelated activity in the group. Scenario isolation and source/destination IP roles are preserved. Missing entities never match; missing or invalid timestamps stay in singleton cards with unknown duration. Naive timestamps are interpreted as UTC, matching existing normalization. Normalization continues to use whole seconds.
+
+`two_fields` reduces joins through a shared resolver, destination service, user account or reporting host alone. With fewer than two fields present it deliberately leaves the alert separate, with **no fallback** to one-field matching. It can still join shared infrastructure when two fields match, and it can strongly fragment sparse AMiner records or related activity across users/hosts. Smaller cards are not automatically more useful. No alert-count cap is imposed: dense bursts can remain very large even within 15 minutes. No retained alerts are truncated or discarded.
+
+### Card schema and summary semantics
+
+Existing score/category/evidence keys remain. New fields are `schema_version`, `scenario`, `candidate_incident`, `duration_seconds`, `priority_method`, `summary`, `missing_fields`, `event_type_counts`, `grouping` and `timeline`. `timeline` is a chronological array of references into the complete `evidence` array; invalid times sort last. All four entity fields are present, using empty arrays for unknown values. Time ranges and durations are `null` when unknown. Incident IDs remain sequential within an output file: identify a card by output file plus incident ID, not incident ID alone.
+
+Templates report observed event counts and entity values, explicitly enumerate missing fields, and avoid causal or confirmed-attack claims. The rule-based score formula is unchanged: the demo still scores **82 and 12**. Numeric ingredients include weighted severity and the 100-point cap. ATT&CK annotations retain native supporting alert IDs and add reliable `evidence_refs`; marker matching does not establish technique execution. A grouping policy can affect score through group membership, even though the formula is unchanged.
+
+### Reproduce the before/after comparison
+
+```bash
+# Existing demo; all seven settings (baseline, and three caps × two entity policies).
+PYTHONPATH=src .venv/bin/python scripts/compare_grouping.py \
+  --output results/incident_cards_v2_demo.json
+
+# Reproducible transitive-chain failure, with viewer-ready outputs for every policy.
+PYTHONPATH=src .venv/bin/python scripts/compare_grouping.py \
+  --synthetic-chain --cards-dir outputs/chain \
+  --output results/incident_cards_v2_chain.json
+
+# Complete paired AIT-ADS files: no prefix limit.
+PYTHONPATH=src .venv/bin/python scripts/compare_grouping.py \
+  --input data/raw/ait_ads --labels data/raw/ait_ads/labels.csv \
+  --output results/incident_cards_v2_full.json
+
+# Generate reviewable full-data cards for a chosen experimental configuration.
+PYTHONPATH=src .venv/bin/python -m triage.main \
+  --input data/raw/ait_ads --policy bounded --max-duration-minutes 30 \
+  --inactivity-minutes 15 --entity-policy any --output outputs/ait_ads_v2_30m
+```
+
+To review the synthetic comparison, enter `outputs/chain/baseline` in the viewer, then switch to `outputs/chain/bounded_15m_any`. Thirteen alerts spaced ten minutes apart become one two-hour baseline card; the 15/30/60-minute caps produce 7/4/2 cards, retaining all thirteen. The ordinary demo remains two cards under all seven settings.
+
+The comparison reports loaded/retained counts, card count, median/p95/max size and duration, largest-1/largest-4/largest-1%-of-cards alert concentration, per-policy correlation runtime, shared preparation time, total wall time and exact evidence-reference multiset checks. Median uses the midpoint and p95 uses nearest rank. Unknown durations are excluded and counted separately. Optional `--cards-dir` writes complete cards for every setting, which can be very large. `--max-records N` is a per-file prefix and explicitly marks results as limited. `--inactivity-minutes` changes candidate gaps; the comparison baseline always stays at its original 15 minutes.
+
+With `--labels`, diagnostics count card-span interval overlap, evidence overlap, multiple interval/phase names, unlabeled evidence and cards touching each interval. Labels are scenario-specific half-open intervals. These are **diagnostics, not incident ground truth**: multiple phases can legitimately belong to one incident, and unlabeled activity is not benign. The comparison saves first/middle/last examples from the largest card in each scenario/policy and counts fragments of the largest baseline card; these are representative inspection aids, not a correctness score.
+
+See [the v2 experiment notes](results/INCIDENT_CARDS_V2.md) and the saved JSON comparisons for actual runs, representative examples and remaining limitations. Raw datasets and complete generated card outputs remain Git-ignored.
+
 ## Next work
 
-1. **Improve incident boundaries.** Compare maximum card spans, inactivity gaps, and stricter entity links. Measure card size, duration, phase mixing, and retained evidence.
+1. **Validate candidate boundaries.** Incident Cards v2 implements caps, stricter links and reproducible comparisons. Review fragmentation and obtain incident-level labels before selecting a production policy.
 2. **Compare stronger classifiers.** Keep Logistic Regression as the baseline and evaluate Random Forest and gradient-boosted trees using the same features and held-out scenarios. Tune only within training scenarios.
 3. **Investigate weak phases.** Inspect errors for `cracking`, `reverse_shell`, `webshell`, and `network_scans`; test whether trailing, past-only features provide useful context.
 4. **Strengthen evaluation labels.** Investigate the authors’ event-level labels and matching source data before evaluating confirmed maliciousness.
 5. **Integrate validated phase context into cards.** Match predictions to supporting evidence and allow multiple phases within a card. Current windows aggregate scenario-wide activity, so entity-scoped predictions need evaluation before attributing a phase to a particular host.
-6. **Evaluate analyst usefulness.** Develop a review interface and assess whether the resulting cards help analysts investigate activity.
+6. **Evaluate analyst usefulness.** Use the local v2 review interface to assess whether candidate cards help analysts investigate activity. Analyst feedback is not collected or persisted by this milestone.
 
 More complex models may capture nonlinear relationships, but they do not automatically fix ambiguous labels, sparse examples, or oversized incident groups.
 
@@ -447,4 +525,4 @@ More complex models may capture nonlinear relationships, but they do not automat
 - [Introducing a New Alert Data Set for Multi-Step Attack Analysis](https://doi.org/10.1145/3675741.3675748)
 - [Authors’ dataset-generation and analysis repository](https://github.com/ait-aecid/alert-data-set)
 
-Documentation checked against project commit `669c03c`.
+Historical results originate from commit `669c03c`; the Incident Cards v2 section describes the current local milestone changes.

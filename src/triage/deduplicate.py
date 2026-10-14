@@ -15,12 +15,18 @@ def alert_fingerprint(alert: Mapping[str, Any]) -> str:
 
 
 def deduplicate_alerts(alerts: Iterable[Mapping[str, Any]]) -> list[dict[str, Any]]:
-    """Keep the first occurrence of each byte-equivalent logical raw JSON object."""
-    seen: set[str] = set()
+    """Keep each canonical raw JSON object once per scenario, with a stable ref."""
+    seen: set[tuple] = set()
     unique: list[dict[str, Any]] = []
     for alert in alerts:
         fingerprint = alert_fingerprint(alert)
-        if fingerprint not in seen:
-            seen.add(fingerprint)
-            unique.append(alert if isinstance(alert, dict) else dict(alert))
+        key = (alert.get("scenario"), fingerprint)
+        if key not in seen:
+            seen.add(key)
+            retained = dict(alert)
+            retained["raw_fingerprint"] = fingerprint
+            retained["evidence_ref"] = "evidence-" + hashlib.sha256(
+                json.dumps(key, separators=(",", ":")).encode("utf-8")
+            ).hexdigest()
+            unique.append(retained)
     return unique
