@@ -2,6 +2,7 @@ pytest>=8.0
 numpy==2.5.3
 scipy==1.18.1
 scikit-learn==1.9.1
+threadpoolctl==3.7.0
 
 # Optional local incident review UI (also used by viewer tests).
 streamlit==1.65.0

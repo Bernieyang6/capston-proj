@@ -3,7 +3,7 @@
 
 This capstone project builds an **offline security-alert triage prototype**. It organizes alerts from different detection tools into candidate incident cards, ranks those cards using explicit rules, and preserves supporting alert evidence.
 
-A separate machine-learning experiment predicts **attack phases from one-second alert windows**. The current classifier is Logistic Regression. Its predictions are not yet attached to incident cards and do not determine their risk scores.
+A separate machine-learning experiment compares **attack-phase classification from one-second alert windows** using Logistic Regression, Random Forest, and histogram gradient boosting. Its predictions are not attached to incident cards and do not determine their risk scores.
 
 ## Problem and goal
 
@@ -17,7 +17,7 @@ The project aims to:
 4. Rank those groups with an explainable priority score.
 5. Investigate whether ML can provide useful attack-phase context.
 
-We have implemented the grouping and ranking pipeline and completed an initial ML experiment. We have not yet measured analyst time saved or verified that every generated group represents a meaningful incident.
+We have implemented the grouping and ranking pipeline and completed a fixed-configuration ML comparison. We have not yet measured analyst time saved or verified that every generated group represents a meaningful incident.
 
 ## What is implemented
 
@@ -33,6 +33,7 @@ We have implemented the grouping and ranking pipeline and completed an initial M
 | Incident audit | Measures card sizes, durations, and overlap with attack-time intervals |
 | ML features | Creates 21 count features for each nonempty one-second window |
 | ML baseline | Evaluates Logistic Regression against an alert-count rule using eight held-out scenarios |
+| Model comparison | Reproduces the baseline and compares balanced Random Forest and histogram gradient boosting on identical windows/folds; saves every held-out prediction and independently checks metrics |
 | Tests | Existing pipeline/ML tests plus boundary, conservation, summary and Streamlit interaction tests |
 
 ## Dataset
@@ -599,11 +600,44 @@ Completed scenarios are checkpointed under the output directory. `--resume` reus
 
 See [results/INCIDENT_CARDS_V3.md](results/INCIDENT_CARDS_V3.md) for actual full-data measurements, dense-card examples, tests and limitations. Row reduction is not evidence of analyst time savings or improved detection. This increment adds no ML, LLM API, live ingestion or feedback controls.
 
+## Attack-phase model comparison
+
+The October 15, 2026 comparison rebuilt the one-second feature table **byte-for-byte**, reproduced the historical Logistic Regression and alert-count metrics, and evaluated all four methods on the same **8,020 labeled windows**, 21 features, and eight whole-scenario folds. The other **150,005 windows remain unlabeled** and excluded. Both detector sources are held out together.
+
+| Method | Pooled macro F1 | Mean scenario macro F1 | Accuracy |
+| --- | ---: | ---: | ---: |
+| Logistic Regression | 0.390493 | 0.402110 | 0.779800 |
+| Alert-count rule | 0.160207 | 0.132860 | 0.782170 |
+| Random Forest | 0.393938 | 0.417719 | 0.748878 |
+| Histogram gradient boosting | 0.390222 | 0.415914 | 0.750374 |
+
+Random Forest improves pooled macro F1 by only **0.003445**, with lower accuracy and regressions on `dnsteal`, `network_scans`, and `webshell`. Gradient boosting slightly reduces pooled macro F1 and correctly classifies none of the 20 `reverse_shell` windows. Both trees improve six scenario scores and regress on Harrison and Santos. These are mixed development results, not grounds to replace Logistic Regression or claim improved attack detection.
+
+This initial comparison uses one fixed configuration per model, seed 0, sequential folds, and one compute thread. No tuning or early stopping uses outer test scenarios. Logistic Regression retains its original training-only `log1p`/StandardScaler preprocessing; trees use raw counts and training-derived balancing. Macro F1 averages classes with nonzero true support in the evaluated population; pooled F1 is distinct from the unweighted mean of scenario F1 scores. Wheeler has no `cracking` test windows.
+
+Run from the repository root after installing `requirements.txt` and building the existing window table:
+
+```bash
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONPATH=src \
+  .venv/bin/python scripts/compare_models.py \
+  --reference results/ml_baseline.json
+
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 PYTHONPATH=src \
+  .venv/bin/python scripts/validate_model_comparison.py \
+  --support results/window_support.json
+
+PYTHONPATH=src .venv/bin/python -m pytest -q
+```
+
+The comparison writes compact metrics, full configurations, fold audits and consistent confusion matrices to `results/model_comparison.json`. Its 32,080 prediction rows are in Git-ignored `outputs/model_comparison/predictions.jsonl`; each row records model, scenario, window start, true proxy label and predicted label. The independent validator checks every prediction and recomputes metrics with scikit-learn. A supplied baseline reference mismatch makes the comparison command exit unsuccessfully after saving diagnostic checks. Fixtures can omit `--reference`.
+
+See [results/MODEL_COMPARISON.md](results/MODEL_COMPARISON.md) for full reproduction commands, baseline reconciliation, all class metrics and matrices, weak-phase error analysis, timing, tests and limitations. These labels describe **attack-time intervals**, not verified alert maliciousness, benign false-positive rates, or incident risk. The eight scenarios have already informed development and are not an untouched final evaluation. No incident grouping, repeated-observation presentation, viewer, or priority-score behavior changed.
+
 ## Next work
 
 1. **Validate candidate boundaries.** Incident Cards v2 implements caps, stricter links and reproducible comparisons. Review fragmentation and obtain incident-level labels before selecting a production policy.
-2. **Compare stronger classifiers.** Keep Logistic Regression as the baseline and evaluate Random Forest and gradient-boosted trees using the same features and held-out scenarios. Tune only within training scenarios.
-3. **Investigate weak phases.** Inspect errors for `cracking`, `reverse_shell`, `webshell`, and `network_scans`; test whether trailing, past-only features provide useful context.
+2. **Retain model references.** The initial tree comparison is mixed; retain Logistic Regression and the fixed tree configurations. Any later tuning should use equal, small budgets and inner scenario-grouped splits.
+3. **Test additional context separately.** Weak-phase errors and identical count vectors across different proxy phases support a separate experiment with strictly past-only trailing features. Do not assume they will improve classification; compare against these saved configurations under the same outer folds.
 4. **Strengthen evaluation labels.** Investigate the authors’ event-level labels and matching source data before evaluating confirmed maliciousness.
 5. **Integrate validated phase context into cards.** Match predictions to supporting evidence and allow multiple phases within a card. Current windows aggregate scenario-wide activity, so entity-scoped predictions need evaluation before attributing a phase to a particular host.
 6. **Evaluate analyst usefulness.** Use the local v3 review interface to assess whether candidate cards help analysts investigate activity. Analyst feedback is not collected or persisted by this milestone.
@@ -616,4 +650,4 @@ More complex models may capture nonlinear relationships, but they do not automat
 - [Introducing a New Alert Data Set for Multi-Step Attack Analysis](https://doi.org/10.1145/3675741.3675748)
 - [Authors’ dataset-generation and analysis repository](https://github.com/ait-aecid/alert-data-set)
 
-Historical results originate from commit `669c03c`; the v2 and v3 sections document the subsequent local milestones.
+Historical results originate from commit `669c03c`; the v2, v3 and model-comparison sections document subsequent milestones.
