@@ -34,6 +34,7 @@ We have implemented the grouping and ranking pipeline and completed a fixed-conf
 | ML features | Creates 21 count features for each nonempty one-second window |
 | ML baseline | Evaluates Logistic Regression against an alert-count rule using eight held-out scenarios |
 | Model comparison | Reproduces the baseline and compares balanced Random Forest and histogram gradient boosting on identical windows/folds; saves every held-out prediction and independently checks metrics |
+| Temporal context | Compares current-only counts with exact preceding 10/30/60-second sums from all windows, using the same frozen models and scenario folds |
 | Tests | Existing pipeline/ML tests plus boundary, conservation, summary and Streamlit interaction tests |
 
 ## Dataset
@@ -633,11 +634,43 @@ The comparison writes compact metrics, full configurations, fold audits and cons
 
 See [results/MODEL_COMPARISON.md](results/MODEL_COMPARISON.md) for full reproduction commands, baseline reconciliation, all class metrics and matrices, weak-phase error analysis, timing, tests and limitations. These labels describe **attack-time intervals**, not verified alert maliciousness, benign false-positive rates, or incident risk. The eight scenarios have already informed development and are not an untouched final evaluation. No incident grouping, repeated-observation presentation, viewer, or priority-score behavior changed.
 
+## Past-only temporal context experiment
+
+The temporal experiment retains the same **8,020 labeled windows**, target labels, model configurations and eight held-out scenarios. It appends historical sums of the existing 21 features over **[t−H, t)** to the current completed second **[t, t+1)**. History includes the left boundary, excludes the current/future seconds, stays within its scenario, and uses elapsed time. All **158,025 windows**, including unlabeled windows, contribute to history construction.
+
+| Model | Current: 21 features | +10s: 42 features | +30s: 42 features | +60s: 42 features |
+| --- | ---: | ---: | ---: | ---: |
+| Logistic Regression | 0.390493 | 0.427611 | 0.456912 | 0.460766 |
+| Random Forest | 0.393938 | 0.469673 | 0.485010 | 0.489036 |
+| Histogram gradient boosting | 0.390222 | 0.451169 | 0.467760 | 0.496885 |
+
+Values are **pooled macro F1**, not mean scenario scores. Every temporal variant improves its own model's pooled F1, but longer context is not uniformly better. The highest score, boosting+60s, comes with network-scan F1 falling from 0.117326 to 0.023041. Forest+10s has the highest observed accuracy (0.812219) and improves nine of ten class F1 values; forest+30s has higher pooled macro F1 but regressions in wpscan and Shaw. Treat these as development candidates for independent validation.
+
+Missing seconds contribute zero only under a **complete alert-export assumption**. Inputs declared incomplete/truncated are rejected by the builder; metadata cannot independently detect collection gaps, and a missing sensor observation is not evidence of inactivity. At scenario beginnings only available history is used, without borrowing or rescaling. Neither labels nor phase boundaries construct history. The validator reads interval labels separately for post-evaluation transition diagnostics, including examples where context predicts the preceding phase after a transition.
+
+```bash
+PYTHONPATH=src .venv/bin/python scripts/build_temporal_features.py \
+  --input-kind complete-export
+
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONPATH=src \
+  .venv/bin/python scripts/compare_temporal_context.py \
+  --reference results/model_comparison.json
+
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 PYTHONPATH=src \
+  .venv/bin/python scripts/validate_temporal_context.py \
+  --labels data/raw/ait_ads/labels.csv \
+  --baseline-predictions outputs/model_comparison/predictions.jsonl
+```
+
+The commands preserve the earlier current-second feature table and model-comparison results. New metrics/audits are in `results/temporal_*.json`; feature arrays go to ignored `data/processed/temporal_context.npz`, and predictions to ignored `outputs/temporal_context/predictions.jsonl`. All original current-feature predictions reproduced exactly; independent checks validated every historical feature value and all **104,260 prediction rows** (12 combinations plus one count-rule reference). **101 tests passed**, including boundary, future-data perturbation, scenario isolation, training-only preprocessing and prediction coverage checks.
+
+See [results/TEMPORAL_CONTEXT_COMPARISON.md](results/TEMPORAL_CONTEXT_COMPARISON.md) for all twelve combinations, accuracy, scenario and class metrics, confusion-matrix locations, transition examples, runtime and full reproduction commands. On a fresh checkout, that report includes commands to regenerate ignored baseline predictions; alternatively omit the optional `--baseline-predictions` check. These are attack-time proxy-label results on reused development scenarios, not confirmed detection or benign false-positive measurements. Predictions remain separate from incident cards and risk scores.
+
 ## Next work
 
 1. **Validate candidate boundaries.** Incident Cards v2 implements caps, stricter links and reproducible comparisons. Review fragmentation and obtain incident-level labels before selecting a production policy.
-2. **Retain model references.** The initial tree comparison is mixed; retain Logistic Regression and the fixed tree configurations. Any later tuning should use equal, small budgets and inner scenario-grouped splits.
-3. **Test additional context separately.** Weak-phase errors and identical count vectors across different proxy phases support a separate experiment with strictly past-only trailing features. Do not assume they will improve classification; compare against these saved configurations under the same outer folds.
+2. **Retain model references.** Keep the current-only and temporal results/configurations. Any later tuning should use equal, small budgets and inner scenario-grouped splits.
+3. **Validate temporal candidates independently.** Past-only context improved pooled F1 for each model. Freeze forest+10s and forest+30s as candidates and evaluate on new scenarios with pre-specified weak-class and transition checks; do not select boosting+60s solely from its pooled score.
 4. **Strengthen evaluation labels.** Investigate the authors’ event-level labels and matching source data before evaluating confirmed maliciousness.
 5. **Integrate validated phase context into cards.** Match predictions to supporting evidence and allow multiple phases within a card. Current windows aggregate scenario-wide activity, so entity-scoped predictions need evaluation before attributing a phase to a particular host.
 6. **Evaluate analyst usefulness.** Use the local v3 review interface to assess whether candidate cards help analysts investigate activity. Analyst feedback is not collected or persisted by this milestone.
@@ -650,4 +683,4 @@ More complex models may capture nonlinear relationships, but they do not automat
 - [Introducing a New Alert Data Set for Multi-Step Attack Analysis](https://doi.org/10.1145/3675741.3675748)
 - [Authors’ dataset-generation and analysis repository](https://github.com/ait-aecid/alert-data-set)
 
-Historical results originate from commit `669c03c`; the v2, v3 and model-comparison sections document subsequent milestones.
+Historical results originate from commit `669c03c`; the v2, v3, model-comparison and temporal-context sections document subsequent milestones.

@@ -1,0 +1,329 @@
+{
+  "input_kind": "complete-export",
+  "windows_path": "data/processed/windows_1s.jsonl",
+  "windows_sha256": "27d576930364c5c14d108c9bfd58c2e7afdb69ca53da678a00af97a169794617",
+  "definition": "Current [t,t+1) plus same-scenario historical feature sums [t-H,t), H=10/30/60 seconds. Include t-H; exclude t and all future windows.",
+  "missing_seconds": "Absent seconds are zero only under the declared complete alert-export (or controlled fixture) assumption; incomplete/truncated inputs are unsupported, not proof of inactivity.",
+  "partial_history": "Use available prior windows only; no borrowing or rescaling. Partial flags are relative to earliest observed window, not a verified collection start, and are audit metadata only.",
+  "all_windows": 158025,
+  "labeled_windows": 8020,
+  "unlabeled_history_windows": 150005,
+  "window_population": {
+    "unlabeled": 150005,
+    "service_stop": 8,
+    "dnsteal": 1480,
+    "network_scans": 149,
+    "service_scans": 154,
+    "wpscan": 187,
+    "dirb": 4973,
+    "webshell": 30,
+    "cracking": 959,
+    "reverse_shell": 20,
+    "privilege_escalation": 60
+  },
+  "current_identity_labels_features_equal_existing_loader": true,
+  "evaluation_identity_labels_sha256": "601b0929c9fad6816c1f6d2eb743b564e2f2827cae1cb3fa50c4111c30580811",
+  "array_sha256": {
+    "scenarios": "aad92e5a62e3a731c4fdbab72ed311132ca9b22743f6eeaae2a7adf5ed9a3249",
+    "window_start_epoch": "6cdc39884bdc586c7a7ab5fb0ec236fab4a094241d5bc4fcce2f8533adc32a43",
+    "labels": "9df41e0237199076d379f7fa3b1157dd1ddd832b2da68976bd782e0154b8d70b",
+    "current": "cb8209188746a876a2ecb5cded5456464cb30a42e383dd6e361b20aa5ebd7bcb",
+    "history_10": "0b0eee5083ea793243de26963585b3c95adfce480140dba385ee6bf94d47218c",
+    "history_30": "4579664b5a06ab4379fa4bbf4d6e3dea3fd10815b8eb57c46d1eebbdace1caa5",
+    "history_60": "23bfecb1ba206ce0b9dc16a2507a9b595c42bf0f64e0ad625212158a448b4edf"
+  },
+  "feature_sets": {
+    "0": [
+      "alert_count",
+      "source_wazuh",
+      "source_aminer",
+      "source_other",
+      "severity_unknown",
+      "severity_low",
+      "severity_medium",
+      "severity_high",
+      "severity_critical",
+      "type_failed_login",
+      "type_successful_login",
+      "type_powershell",
+      "type_registry",
+      "type_new_user",
+      "type_web_server",
+      "type_multiple_web_server",
+      "type_suricata_tls",
+      "type_et_info",
+      "type_et_policy",
+      "type_aminer_detector",
+      "type_other"
+    ],
+    "10": [
+      "alert_count",
+      "source_wazuh",
+      "source_aminer",
+      "source_other",
+      "severity_unknown",
+      "severity_low",
+      "severity_medium",
+      "severity_high",
+      "severity_critical",
+      "type_failed_login",
+      "type_successful_login",
+      "type_powershell",
+      "type_registry",
+      "type_new_user",
+      "type_web_server",
+      "type_multiple_web_server",
+      "type_suricata_tls",
+      "type_et_info",
+      "type_et_policy",
+      "type_aminer_detector",
+      "type_other",
+      "past_10s_sum_alert_count",
+      "past_10s_sum_source_wazuh",
+      "past_10s_sum_source_aminer",
+      "past_10s_sum_source_other",
+      "past_10s_sum_severity_unknown",
+      "past_10s_sum_severity_low",
+      "past_10s_sum_severity_medium",
+      "past_10s_sum_severity_high",
+      "past_10s_sum_severity_critical",
+      "past_10s_sum_type_failed_login",
+      "past_10s_sum_type_successful_login",
+      "past_10s_sum_type_powershell",
+      "past_10s_sum_type_registry",
+      "past_10s_sum_type_new_user",
+      "past_10s_sum_type_web_server",
+      "past_10s_sum_type_multiple_web_server",
+      "past_10s_sum_type_suricata_tls",
+      "past_10s_sum_type_et_info",
+      "past_10s_sum_type_et_policy",
+      "past_10s_sum_type_aminer_detector",
+      "past_10s_sum_type_other"
+    ],
+    "30": [
+      "alert_count",
+      "source_wazuh",
+      "source_aminer",
+      "source_other",
+      "severity_unknown",
+      "severity_low",
+      "severity_medium",
+      "severity_high",
+      "severity_critical",
+      "type_failed_login",
+      "type_successful_login",
+      "type_powershell",
+      "type_registry",
+      "type_new_user",
+      "type_web_server",
+      "type_multiple_web_server",
+      "type_suricata_tls",
+      "type_et_info",
+      "type_et_policy",
+      "type_aminer_detector",
+      "type_other",
+      "past_30s_sum_alert_count",
+      "past_30s_sum_source_wazuh",
+      "past_30s_sum_source_aminer",
+      "past_30s_sum_source_other",
+      "past_30s_sum_severity_unknown",
+      "past_30s_sum_severity_low",
+      "past_30s_sum_severity_medium",
+      "past_30s_sum_severity_high",
+      "past_30s_sum_severity_critical",
+      "past_30s_sum_type_failed_login",
+      "past_30s_sum_type_successful_login",
+      "past_30s_sum_type_powershell",
+      "past_30s_sum_type_registry",
+      "past_30s_sum_type_new_user",
+      "past_30s_sum_type_web_server",
+      "past_30s_sum_type_multiple_web_server",
+      "past_30s_sum_type_suricata_tls",
+      "past_30s_sum_type_et_info",
+      "past_30s_sum_type_et_policy",
+      "past_30s_sum_type_aminer_detector",
+      "past_30s_sum_type_other"
+    ],
+    "60": [
+      "alert_count",
+      "source_wazuh",
+      "source_aminer",
+      "source_other",
+      "severity_unknown",
+      "severity_low",
+      "severity_medium",
+      "severity_high",
+      "severity_critical",
+      "type_failed_login",
+      "type_successful_login",
+      "type_powershell",
+      "type_registry",
+      "type_new_user",
+      "type_web_server",
+      "type_multiple_web_server",
+      "type_suricata_tls",
+      "type_et_info",
+      "type_et_policy",
+      "type_aminer_detector",
+      "type_other",
+      "past_60s_sum_alert_count",
+      "past_60s_sum_source_wazuh",
+      "past_60s_sum_source_aminer",
+      "past_60s_sum_source_other",
+      "past_60s_sum_severity_unknown",
+      "past_60s_sum_severity_low",
+      "past_60s_sum_severity_medium",
+      "past_60s_sum_severity_high",
+      "past_60s_sum_severity_critical",
+      "past_60s_sum_type_failed_login",
+      "past_60s_sum_type_successful_login",
+      "past_60s_sum_type_powershell",
+      "past_60s_sum_type_registry",
+      "past_60s_sum_type_new_user",
+      "past_60s_sum_type_web_server",
+      "past_60s_sum_type_multiple_web_server",
+      "past_60s_sum_type_suricata_tls",
+      "past_60s_sum_type_et_info",
+      "past_60s_sum_type_et_policy",
+      "past_60s_sum_type_aminer_detector",
+      "past_60s_sum_type_other"
+    ]
+  },
+  "load_and_validation_seconds": 2.97453086450696,
+  "history_construction_seconds": 0.16750811785459518,
+  "shared_prefix_seconds": 0.06647700443863869,
+  "horizon_seconds": {
+    "10": 0.017392419278621674,
+    "30": 0.015946606174111366,
+    "60": 0.015834344550967216
+  },
+  "scenarios": {
+    "fox": {
+      "all_windows": 11850,
+      "first_observed_second": 1642204801,
+      "last_observed_second": 1642636536,
+      "partial_history_windows": {
+        "10": 2,
+        "30": 2,
+        "60": 3
+      },
+      "partial_history_labeled_windows": {
+        "10": 0,
+        "30": 0,
+        "60": 0
+      }
+    },
+    "harrison": {
+      "all_windows": 37148,
+      "first_observed_second": 1643932801,
+      "last_observed_second": 1644364786,
+      "partial_history_windows": {
+        "10": 4,
+        "30": 6,
+        "60": 8
+      },
+      "partial_history_labeled_windows": {
+        "10": 0,
+        "30": 0,
+        "60": 0
+      }
+    },
+    "russellmitchell": {
+      "all_windows": 6160,
+      "first_observed_second": 1642723201,
+      "last_observed_second": 1643067553,
+      "partial_history_windows": {
+        "10": 3,
+        "30": 4,
+        "60": 5
+      },
+      "partial_history_labeled_windows": {
+        "10": 0,
+        "30": 0,
+        "60": 0
+      }
+    },
+    "santos": {
+      "all_windows": 24124,
+      "first_observed_second": 1642118401,
+      "last_observed_second": 1642463502,
+      "partial_history_windows": {
+        "10": 3,
+        "30": 7,
+        "60": 12
+      },
+      "partial_history_labeled_windows": {
+        "10": 0,
+        "30": 0,
+        "60": 0
+      }
+    },
+    "shaw": {
+      "all_windows": 11462,
+      "first_observed_second": 1643068801,
+      "last_observed_second": 1643585466,
+      "partial_history_windows": {
+        "10": 2,
+        "30": 2,
+        "60": 3
+      },
+      "partial_history_labeled_windows": {
+        "10": 0,
+        "30": 0,
+        "60": 0
+      }
+    },
+    "wardbeck": {
+      "all_windows": 13152,
+      "first_observed_second": 1642550401,
+      "last_observed_second": 1642982359,
+      "partial_history_windows": {
+        "10": 4,
+        "30": 5,
+        "60": 6
+      },
+      "partial_history_labeled_windows": {
+        "10": 0,
+        "30": 0,
+        "60": 0
+      }
+    },
+    "wheeler": {
+      "all_windows": 23894,
+      "first_observed_second": 1643155201,
+      "last_observed_second": 1643586855,
+      "partial_history_windows": {
+        "10": 3,
+        "30": 5,
+        "60": 7
+      },
+      "partial_history_labeled_windows": {
+        "10": 0,
+        "30": 0,
+        "60": 0
+      }
+    },
+    "wilson": {
+      "all_windows": 30235,
+      "first_observed_second": 1643846401,
+      "last_observed_second": 1644364214,
+      "partial_history_windows": {
+        "10": 3,
+        "30": 5,
+        "60": 6
+      },
+      "partial_history_labeled_windows": {
+        "10": 0,
+        "30": 0,
+        "60": 0
+      }
+    }
+  },
+  "serialization_seconds": 0.07739062048494816,
+  "total_feature_build_seconds": 3.3689341954886913,
+  "artifact": {
+    "path": "data/processed/temporal_context.npz",
+    "bytes": 422609,
+    "sha256": "ba96b007448d5f6e56ca7caa0f6f6eeb77395adcefc2e4b1a04c8d966c241488"
+  }
+}
