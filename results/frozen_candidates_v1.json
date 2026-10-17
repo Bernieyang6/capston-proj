@@ -1,0 +1,469 @@
+{
+  "schema_version": 1,
+  "protocol_id": "frozen_candidates_v1",
+  "frozen_date": "2026-10-17",
+  "frozen_before_new_data_discovery": true,
+  "selection_disclosure": "These candidates were selected using all eight development scenarios, their temporal results and prior error analysis. They are not independent validation data.",
+  "development_scenarios": [
+    "fox",
+    "harrison",
+    "russellmitchell",
+    "santos",
+    "shaw",
+    "wardbeck",
+    "wheeler",
+    "wilson"
+  ],
+  "candidates": {
+    "lr_current": {
+      "model": "logistic_regression",
+      "horizon_seconds": 0,
+      "previous_prediction_key": "current/logistic_regression",
+      "feature_names": [
+        "alert_count",
+        "source_wazuh",
+        "source_aminer",
+        "source_other",
+        "severity_unknown",
+        "severity_low",
+        "severity_medium",
+        "severity_high",
+        "severity_critical",
+        "type_failed_login",
+        "type_successful_login",
+        "type_powershell",
+        "type_registry",
+        "type_new_user",
+        "type_web_server",
+        "type_multiple_web_server",
+        "type_suricata_tls",
+        "type_et_info",
+        "type_et_policy",
+        "type_aminer_detector",
+        "type_other"
+      ],
+      "parameters": {
+        "C": 1.0,
+        "class_weight": "balanced",
+        "dual": false,
+        "fit_intercept": true,
+        "intercept_scaling": 1,
+        "l1_ratio": 0.0,
+        "max_iter": 5000,
+        "n_jobs": null,
+        "penalty": "deprecated",
+        "random_state": 0,
+        "solver": "lbfgs",
+        "tol": 0.0001,
+        "verbose": 0,
+        "warm_start": false
+      },
+      "preprocessing": "log1p -> training-only StandardScaler",
+      "weighting": "training-only class_weight=balanced"
+    },
+    "forest_10s": {
+      "model": "random_forest",
+      "horizon_seconds": 10,
+      "previous_prediction_key": "past_10s/random_forest",
+      "feature_names": [
+        "alert_count",
+        "source_wazuh",
+        "source_aminer",
+        "source_other",
+        "severity_unknown",
+        "severity_low",
+        "severity_medium",
+        "severity_high",
+        "severity_critical",
+        "type_failed_login",
+        "type_successful_login",
+        "type_powershell",
+        "type_registry",
+        "type_new_user",
+        "type_web_server",
+        "type_multiple_web_server",
+        "type_suricata_tls",
+        "type_et_info",
+        "type_et_policy",
+        "type_aminer_detector",
+        "type_other",
+        "past_10s_sum_alert_count",
+        "past_10s_sum_source_wazuh",
+        "past_10s_sum_source_aminer",
+        "past_10s_sum_source_other",
+        "past_10s_sum_severity_unknown",
+        "past_10s_sum_severity_low",
+        "past_10s_sum_severity_medium",
+        "past_10s_sum_severity_high",
+        "past_10s_sum_severity_critical",
+        "past_10s_sum_type_failed_login",
+        "past_10s_sum_type_successful_login",
+        "past_10s_sum_type_powershell",
+        "past_10s_sum_type_registry",
+        "past_10s_sum_type_new_user",
+        "past_10s_sum_type_web_server",
+        "past_10s_sum_type_multiple_web_server",
+        "past_10s_sum_type_suricata_tls",
+        "past_10s_sum_type_et_info",
+        "past_10s_sum_type_et_policy",
+        "past_10s_sum_type_aminer_detector",
+        "past_10s_sum_type_other"
+      ],
+      "parameters": {
+        "bootstrap": true,
+        "ccp_alpha": 0.0,
+        "class_weight": "balanced",
+        "criterion": "gini",
+        "max_depth": 12,
+        "max_features": "sqrt",
+        "max_leaf_nodes": null,
+        "max_samples": null,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 2,
+        "min_samples_split": 2,
+        "min_weight_fraction_leaf": 0.0,
+        "monotonic_cst": null,
+        "n_estimators": 200,
+        "n_jobs": 1,
+        "oob_score": false,
+        "random_state": 0,
+        "verbose": 0,
+        "warm_start": false
+      },
+      "preprocessing": "raw count features; no fitted scaling",
+      "weighting": "training-only class_weight=balanced"
+    },
+    "forest_30s": {
+      "model": "random_forest",
+      "horizon_seconds": 30,
+      "previous_prediction_key": "past_30s/random_forest",
+      "feature_names": [
+        "alert_count",
+        "source_wazuh",
+        "source_aminer",
+        "source_other",
+        "severity_unknown",
+        "severity_low",
+        "severity_medium",
+        "severity_high",
+        "severity_critical",
+        "type_failed_login",
+        "type_successful_login",
+        "type_powershell",
+        "type_registry",
+        "type_new_user",
+        "type_web_server",
+        "type_multiple_web_server",
+        "type_suricata_tls",
+        "type_et_info",
+        "type_et_policy",
+        "type_aminer_detector",
+        "type_other",
+        "past_30s_sum_alert_count",
+        "past_30s_sum_source_wazuh",
+        "past_30s_sum_source_aminer",
+        "past_30s_sum_source_other",
+        "past_30s_sum_severity_unknown",
+        "past_30s_sum_severity_low",
+        "past_30s_sum_severity_medium",
+        "past_30s_sum_severity_high",
+        "past_30s_sum_severity_critical",
+        "past_30s_sum_type_failed_login",
+        "past_30s_sum_type_successful_login",
+        "past_30s_sum_type_powershell",
+        "past_30s_sum_type_registry",
+        "past_30s_sum_type_new_user",
+        "past_30s_sum_type_web_server",
+        "past_30s_sum_type_multiple_web_server",
+        "past_30s_sum_type_suricata_tls",
+        "past_30s_sum_type_et_info",
+        "past_30s_sum_type_et_policy",
+        "past_30s_sum_type_aminer_detector",
+        "past_30s_sum_type_other"
+      ],
+      "parameters": {
+        "bootstrap": true,
+        "ccp_alpha": 0.0,
+        "class_weight": "balanced",
+        "criterion": "gini",
+        "max_depth": 12,
+        "max_features": "sqrt",
+        "max_leaf_nodes": null,
+        "max_samples": null,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 2,
+        "min_samples_split": 2,
+        "min_weight_fraction_leaf": 0.0,
+        "monotonic_cst": null,
+        "n_estimators": 200,
+        "n_jobs": 1,
+        "oob_score": false,
+        "random_state": 0,
+        "verbose": 0,
+        "warm_start": false
+      },
+      "preprocessing": "raw count features; no fitted scaling",
+      "weighting": "training-only class_weight=balanced"
+    }
+  },
+  "class_order": [
+    "cracking",
+    "dirb",
+    "dnsteal",
+    "network_scans",
+    "privilege_escalation",
+    "reverse_shell",
+    "service_scans",
+    "service_stop",
+    "webshell",
+    "wpscan"
+  ],
+  "label_mapping": {
+    "cracking": "cracking",
+    "dirb": "dirb",
+    "dnsteal": "dnsteal",
+    "network_scans": "network_scans",
+    "privilege_escalation": "privilege_escalation",
+    "reverse_shell": "reverse_shell",
+    "service_scans": "service_scans",
+    "service_stop": "service_stop",
+    "webshell": "webshell",
+    "wpscan": "wpscan"
+  },
+  "label_semantics": "Exact scenario-specific attack-time phase names; current [t,t+1) must lie entirely in a non-overlapping interval. Unmatched windows stay unlabeled, never benign; no invented equivalences.",
+  "features": {
+    "current": "[t,t+1), prediction at t+1",
+    "history": "[t-H,t), same scenario, include t-H and exclude t",
+    "history_population": "All retained-alert nonempty windows, including unlabeled windows",
+    "missing_seconds": "Zero counts only with complete alert-export provenance; reject incomplete/truncated exports",
+    "partial_history": "Available prior history only; no cross-scenario borrowing or rescaling"
+  },
+  "independent_protocol": {
+    "training": "Fit once on all eight development scenarios only; train-only transforms and balanced weights n/(k*class_count)",
+    "evaluation": "Previously unused compatible complete scenarios; no tuning/refitting on their features or labels",
+    "admission": [
+      "author provenance and unused scenario identity",
+      "no renamed/source-split/development reuse",
+      "no duplicate files or original records or overlapping source-time identities",
+      "compatible detector schemas and exact feature mapping",
+      "compatible interval proxy labels",
+      "documented complete export"
+    ],
+    "unknown_target_classes": "Preserve and report exact unknown names/counts. Append sorted unknown labels to matrix order; primary supported-class macro F1 includes them. Also report known-target subset separately, never as a replacement.",
+    "unlabeled": "History input only; excluded from label scoring with counts reported"
+  },
+  "metrics": [
+    "correct/total",
+    "accuracy",
+    "pooled supported-class macro F1",
+    "mean scenario macro F1",
+    "per-class correct, true support, predicted count, precision, recall, F1",
+    "confusion matrices",
+    "incorrect destination labels",
+    "candidate paired correctness on identical windows"
+  ],
+  "macro_f1": "Mean unrounded class F1 over positive true support, rounded to six decimals. Absent true class P/R/F1=null; its predictions remain errors. Pooled is not mean scenario F1.",
+  "diagnostics": {
+    "focus_phases": [
+      "cracking",
+      "reverse_shell",
+      "network_scans",
+      "webshell"
+    ],
+    "focus_scenarios": [
+      "harrison",
+      "santos",
+      "shaw"
+    ],
+    "boundary_clock": "Elapsed seconds at prediction time: (window_start+1)-phase_start",
+    "boundary_subsets": {
+      "first_10s": "0 < elapsed <= 10",
+      "over_10_through_30s": "10 < elapsed <= 30",
+      "over_30_through_60s": "30 < elapsed <= 60",
+      "over_60s": "elapsed > 60"
+    },
+    "short_intervals": "Use only complete eligible windows; empty subsets remain empty, no padding",
+    "gaps": "Unknown; previous phase exists only for abutting differently labeled intervals",
+    "overlaps": "Reject ambiguous overlapping intervals, do not silently prioritize a label",
+    "paired_cells": [
+      "both_correct",
+      "only_10s_correct",
+      "only_30s_correct",
+      "both_wrong"
+    ],
+    "examples": "For each weak phase and each one-candidate-correct direction, first two identities in scenario/time order; also first two new previous-phase errors per candidate. Report observed current/10s/30s counts, not causal explanations.",
+    "carryover": "Among complete current windows within H seconds (at prediction time) of an abutting phase change, compare previous-phase predictions and actually observed historical count contributions from the preceding interval. Association only."
+  },
+  "compute": {
+    "seed": 0,
+    "threads": 1,
+    "forest_n_jobs": 1,
+    "tuning": false
+  },
+  "versions": {
+    "python": "3.12.15",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "scikit_learn": "1.9.1",
+    "threadpoolctl": "3.7.0"
+  },
+  "source_identities": {
+    "data/processed/windows_1s.jsonl": {
+      "path": "data/processed/windows_1s.jsonl",
+      "bytes": 19539741,
+      "sha256": "27d576930364c5c14d108c9bfd58c2e7afdb69ca53da678a00af97a169794617"
+    },
+    "data/processed/temporal_context.npz": {
+      "path": "data/processed/temporal_context.npz",
+      "bytes": 422609,
+      "sha256": "ba96b007448d5f6e56ca7caa0f6f6eeb77395adcefc2e4b1a04c8d966c241488"
+    },
+    "data/raw/ait_ads/labels.csv": {
+      "path": "data/raw/ait_ads/labels.csv",
+      "bytes": 3703,
+      "sha256": "633e09b42772eabbbe5b48598220860eead60b7352efb01973fc45a5034290c0"
+    },
+    "outputs/temporal_context/predictions.jsonl": {
+      "path": "outputs/temporal_context/predictions.jsonl",
+      "bytes": 19078192,
+      "sha256": "38811f2c579e2f42504e9fb331b22e5825815805cdcfd76c036763d86716d531"
+    },
+    "results/temporal_context_comparison.json": {
+      "path": "results/temporal_context_comparison.json",
+      "bytes": 267634,
+      "sha256": "52bf05ffcd06aab738f4ee52d153a749cb47ce795afefcc708b3f557b44b37de"
+    },
+    "results/temporal_feature_audit.json": {
+      "path": "results/temporal_feature_audit.json",
+      "bytes": 9709,
+      "sha256": "380b9948e872c7d3a78562e4ae270965fab6cfff71b814535a8de4f8117eb549"
+    },
+    "results/model_comparison.json": {
+      "path": "results/model_comparison.json",
+      "bytes": 219043,
+      "sha256": "638c6c8c752210b17c441c6887127df2689d7e9cfb2df8cdf8443e7a6872ae92"
+    },
+    "requirements.txt": {
+      "path": "requirements.txt",
+      "bytes": 164,
+      "sha256": "8cc0febdffeea2b407d198fc00b767cbdd645584d4f31f1219bbdc62e07f42da"
+    },
+    "data/raw/ait_ads/fox_wazuh.json": {
+      "path": "data/raw/ait_ads/fox_wazuh.json",
+      "bytes": 491410473,
+      "sha256": "e03787f1a4402b034c4c2648c0632d92c5982aecaa6146837695ca7aa3023b51"
+    },
+    "data/raw/ait_ads/fox_aminer.json": {
+      "path": "data/raw/ait_ads/fox_aminer.json",
+      "bytes": 8879125,
+      "sha256": "3de2f6d87c843b99dbc5ca3d5225fcd42f60938187d6391dc33d01c216fffcb4"
+    },
+    "data/raw/ait_ads/harrison_wazuh.json": {
+      "path": "data/raw/ait_ads/harrison_wazuh.json",
+      "bytes": 632912134,
+      "sha256": "6c5571aca9b55812f7497a929008a740515c9f866f026f25ddf94cc01ac1ad10"
+    },
+    "data/raw/ait_ads/harrison_aminer.json": {
+      "path": "data/raw/ait_ads/harrison_aminer.json",
+      "bytes": 8693273,
+      "sha256": "bf10cf4aae7513f02da68b6bf5221c8bdc2a7ecffde25d534455da7f1823dd92"
+    },
+    "data/raw/ait_ads/russellmitchell_wazuh.json": {
+      "path": "data/raw/ait_ads/russellmitchell_wazuh.json",
+      "bytes": 45282051,
+      "sha256": "da4b882de7df765d4fbedd772a5bf892e7a440580d3654c585d6d124bfb94832"
+    },
+    "data/raw/ait_ads/russellmitchell_aminer.json": {
+      "path": "data/raw/ait_ads/russellmitchell_aminer.json",
+      "bytes": 3411024,
+      "sha256": "f8f7698833836d0e24624d53981474795ec6f8991a1b33d5fb2e9e411c24752f"
+    },
+    "data/raw/ait_ads/santos_wazuh.json": {
+      "path": "data/raw/ait_ads/santos_wazuh.json",
+      "bytes": 145438925,
+      "sha256": "df298d52ab555a75b1e6a60e80aae973e845d85ba9875d001bd2f5f4f3b5097b"
+    },
+    "data/raw/ait_ads/santos_aminer.json": {
+      "path": "data/raw/ait_ads/santos_aminer.json",
+      "bytes": 3634879,
+      "sha256": "45d9e531e66b047df69dfe128548e1d8f314b8c6c2df976a026cc47709b7df9f"
+    },
+    "data/raw/ait_ads/shaw_wazuh.json": {
+      "path": "data/raw/ait_ads/shaw_wazuh.json",
+      "bytes": 74755213,
+      "sha256": "45e34b65ce08c6a49b0ba52a4f36dbe5829d26240a2acccf8b3842201b6afca8"
+    },
+    "data/raw/ait_ads/shaw_aminer.json": {
+      "path": "data/raw/ait_ads/shaw_aminer.json",
+      "bytes": 1944470,
+      "sha256": "1e18cd6b3f94ec32c72741351887f975c3157c7c271adcd5e4589617c70c161c"
+    },
+    "data/raw/ait_ads/wardbeck_wazuh.json": {
+      "path": "data/raw/ait_ads/wardbeck_wazuh.json",
+      "bytes": 96564119,
+      "sha256": "b4e483c67e4de2a20b1b559692981e912fb83f1d1831b6e1f7e5760b16fe7117"
+    },
+    "data/raw/ait_ads/wardbeck_aminer.json": {
+      "path": "data/raw/ait_ads/wardbeck_aminer.json",
+      "bytes": 2583498,
+      "sha256": "cc4f073ff9f7bea57b17aa263d58c7cc0b4a7a3b9499cdf3491cf1510d3a98bd"
+    },
+    "data/raw/ait_ads/wheeler_wazuh.json": {
+      "path": "data/raw/ait_ads/wheeler_wazuh.json",
+      "bytes": 650679741,
+      "sha256": "3dbbb2da0d190eb5d0b9384a724806c1c65d170e8e84955650b778f3019e40fc"
+    },
+    "data/raw/ait_ads/wheeler_aminer.json": {
+      "path": "data/raw/ait_ads/wheeler_aminer.json",
+      "bytes": 10220678,
+      "sha256": "aa2f2240d627f6cd37916f1ab7ad6452edf51a01f8ab831b29f9d0e2567b357e"
+    },
+    "data/raw/ait_ads/wilson_wazuh.json": {
+      "path": "data/raw/ait_ads/wilson_wazuh.json",
+      "bytes": 673722526,
+      "sha256": "dddc4b891425750c25bfe7fceb95f68e0dd5bd4e93f7a1d16577024703c41478"
+    },
+    "data/raw/ait_ads/wilson_aminer.json": {
+      "path": "data/raw/ait_ads/wilson_aminer.json",
+      "bytes": 7570675,
+      "sha256": "08f87d83a5b4095b7fc7b2fb07ed105bc3cfd5bf23ca25529f2f1b932d51613f"
+    }
+  },
+  "implementation_identities": {
+    "src/triage/ml_features.py": {
+      "path": "src/triage/ml_features.py",
+      "bytes": 2977,
+      "sha256": "66069adf88c6a4f71b6ad2b2443222bf597db7ebdaef37558cdbf5bf6f8b0063"
+    },
+    "src/triage/ml_evaluation.py": {
+      "path": "src/triage/ml_evaluation.py",
+      "bytes": 3308,
+      "sha256": "071d0a264ac3f1e3dd9f54c7ffde6a5365b24296e21f774ccfe293161cc7c1bc"
+    },
+    "src/triage/model_comparison.py": {
+      "path": "src/triage/model_comparison.py",
+      "bytes": 16574,
+      "sha256": "a5790a395005e318db353beef32dc141e19c4f8b3fb8186f77ff08f55d225b07"
+    },
+    "src/triage/temporal_features.py": {
+      "path": "src/triage/temporal_features.py",
+      "bytes": 8556,
+      "sha256": "5bf6ad2e15ef611ce41ace4029a2030c29356ff036e88eb73537fd639e28912d"
+    },
+    "src/triage/temporal_comparison.py": {
+      "path": "src/triage/temporal_comparison.py",
+      "bytes": 11868,
+      "sha256": "2450c0b5df9840233fefff57782244daab75d256acc770cefb4752f91e7c19ea"
+    },
+    "src/triage/label.py": {
+      "path": "src/triage/label.py",
+      "bytes": 2087,
+      "sha256": "9a9a7a7b111eea4d61ff605ed35da73d83503a65759ae88cd4fae5f0c34cd68d"
+    },
+    "src/triage/normalize.py": {
+      "path": "src/triage/normalize.py",
+      "bytes": 10830,
+      "sha256": "f4407461c97e5e37fc82c991f6660b7aa2ae9d3438a4be726cef804b257deb2d"
+    }
+  }
+}

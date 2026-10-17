@@ -666,11 +666,45 @@ The commands preserve the earlier current-second feature table and model-compari
 
 See [results/TEMPORAL_CONTEXT_COMPARISON.md](results/TEMPORAL_CONTEXT_COMPARISON.md) for all twelve combinations, accuracy, scenario and class metrics, confusion-matrix locations, transition examples, runtime and full reproduction commands. On a fresh checkout, that report includes commands to regenerate ignored baseline predictions; alternatively omit the optional `--baseline-predictions` check. These are attack-time proxy-label results on reused development scenarios, not confirmed detection or benign false-positive measurements. Predictions remain separate from incident cards and risk scores.
 
+## Frozen candidate validation and weak-phase diagnosis
+
+The current-only Logistic Regression reference and Random Forest +10s/+30s candidates are now frozen in [results/frozen_candidates_v1.json](results/frozen_candidates_v1.json), including exact configurations, feature order, preprocessing, balancing, dependencies and source hashes. No parameters or horizons were tuned in this milestone.
+
+**Independent validation remains unavailable.** Local data and official author resources did not supply a verified compatible unused scenario. The newer AIT-LDS v2.1 archives still represent the same eight runs; v1.1 logs do not provide an established compatible alert/phase mapping. Source subsets, rebuilt files and renamed scenarios cannot become an independent test set.
+
+Saved out-of-fold predictions were rescored and independently checked:
+
+| Candidate | Correct / total | Accuracy | Pooled macro F1 |
+| --- | ---: | ---: | ---: |
+| LR current | 6,254 / 8,020 | 0.779800 | 0.390493 |
+| Forest +10s | 6,514 / 8,020 | 0.812219 | 0.469673 |
+| Forest +30s | 6,421 / 8,020 | 0.800623 | 0.485010 |
+
+Retain both forests provisionally: +10s has higher overall accuracy and better network-scan results; +30s recognizes more cracking and reverse-shell windows, but its reverse-shell precision and F1 decline relative to +10s. Weak-phase and scenario failures remain substantial. These are development diagnostics against attack-time proxy labels, not new model fits or confirmed detection results.
+
+With the original ignored inputs/predictions present, run from the repository root:
+
+```bash
+PYTHONPATH=src .venv/bin/python scripts/freeze_candidates.py
+PYTHONPATH=src .venv/bin/python scripts/audit_frozen_data.py
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 PYTHONPATH=src \
+  .venv/bin/python scripts/diagnose_frozen_candidates.py
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 PYTHONPATH=src \
+  .venv/bin/python scripts/validate_frozen_candidates.py
+PYTHONPATH=src OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 \
+  .venv/bin/python -m pytest -q
+PYTHONPATH=src .venv/bin/python scripts/report_frozen_candidates.py
+```
+
+The freeze command verifies rather than overwrites an existing manifest. Input/configuration/dependency drift fails validation. The inventory command repeats local checks and retains dated web-review observations; it does not refresh the web review. The report command renders checked metrics without fitting models or running tests. Outputs are compact `results/frozen_*.json` files; the large existing prediction file remains ignored and unchanged. Overlap checks and unknown-label handling have fixture tests; no independent-test performance is claimed from them.
+
+See [results/FROZEN_CANDIDATE_VALIDATION.md](results/FROZEN_CANDIDATE_VALIDATION.md) for per-phase correct counts, precision/recall, full confusion locations, scenario breakdowns, paired disagreements, completion-time boundary subsets, observed preceding-phase history, provenance, limitations and reproduction requirements. The next evidence needed is a documented unused compatible complete scenario export evaluated once under this frozen protocol. Cards, viewer and risk scores remain separate.
+
 ## Next work
 
 1. **Validate candidate boundaries.** Incident Cards v2 implements caps, stricter links and reproducible comparisons. Review fragmentation and obtain incident-level labels before selecting a production policy.
 2. **Retain model references.** Keep the current-only and temporal results/configurations. Any later tuning should use equal, small budgets and inner scenario-grouped splits.
-3. **Validate temporal candidates independently.** Past-only context improved pooled F1 for each model. Freeze forest+10s and forest+30s as candidates and evaluate on new scenarios with pre-specified weak-class and transition checks; do not select boosting+60s solely from its pooled score.
+3. **Obtain independent validation data.** Forest+10s and forest+30s are frozen and their development failures audited. Acquire compatible unused scenarios, pass provenance/overlap/completeness checks, and evaluate under the frozen weak-class and transition protocol; do not select another model solely from its pooled development score.
 4. **Strengthen evaluation labels.** Investigate the authors’ event-level labels and matching source data before evaluating confirmed maliciousness.
 5. **Integrate validated phase context into cards.** Match predictions to supporting evidence and allow multiple phases within a card. Current windows aggregate scenario-wide activity, so entity-scoped predictions need evaluation before attributing a phase to a particular host.
 6. **Evaluate analyst usefulness.** Use the local v3 review interface to assess whether candidate cards help analysts investigate activity. Analyst feedback is not collected or persisted by this milestone.

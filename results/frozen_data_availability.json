@@ -1,0 +1,397 @@
+{
+  "schema_version": 1,
+  "review_date": "2026-10-17",
+  "manifest_sha256": "2758624078d92e8024ae09cd85fa3633dc764b004a20731a9c1a1306c85ac502",
+  "scope": "Repository data/ and outputs/ recursive file inventory, README and results documentation, linked official author resource metadata; not a claim about all possible public datasets",
+  "local_inventory": [
+    {
+      "path": "data/processed/temporal_context.npz",
+      "bytes": 422609,
+      "classification": "development_derived",
+      "sha256": "ba96b007448d5f6e56ca7caa0f6f6eeb77395adcefc2e4b1a04c8d966c241488"
+    },
+    {
+      "path": "data/processed/windows_1s.jsonl",
+      "bytes": 19539741,
+      "classification": "development_derived",
+      "sha256": "27d576930364c5c14d108c9bfd58c2e7afdb69ca53da678a00af97a169794617"
+    },
+    {
+      "path": "data/processed/windows_1s_reproduced.jsonl",
+      "bytes": 19539741,
+      "classification": "development_derived"
+    },
+    {
+      "path": "data/raw/ait_ads/fox_aminer.json",
+      "bytes": 8879125,
+      "classification": "development_raw",
+      "sha256": "3de2f6d87c843b99dbc5ca3d5225fcd42f60938187d6391dc33d01c216fffcb4"
+    },
+    {
+      "path": "data/raw/ait_ads/fox_wazuh.json",
+      "bytes": 491410473,
+      "classification": "development_raw",
+      "sha256": "e03787f1a4402b034c4c2648c0632d92c5982aecaa6146837695ca7aa3023b51"
+    },
+    {
+      "path": "data/raw/ait_ads/harrison_aminer.json",
+      "bytes": 8693273,
+      "classification": "development_raw",
+      "sha256": "bf10cf4aae7513f02da68b6bf5221c8bdc2a7ecffde25d534455da7f1823dd92"
+    },
+    {
+      "path": "data/raw/ait_ads/harrison_wazuh.json",
+      "bytes": 632912134,
+      "classification": "development_raw",
+      "sha256": "6c5571aca9b55812f7497a929008a740515c9f866f026f25ddf94cc01ac1ad10"
+    },
+    {
+      "path": "data/raw/ait_ads/labels.csv",
+      "bytes": 3703,
+      "classification": "development_intervals",
+      "sha256": "633e09b42772eabbbe5b48598220860eead60b7352efb01973fc45a5034290c0"
+    },
+    {
+      "path": "data/raw/ait_ads/russellmitchell_aminer.json",
+      "bytes": 3411024,
+      "classification": "development_raw",
+      "sha256": "f8f7698833836d0e24624d53981474795ec6f8991a1b33d5fb2e9e411c24752f"
+    },
+    {
+      "path": "data/raw/ait_ads/russellmitchell_wazuh.json",
+      "bytes": 45282051,
+      "classification": "development_raw",
+      "sha256": "da4b882de7df765d4fbedd772a5bf892e7a440580d3654c585d6d124bfb94832"
+    },
+    {
+      "path": "data/raw/ait_ads/santos_aminer.json",
+      "bytes": 3634879,
+      "classification": "development_raw",
+      "sha256": "45d9e531e66b047df69dfe128548e1d8f314b8c6c2df976a026cc47709b7df9f"
+    },
+    {
+      "path": "data/raw/ait_ads/santos_wazuh.json",
+      "bytes": 145438925,
+      "classification": "development_raw",
+      "sha256": "df298d52ab555a75b1e6a60e80aae973e845d85ba9875d001bd2f5f4f3b5097b"
+    },
+    {
+      "path": "data/raw/ait_ads/shaw_aminer.json",
+      "bytes": 1944470,
+      "classification": "development_raw",
+      "sha256": "1e18cd6b3f94ec32c72741351887f975c3157c7c271adcd5e4589617c70c161c"
+    },
+    {
+      "path": "data/raw/ait_ads/shaw_wazuh.json",
+      "bytes": 74755213,
+      "classification": "development_raw",
+      "sha256": "45e34b65ce08c6a49b0ba52a4f36dbe5829d26240a2acccf8b3842201b6afca8"
+    },
+    {
+      "path": "data/raw/ait_ads/wardbeck_aminer.json",
+      "bytes": 2583498,
+      "classification": "development_raw",
+      "sha256": "cc4f073ff9f7bea57b17aa263d58c7cc0b4a7a3b9499cdf3491cf1510d3a98bd"
+    },
+    {
+      "path": "data/raw/ait_ads/wardbeck_wazuh.json",
+      "bytes": 96564119,
+      "classification": "development_raw",
+      "sha256": "b4e483c67e4de2a20b1b559692981e912fb83f1d1831b6e1f7e5760b16fe7117"
+    },
+    {
+      "path": "data/raw/ait_ads/wheeler_aminer.json",
+      "bytes": 10220678,
+      "classification": "development_raw",
+      "sha256": "aa2f2240d627f6cd37916f1ab7ad6452edf51a01f8ab831b29f9d0e2567b357e"
+    },
+    {
+      "path": "data/raw/ait_ads/wheeler_wazuh.json",
+      "bytes": 650679741,
+      "classification": "development_raw",
+      "sha256": "3dbbb2da0d190eb5d0b9384a724806c1c65d170e8e84955650b778f3019e40fc"
+    },
+    {
+      "path": "data/raw/ait_ads/wilson_aminer.json",
+      "bytes": 7570675,
+      "classification": "development_raw",
+      "sha256": "08f87d83a5b4095b7fc7b2fb07ed105bc3cfd5bf23ca25529f2f1b932d51613f"
+    },
+    {
+      "path": "data/raw/ait_ads/wilson_wazuh.json",
+      "bytes": 673722526,
+      "classification": "development_raw",
+      "sha256": "dddc4b891425750c25bfe7fceb95f68e0dd5bd4e93f7a1d16577024703c41478"
+    },
+    {
+      "path": "data/sample_alerts.json",
+      "bytes": 2103,
+      "classification": "synthetic_fixture"
+    },
+    {
+      "path": "outputs/ait_ads/fox_incidents.json",
+      "bytes": 152384364,
+      "classification": "generated_output_or_fixture"
+    },
+    {
+      "path": "outputs/ait_ads/harrison_incidents.json",
+      "bytes": 188575946,
+      "classification": "generated_output_or_fixture"
+    },
+    {
+      "path": "outputs/ait_ads/russellmitchell_incidents.json",
+      "bytes": 15146706,
+      "classification": "generated_output_or_fixture"
+    },
+    {
+      "path": "outputs/ait_ads/santos_incidents.json",
+      "bytes": 40846853,
+      "classification": "generated_output_or_fixture"
+    },
+    {
+      "path": "outputs/ait_ads/shaw_incidents.json",
+      "bytes": 22523085,
+      "classification": "generated_output_or_fixture"
+    },
+    {
+      "path": "outputs/ait_ads/wardbeck_incidents.json",
+      "bytes": 28779397,
+      "classification": "generated_output_or_fixture"
+    },
+    {
+      "path": "outputs/ait_ads/wheeler_incidents.json",
+      "bytes": 195926187,
+      "classification": "generated_output_or_fixture"
+    },
+    {
+      "path": "outputs/ait_ads/wilson_incidents.json",
+      "bytes": 201100319,
+      "classification": "generated_output_or_fixture"
+    },
+    {
+      "path": "outputs/ait_ads_v3_15m/.comparison-checkpoint",
+      "bytes": 213123,
+      "classification": "generated_output_or_fixture"
+    },
+    {
+      "path": "outputs/ait_ads_v3_15m/fox_incidents.json",
+      "bytes": 517029860,
+      "classification": "generated_output_or_fixture"
+    },
+    {
+      "path": "outputs/ait_ads_v3_15m/harrison_incidents.json",
+      "bytes": 708964369,
+      "classification": "generated_output_or_fixture"
+    },
+    {
+      "path": "outputs/ait_ads_v3_15m/russellmitchell_incidents.json",
+      "bytes": 77349169,
+      "classification": "generated_output_or_fixture"
+    },
+    {
+      "path": "outputs/ait_ads_v3_15m/santos_incidents.json",
+      "bytes": 209551133,
+      "classification": "generated_output_or_fixture"
+    },
+    {
+      "path": "outputs/ait_ads_v3_15m/shaw_incidents.json",
+      "bytes": 118303162,
+      "classification": "generated_output_or_fixture"
+    },
+    {
+      "path": "outputs/ait_ads_v3_15m/wardbeck_incidents.json",
+      "bytes": 154580472,
+      "classification": "generated_output_or_fixture"
+    },
+    {
+      "path": "outputs/ait_ads_v3_15m/wheeler_incidents.json",
+      "bytes": 740831178,
+      "classification": "generated_output_or_fixture"
+    },
+    {
+      "path": "outputs/ait_ads_v3_15m/wilson_incidents.json",
+      "bytes": 758382684,
+      "classification": "generated_output_or_fixture"
+    },
+    {
+      "path": "outputs/chain/baseline/synthetic-chain_incidents.json",
+      "bytes": 11445,
+      "classification": "generated_output_or_fixture"
+    },
+    {
+      "path": "outputs/chain/bounded_15m_any/synthetic-chain_incidents.json",
+      "bytes": 21843,
+      "classification": "generated_output_or_fixture"
+    },
+    {
+      "path": "outputs/chain/bounded_15m_two_fields/synthetic-chain_incidents.json",
+      "bytes": 21892,
+      "classification": "generated_output_or_fixture"
+    },
+    {
+      "path": "outputs/chain/bounded_30m_any/synthetic-chain_incidents.json",
+      "bytes": 16641,
+      "classification": "generated_output_or_fixture"
+    },
+    {
+      "path": "outputs/chain/bounded_30m_two_fields/synthetic-chain_incidents.json",
+      "bytes": 16669,
+      "classification": "generated_output_or_fixture"
+    },
+    {
+      "path": "outputs/chain/bounded_60m_any/synthetic-chain_incidents.json",
+      "bytes": 13180,
+      "classification": "generated_output_or_fixture"
+    },
+    {
+      "path": "outputs/chain/bounded_60m_two_fields/synthetic-chain_incidents.json",
+      "bytes": 13194,
+      "classification": "generated_output_or_fixture"
+    },
+    {
+      "path": "outputs/demo_incidents.json",
+      "bytes": 2853,
+      "classification": "generated_output_or_fixture"
+    },
+    {
+      "path": "outputs/demo_v2.json",
+      "bytes": 8813,
+      "classification": "generated_output_or_fixture"
+    },
+    {
+      "path": "outputs/demo_v3.json",
+      "bytes": 388135,
+      "classification": "generated_output_or_fixture"
+    },
+    {
+      "path": "outputs/fox_aminer_smoke.json",
+      "bytes": 521253,
+      "classification": "generated_output_or_fixture"
+    },
+    {
+      "path": "outputs/fox_wazuh_smoke.json",
+      "bytes": 338586,
+      "classification": "generated_output_or_fixture"
+    },
+    {
+      "path": "outputs/ml_baseline_reproduced.json",
+      "bytes": 119862,
+      "classification": "generated_output_or_fixture"
+    },
+    {
+      "path": "outputs/model_comparison/predictions.jsonl",
+      "bytes": 4400840,
+      "classification": "generated_output_or_fixture"
+    },
+    {
+      "path": "outputs/repeated_demo_alerts.json",
+      "bytes": 119873,
+      "classification": "generated_output_or_fixture"
+    },
+    {
+      "path": "outputs/russellmitchell_wazuh_v2_30m.json",
+      "bytes": 38174582,
+      "classification": "generated_output_or_fixture"
+    },
+    {
+      "path": "outputs/temporal_context/predictions.jsonl",
+      "bytes": 19078192,
+      "classification": "generated_output_or_fixture",
+      "sha256": "38811f2c579e2f42504e9fb331b22e5825815805cdcfd76c036763d86716d531"
+    },
+    {
+      "path": "outputs/v3_demo_comparison/.comparison-checkpoint",
+      "bytes": 13085,
+      "classification": "generated_output_or_fixture"
+    },
+    {
+      "path": "outputs/v3_demo_comparison/sample_alerts_incidents.json",
+      "bytes": 15807,
+      "classification": "generated_output_or_fixture"
+    },
+    {
+      "path": "outputs/v3_synthetic_comparison/.comparison-checkpoint",
+      "bytes": 13635,
+      "classification": "generated_output_or_fixture"
+    },
+    {
+      "path": "outputs/v3_synthetic_comparison/repeated_demo_alerts_incidents.json",
+      "bytes": 369429,
+      "classification": "generated_output_or_fixture"
+    },
+    {
+      "path": "outputs/window_support_reproduced.json",
+      "bytes": 2874,
+      "classification": "generated_output_or_fixture"
+    }
+  ],
+  "known_local_raw_overlap": {
+    "scenarios": {
+      "status": "overlap",
+      "count": 8,
+      "examples": [
+        "fox",
+        "harrison",
+        "russellmitchell",
+        "santos",
+        "shaw"
+      ]
+    },
+    "file_sha256": {
+      "status": "overlap",
+      "count": 16,
+      "examples": [
+        "08f87d83a5b4095b7fc7b2fb07ed105bc3cfd5bf23ca25529f2f1b932d51613f",
+        "1e18cd6b3f94ec32c72741351887f975c3157c7c271adcd5e4589617c70c161c",
+        "3dbbb2da0d190eb5d0b9384a724806c1c65d170e8e84955650b778f3019e40fc",
+        "3de2f6d87c843b99dbc5ca3d5225fcd42f60938187d6391dc33d01c216fffcb4",
+        "45d9e531e66b047df69dfe128548e1d8f314b8c6c2df976a026cc47709b7df9f"
+      ]
+    },
+    "record_sha256": {
+      "status": "not_checked"
+    },
+    "source_spans": {
+      "status": "not_checked"
+    },
+    "overlap_detected": true,
+    "all_overlap_checks_completed": false
+  },
+  "record_level_new_candidate_check": "Not applicable: no candidate passed scenario/provenance/schema admission. No record-level no-overlap claim is made.",
+  "compatibility": {
+    "known_exports": "Existing parsers, 21-count features and scenario interval labels already audited; all are development data",
+    "independent_exports": "None verified; detector/schema compatibility, exact label mapping and complete export must be established before admission",
+    "completeness": "Existing complete-export provenance is an assumption; missing collection cannot be inferred from absent seconds"
+  },
+  "official_resource_observations": [
+    {
+      "url": "https://zenodo.org/records/8263181",
+      "title": "AIT Alert Data Set",
+      "finding": "Eight scenarios, the same development identities; Wazuh/Suricata and AMiner JSON exports and interval labels. Not new evaluation data."
+    },
+    {
+      "url": "https://github.com/ait-aecid/alert-data-set",
+      "title": "Author generation/analysis repository",
+      "finding": "Produces AIT-ADS from AIT-LDSv2. CSV and filtered exports reuse those runs. Filtering to attack times is unsuitable for complete temporal history. Event labels differ from time labels."
+    },
+    {
+      "url": "https://zenodo.org/records/5789064",
+      "title": "AIT-LDS v2.0",
+      "finding": "Original eight testbed logs; underlying runs of development alerts, not unused scenarios."
+    },
+    {
+      "url": "https://zenodo.org/records/19483937",
+      "title": "AIT-LDS v2.1 (2026-04-09)",
+      "finding": "Same eight named runs and simulation times. Adds no-pcaps archives; full archive MD5s match v2.0. New release/archive packaging does not make new scenarios."
+    },
+    {
+      "url": "https://zenodo.org/records/4264796",
+      "title": "AIT-LDS v1.1",
+      "finding": "Four other webserver testbeds, but raw logs and different log-line label conventions, not verified compatible complete Wazuh/AMiner alert exports. No exact frozen feature/phase mapping established. Archives 3.3/3.4 GB; not downloaded."
+    }
+  ],
+  "independent_validation_available": false,
+  "new_data_downloaded": false,
+  "credentials_used": false,
+  "decision": "Continue development OOF diagnosis; retain both provisional candidates; obtain documented unused complete compatible alert scenarios before independent evaluation"
+}
