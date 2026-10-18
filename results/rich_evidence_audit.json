@@ -1,0 +1,772 @@
+{
+  "schema_version": 1,
+  "development_only": true,
+  "protocol_sha256": "7b9bf8654b8892d4e5cad2f300495ed4cb463a25846c3a7c377ccda8c527e1ce",
+  "frozen_manifest_sha256": "2758624078d92e8024ae09cd85fa3633dc764b004a20731a9c1a1306c85ac502",
+  "strata": [
+    {
+      "phase": "cracking",
+      "category": "forest30_correct",
+      "available": 146,
+      "available_by_scenario": {
+        "harrison": 113,
+        "santos": 6,
+        "shaw": 1,
+        "fox": 4,
+        "russellmitchell": 0,
+        "wardbeck": 4,
+        "wheeler": 0,
+        "wilson": 18
+      },
+      "inspected": 3,
+      "selected": [
+        [
+          "harrison",
+          1644308799
+        ],
+        [
+          "santos",
+          1642419871
+        ],
+        [
+          "shaw",
+          1643469297
+        ]
+      ]
+    },
+    {
+      "phase": "cracking",
+      "category": "forest30_missed",
+      "available": 813,
+      "available_by_scenario": {
+        "harrison": 165,
+        "santos": 141,
+        "shaw": 107,
+        "fox": 75,
+        "russellmitchell": 12,
+        "wardbeck": 125,
+        "wheeler": 0,
+        "wilson": 188
+      },
+      "inspected": 3,
+      "selected": [
+        [
+          "harrison",
+          1644308850
+        ],
+        [
+          "santos",
+          1642419300
+        ],
+        [
+          "shaw",
+          1643468995
+        ]
+      ]
+    },
+    {
+      "phase": "cracking",
+      "category": "forest30_wrong_into_phase",
+      "available": 312,
+      "available_by_scenario": {
+        "harrison": 273,
+        "santos": 11,
+        "shaw": 0,
+        "fox": 2,
+        "russellmitchell": 0,
+        "wardbeck": 0,
+        "wheeler": 7,
+        "wilson": 19
+      },
+      "inspected": 3,
+      "selected": [
+        [
+          "harrison",
+          1644304839
+        ],
+        [
+          "santos",
+          1642317933
+        ],
+        [
+          "fox",
+          1642509509
+        ]
+      ]
+    },
+    {
+      "phase": "cracking",
+      "category": "forest10_only_correct",
+      "available": 47,
+      "available_by_scenario": {
+        "harrison": 25,
+        "santos": 4,
+        "shaw": 2,
+        "fox": 2,
+        "russellmitchell": 0,
+        "wardbeck": 5,
+        "wheeler": 0,
+        "wilson": 9
+      },
+      "inspected": 3,
+      "selected": [
+        [
+          "harrison",
+          1644308850
+        ],
+        [
+          "santos",
+          1642418665
+        ],
+        [
+          "shaw",
+          1643467955
+        ]
+      ]
+    },
+    {
+      "phase": "cracking",
+      "category": "forest30_only_correct",
+      "available": 107,
+      "available_by_scenario": {
+        "harrison": 82,
+        "santos": 3,
+        "shaw": 1,
+        "fox": 3,
+        "russellmitchell": 0,
+        "wardbeck": 3,
+        "wheeler": 0,
+        "wilson": 15
+      },
+      "inspected": 3,
+      "selected": [
+        [
+          "harrison",
+          1644308251
+        ],
+        [
+          "santos",
+          1642419871
+        ],
+        [
+          "shaw",
+          1643469297
+        ]
+      ]
+    },
+    {
+      "phase": "reverse_shell",
+      "category": "forest30_correct",
+      "available": 7,
+      "available_by_scenario": {
+        "harrison": 3,
+        "santos": 2,
+        "shaw": 1,
+        "fox": 1,
+        "russellmitchell": 0,
+        "wardbeck": 0,
+        "wheeler": 0,
+        "wilson": 0
+      },
+      "inspected": 3,
+      "selected": [
+        [
+          "harrison",
+          1644309372
+        ],
+        [
+          "santos",
+          1642420691
+        ],
+        [
+          "shaw",
+          1643469637
+        ]
+      ]
+    },
+    {
+      "phase": "reverse_shell",
+      "category": "forest30_missed",
+      "available": 13,
+      "available_by_scenario": {
+        "harrison": 2,
+        "santos": 0,
+        "shaw": 2,
+        "fox": 0,
+        "russellmitchell": 1,
+        "wardbeck": 2,
+        "wheeler": 3,
+        "wilson": 3
+      },
+      "inspected": 3,
+      "selected": [
+        [
+          "harrison",
+          1644309374
+        ],
+        [
+          "shaw",
+          1643469615
+        ],
+        [
+          "russellmitchell",
+          1642999045
+        ]
+      ]
+    },
+    {
+      "phase": "reverse_shell",
+      "category": "forest30_wrong_into_phase",
+      "available": 96,
+      "available_by_scenario": {
+        "harrison": 62,
+        "santos": 4,
+        "shaw": 4,
+        "fox": 7,
+        "russellmitchell": 4,
+        "wardbeck": 11,
+        "wheeler": 4,
+        "wilson": 0
+      },
+      "inspected": 3,
+      "selected": [
+        [
+          "harrison",
+          1644304638
+        ],
+        [
+          "santos",
+          1642418505
+        ],
+        [
+          "shaw",
+          1643469293
+        ]
+      ]
+    },
+    {
+      "phase": "reverse_shell",
+      "category": "forest10_only_correct",
+      "available": 1,
+      "available_by_scenario": {
+        "harrison": 0,
+        "santos": 0,
+        "shaw": 0,
+        "fox": 0,
+        "russellmitchell": 0,
+        "wardbeck": 0,
+        "wheeler": 1,
+        "wilson": 0
+      },
+      "inspected": 1,
+      "selected": [
+        [
+          "wheeler",
+          1643565101
+        ]
+      ]
+    },
+    {
+      "phase": "reverse_shell",
+      "category": "forest30_only_correct",
+      "available": 3,
+      "available_by_scenario": {
+        "harrison": 1,
+        "santos": 1,
+        "shaw": 1,
+        "fox": 0,
+        "russellmitchell": 0,
+        "wardbeck": 0,
+        "wheeler": 0,
+        "wilson": 0
+      },
+      "inspected": 3,
+      "selected": [
+        [
+          "harrison",
+          1644309372
+        ],
+        [
+          "santos",
+          1642420691
+        ],
+        [
+          "shaw",
+          1643469637
+        ]
+      ]
+    },
+    {
+      "phase": "network_scans",
+      "category": "forest30_correct",
+      "available": 18,
+      "available_by_scenario": {
+        "harrison": 2,
+        "santos": 2,
+        "shaw": 0,
+        "fox": 3,
+        "russellmitchell": 0,
+        "wardbeck": 0,
+        "wheeler": 8,
+        "wilson": 3
+      },
+      "inspected": 3,
+      "selected": [
+        [
+          "harrison",
+          1644304144
+        ],
+        [
+          "santos",
+          1642418324
+        ],
+        [
+          "fox",
+          1642507603
+        ]
+      ]
+    },
+    {
+      "phase": "network_scans",
+      "category": "forest30_missed",
+      "available": 131,
+      "available_by_scenario": {
+        "harrison": 58,
+        "santos": 7,
+        "shaw": 2,
+        "fox": 36,
+        "russellmitchell": 7,
+        "wardbeck": 1,
+        "wheeler": 16,
+        "wilson": 4
+      },
+      "inspected": 3,
+      "selected": [
+        [
+          "harrison",
+          1644304056
+        ],
+        [
+          "santos",
+          1642418434
+        ],
+        [
+          "shaw",
+          1643467034
+        ]
+      ]
+    },
+    {
+      "phase": "network_scans",
+      "category": "forest30_wrong_into_phase",
+      "available": 208,
+      "available_by_scenario": {
+        "harrison": 130,
+        "santos": 13,
+        "shaw": 21,
+        "fox": 10,
+        "russellmitchell": 6,
+        "wardbeck": 13,
+        "wheeler": 9,
+        "wilson": 6
+      },
+      "inspected": 3,
+      "selected": [
+        [
+          "harrison",
+          1644314097
+        ],
+        [
+          "santos",
+          1642317632
+        ],
+        [
+          "shaw",
+          1643407638
+        ]
+      ]
+    },
+    {
+      "phase": "network_scans",
+      "category": "forest10_only_correct",
+      "available": 9,
+      "available_by_scenario": {
+        "harrison": 0,
+        "santos": 1,
+        "shaw": 0,
+        "fox": 3,
+        "russellmitchell": 0,
+        "wardbeck": 0,
+        "wheeler": 3,
+        "wilson": 2
+      },
+      "inspected": 3,
+      "selected": [
+        [
+          "santos",
+          1642418326
+        ],
+        [
+          "fox",
+          1642507626
+        ],
+        [
+          "wheeler",
+          1643528193
+        ]
+      ]
+    },
+    {
+      "phase": "network_scans",
+      "category": "forest30_only_correct",
+      "available": 4,
+      "available_by_scenario": {
+        "harrison": 0,
+        "santos": 0,
+        "shaw": 0,
+        "fox": 1,
+        "russellmitchell": 0,
+        "wardbeck": 0,
+        "wheeler": 1,
+        "wilson": 2
+      },
+      "inspected": 3,
+      "selected": [
+        [
+          "fox",
+          1642507603
+        ],
+        [
+          "wheeler",
+          1643528158
+        ],
+        [
+          "wilson",
+          1644231499
+        ]
+      ]
+    },
+    {
+      "phase": "webshell",
+      "category": "forest30_correct",
+      "available": 13,
+      "available_by_scenario": {
+        "harrison": 2,
+        "santos": 3,
+        "shaw": 0,
+        "fox": 0,
+        "russellmitchell": 2,
+        "wardbeck": 3,
+        "wheeler": 1,
+        "wilson": 2
+      },
+      "inspected": 3,
+      "selected": [
+        [
+          "harrison",
+          1644306972
+        ],
+        [
+          "santos",
+          1642418587
+        ],
+        [
+          "russellmitchell",
+          1642996754
+        ]
+      ]
+    },
+    {
+      "phase": "webshell",
+      "category": "forest30_missed",
+      "available": 17,
+      "available_by_scenario": {
+        "harrison": 4,
+        "santos": 2,
+        "shaw": 1,
+        "fox": 2,
+        "russellmitchell": 0,
+        "wardbeck": 3,
+        "wheeler": 2,
+        "wilson": 3
+      },
+      "inspected": 3,
+      "selected": [
+        [
+          "harrison",
+          1644306987
+        ],
+        [
+          "santos",
+          1642418605
+        ],
+        [
+          "shaw",
+          1643467196
+        ]
+      ]
+    },
+    {
+      "phase": "webshell",
+      "category": "forest30_wrong_into_phase",
+      "available": 98,
+      "available_by_scenario": {
+        "harrison": 70,
+        "santos": 4,
+        "shaw": 6,
+        "fox": 5,
+        "russellmitchell": 2,
+        "wardbeck": 2,
+        "wheeler": 1,
+        "wilson": 8
+      },
+      "inspected": 3,
+      "selected": [
+        [
+          "harrison",
+          1644308557
+        ],
+        [
+          "santos",
+          1642418656
+        ],
+        [
+          "shaw",
+          1643467132
+        ]
+      ]
+    },
+    {
+      "phase": "webshell",
+      "category": "forest10_only_correct",
+      "available": 4,
+      "available_by_scenario": {
+        "harrison": 1,
+        "santos": 1,
+        "shaw": 0,
+        "fox": 0,
+        "russellmitchell": 0,
+        "wardbeck": 0,
+        "wheeler": 1,
+        "wilson": 1
+      },
+      "inspected": 3,
+      "selected": [
+        [
+          "harrison",
+          1644306991
+        ],
+        [
+          "santos",
+          1642418605
+        ],
+        [
+          "wheeler",
+          1643529412
+        ]
+      ]
+    },
+    {
+      "phase": "webshell",
+      "category": "forest30_only_correct",
+      "available": 6,
+      "available_by_scenario": {
+        "harrison": 0,
+        "santos": 2,
+        "shaw": 0,
+        "fox": 0,
+        "russellmitchell": 1,
+        "wardbeck": 2,
+        "wheeler": 0,
+        "wilson": 1
+      },
+      "inspected": 3,
+      "selected": [
+        [
+          "santos",
+          1642418587
+        ],
+        [
+          "russellmitchell",
+          1642996754
+        ],
+        [
+          "wardbeck",
+          1642939956
+        ]
+      ]
+    }
+  ],
+  "unique_inspected_windows": 48,
+  "sampled_alerts_counted": 263,
+  "profiles_inspected": 156,
+  "joins": {
+    "fox": {
+      "raw_records": 473104,
+      "labeled_retained_alerts": 421636,
+      "exact_duplicates_excluded_as_in_reference": 21,
+      "retained_alerts": 473083,
+      "window_count": 11850,
+      "canonical_multiset_match": true,
+      "all_current_vectors_match": true,
+      "repeated_native_id_groups": 0,
+      "ambiguous_canonical_groups": 0,
+      "cards_sha256": "48b7cb72bcc976c684f725f603d20abecd0ddc660bc852044af6291ef9a7f699"
+    },
+    "harrison": {
+      "raw_records": 593948,
+      "labeled_retained_alerts": 431484,
+      "exact_duplicates_excluded_as_in_reference": 8,
+      "retained_alerts": 593940,
+      "window_count": 37148,
+      "canonical_multiset_match": true,
+      "all_current_vectors_match": true,
+      "repeated_native_id_groups": 0,
+      "ambiguous_canonical_groups": 0,
+      "cards_sha256": "bcbabe3e727abb6203cfd8292a724c463a49f99eb358770cef7612524c02cb44"
+    },
+    "russellmitchell": {
+      "raw_records": 45544,
+      "labeled_retained_alerts": 11981,
+      "exact_duplicates_excluded_as_in_reference": 34,
+      "retained_alerts": 45510,
+      "window_count": 6160,
+      "canonical_multiset_match": true,
+      "all_current_vectors_match": true,
+      "repeated_native_id_groups": 0,
+      "ambiguous_canonical_groups": 0,
+      "cards_sha256": "6970695ba95218c3e1159c3d9707477515c0c51a79019e6ac41d44c897d34de2"
+    },
+    "santos": {
+      "raw_records": 130779,
+      "labeled_retained_alerts": 13001,
+      "exact_duplicates_excluded_as_in_reference": 10,
+      "retained_alerts": 130769,
+      "window_count": 24124,
+      "canonical_multiset_match": true,
+      "all_current_vectors_match": true,
+      "repeated_native_id_groups": 0,
+      "ambiguous_canonical_groups": 0,
+      "cards_sha256": "b6d47e4255dc4727690c1ccca6812323db50094638121caef4b72dfff3715759"
+    },
+    "shaw": {
+      "raw_records": 70782,
+      "labeled_retained_alerts": 6895,
+      "exact_duplicates_excluded_as_in_reference": 211,
+      "retained_alerts": 70571,
+      "window_count": 11462,
+      "canonical_multiset_match": true,
+      "all_current_vectors_match": true,
+      "repeated_native_id_groups": 0,
+      "ambiguous_canonical_groups": 0,
+      "cards_sha256": "cff4d49053799747c3b3f35fbf1cb874da6d789926e090ad4513310be2aa148c"
+    },
+    "wardbeck": {
+      "raw_records": 91257,
+      "labeled_retained_alerts": 7014,
+      "exact_duplicates_excluded_as_in_reference": 267,
+      "retained_alerts": 90990,
+      "window_count": 13152,
+      "canonical_multiset_match": true,
+      "all_current_vectors_match": true,
+      "repeated_native_id_groups": 0,
+      "ambiguous_canonical_groups": 0,
+      "cards_sha256": "c86ccc1e1f9b7e7e05071b1674e1206d29f2f87d159b9751d0b842d970d3b69c"
+    },
+    "wheeler": {
+      "raw_records": 616161,
+      "labeled_retained_alerts": 432317,
+      "exact_duplicates_excluded_as_in_reference": 17,
+      "retained_alerts": 616144,
+      "window_count": 23894,
+      "canonical_multiset_match": true,
+      "all_current_vectors_match": true,
+      "repeated_native_id_groups": 0,
+      "ambiguous_canonical_groups": 0,
+      "cards_sha256": "449e99efc528f7279460a5344a00e7f14b6ebea3026f8a0a891f4a3167bdfe80"
+    },
+    "wilson": {
+      "raw_records": 634246,
+      "labeled_retained_alerts": 440091,
+      "exact_duplicates_excluded_as_in_reference": 17,
+      "retained_alerts": 634229,
+      "window_count": 30235,
+      "canonical_multiset_match": true,
+      "all_current_vectors_match": true,
+      "repeated_native_id_groups": 0,
+      "ambiguous_canonical_groups": 0,
+      "cards_sha256": "7f0dfbb6edd79ea9e2ff4a45c110775fdbc63986184bfd5d826149f3aff49a7a"
+    }
+  },
+  "ambiguity": {
+    "0": {
+      "unique_vectors": 3055,
+      "mixed_label_vectors": 51,
+      "windows_in_mixed_vectors": 2746,
+      "majority_label_correct_upper_bound": 6926,
+      "n": 8020,
+      "mixed_label_window_composition": {
+        "service_stop": 7,
+        "dnsteal": 1453,
+        "service_scans": 100,
+        "cracking": 940,
+        "privilege_escalation": 35,
+        "webshell": 29,
+        "network_scans": 145,
+        "wpscan": 12,
+        "dirb": 6,
+        "reverse_shell": 19
+      }
+    },
+    "10": {
+      "unique_vectors": 5860,
+      "mixed_label_vectors": 114,
+      "windows_in_mixed_vectors": 2217,
+      "majority_label_correct_upper_bound": 7239,
+      "n": 8020,
+      "mixed_label_window_composition": {
+        "dnsteal": 1222,
+        "network_scans": 111,
+        "service_scans": 58,
+        "cracking": 773,
+        "webshell": 20,
+        "privilege_escalation": 10,
+        "reverse_shell": 16,
+        "wpscan": 2,
+        "service_stop": 5
+      }
+    },
+    "30": {
+      "unique_vectors": 6285,
+      "mixed_label_vectors": 166,
+      "windows_in_mixed_vectors": 1768,
+      "majority_label_correct_upper_bound": 7423,
+      "n": 8020,
+      "mixed_label_window_composition": {
+        "dnsteal": 1007,
+        "network_scans": 88,
+        "cracking": 608,
+        "reverse_shell": 10,
+        "service_scans": 44,
+        "webshell": 6,
+        "wpscan": 1,
+        "service_stop": 4
+      }
+    }
+  },
+  "artifacts": {
+    "outputs/rich_features/current_detector_observations.jsonl": {
+      "sha256": "439a65e4ab68630870a28347e14eddd539be5a53d52602761d7e7c3663692c74",
+      "bytes": 9359301
+    },
+    "outputs/rich_features/inspection_examples.jsonl": {
+      "sha256": "fdf8ec91a5f477beea4219f5577f9433bf1ccf040573fe3eb4a524aafd769ba5",
+      "bytes": 428248
+    },
+    "outputs/rich_features/detector_schema_audit.json": {
+      "sha256": "219923f559ce1ed352b88dac8f67085819dbc971bcc90c4ae4f614a921b94339",
+      "bytes": 76814
+    }
+  },
+  "wall_seconds": 553.8406549468637
+}

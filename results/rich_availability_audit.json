@@ -1,0 +1,14 @@
+{
+  "checked": {
+    "fox": 10581,
+    "harrison": 10194,
+    "russellmitchell": 4056,
+    "santos": 4266,
+    "shaw": 2243,
+    "wardbeck": 3053,
+    "wheeler": 12222,
+    "wilson": 8943
+  },
+  "later_detection_or_batch_timestamps": 0,
+  "meaning": "Event-time availability check, not measured delivery latency. Wazuh retains original @timestamp convention; replay-native alert IDs are excluded."
+}

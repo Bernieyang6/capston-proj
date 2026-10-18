@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "recorded_date": "2026-10-17",
+  "recorded_before_selected_raw_evidence_inspection": true,
+  "population": "Original 8020 labeled one-second windows and saved scenario-held-out reference predictions",
+  "phases": ["cracking", "reverse_shell", "network_scans", "webshell"],
+  "categories": ["forest30_correct", "forest30_missed", "forest30_wrong_into_phase", "forest10_only_correct", "forest30_only_correct"],
+  "selection": "For each phase/category, take up to three scenarios with eligible windows in fixed order harrison,santos,shaw,fox,russellmitchell,wardbeck,wheeler,wilson. Within each chosen scenario take the window with lowest SHA256 of JSON [rich-inspection-v1,scenario,integer-second]. Record available counts for every scenario, including those not sampled. Union repeated selected identities; no outcome-driven replacement.",
+  "evidence_inspection": "Count every retained alert within each selected [t,t+1). Group inspection profiles by source,event_type,severity,canonical message and original structured rule/signature/component fields. Save first two source-file/record-order examples per profile to ignored output. Review profile summaries and representative original fields, not a claim that every repeated raw record was manually read.",
+  "join": "Reconstruct original exact-raw deduplication; reconcile full per-scenario window feature values and canonical evidence multisets with existing cards. Use scenario+timestamp and complete canonical fields, not native IDs alone. Attach original payload SHA256 and 1-based source-object position; report ambiguous canonical identities without assigning arbitrary original records to legacy card positions.",
+  "interpretation": "Observed detector/message content and suspected proxy-label mismatches only; never relabel or exclude difficult windows. No feature family chosen until evidence inspection; no enriched scores inspected before the representation is frozen.",
+  "feature_ambiguity": "Exact existing current/current+10/current+30 vectors shared by different true labels; report mixed-label groups/windows and descriptive majority-label upper bound, not label error or independent accuracy."
+}

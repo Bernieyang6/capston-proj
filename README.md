@@ -700,6 +700,36 @@ The freeze command verifies rather than overwrites an existing manifest. Input/c
 
 See [results/FROZEN_CANDIDATE_VALIDATION.md](results/FROZEN_CANDIDATE_VALIDATION.md) for per-phase correct counts, precision/recall, full confusion locations, scenario breakdowns, paired disagreements, completion-time boundary subsets, observed preceding-phase history, provenance, limitations and reproduction requirements. The next evidence needed is a documented unused compatible complete scenario export evaluated once under this frozen protocol. Cards, viewer and risk scores remain separate.
 
+## Richer current-alert features: controlled development experiment
+
+The [initial evidence analysis](results/RICH_FEATURE_ERROR_ANALYSIS.md) joins saved reference errors to original retained alerts. All **2,655,236 retained alerts** and **158,025 current feature vectors** reconcile with the existing inputs. A fixed selection covers 48 windows and 263 alerts, including correct predictions, misses, wrong assignments into weak phases, and forest disagreements across scenarios. It reveals both lost detector distinctions and weak-phase windows containing only generic mail, DNS or update observations; no labels were changed.
+
+One frozen family adds **current-second structured detector identity counts**: Wazuh rule IDs, wrapped Suricata signatures, and AMiner detector classes. Each scenario fold learns its bounded vocabulary from training windows only. No message text, environment identifiers, component numbers, new historical features, model parameters or incident behavior were added or changed.
+
+| Reference → enriched | Correct / 8,020 | Pooled macro F1 |
+| --- | ---: | ---: |
+| LR current | 6,254 → 6,177 | 0.390493 → 0.491339 |
+| Forest +10s | 6,514 → 6,640 | 0.469673 → 0.515245 |
+| Forest +30s | 6,421 → 6,604 | 0.485010 → 0.533245 |
+
+These are mixed **development results**, not independent validation or a final model selection. Both forests improve scenario macro F1 in seven of eight scenarios, but their network-scan gains concentrate in Harrison. Enriched +10s loses cracking recall; enriched +30s loses one reverse-shell window. All original predictions reproduced exactly, and an independent checker validated all 48,120 new comparison rows, training vocabularies/preprocessing and sampled raw-record references.
+
+Run from the repository root with the original ignored inputs and predictions present:
+
+```bash
+PYTHONPATH=src OPENBLAS_NUM_THREADS=1 .venv/bin/python scripts/inspect_rich_evidence.py
+PYTHONPATH=src OPENBLAS_NUM_THREADS=1 .venv/bin/python scripts/prepare_rich_experiment.py
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONPATH=src \
+  .venv/bin/python scripts/compare_rich_features.py
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 PYTHONPATH=src \
+  .venv/bin/python scripts/validate_rich_features.py
+PYTHONPATH=src OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 \
+  .venv/bin/python -m pytest -q
+PYTHONPATH=src .venv/bin/python scripts/report_rich_features.py
+```
+
+The preparation command preserves the pre-fit diagnosis and representation protocol. New artifacts use `results/rich_*.json` and ignored `outputs/rich_features/`; prior frozen references remain unchanged. See [RICH_FEATURE_COMPARISON.md](results/RICH_FEATURE_COMPARISON.md) for all phase/scenario metrics, confusion matrices, corrections/regressions, unknown categories, timing and limitations. The single next proposed experiment compares AMiner type-only counts with vetted semantic component context, keeping all other controls fixed; it has not been run.
+
 ## Next work
 
 1. **Validate candidate boundaries.** Incident Cards v2 implements caps, stricter links and reproducible comparisons. Review fragmentation and obtain incident-level labels before selecting a production policy.

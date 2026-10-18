@@ -1,0 +1,23 @@
+{
+  "passed": true,
+  "predictions_checked": 48120,
+  "metric_populations_checked": 54,
+  "vocabularies_checked": 8,
+  "original_predictions_identical": true,
+  "aminer_event_and_detection_time_checks": {
+    "fox": 10581,
+    "harrison": 10194,
+    "russellmitchell": 4056,
+    "santos": 4266,
+    "shaw": 2243,
+    "wardbeck": 3053,
+    "wheeler": 12222,
+    "wilson": 8943
+  },
+  "original_sample_records_refetched": 201,
+  "sampled_windows_reconciled": 48,
+  "metrics_sha256": "e2535b36f7e84d9292b892303be271c7897c9760df003b061b7b2fa1545012b5",
+  "predictions_sha256": "a74d17bf157e268f49ebc603b0e669e08269b13ed58bef187b45b2287fc24b1c",
+  "checker_sha256": "f5dfcc38603428ae222c43175dc8b448e7956f21ceb56a957cd7090033360148",
+  "method": "Independent sklearn scoring, boolean error changes, train-only document-frequency reconstruction, independent count encoding and scaler/weight calculations; exact saved original predictions; raw AMiner availability times"
+}

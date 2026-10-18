@@ -1,0 +1,1185 @@
+{
+  "schema_profiles": 94,
+  "tokens": 68,
+  "tokens_single_scenario": 9,
+  "token_scope": {
+    "aminer:type=CharsetDetector": {
+      "scenarios": [
+        "fox",
+        "harrison",
+        "russellmitchell",
+        "santos",
+        "shaw",
+        "wardbeck",
+        "wheeler",
+        "wilson"
+      ],
+      "count": 10601,
+      "descriptions": [
+        "CharsetDetector"
+      ]
+    },
+    "aminer:type=EntropyDetector": {
+      "scenarios": [
+        "fox",
+        "harrison",
+        "russellmitchell",
+        "santos",
+        "shaw",
+        "wardbeck",
+        "wheeler",
+        "wilson"
+      ],
+      "count": 1883,
+      "descriptions": [
+        "EntropyDetector"
+      ]
+    },
+    "aminer:type=EventCountClusterDetector": {
+      "scenarios": [
+        "fox",
+        "harrison",
+        "russellmitchell",
+        "santos",
+        "shaw",
+        "wardbeck",
+        "wheeler",
+        "wilson"
+      ],
+      "count": 1043,
+      "descriptions": [
+        "EventCountClusterDetector"
+      ]
+    },
+    "aminer:type=EventFrequencyDetector": {
+      "scenarios": [
+        "fox",
+        "harrison",
+        "russellmitchell",
+        "santos",
+        "shaw",
+        "wardbeck",
+        "wheeler",
+        "wilson"
+      ],
+      "count": 322,
+      "descriptions": [
+        "EventFrequencyDetector"
+      ]
+    },
+    "aminer:type=MatchValueAverageChangeDetector": {
+      "scenarios": [
+        "fox",
+        "harrison",
+        "russellmitchell",
+        "santos",
+        "shaw",
+        "wardbeck",
+        "wheeler",
+        "wilson"
+      ],
+      "count": 176,
+      "descriptions": [
+        "MatchValueAverageChangeDetector"
+      ]
+    },
+    "aminer:type=NewMatchPathDetector": {
+      "scenarios": [
+        "fox",
+        "harrison",
+        "russellmitchell",
+        "santos",
+        "shaw",
+        "wardbeck",
+        "wheeler",
+        "wilson"
+      ],
+      "count": 7538,
+      "descriptions": [
+        "NewMatchPathDetector"
+      ]
+    },
+    "aminer:type=NewMatchPathValueComboDetector": {
+      "scenarios": [
+        "fox",
+        "harrison",
+        "russellmitchell",
+        "santos",
+        "shaw",
+        "wardbeck",
+        "wheeler",
+        "wilson"
+      ],
+      "count": 1557,
+      "descriptions": [
+        "NewMatchPathValueComboDetector"
+      ]
+    },
+    "aminer:type=NewMatchPathValueDetector": {
+      "scenarios": [
+        "fox",
+        "harrison",
+        "russellmitchell",
+        "santos",
+        "shaw",
+        "wardbeck",
+        "wheeler",
+        "wilson"
+      ],
+      "count": 31687,
+      "descriptions": [
+        "NewMatchPathValueDetector"
+      ]
+    },
+    "aminer:type=ValueRangeDetector": {
+      "scenarios": [
+        "fox",
+        "harrison",
+        "russellmitchell",
+        "santos",
+        "shaw",
+        "wardbeck",
+        "wheeler",
+        "wilson"
+      ],
+      "count": 166,
+      "descriptions": [
+        "ValueRangeDetector"
+      ]
+    },
+    "wazuh:rule=20100": {
+      "scenarios": [
+        "fox",
+        "harrison",
+        "russellmitchell",
+        "santos",
+        "shaw",
+        "wardbeck",
+        "wheeler",
+        "wilson"
+      ],
+      "count": 626,
+      "descriptions": [
+        "First time this IDS alert is generated."
+      ]
+    },
+    "wazuh:rule=20101": {
+      "scenarios": [
+        "fox",
+        "harrison",
+        "russellmitchell",
+        "santos",
+        "shaw",
+        "wardbeck",
+        "wheeler",
+        "wilson"
+      ],
+      "count": 295032,
+      "descriptions": [
+        "IDS event."
+      ]
+    },
+    "wazuh:rule=20151": {
+      "scenarios": [
+        "fox",
+        "harrison",
+        "russellmitchell",
+        "santos",
+        "shaw",
+        "wardbeck",
+        "wheeler",
+        "wilson"
+      ],
+      "count": 2362,
+      "descriptions": [
+        "Multiple IDS events from same source ip."
+      ]
+    },
+    "wazuh:rule=20152": {
+      "scenarios": [
+        "fox",
+        "harrison",
+        "russellmitchell",
+        "santos",
+        "shaw",
+        "wardbeck",
+        "wheeler",
+        "wilson"
+      ],
+      "count": 7036,
+      "descriptions": [
+        "Multiple IDS alerts for same id."
+      ]
+    },
+    "wazuh:rule=20161": {
+      "scenarios": [
+        "harrison",
+        "santos",
+        "shaw",
+        "wheeler",
+        "wilson"
+      ],
+      "count": 202,
+      "descriptions": [
+        "Multiple IDS events from same source ip (ignoring now this srcip and id)."
+      ]
+    },
+    "wazuh:rule=20162": {
+      "scenarios": [
+        "fox",
+        "harrison",
+        "russellmitchell",
+        "santos",
+        "shaw",
+        "wardbeck",
+        "wheeler",
+        "wilson"
+      ],
+      "count": 1465,
+      "descriptions": [
+        "Multiple IDS alerts for same id (ignoring now this id)."
+      ]
+    },
+    "wazuh:rule=2501": {
+      "scenarios": [
+        "fox",
+        "harrison",
+        "russellmitchell",
+        "santos",
+        "shaw",
+        "wardbeck",
+        "wheeler",
+        "wilson"
+      ],
+      "count": 426,
+      "descriptions": [
+        "syslog: User authentication failure."
+      ]
+    },
+    "wazuh:rule=30305": {
+      "scenarios": [
+        "fox",
+        "harrison",
+        "russellmitchell",
+        "santos",
+        "shaw",
+        "wardbeck",
+        "wheeler",
+        "wilson"
+      ],
+      "count": 2353,
+      "descriptions": [
+        "Apache: Attempt to access forbidden file or directory."
+      ]
+    },
+    "wazuh:rule=30306": {
+      "scenarios": [
+        "fox",
+        "harrison",
+        "russellmitchell",
+        "santos",
+        "shaw",
+        "wardbeck",
+        "wheeler",
+        "wilson"
+      ],
+      "count": 338,
+      "descriptions": [
+        "Apache: Attempt to access forbidden directory index."
+      ]
+    },
+    "wazuh:rule=31101": {
+      "scenarios": [
+        "fox",
+        "harrison",
+        "russellmitchell",
+        "santos",
+        "shaw",
+        "wardbeck",
+        "wheeler",
+        "wilson"
+      ],
+      "count": 1571313,
+      "descriptions": [
+        "Web server 400 error code."
+      ]
+    },
+    "wazuh:rule=31104": {
+      "scenarios": [
+        "fox",
+        "harrison",
+        "russellmitchell",
+        "santos",
+        "shaw",
+        "wardbeck",
+        "wheeler",
+        "wilson"
+      ],
+      "count": 730,
+      "descriptions": [
+        "Common web attack."
+      ]
+    },
+    "wazuh:rule=31122": {
+      "scenarios": [
+        "fox",
+        "harrison",
+        "russellmitchell",
+        "santos",
+        "shaw",
+        "wardbeck",
+        "wheeler",
+        "wilson"
+      ],
+      "count": 67,
+      "descriptions": [
+        "Web server 500 error code (Internal Error)."
+      ]
+    },
+    "wazuh:rule=31151": {
+      "scenarios": [
+        "fox",
+        "harrison",
+        "russellmitchell",
+        "santos",
+        "shaw",
+        "wardbeck",
+        "wheeler",
+        "wilson"
+      ],
+      "count": 121794,
+      "descriptions": [
+        "Multiple web server 400 error codes from same source ip."
+      ]
+    },
+    "wazuh:rule=31509": {
+      "scenarios": [
+        "fox",
+        "harrison",
+        "santos",
+        "shaw",
+        "wardbeck",
+        "wheeler",
+        "wilson"
+      ],
+      "count": 408,
+      "descriptions": [
+        "CMS (WordPress or Joomla) login attempt."
+      ]
+    },
+    "wazuh:rule=31510": {
+      "scenarios": [
+        "wardbeck",
+        "wheeler",
+        "wilson"
+      ],
+      "count": 3,
+      "descriptions": [
+        "CMS (WordPress or Joomla) brute force attempt."
+      ]
+    },
+    "wazuh:rule=31516": {
+      "scenarios": [
+        "fox",
+        "harrison",
+        "russellmitchell",
+        "santos",
+        "shaw",
+        "wardbeck",
+        "wheeler",
+        "wilson"
+      ],
+      "count": 1876,
+      "descriptions": [
+        "Suspicious URL access."
+      ]
+    },
+    "wazuh:rule=52507": {
+      "scenarios": [
+        "fox",
+        "harrison",
+        "russellmitchell",
+        "santos",
+        "shaw",
+        "wardbeck",
+        "wheeler",
+        "wilson"
+      ],
+      "count": 8407,
+      "descriptions": [
+        "ClamAV database update"
+      ]
+    },
+    "wazuh:rule=5304": {
+      "scenarios": [
+        "fox",
+        "harrison",
+        "russellmitchell",
+        "santos",
+        "shaw",
+        "wardbeck",
+        "wheeler",
+        "wilson"
+      ],
+      "count": 8,
+      "descriptions": [
+        "User successfully changed UID."
+      ]
+    },
+    "wazuh:rule=5402": {
+      "scenarios": [
+        "fox",
+        "harrison",
+        "russellmitchell",
+        "santos",
+        "shaw",
+        "wardbeck",
+        "wheeler",
+        "wilson"
+      ],
+      "count": 22,
+      "descriptions": [
+        "Successful sudo to ROOT executed."
+      ]
+    },
+    "wazuh:rule=5403": {
+      "scenarios": [
+        "fox",
+        "harrison",
+        "santos",
+        "shaw",
+        "wardbeck",
+        "wheeler",
+        "wilson"
+      ],
+      "count": 13,
+      "descriptions": [
+        "First time user executed sudo."
+      ]
+    },
+    "wazuh:rule=5501": {
+      "scenarios": [
+        "fox",
+        "harrison",
+        "russellmitchell",
+        "santos",
+        "shaw",
+        "wardbeck",
+        "wheeler",
+        "wilson"
+      ],
+      "count": 131,
+      "descriptions": [
+        "PAM: Login session opened."
+      ]
+    },
+    "wazuh:rule=5502": {
+      "scenarios": [
+        "fox",
+        "harrison",
+        "russellmitchell",
+        "santos",
+        "shaw",
+        "wardbeck",
+        "wheeler",
+        "wilson"
+      ],
+      "count": 98,
+      "descriptions": [
+        "PAM: Login session closed."
+      ]
+    },
+    "wazuh:rule=5503": {
+      "scenarios": [
+        "fox",
+        "harrison",
+        "russellmitchell",
+        "santos",
+        "shaw",
+        "wardbeck",
+        "wheeler",
+        "wilson"
+      ],
+      "count": 678,
+      "descriptions": [
+        "PAM: User login failed."
+      ]
+    },
+    "wazuh:rule=5551": {
+      "scenarios": [
+        "fox",
+        "harrison",
+        "santos",
+        "shaw",
+        "wheeler",
+        "wilson"
+      ],
+      "count": 49,
+      "descriptions": [
+        "PAM: Multiple failed logins in a small period of time."
+      ]
+    },
+    "wazuh:rule=5706": {
+      "scenarios": [
+        "fox",
+        "harrison",
+        "russellmitchell",
+        "santos",
+        "shaw",
+        "wardbeck",
+        "wheeler",
+        "wilson"
+      ],
+      "count": 44,
+      "descriptions": [
+        "sshd: insecure connection attempt (scan)."
+      ]
+    },
+    "wazuh:rule=5715": {
+      "scenarios": [
+        "fox",
+        "russellmitchell",
+        "santos",
+        "shaw",
+        "wardbeck",
+        "wheeler",
+        "wilson"
+      ],
+      "count": 46,
+      "descriptions": [
+        "sshd: authentication success."
+      ]
+    },
+    "wazuh:rule=80730": {
+      "scenarios": [
+        "fox",
+        "harrison",
+        "russellmitchell",
+        "santos",
+        "shaw",
+        "wardbeck",
+        "wheeler",
+        "wilson"
+      ],
+      "count": 112,
+      "descriptions": [
+        "Auditd: SELinux permission check."
+      ]
+    },
+    "wazuh:rule=86601|suricata=1:2001569:15": {
+      "scenarios": [
+        "shaw"
+      ],
+      "count": 2,
+      "descriptions": [
+        "ET SCAN Behavioral Unusual Port 445 traffic Potential Scan or Infection"
+      ]
+    },
+    "wazuh:rule=86601|suricata=1:2011802:6": {
+      "scenarios": [
+        "wardbeck"
+      ],
+      "count": 4,
+      "descriptions": [
+        "ET DNS DNS Lookup for localhost.DOMAIN.TLD"
+      ]
+    },
+    "wazuh:rule=86601|suricata=1:2013504:6": {
+      "scenarios": [
+        "fox",
+        "harrison",
+        "russellmitchell",
+        "santos",
+        "shaw",
+        "wardbeck",
+        "wheeler",
+        "wilson"
+      ],
+      "count": 3422,
+      "descriptions": [
+        "ET POLICY GNU/Linux APT User-Agent Outbound likely related to package management"
+      ]
+    },
+    "wazuh:rule=86601|suricata=1:2014169:4": {
+      "scenarios": [
+        "wardbeck"
+      ],
+      "count": 2,
+      "descriptions": [
+        "ET DNS Query for .su TLD (Soviet Union) Often Malware Related"
+      ]
+    },
+    "wazuh:rule=86601|suricata=1:2016149:2": {
+      "scenarios": [
+        "wardbeck",
+        "wilson"
+      ],
+      "count": 10,
+      "descriptions": [
+        "ET INFO Session Traversal Utilities for NAT (STUN Binding Request)"
+      ]
+    },
+    "wazuh:rule=86601|suricata=1:2016150:2": {
+      "scenarios": [
+        "wilson"
+      ],
+      "count": 2,
+      "descriptions": [
+        "ET INFO Session Traversal Utilities for NAT (STUN Binding Response)"
+      ]
+    },
+    "wazuh:rule=86601|suricata=1:2016778:8": {
+      "scenarios": [
+        "wilson"
+      ],
+      "count": 4,
+      "descriptions": [
+        "ET DNS Query to a *.pw domain - Likely Hostile"
+      ]
+    },
+    "wazuh:rule=86601|suricata=1:2024364:4": {
+      "scenarios": [
+        "fox",
+        "harrison",
+        "russellmitchell",
+        "santos",
+        "wardbeck",
+        "wheeler",
+        "wilson"
+      ],
+      "count": 138,
+      "descriptions": [
+        "ET SCAN Possible Nmap User-Agent Observed"
+      ]
+    },
+    "wazuh:rule=86601|suricata=1:2025105:4": {
+      "scenarios": [
+        "fox",
+        "harrison",
+        "santos",
+        "shaw",
+        "wardbeck",
+        "wilson"
+      ],
+      "count": 20,
+      "descriptions": [
+        "ET INFO DNS Query for Suspicious .ga Domain"
+      ]
+    },
+    "wazuh:rule=86601|suricata=1:2025109:4": {
+      "scenarios": [
+        "fox",
+        "harrison",
+        "santos",
+        "shaw",
+        "wardbeck",
+        "wilson"
+      ],
+      "count": 19,
+      "descriptions": [
+        "ET INFO Suspicious Domain (*.ga) in TLS SNI"
+      ]
+    },
+    "wazuh:rule=86601|suricata=1:2027757:5": {
+      "scenarios": [
+        "fox",
+        "santos",
+        "shaw",
+        "wardbeck",
+        "wheeler",
+        "wilson"
+      ],
+      "count": 85,
+      "descriptions": [
+        "ET DNS Query for .to TLD"
+      ]
+    },
+    "wazuh:rule=86601|suricata=1:2027758:5": {
+      "scenarios": [
+        "santos",
+        "wheeler",
+        "wilson"
+      ],
+      "count": 48,
+      "descriptions": [
+        "ET DNS Query for .cc TLD"
+      ]
+    },
+    "wazuh:rule=86601|suricata=1:2027863:4": {
+      "scenarios": [
+        "fox",
+        "harrison",
+        "russellmitchell",
+        "santos",
+        "wardbeck",
+        "wheeler",
+        "wilson"
+      ],
+      "count": 91761,
+      "descriptions": [
+        "ET INFO Observed DNS Query to .biz TLD"
+      ]
+    },
+    "wazuh:rule=86601|suricata=1:2027865:4": {
+      "scenarios": [
+        "fox",
+        "harrison",
+        "russellmitchell",
+        "santos",
+        "shaw",
+        "wardbeck",
+        "wheeler",
+        "wilson"
+      ],
+      "count": 464,
+      "descriptions": [
+        "ET INFO Observed DNS Query to .cloud TLD"
+      ]
+    },
+    "wazuh:rule=86601|suricata=1:2029340:2": {
+      "scenarios": [
+        "wardbeck",
+        "wheeler",
+        "wilson"
+      ],
+      "count": 12,
+      "descriptions": [
+        "ET INFO TLS Handshake Failure"
+      ]
+    },
+    "wazuh:rule=86601|suricata=1:2029706:4": {
+      "scenarios": [
+        "santos"
+      ],
+      "count": 47,
+      "descriptions": [
+        "ET HUNTING Possible COVID-19 Domain in SSL Certificate M2"
+      ]
+    },
+    "wazuh:rule=86601|suricata=1:2029707:6": {
+      "scenarios": [
+        "santos"
+      ],
+      "count": 21,
+      "descriptions": [
+        "ET HUNTING Suspicious TLS SNI Request for Possible COVID-19 Domain M1"
+      ]
+    },
+    "wazuh:rule=86601|suricata=1:2029709:2": {
+      "scenarios": [
+        "santos"
+      ],
+      "count": 27,
+      "descriptions": [
+        "ET HUNTING Suspicious Domain Request for Possible COVID-19 Domain M1"
+      ]
+    },
+    "wazuh:rule=86601|suricata=1:2220000:1": {
+      "scenarios": [
+        "fox",
+        "harrison",
+        "russellmitchell",
+        "santos",
+        "wardbeck",
+        "wheeler",
+        "wilson"
+      ],
+      "count": 18,
+      "descriptions": [
+        "SURICATA SMTP invalid reply"
+      ]
+    },
+    "wazuh:rule=86601|suricata=1:2220006:1": {
+      "scenarios": [
+        "fox",
+        "harrison",
+        "russellmitchell",
+        "santos",
+        "wardbeck",
+        "wheeler",
+        "wilson"
+      ],
+      "count": 18,
+      "descriptions": [
+        "SURICATA SMTP no server welcome message"
+      ]
+    },
+    "wazuh:rule=86601|suricata=1:2221001:1": {
+      "scenarios": [
+        "fox",
+        "harrison",
+        "russellmitchell",
+        "santos",
+        "shaw",
+        "wardbeck",
+        "wheeler",
+        "wilson"
+      ],
+      "count": 27,
+      "descriptions": [
+        "SURICATA HTTP gzip decompression failed"
+      ]
+    },
+    "wazuh:rule=86601|suricata=1:2221004:1": {
+      "scenarios": [
+        "fox",
+        "harrison",
+        "russellmitchell",
+        "santos",
+        "shaw",
+        "wilson"
+      ],
+      "count": 12,
+      "descriptions": [
+        "SURICATA HTTP invalid response chunk len"
+      ]
+    },
+    "wazuh:rule=86601|suricata=1:2221010:1": {
+      "scenarios": [
+        "fox",
+        "harrison",
+        "russellmitchell",
+        "santos",
+        "wardbeck",
+        "wheeler",
+        "wilson"
+      ],
+      "count": 379,
+      "descriptions": [
+        "SURICATA HTTP unable to match response to request"
+      ]
+    },
+    "wazuh:rule=86601|suricata=1:2230000:1": {
+      "scenarios": [
+        "fox",
+        "harrison",
+        "russellmitchell",
+        "santos",
+        "wardbeck",
+        "wheeler",
+        "wilson"
+      ],
+      "count": 18,
+      "descriptions": [
+        "SURICATA TLS invalid SSLv2 header"
+      ]
+    },
+    "wazuh:rule=86601|suricata=1:2230002:1": {
+      "scenarios": [
+        "harrison",
+        "russellmitchell",
+        "santos",
+        "wardbeck",
+        "wilson"
+      ],
+      "count": 9,
+      "descriptions": [
+        "SURICATA TLS invalid record type"
+      ]
+    },
+    "wazuh:rule=86601|suricata=1:2230003:1": {
+      "scenarios": [
+        "fox",
+        "harrison",
+        "russellmitchell",
+        "santos",
+        "shaw",
+        "wardbeck",
+        "wheeler",
+        "wilson"
+      ],
+      "count": 105016,
+      "descriptions": [
+        "SURICATA TLS invalid handshake message"
+      ]
+    },
+    "wazuh:rule=86601|suricata=1:2230010:1": {
+      "scenarios": [
+        "fox",
+        "harrison",
+        "russellmitchell",
+        "santos",
+        "shaw",
+        "wardbeck",
+        "wheeler",
+        "wilson"
+      ],
+      "count": 105043,
+      "descriptions": [
+        "SURICATA TLS invalid record/traffic"
+      ]
+    },
+    "wazuh:rule=86601|suricata=1:2230027:1": {
+      "scenarios": [
+        "santos"
+      ],
+      "count": 4,
+      "descriptions": [
+        "SURICATA TLS certificate invalid der"
+      ]
+    },
+    "wazuh:rule=86601|suricata=1:2240001:1": {
+      "scenarios": [
+        "harrison",
+        "santos",
+        "wilson"
+      ],
+      "count": 3,
+      "descriptions": [
+        "SURICATA DNS Unsolicited response"
+      ]
+    },
+    "wazuh:rule=9701": {
+      "scenarios": [
+        "fox",
+        "harrison",
+        "russellmitchell",
+        "santos",
+        "shaw",
+        "wardbeck",
+        "wheeler",
+        "wilson"
+      ],
+      "count": 276855,
+      "descriptions": [
+        "Dovecot Authentication Success."
+      ]
+    },
+    "wazuh:rule=9705": {
+      "scenarios": [
+        "fox",
+        "harrison",
+        "russellmitchell",
+        "santos",
+        "shaw",
+        "wardbeck",
+        "wheeler",
+        "wilson"
+      ],
+      "count": 1103,
+      "descriptions": [
+        "Dovecot Invalid User Login Attempt."
+      ]
+    },
+    "wazuh:rule=9751": {
+      "scenarios": [
+        "fox",
+        "harrison",
+        "russellmitchell",
+        "shaw",
+        "wheeler",
+        "wilson"
+      ],
+      "count": 31,
+      "descriptions": [
+        "Dovecot brute force attack (multiple auth failures)."
+      ]
+    }
+  },
+  "aminer_component_id_semantics": {
+    "3": [
+      [
+        "NewMatchPathDetector",
+        "AMiner: New event type."
+      ]
+    ],
+    "19": [
+      [
+        "NewMatchPathValueComboDetector",
+        "AMiner: New user_acct parameter combination in Audit logs."
+      ]
+    ],
+    "25": [
+      [
+        "NewMatchPathValueComboDetector",
+        "AMiner: New cred_acq parameter combination in Audit logs."
+      ]
+    ],
+    "16": [
+      [
+        "NewMatchPathValueComboDetector",
+        "AMiner: New login parameter combination in Audit logs."
+      ]
+    ],
+    "18": [
+      [
+        "NewMatchPathValueComboDetector",
+        "AMiner: New user_start parameter combination in Audit logs."
+      ]
+    ],
+    "27": [
+      [
+        "NewMatchPathValueDetector",
+        "AMiner: New ip address in DNS logs."
+      ]
+    ],
+    "28": [
+      [
+        "NewMatchPathValueComboDetector",
+        "AMiner: New query record in DNS logs."
+      ]
+    ],
+    "30": [
+      [
+        "EntropyDetector",
+        "AMiner: High entropy in DNS domain."
+      ]
+    ],
+    "22": [
+      [
+        "NewMatchPathValueComboDetector",
+        "AMiner: New cred_disp parameter combination in Audit logs."
+      ]
+    ],
+    "23": [
+      [
+        "NewMatchPathValueComboDetector",
+        "AMiner: New user_end parameter combination in Audit logs."
+      ]
+    ],
+    "35": [
+      [
+        "ValueRangeDetector",
+        "AMiner: CPU value out of expected range in monitoring logs."
+      ]
+    ],
+    "14": [
+      [
+        "NewMatchPathValueComboDetector",
+        "AMiner: New service_start parameter combination in Audit logs."
+      ]
+    ],
+    "15": [
+      [
+        "NewMatchPathValueComboDetector",
+        "AMiner: New service_stop parameter combination in Audit logs."
+      ]
+    ],
+    "17": [
+      [
+        "NewMatchPathValueComboDetector",
+        "AMiner: New cred_refr parameter combination in Audit logs."
+      ]
+    ],
+    "20": [
+      [
+        "NewMatchPathValueComboDetector",
+        "AMiner: New user_auth parameter combination in Audit logs."
+      ]
+    ],
+    "21": [
+      [
+        "NewMatchPathValueComboDetector",
+        "AMiner: New user_login parameter combination in Audit logs."
+      ]
+    ],
+    "24": [
+      [
+        "NewMatchPathValueComboDetector",
+        "AMiner: New user_cmd parameter combination in Audit logs."
+      ]
+    ],
+    "26": [
+      [
+        "NewMatchPathValueComboDetector",
+        "AMiner: New apparmor parameter combination in Audit logs."
+      ]
+    ],
+    "32": [
+      [
+        "EventCountClusterDetector",
+        "AMiner: Unusual occurrence frequencies of DNS log events."
+      ]
+    ],
+    "29": [
+      [
+        "CharsetDetector",
+        "AMiner: New characters in DNS domain."
+      ]
+    ],
+    "33": [
+      [
+        "EventCountClusterDetector",
+        "AMiner: Unusual occurrence frequencies of DNS query IPs."
+      ]
+    ],
+    "34": [
+      [
+        "EventCountClusterDetector",
+        "AMiner: Unusual occurrence frequencies of DNS query records."
+      ]
+    ],
+    "36": [
+      [
+        "MatchValueAverageChangeDetector",
+        "AMiner: CPU value deviates from average in monitoring logs."
+      ]
+    ],
+    "31": [
+      [
+        "EventFrequencyDetector",
+        "AMiner: Unusual occurrence frequencies of query records in DNS logs."
+      ]
+    ],
+    "13": [
+      [
+        "NewMatchPathValueComboDetector",
+        "AMiner: New syscall parameter combination in Audit logs."
+      ]
+    ],
+    "4": [
+      [
+        "NewMatchPathValueDetector",
+        "AMiner: New status code in Apache Access log."
+      ]
+    ],
+    "5": [
+      [
+        "NewMatchPathValueDetector",
+        "AMiner: New request method in Apache Access log."
+      ]
+    ],
+    "6": [
+      [
+        "EntropyDetector",
+        "AMiner: High entropy in Apache Access request."
+      ]
+    ],
+    "8": [
+      [
+        "EntropyDetector",
+        "AMiner: High entropy in Apache Access referer."
+      ]
+    ],
+    "10": [
+      [
+        "EntropyDetector",
+        "AMiner: High entropy in Apache Access user agent."
+      ]
+    ],
+    "7": [
+      [
+        "CharsetDetector",
+        "AMiner: New characters in Apache Access request."
+      ]
+    ],
+    "9": [
+      [
+        "CharsetDetector",
+        "AMiner: New characters in Apache Access referer."
+      ]
+    ],
+    "11": [
+      [
+        "EventCountClusterDetector",
+        "AMiner: Unusual occurrence frequencies of Apache Access request methods."
+      ]
+    ],
+    "12": [
+      [
+        "EventFrequencyDetector",
+        "AMiner: Unusual occurrence frequencies of Apache Access logs."
+      ]
+    ]
+  }
+}
