@@ -1,0 +1,806 @@
+{
+  "schema_version": 1,
+  "metadata_profiles": 35,
+  "component_descriptions": 34,
+  "all_profile_scenario_coverage": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 35
+  },
+  "full_inventory_context_alerts": {
+    "unknown": 7538,
+    "audit": 1509,
+    "dns": 4249,
+    "system_cpu": 342,
+    "web": 41335
+  },
+  "target_context_alerts": {
+    "audit": 133,
+    "dns": 83,
+    "unknown": 6164,
+    "web": 40501,
+    "system_cpu": 14
+  },
+  "target_windows_with_aminer": 2440,
+  "profiles": [
+    {
+      "detector": "NewMatchPathDetector",
+      "description": "AMiner: New event type.",
+      "persistence": "nmpd",
+      "context": "unknown",
+      "by_scenario": {
+        "fox": 1549,
+        "harrison": 1508,
+        "russellmitchell": 443,
+        "santos": 235,
+        "shaw": 199,
+        "wardbeck": 256,
+        "wheeler": 1736,
+        "wilson": 1612
+      },
+      "reference": {
+        "source_file": "data/raw/ait_ads/santos_aminer.json",
+        "source_record": 797,
+        "raw_fingerprint": "acec857f4a3d18415dacff87c89695ff25307ac2763a657f783d343e35e05b95",
+        "reused": true
+      }
+    },
+    {
+      "detector": "NewMatchPathValueComboDetector",
+      "description": "AMiner: New user_acct parameter combination in Audit logs.",
+      "persistence": "nmpvcd_user_acct",
+      "context": "audit",
+      "by_scenario": {
+        "fox": 21,
+        "harrison": 13,
+        "russellmitchell": 11,
+        "santos": 19,
+        "shaw": 99,
+        "wardbeck": 160,
+        "wheeler": 18,
+        "wilson": 22
+      },
+      "reference": {
+        "source_file": "data/raw/ait_ads/fox_aminer.json",
+        "source_record": 2,
+        "raw_fingerprint": "5e1cd3c4c4e73013f4132dc6f73489266e63840c47731cc0171d61b9e6d779e8",
+        "reused": false
+      }
+    },
+    {
+      "detector": "NewMatchPathValueComboDetector",
+      "description": "AMiner: New cred_acq parameter combination in Audit logs.",
+      "persistence": "nmpvcd_cred_acq",
+      "context": "audit",
+      "by_scenario": {
+        "fox": 8,
+        "harrison": 5,
+        "russellmitchell": 6,
+        "santos": 9,
+        "shaw": 11,
+        "wardbeck": 24,
+        "wheeler": 6,
+        "wilson": 8
+      },
+      "reference": {
+        "source_file": "data/raw/ait_ads/fox_aminer.json",
+        "source_record": 4,
+        "raw_fingerprint": "9a18976b8f382b7e56f555729b68fc46b5d4baa1219fcc02fb2470fbcfce6ef1",
+        "reused": false
+      }
+    },
+    {
+      "detector": "NewMatchPathValueComboDetector",
+      "description": "AMiner: New login parameter combination in Audit logs.",
+      "persistence": "nmpvcd_login",
+      "context": "audit",
+      "by_scenario": {
+        "fox": 6,
+        "harrison": 4,
+        "russellmitchell": 5,
+        "santos": 8,
+        "shaw": 8,
+        "wardbeck": 19,
+        "wheeler": 4,
+        "wilson": 6
+      },
+      "reference": {
+        "source_file": "data/raw/ait_ads/fox_aminer.json",
+        "source_record": 6,
+        "raw_fingerprint": "3f5800d688dd5ccf831d7251761e59fe5dd1b3fd045ab77910bc26f3dc10658f",
+        "reused": false
+      }
+    },
+    {
+      "detector": "NewMatchPathValueComboDetector",
+      "description": "AMiner: New user_start parameter combination in Audit logs.",
+      "persistence": "nmpvcd_user_start",
+      "context": "audit",
+      "by_scenario": {
+        "fox": 9,
+        "harrison": 8,
+        "russellmitchell": 7,
+        "santos": 12,
+        "shaw": 11,
+        "wardbeck": 24,
+        "wheeler": 8,
+        "wilson": 9
+      },
+      "reference": {
+        "source_file": "data/raw/ait_ads/fox_aminer.json",
+        "source_record": 8,
+        "raw_fingerprint": "d28231ea222010867faf59c91a0b4d9af7a46f76561b2a275b96cbbccff7fd0d",
+        "reused": false
+      }
+    },
+    {
+      "detector": "NewMatchPathValueDetector",
+      "description": "AMiner: New ip address in DNS logs.",
+      "persistence": "nmpvd_dns_ip",
+      "context": "dns",
+      "by_scenario": {
+        "fox": 37,
+        "harrison": 34,
+        "russellmitchell": 28,
+        "santos": 81,
+        "shaw": 392,
+        "wardbeck": 460,
+        "wheeler": 43,
+        "wilson": 50
+      },
+      "reference": {
+        "source_file": "data/raw/ait_ads/fox_aminer.json",
+        "source_record": 11,
+        "raw_fingerprint": "572b227148e644f667cfdbbfbd8f958bbc387460a37c7c4559993a923a91b0b1",
+        "reused": false
+      }
+    },
+    {
+      "detector": "NewMatchPathValueComboDetector",
+      "description": "AMiner: New query record in DNS logs.",
+      "persistence": "nmpvcd_dns_record",
+      "context": "dns",
+      "by_scenario": {
+        "fox": 6,
+        "harrison": 6,
+        "russellmitchell": 6,
+        "santos": 6,
+        "shaw": 6,
+        "wardbeck": 6,
+        "wheeler": 6,
+        "wilson": 6
+      },
+      "reference": {
+        "source_file": "data/raw/ait_ads/fox_aminer.json",
+        "source_record": 12,
+        "raw_fingerprint": "ca87e8241e91a7813d8c27fa838c5b7858abd7715de5ebb53226baba18a12cf9",
+        "reused": false
+      }
+    },
+    {
+      "detector": "EntropyDetector",
+      "description": "AMiner: High entropy in DNS domain.",
+      "persistence": "entropy_dns_domain",
+      "context": "dns",
+      "by_scenario": {
+        "fox": 438,
+        "harrison": 148,
+        "russellmitchell": 33,
+        "santos": 164,
+        "shaw": 1,
+        "wardbeck": 503,
+        "wheeler": 157,
+        "wilson": 329
+      },
+      "reference": {
+        "source_file": "data/raw/ait_ads/fox_aminer.json",
+        "source_record": 13,
+        "raw_fingerprint": "8d420b5617d0434a76b8d58e1cdd5a09a302ccba382e2408f262d77803392893",
+        "reused": false
+      }
+    },
+    {
+      "detector": "NewMatchPathValueComboDetector",
+      "description": "AMiner: New cred_disp parameter combination in Audit logs.",
+      "persistence": "nmpvcd_cred_disp",
+      "context": "audit",
+      "by_scenario": {
+        "fox": 6,
+        "harrison": 6,
+        "russellmitchell": 5,
+        "santos": 8,
+        "shaw": 8,
+        "wardbeck": 17,
+        "wheeler": 5,
+        "wilson": 8
+      },
+      "reference": {
+        "source_file": "data/raw/ait_ads/fox_aminer.json",
+        "source_record": 20,
+        "raw_fingerprint": "101e5fbaa07b26c9bb23b5d831eca45b904552b520743cff2b34b29f467f8ac1",
+        "reused": false
+      }
+    },
+    {
+      "detector": "NewMatchPathValueComboDetector",
+      "description": "AMiner: New user_end parameter combination in Audit logs.",
+      "persistence": "nmpvcd_user_end",
+      "context": "audit",
+      "by_scenario": {
+        "fox": 6,
+        "harrison": 6,
+        "russellmitchell": 5,
+        "santos": 8,
+        "shaw": 8,
+        "wardbeck": 17,
+        "wheeler": 5,
+        "wilson": 8
+      },
+      "reference": {
+        "source_file": "data/raw/ait_ads/fox_aminer.json",
+        "source_record": 22,
+        "raw_fingerprint": "143a60a5b1a7ce6abf808fb463594e2766e9d3d5acb2418d4f98b2c69ed73f8d",
+        "reused": false
+      }
+    },
+    {
+      "detector": "ValueRangeDetector",
+      "description": "AMiner: CPU value out of expected range in monitoring logs.",
+      "persistence": "range_cpu",
+      "context": "system_cpu",
+      "by_scenario": {
+        "fox": 28,
+        "harrison": 32,
+        "russellmitchell": 18,
+        "santos": 19,
+        "shaw": 16,
+        "wardbeck": 21,
+        "wheeler": 19,
+        "wilson": 13
+      },
+      "reference": {
+        "source_file": "data/raw/ait_ads/fox_aminer.json",
+        "source_record": 28,
+        "raw_fingerprint": "404a23ffeb1087a8e550234821c6588a9c5410045f2eb804f84d4291dad0fa3e",
+        "reused": false
+      }
+    },
+    {
+      "detector": "NewMatchPathValueComboDetector",
+      "description": "AMiner: New service_start parameter combination in Audit logs.",
+      "persistence": "nmpvcd_service_start",
+      "context": "audit",
+      "by_scenario": {
+        "fox": 21,
+        "harrison": 26,
+        "russellmitchell": 25,
+        "santos": 27,
+        "shaw": 22,
+        "wardbeck": 29,
+        "wheeler": 19,
+        "wilson": 27
+      },
+      "reference": {
+        "source_file": "data/raw/ait_ads/fox_aminer.json",
+        "source_record": 34,
+        "raw_fingerprint": "b8c806dda0f480f5faa5243814dcba15afbc4fedd53b0f32f6ee8e5e5cfd1d16",
+        "reused": false
+      }
+    },
+    {
+      "detector": "NewMatchPathValueComboDetector",
+      "description": "AMiner: New service_stop parameter combination in Audit logs.",
+      "persistence": "nmpvcd_service_stop",
+      "context": "audit",
+      "by_scenario": {
+        "fox": 21,
+        "harrison": 25,
+        "russellmitchell": 25,
+        "santos": 26,
+        "shaw": 21,
+        "wardbeck": 29,
+        "wheeler": 18,
+        "wilson": 29
+      },
+      "reference": {
+        "source_file": "data/raw/ait_ads/fox_aminer.json",
+        "source_record": 35,
+        "raw_fingerprint": "ae88c8d8bdef5a9d4ca93dbfb7535a32b7bb4c8e1b44f73b6775784d55321e8b",
+        "reused": false
+      }
+    },
+    {
+      "detector": "NewMatchPathValueComboDetector",
+      "description": "AMiner: New cred_refr parameter combination in Audit logs.",
+      "persistence": "nmpvcd_cred_refr",
+      "context": "audit",
+      "by_scenario": {
+        "fox": 2,
+        "harrison": 4,
+        "russellmitchell": 2,
+        "santos": 4,
+        "shaw": 3,
+        "wardbeck": 5,
+        "wheeler": 3,
+        "wilson": 2
+      },
+      "reference": {
+        "source_file": "data/raw/ait_ads/fox_aminer.json",
+        "source_record": 37,
+        "raw_fingerprint": "c398b8c94d12d2434ea5f6bb7f626e6b78120b45f76956b90d0cc0ce99c53546",
+        "reused": false
+      }
+    },
+    {
+      "detector": "NewMatchPathValueComboDetector",
+      "description": "AMiner: New user_auth parameter combination in Audit logs.",
+      "persistence": "nmpvcd_user_auth",
+      "context": "audit",
+      "by_scenario": {
+        "fox": 15,
+        "harrison": 10,
+        "russellmitchell": 7,
+        "santos": 12,
+        "shaw": 93,
+        "wardbeck": 142,
+        "wheeler": 14,
+        "wilson": 16
+      },
+      "reference": {
+        "source_file": "data/raw/ait_ads/fox_aminer.json",
+        "source_record": 40,
+        "raw_fingerprint": "b7ae605e21ce03cbca27a3e3f63d1b271b4a81a2680fde053fcc3913bccaa7af",
+        "reused": false
+      }
+    },
+    {
+      "detector": "NewMatchPathValueComboDetector",
+      "description": "AMiner: New user_login parameter combination in Audit logs.",
+      "persistence": "nmpvcd_user_login",
+      "context": "audit",
+      "by_scenario": {
+        "fox": 2,
+        "harrison": 1,
+        "russellmitchell": 2,
+        "santos": 3,
+        "shaw": 4,
+        "wardbeck": 2,
+        "wheeler": 2,
+        "wilson": 2
+      },
+      "reference": {
+        "source_file": "data/raw/ait_ads/fox_aminer.json",
+        "source_record": 41,
+        "raw_fingerprint": "48f4d90ec20f5abfb283eca1d7019f3805bb6e7135c055a5e35be0a4c69e536b",
+        "reused": false
+      }
+    },
+    {
+      "detector": "NewMatchPathValueComboDetector",
+      "description": "AMiner: New user_cmd parameter combination in Audit logs.",
+      "persistence": "nmpvcd_user_cmd",
+      "context": "audit",
+      "by_scenario": {
+        "fox": 3,
+        "harrison": 4,
+        "russellmitchell": 2,
+        "santos": 4,
+        "shaw": 3,
+        "wardbeck": 5,
+        "wheeler": 3,
+        "wilson": 4
+      },
+      "reference": {
+        "source_file": "data/raw/ait_ads/fox_aminer.json",
+        "source_record": 44,
+        "raw_fingerprint": "c9fc90adcb202f3534573613739c89d633a1eda5827a614881929b123b2cf671",
+        "reused": false
+      }
+    },
+    {
+      "detector": "NewMatchPathValueComboDetector",
+      "description": "AMiner: New apparmor parameter combination in Audit logs.",
+      "persistence": "nmpvcd_avc",
+      "context": "audit",
+      "by_scenario": {
+        "fox": 2,
+        "harrison": 2,
+        "russellmitchell": 2,
+        "santos": 2,
+        "shaw": 2,
+        "wardbeck": 2,
+        "wheeler": 2,
+        "wilson": 2
+      },
+      "reference": {
+        "source_file": "data/raw/ait_ads/fox_aminer.json",
+        "source_record": 46,
+        "raw_fingerprint": "db4bc41b7e3c9a70d4cecfaec4b5663fce0e4b936d1e3390ce7b2232211c0a0a",
+        "reused": false
+      }
+    },
+    {
+      "detector": "EventCountClusterDetector",
+      "description": "AMiner: Unusual occurrence frequencies of DNS log events.",
+      "persistence": "eccd_dns",
+      "context": "dns",
+      "by_scenario": {
+        "fox": 103,
+        "harrison": 32,
+        "russellmitchell": 4,
+        "santos": 58,
+        "shaw": 15,
+        "wardbeck": 32,
+        "wheeler": 61,
+        "wilson": 116
+      },
+      "reference": {
+        "source_file": "data/raw/ait_ads/fox_aminer.json",
+        "source_record": 64,
+        "raw_fingerprint": "be5ee1a5fe72c0a0759ed669e8359d6ac07833596f9e4337663bebac80de8307",
+        "reused": false
+      }
+    },
+    {
+      "detector": "CharsetDetector",
+      "description": "AMiner: New characters in DNS domain.",
+      "persistence": "charset_dns_domain",
+      "context": "dns",
+      "by_scenario": {
+        "fox": 1,
+        "harrison": 2,
+        "russellmitchell": 2,
+        "santos": 1,
+        "shaw": 112,
+        "wardbeck": 2,
+        "wheeler": 3,
+        "wilson": 2
+      },
+      "reference": {
+        "source_file": "data/raw/ait_ads/shaw_aminer.json",
+        "source_record": 733,
+        "raw_fingerprint": "bc20dc64e1ac95782396a0e5df98e3f978f3a2297b4c0d41db2a2520fbdff045",
+        "reused": true
+      }
+    },
+    {
+      "detector": "EventCountClusterDetector",
+      "description": "AMiner: Unusual occurrence frequencies of DNS query IPs.",
+      "persistence": "eccd_query_ip",
+      "context": "dns",
+      "by_scenario": {
+        "fox": 58,
+        "harrison": 18,
+        "russellmitchell": 15,
+        "santos": 37,
+        "shaw": 36,
+        "wardbeck": 74,
+        "wheeler": 37,
+        "wilson": 59
+      },
+      "reference": {
+        "source_file": "data/raw/ait_ads/fox_aminer.json",
+        "source_record": 95,
+        "raw_fingerprint": "e15256d7dc84aa8dbe8a7500c8c390570813fdc08cb219bf4c84620f9de51287",
+        "reused": false
+      }
+    },
+    {
+      "detector": "EventCountClusterDetector",
+      "description": "AMiner: Unusual occurrence frequencies of DNS query records.",
+      "persistence": "eccd_dns_record",
+      "context": "dns",
+      "by_scenario": {
+        "fox": 25,
+        "harrison": 7,
+        "russellmitchell": 5,
+        "santos": 13,
+        "shaw": 8,
+        "wardbeck": 31,
+        "wheeler": 15,
+        "wilson": 22
+      },
+      "reference": {
+        "source_file": "data/raw/ait_ads/fox_aminer.json",
+        "source_record": 96,
+        "raw_fingerprint": "b52a04559bfc8971489bd51a92a46e766479ac994e10e90503571ce6eb7af5d0",
+        "reused": false
+      }
+    },
+    {
+      "detector": "MatchValueAverageChangeDetector",
+      "description": "AMiner: CPU value deviates from average in monitoring logs.",
+      "persistence": "Default",
+      "context": "system_cpu",
+      "by_scenario": {
+        "fox": 17,
+        "harrison": 73,
+        "russellmitchell": 8,
+        "santos": 7,
+        "shaw": 38,
+        "wardbeck": 16,
+        "wheeler": 11,
+        "wilson": 6
+      },
+      "reference": {
+        "source_file": "data/raw/ait_ads/shaw_aminer.json",
+        "source_record": 1554,
+        "raw_fingerprint": "bb132fad4fd52a43fb02b20b1d0a9624a5181167fdebbe991b191b7afd76e6f6",
+        "reused": true
+      }
+    },
+    {
+      "detector": "EventFrequencyDetector",
+      "description": "AMiner: Unusual occurrence frequencies of query records in DNS logs.",
+      "persistence": "efd_dns_record",
+      "context": "dns",
+      "by_scenario": {
+        "fox": 18,
+        "harrison": 16,
+        "russellmitchell": 11,
+        "santos": 13,
+        "shaw": 18,
+        "wardbeck": 14,
+        "wheeler": 17,
+        "wilson": 16
+      },
+      "reference": {
+        "source_file": "data/raw/ait_ads/fox_aminer.json",
+        "source_record": 147,
+        "raw_fingerprint": "8d4bc06d751e2dc6fdc911b686543580e17547616738ff418af715450559fcea",
+        "reused": false
+      }
+    },
+    {
+      "detector": "EventFrequencyDetector",
+      "description": "AMiner: Unusual occurrence frequencies of query records in DNS logs.",
+      "persistence": "efd_dns_record",
+      "context": "dns",
+      "by_scenario": {
+        "fox": 25,
+        "harrison": 21,
+        "russellmitchell": 19,
+        "santos": 15,
+        "shaw": 22,
+        "wardbeck": 25,
+        "wheeler": 22,
+        "wilson": 25
+      },
+      "reference": {
+        "source_file": "data/raw/ait_ads/fox_aminer.json",
+        "source_record": 147,
+        "raw_fingerprint": "8d4bc06d751e2dc6fdc911b686543580e17547616738ff418af715450559fcea",
+        "reused": false
+      }
+    },
+    {
+      "detector": "NewMatchPathValueComboDetector",
+      "description": "AMiner: New syscall parameter combination in Audit logs.",
+      "persistence": "nmpvcd_syscall",
+      "context": "audit",
+      "by_scenario": {
+        "fox": 1,
+        "harrison": 1,
+        "russellmitchell": 1,
+        "santos": 1,
+        "shaw": 1,
+        "wardbeck": 1,
+        "wheeler": 1,
+        "wilson": 2
+      },
+      "reference": {
+        "source_file": "data/raw/ait_ads/fox_aminer.json",
+        "source_record": 228,
+        "raw_fingerprint": "ae56780c08acaba13d9e5796d6ed4060e2dd0ca129e75c2d085a40d537b00e28",
+        "reused": false
+      }
+    },
+    {
+      "detector": "NewMatchPathValueDetector",
+      "description": "AMiner: New status code in Apache Access log.",
+      "persistence": "nmpvd_status_code",
+      "context": "web",
+      "by_scenario": {
+        "fox": 766,
+        "harrison": 772,
+        "russellmitchell": 50,
+        "santos": 27,
+        "shaw": 27,
+        "wardbeck": 27,
+        "wheeler": 774,
+        "wilson": 777
+      },
+      "reference": {
+        "source_file": "data/raw/ait_ads/fox_aminer.json",
+        "source_record": 277,
+        "raw_fingerprint": "8af27086b7f2652603d31c67dccda2ba6ca961e7462d766c3410b8f741497190",
+        "reused": false
+      }
+    },
+    {
+      "detector": "NewMatchPathValueDetector",
+      "description": "AMiner: New request method in Apache Access log.",
+      "persistence": "nmpvd_request_method",
+      "context": "web",
+      "by_scenario": {
+        "fox": 4744,
+        "harrison": 4831,
+        "russellmitchell": 3177,
+        "santos": 3274,
+        "shaw": 739,
+        "wardbeck": 749,
+        "wheeler": 6637,
+        "wilson": 3191
+      },
+      "reference": {
+        "source_file": "data/raw/ait_ads/shaw_aminer.json",
+        "source_record": 737,
+        "raw_fingerprint": "64b30ce0007bce0398acc10360e836747e9da65de9f51d7de12a6d49193b322d",
+        "reused": true
+      }
+    },
+    {
+      "detector": "EntropyDetector",
+      "description": "AMiner: High entropy in Apache Access request.",
+      "persistence": "entropy_request",
+      "context": "web",
+      "by_scenario": {
+        "fox": 11,
+        "harrison": 6,
+        "russellmitchell": 7,
+        "santos": 8,
+        "shaw": 11,
+        "wardbeck": 8,
+        "wheeler": 17,
+        "wilson": 10
+      },
+      "reference": {
+        "source_file": "data/raw/ait_ads/fox_aminer.json",
+        "source_record": 10409,
+        "raw_fingerprint": "a8c3fa2ec54e433ce4d0408981e49a31435d5ed2523f5d3a20968aa2d54a24de",
+        "reused": true
+      }
+    },
+    {
+      "detector": "EntropyDetector",
+      "description": "AMiner: High entropy in Apache Access referer.",
+      "persistence": "entropy_referer",
+      "context": "web",
+      "by_scenario": {
+        "fox": 2,
+        "harrison": 2,
+        "russellmitchell": 2,
+        "santos": 2,
+        "shaw": 2,
+        "wardbeck": 2,
+        "wheeler": 2,
+        "wilson": 2
+      },
+      "reference": {
+        "source_file": "data/raw/ait_ads/fox_aminer.json",
+        "source_record": 280,
+        "raw_fingerprint": "23d8557e7fb766f76ebad9239349ec5c9e0573fd5a14defb6c178b02e80e5612",
+        "reused": false
+      }
+    },
+    {
+      "detector": "EntropyDetector",
+      "description": "AMiner: High entropy in Apache Access user agent.",
+      "persistence": "entropy_agent",
+      "context": "web",
+      "by_scenario": {
+        "fox": 2,
+        "harrison": 2,
+        "russellmitchell": 2,
+        "santos": 2,
+        "shaw": 2,
+        "wardbeck": 2,
+        "wheeler": 2,
+        "wilson": 2
+      },
+      "reference": {
+        "source_file": "data/raw/ait_ads/fox_aminer.json",
+        "source_record": 281,
+        "raw_fingerprint": "69a014f1aa35443f3210d69099f0aed725687d998ccae6dd59407fe135e4833b",
+        "reused": false
+      }
+    },
+    {
+      "detector": "CharsetDetector",
+      "description": "AMiner: New characters in Apache Access request.",
+      "persistence": "charset_request",
+      "context": "web",
+      "by_scenario": {
+        "fox": 2543,
+        "harrison": 2525,
+        "russellmitchell": 52,
+        "santos": 123,
+        "shaw": 55,
+        "wardbeck": 52,
+        "wheeler": 2510,
+        "wilson": 2506
+      },
+      "reference": {
+        "source_file": "data/raw/ait_ads/fox_aminer.json",
+        "source_record": 285,
+        "raw_fingerprint": "3fd547605d0e96f327de00981914ec42c07938d992df418b9421ec1b3fb0aad4",
+        "reused": false
+      }
+    },
+    {
+      "detector": "CharsetDetector",
+      "description": "AMiner: New characters in Apache Access referer.",
+      "persistence": "charset_referer",
+      "context": "web",
+      "by_scenario": {
+        "fox": 18,
+        "harrison": 13,
+        "russellmitchell": 16,
+        "santos": 11,
+        "shaw": 16,
+        "wardbeck": 11,
+        "wheeler": 10,
+        "wilson": 15
+      },
+      "reference": {
+        "source_file": "data/raw/ait_ads/fox_aminer.json",
+        "source_record": 300,
+        "raw_fingerprint": "8a298c49609ff6bc2d60826d2ef758d4ef1fcddaa727cb66a5c5a64817217cd6",
+        "reused": false
+      }
+    },
+    {
+      "detector": "EventCountClusterDetector",
+      "description": "AMiner: Unusual occurrence frequencies of Apache Access request methods.",
+      "persistence": "eccd_request_method",
+      "context": "web",
+      "by_scenario": {
+        "fox": 43,
+        "harrison": 21,
+        "russellmitchell": 17,
+        "santos": 15,
+        "shaw": 22,
+        "wardbeck": 13,
+        "wheeler": 17,
+        "wilson": 14
+      },
+      "reference": {
+        "source_file": "data/raw/ait_ads/russellmitchell_aminer.json",
+        "source_record": 3882,
+        "raw_fingerprint": "aa866a6697a10d8c5d5020878ac4fde123e5549f06c9d63dc05692880a2d77c3",
+        "reused": true
+      }
+    },
+    {
+      "detector": "EventFrequencyDetector",
+      "description": "AMiner: Unusual occurrence frequencies of Apache Access logs.",
+      "persistence": "efd_access",
+      "context": "web",
+      "by_scenario": {
+        "fox": 3,
+        "harrison": 2,
+        "russellmitchell": 2,
+        "santos": 2,
+        "shaw": 1,
+        "wardbeck": 6,
+        "wheeler": 1,
+        "wilson": 8
+      },
+      "reference": {
+        "source_file": "data/raw/ait_ads/russellmitchell_aminer.json",
+        "source_record": 3883,
+        "raw_fingerprint": "9ec076e82730cea2a0ad0e53fcc6234f6a0ff2068e70f994e97595072b001096",
+        "reused": true
+      }
+    }
+  ],
+  "representatives_reused": 7,
+  "additional_representatives": 27,
+  "additional_raw_objects_scanned": 300,
+  "mapping_examples_sha256": "7ff2e3c9afcfc031a0f433fe4495aada53db5cb64dda9e569089aacdaeaa0838"
+}

@@ -1,0 +1,112 @@
+[
+  {
+    "scenario": "russellmitchell",
+    "window_start_epoch": 1642996867,
+    "context_counts": {
+      "ValueRangeDetector|system_cpu": 1
+    },
+    "observation_record": 4080,
+    "representatives": [
+      {
+        "source_file": "data/raw/ait_ads/russellmitchell_aminer.json",
+        "source_record": 3879,
+        "raw_fingerprint": "926f3efdccf8cb511ec0525efcf5ff9dea272435a1ffae5b73ecd07bedac3055",
+        "context_token": "ValueRangeDetector|system_cpu"
+      }
+    ]
+  },
+  {
+    "scenario": "russellmitchell",
+    "window_start_epoch": 1642997677,
+    "context_counts": {
+      "MatchValueAverageChangeDetector|system_cpu": 1
+    },
+    "observation_record": 4081,
+    "representatives": [
+      {
+        "source_file": "data/raw/ait_ads/russellmitchell_aminer.json",
+        "source_record": 3880,
+        "raw_fingerprint": "52301ac26cf2610e03ddafd4447d894470e5c0b8dfb15934c2cb44834681a2ea",
+        "context_token": "MatchValueAverageChangeDetector|system_cpu"
+      }
+    ]
+  },
+  {
+    "scenario": "russellmitchell",
+    "window_start_epoch": 1642999045,
+    "context_counts": {
+      "EntropyDetector|web": 1,
+      "EventCountClusterDetector|web": 1,
+      "EventFrequencyDetector|web": 1
+    },
+    "observation_record": 4089,
+    "representatives": [
+      {
+        "source_file": "data/raw/ait_ads/russellmitchell_aminer.json",
+        "source_record": 3881,
+        "raw_fingerprint": "7820ae3f1595148554cbcef69c2cea81a0e8ab1461f55fcfa44b456724f67df0",
+        "context_token": "EntropyDetector|web"
+      },
+      {
+        "source_file": "data/raw/ait_ads/russellmitchell_aminer.json",
+        "source_record": 3882,
+        "raw_fingerprint": "aa866a6697a10d8c5d5020878ac4fde123e5549f06c9d63dc05692880a2d77c3",
+        "context_token": "EventCountClusterDetector|web"
+      },
+      {
+        "source_file": "data/raw/ait_ads/russellmitchell_aminer.json",
+        "source_record": 3883,
+        "raw_fingerprint": "9ec076e82730cea2a0ad0e53fcc6234f6a0ff2068e70f994e97595072b001096",
+        "context_token": "EventFrequencyDetector|web"
+      }
+    ]
+  },
+  {
+    "scenario": "santos",
+    "window_start_epoch": 1642420684,
+    "context_counts": {
+      "EntropyDetector|web": 1
+    },
+    "observation_record": 4598,
+    "representatives": [
+      {
+        "source_file": "data/raw/ait_ads/santos_aminer.json",
+        "source_record": 4162,
+        "raw_fingerprint": "25e722a6d4e7203bd72ef573196fe1808e04006adbfa7f157a622a92fc3d59ef",
+        "context_token": "EntropyDetector|web"
+      }
+    ]
+  },
+  {
+    "scenario": "wardbeck",
+    "window_start_epoch": 1642939956,
+    "context_counts": {
+      "EventCountClusterDetector|web": 1
+    },
+    "observation_record": 4837,
+    "representatives": [
+      {
+        "source_file": "data/raw/ait_ads/wardbeck_aminer.json",
+        "source_record": 2961,
+        "raw_fingerprint": "7a9e3daca8fc74f485bf4ee522de5e37a9ecf537861563c2f133536a47ed2643",
+        "context_token": "EventCountClusterDetector|web"
+      }
+    ]
+  },
+  {
+    "scenario": "wilson",
+    "window_start_epoch": 1644232863,
+    "context_counts": {
+      "EntropyDetector|web": 1
+    },
+    "observation_record": 7807,
+    "representatives": [
+      {
+        "source_file": "data/raw/ait_ads/wilson_aminer.json",
+        "source_record": 8786,
+        "raw_fingerprint": "1024d56c2c824e44654e3436fbdab0462b9a87abfc5642abdbc3a599586d02d9",
+        "context_token": "EntropyDetector|web"
+      }
+    ]
+  }
+]

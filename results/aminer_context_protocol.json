@@ -1,0 +1,852 @@
+{
+  "schema_version": 1,
+  "date": "2026-10-18",
+  "development_only": true,
+  "frozen_before_scores": true,
+  "family": "aminer_class_x_semantic_context_v1",
+  "mapping_rules": [
+    {
+      "detector": "EntropyDetector",
+      "description": "AMiner: High entropy in Apache Access request.",
+      "persistence": "entropy_request",
+      "context": "web"
+    },
+    {
+      "detector": "EntropyDetector",
+      "description": "AMiner: High entropy in Apache Access referer.",
+      "persistence": "entropy_referer",
+      "context": "web"
+    },
+    {
+      "detector": "EntropyDetector",
+      "description": "AMiner: High entropy in Apache Access user agent.",
+      "persistence": "entropy_agent",
+      "context": "web"
+    },
+    {
+      "detector": "CharsetDetector",
+      "description": "AMiner: New characters in Apache Access request.",
+      "persistence": "charset_request",
+      "context": "web"
+    },
+    {
+      "detector": "CharsetDetector",
+      "description": "AMiner: New characters in Apache Access referer.",
+      "persistence": "charset_referer",
+      "context": "web"
+    },
+    {
+      "detector": "NewMatchPathValueDetector",
+      "description": "AMiner: New status code in Apache Access log.",
+      "persistence": "nmpvd_status_code",
+      "context": "web"
+    },
+    {
+      "detector": "NewMatchPathValueDetector",
+      "description": "AMiner: New request method in Apache Access log.",
+      "persistence": "nmpvd_request_method",
+      "context": "web"
+    },
+    {
+      "detector": "EventCountClusterDetector",
+      "description": "AMiner: Unusual occurrence frequencies of Apache Access request methods.",
+      "persistence": "eccd_request_method",
+      "context": "web"
+    },
+    {
+      "detector": "EventFrequencyDetector",
+      "description": "AMiner: Unusual occurrence frequencies of Apache Access logs.",
+      "persistence": "efd_access",
+      "context": "web"
+    },
+    {
+      "detector": "EntropyDetector",
+      "description": "AMiner: High entropy in DNS domain.",
+      "persistence": "entropy_dns_domain",
+      "context": "dns"
+    },
+    {
+      "detector": "CharsetDetector",
+      "description": "AMiner: New characters in DNS domain.",
+      "persistence": "charset_dns_domain",
+      "context": "dns"
+    },
+    {
+      "detector": "NewMatchPathValueDetector",
+      "description": "AMiner: New ip address in DNS logs.",
+      "persistence": "nmpvd_dns_ip",
+      "context": "dns"
+    },
+    {
+      "detector": "NewMatchPathValueComboDetector",
+      "description": "AMiner: New query record in DNS logs.",
+      "persistence": "nmpvcd_dns_record",
+      "context": "dns"
+    },
+    {
+      "detector": "EventCountClusterDetector",
+      "description": "AMiner: Unusual occurrence frequencies of DNS log events.",
+      "persistence": "eccd_dns",
+      "context": "dns"
+    },
+    {
+      "detector": "EventCountClusterDetector",
+      "description": "AMiner: Unusual occurrence frequencies of DNS query IPs.",
+      "persistence": "eccd_query_ip",
+      "context": "dns"
+    },
+    {
+      "detector": "EventCountClusterDetector",
+      "description": "AMiner: Unusual occurrence frequencies of DNS query records.",
+      "persistence": "eccd_dns_record",
+      "context": "dns"
+    },
+    {
+      "detector": "EventFrequencyDetector",
+      "description": "AMiner: Unusual occurrence frequencies of query records in DNS logs.",
+      "persistence": "efd_dns_record",
+      "context": "dns"
+    },
+    {
+      "detector": "NewMatchPathValueComboDetector",
+      "description": "AMiner: New syscall parameter combination in Audit logs.",
+      "persistence": "nmpvcd_syscall",
+      "context": "audit"
+    },
+    {
+      "detector": "NewMatchPathValueComboDetector",
+      "description": "AMiner: New service_start parameter combination in Audit logs.",
+      "persistence": "nmpvcd_service_start",
+      "context": "audit"
+    },
+    {
+      "detector": "NewMatchPathValueComboDetector",
+      "description": "AMiner: New service_stop parameter combination in Audit logs.",
+      "persistence": "nmpvcd_service_stop",
+      "context": "audit"
+    },
+    {
+      "detector": "NewMatchPathValueComboDetector",
+      "description": "AMiner: New login parameter combination in Audit logs.",
+      "persistence": "nmpvcd_login",
+      "context": "audit"
+    },
+    {
+      "detector": "NewMatchPathValueComboDetector",
+      "description": "AMiner: New cred_refr parameter combination in Audit logs.",
+      "persistence": "nmpvcd_cred_refr",
+      "context": "audit"
+    },
+    {
+      "detector": "NewMatchPathValueComboDetector",
+      "description": "AMiner: New user_start parameter combination in Audit logs.",
+      "persistence": "nmpvcd_user_start",
+      "context": "audit"
+    },
+    {
+      "detector": "NewMatchPathValueComboDetector",
+      "description": "AMiner: New user_acct parameter combination in Audit logs.",
+      "persistence": "nmpvcd_user_acct",
+      "context": "audit"
+    },
+    {
+      "detector": "NewMatchPathValueComboDetector",
+      "description": "AMiner: New user_auth parameter combination in Audit logs.",
+      "persistence": "nmpvcd_user_auth",
+      "context": "audit"
+    },
+    {
+      "detector": "NewMatchPathValueComboDetector",
+      "description": "AMiner: New user_login parameter combination in Audit logs.",
+      "persistence": "nmpvcd_user_login",
+      "context": "audit"
+    },
+    {
+      "detector": "NewMatchPathValueComboDetector",
+      "description": "AMiner: New cred_disp parameter combination in Audit logs.",
+      "persistence": "nmpvcd_cred_disp",
+      "context": "audit"
+    },
+    {
+      "detector": "NewMatchPathValueComboDetector",
+      "description": "AMiner: New user_end parameter combination in Audit logs.",
+      "persistence": "nmpvcd_user_end",
+      "context": "audit"
+    },
+    {
+      "detector": "NewMatchPathValueComboDetector",
+      "description": "AMiner: New user_cmd parameter combination in Audit logs.",
+      "persistence": "nmpvcd_user_cmd",
+      "context": "audit"
+    },
+    {
+      "detector": "NewMatchPathValueComboDetector",
+      "description": "AMiner: New cred_acq parameter combination in Audit logs.",
+      "persistence": "nmpvcd_cred_acq",
+      "context": "audit"
+    },
+    {
+      "detector": "NewMatchPathValueComboDetector",
+      "description": "AMiner: New apparmor parameter combination in Audit logs.",
+      "persistence": "nmpvcd_avc",
+      "context": "audit"
+    },
+    {
+      "detector": "ValueRangeDetector",
+      "description": "AMiner: CPU value out of expected range in monitoring logs.",
+      "persistence": "range_cpu",
+      "context": "system_cpu"
+    },
+    {
+      "detector": "MatchValueAverageChangeDetector",
+      "description": "AMiner: CPU value deviates from average in monitoring logs.",
+      "persistence": "Default",
+      "context": "system_cpu"
+    }
+  ],
+  "classes": [
+    "CharsetDetector",
+    "EntropyDetector",
+    "EventCountClusterDetector",
+    "EventFrequencyDetector",
+    "MatchValueAverageChangeDetector",
+    "NewMatchPathDetector",
+    "NewMatchPathValueComboDetector",
+    "NewMatchPathValueDetector",
+    "ValueRangeDetector"
+  ],
+  "vocabulary": {
+    "max_features": 64,
+    "min_windows": 2
+  },
+  "fixed_names": [
+    "CharsetDetector|missing",
+    "CharsetDetector|unknown",
+    "CharsetDetector|ambiguous",
+    "EntropyDetector|missing",
+    "EntropyDetector|unknown",
+    "EntropyDetector|ambiguous",
+    "EventCountClusterDetector|missing",
+    "EventCountClusterDetector|unknown",
+    "EventCountClusterDetector|ambiguous",
+    "EventFrequencyDetector|missing",
+    "EventFrequencyDetector|unknown",
+    "EventFrequencyDetector|ambiguous",
+    "MatchValueAverageChangeDetector|missing",
+    "MatchValueAverageChangeDetector|unknown",
+    "MatchValueAverageChangeDetector|ambiguous",
+    "NewMatchPathDetector|missing",
+    "NewMatchPathDetector|unknown",
+    "NewMatchPathDetector|ambiguous",
+    "NewMatchPathValueComboDetector|missing",
+    "NewMatchPathValueComboDetector|unknown",
+    "NewMatchPathValueComboDetector|ambiguous",
+    "NewMatchPathValueDetector|missing",
+    "NewMatchPathValueDetector|unknown",
+    "NewMatchPathValueDetector|ambiguous",
+    "ValueRangeDetector|missing",
+    "ValueRangeDetector|unknown",
+    "ValueRangeDetector|ambiguous",
+    "MISSING|missing",
+    "MISSING|unknown",
+    "MISSING|ambiguous",
+    "UNSEEN"
+  ],
+  "allowed_fields": [
+    "AnalysisComponentType",
+    "AnalysisComponentName",
+    "PersistenceFileName"
+  ],
+  "mapping_policy": "Exact vetted description/type required; missing description=missing; unrecognized metadata=unknown; known contradictory type/context=ambiguous. No component ID, arbitrary string, payload, path or label features.",
+  "features": "Append current [t,t+1) AMiner class/context counts only; all rich and temporal columns preserved",
+  "preprocessing": "Original log1p/train-only per-column StandardScaler for LR; raw forest counts; old column scaler equality checked",
+  "model_configurations": {
+    "lr_current": {
+      "model": "logistic_regression",
+      "horizon_seconds": 0,
+      "previous_prediction_key": "current/logistic_regression",
+      "feature_names": [
+        "alert_count",
+        "source_wazuh",
+        "source_aminer",
+        "source_other",
+        "severity_unknown",
+        "severity_low",
+        "severity_medium",
+        "severity_high",
+        "severity_critical",
+        "type_failed_login",
+        "type_successful_login",
+        "type_powershell",
+        "type_registry",
+        "type_new_user",
+        "type_web_server",
+        "type_multiple_web_server",
+        "type_suricata_tls",
+        "type_et_info",
+        "type_et_policy",
+        "type_aminer_detector",
+        "type_other"
+      ],
+      "parameters": {
+        "C": 1.0,
+        "class_weight": "balanced",
+        "dual": false,
+        "fit_intercept": true,
+        "intercept_scaling": 1,
+        "l1_ratio": 0.0,
+        "max_iter": 5000,
+        "n_jobs": null,
+        "penalty": "deprecated",
+        "random_state": 0,
+        "solver": "lbfgs",
+        "tol": 0.0001,
+        "verbose": 0,
+        "warm_start": false
+      },
+      "preprocessing": "log1p -> training-only StandardScaler",
+      "weighting": "training-only class_weight=balanced"
+    },
+    "forest_10s": {
+      "model": "random_forest",
+      "horizon_seconds": 10,
+      "previous_prediction_key": "past_10s/random_forest",
+      "feature_names": [
+        "alert_count",
+        "source_wazuh",
+        "source_aminer",
+        "source_other",
+        "severity_unknown",
+        "severity_low",
+        "severity_medium",
+        "severity_high",
+        "severity_critical",
+        "type_failed_login",
+        "type_successful_login",
+        "type_powershell",
+        "type_registry",
+        "type_new_user",
+        "type_web_server",
+        "type_multiple_web_server",
+        "type_suricata_tls",
+        "type_et_info",
+        "type_et_policy",
+        "type_aminer_detector",
+        "type_other",
+        "past_10s_sum_alert_count",
+        "past_10s_sum_source_wazuh",
+        "past_10s_sum_source_aminer",
+        "past_10s_sum_source_other",
+        "past_10s_sum_severity_unknown",
+        "past_10s_sum_severity_low",
+        "past_10s_sum_severity_medium",
+        "past_10s_sum_severity_high",
+        "past_10s_sum_severity_critical",
+        "past_10s_sum_type_failed_login",
+        "past_10s_sum_type_successful_login",
+        "past_10s_sum_type_powershell",
+        "past_10s_sum_type_registry",
+        "past_10s_sum_type_new_user",
+        "past_10s_sum_type_web_server",
+        "past_10s_sum_type_multiple_web_server",
+        "past_10s_sum_type_suricata_tls",
+        "past_10s_sum_type_et_info",
+        "past_10s_sum_type_et_policy",
+        "past_10s_sum_type_aminer_detector",
+        "past_10s_sum_type_other"
+      ],
+      "parameters": {
+        "bootstrap": true,
+        "ccp_alpha": 0.0,
+        "class_weight": "balanced",
+        "criterion": "gini",
+        "max_depth": 12,
+        "max_features": "sqrt",
+        "max_leaf_nodes": null,
+        "max_samples": null,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 2,
+        "min_samples_split": 2,
+        "min_weight_fraction_leaf": 0.0,
+        "monotonic_cst": null,
+        "n_estimators": 200,
+        "n_jobs": 1,
+        "oob_score": false,
+        "random_state": 0,
+        "verbose": 0,
+        "warm_start": false
+      },
+      "preprocessing": "raw count features; no fitted scaling",
+      "weighting": "training-only class_weight=balanced"
+    },
+    "forest_30s": {
+      "model": "random_forest",
+      "horizon_seconds": 30,
+      "previous_prediction_key": "past_30s/random_forest",
+      "feature_names": [
+        "alert_count",
+        "source_wazuh",
+        "source_aminer",
+        "source_other",
+        "severity_unknown",
+        "severity_low",
+        "severity_medium",
+        "severity_high",
+        "severity_critical",
+        "type_failed_login",
+        "type_successful_login",
+        "type_powershell",
+        "type_registry",
+        "type_new_user",
+        "type_web_server",
+        "type_multiple_web_server",
+        "type_suricata_tls",
+        "type_et_info",
+        "type_et_policy",
+        "type_aminer_detector",
+        "type_other",
+        "past_30s_sum_alert_count",
+        "past_30s_sum_source_wazuh",
+        "past_30s_sum_source_aminer",
+        "past_30s_sum_source_other",
+        "past_30s_sum_severity_unknown",
+        "past_30s_sum_severity_low",
+        "past_30s_sum_severity_medium",
+        "past_30s_sum_severity_high",
+        "past_30s_sum_severity_critical",
+        "past_30s_sum_type_failed_login",
+        "past_30s_sum_type_successful_login",
+        "past_30s_sum_type_powershell",
+        "past_30s_sum_type_registry",
+        "past_30s_sum_type_new_user",
+        "past_30s_sum_type_web_server",
+        "past_30s_sum_type_multiple_web_server",
+        "past_30s_sum_type_suricata_tls",
+        "past_30s_sum_type_et_info",
+        "past_30s_sum_type_et_policy",
+        "past_30s_sum_type_aminer_detector",
+        "past_30s_sum_type_other"
+      ],
+      "parameters": {
+        "bootstrap": true,
+        "ccp_alpha": 0.0,
+        "class_weight": "balanced",
+        "criterion": "gini",
+        "max_depth": 12,
+        "max_features": "sqrt",
+        "max_leaf_nodes": null,
+        "max_samples": null,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 2,
+        "min_samples_split": 2,
+        "min_weight_fraction_leaf": 0.0,
+        "monotonic_cst": null,
+        "n_estimators": 200,
+        "n_jobs": 1,
+        "oob_score": false,
+        "random_state": 0,
+        "verbose": 0,
+        "warm_start": false
+      },
+      "preprocessing": "raw count features; no fitted scaling",
+      "weighting": "training-only class_weight=balanced"
+    }
+  },
+  "reference_configurations": [
+    "B",
+    "D",
+    "F"
+  ],
+  "new_configurations": [
+    "B_context",
+    "D_context",
+    "F_context"
+  ],
+  "thread_limit": 1,
+  "evaluation": {
+    "targets": 8020,
+    "folds": [
+      {
+        "held_out_scenario": "fox",
+        "training_scenarios": [
+          "harrison",
+          "russellmitchell",
+          "santos",
+          "shaw",
+          "wardbeck",
+          "wheeler",
+          "wilson"
+        ],
+        "train_windows": 6587,
+        "test_windows": 1433,
+        "train_class_support": {
+          "cracking": 880,
+          "dirb": 3812,
+          "dnsteal": 1371,
+          "network_scans": 110,
+          "privilege_escalation": 55,
+          "reverse_shell": 19,
+          "service_scans": 142,
+          "service_stop": 7,
+          "webshell": 28,
+          "wpscan": 163
+        },
+        "test_class_support": {
+          "cracking": 79,
+          "dirb": 1161,
+          "dnsteal": 109,
+          "network_scans": 39,
+          "privilege_escalation": 5,
+          "reverse_shell": 1,
+          "service_scans": 12,
+          "service_stop": 1,
+          "webshell": 2,
+          "wpscan": 24
+        },
+        "missing_training_classes": [],
+        "missing_test_classes": [],
+        "test_only_classes": [],
+        "test_identity_sha256": "c219aef55dec9c269036390065f6d8bdf4e448cced09e468c5be0b66b19dede4"
+      },
+      {
+        "held_out_scenario": "harrison",
+        "training_scenarios": [
+          "fox",
+          "russellmitchell",
+          "santos",
+          "shaw",
+          "wardbeck",
+          "wheeler",
+          "wilson"
+        ],
+        "train_windows": 5434,
+        "test_windows": 2586,
+        "train_class_support": {
+          "cracking": 681,
+          "dirb": 3401,
+          "dnsteal": 970,
+          "network_scans": 89,
+          "privilege_escalation": 45,
+          "reverse_shell": 15,
+          "service_scans": 64,
+          "service_stop": 7,
+          "webshell": 24,
+          "wpscan": 138
+        },
+        "test_class_support": {
+          "cracking": 278,
+          "dirb": 1572,
+          "dnsteal": 510,
+          "network_scans": 60,
+          "privilege_escalation": 15,
+          "reverse_shell": 5,
+          "service_scans": 90,
+          "service_stop": 1,
+          "webshell": 6,
+          "wpscan": 49
+        },
+        "missing_training_classes": [],
+        "missing_test_classes": [],
+        "test_only_classes": [],
+        "test_identity_sha256": "0fe763bc25aa67318184e827c6395e19900810356d5b7a9b725da7bb47ce60e6"
+      },
+      {
+        "held_out_scenario": "russellmitchell",
+        "training_scenarios": [
+          "fox",
+          "harrison",
+          "santos",
+          "shaw",
+          "wardbeck",
+          "wheeler",
+          "wilson"
+        ],
+        "train_windows": 7810,
+        "test_windows": 210,
+        "train_class_support": {
+          "cracking": 947,
+          "dirb": 4959,
+          "dnsteal": 1344,
+          "network_scans": 142,
+          "privilege_escalation": 57,
+          "reverse_shell": 19,
+          "service_scans": 140,
+          "service_stop": 7,
+          "webshell": 28,
+          "wpscan": 167
+        },
+        "test_class_support": {
+          "cracking": 12,
+          "dirb": 14,
+          "dnsteal": 136,
+          "network_scans": 7,
+          "privilege_escalation": 3,
+          "reverse_shell": 1,
+          "service_scans": 14,
+          "service_stop": 1,
+          "webshell": 2,
+          "wpscan": 20
+        },
+        "missing_training_classes": [],
+        "missing_test_classes": [],
+        "test_only_classes": [],
+        "test_identity_sha256": "3d51af11383a32eced334ebce5468764156027c97366d77678cc5af4005212dd"
+      },
+      {
+        "held_out_scenario": "santos",
+        "training_scenarios": [
+          "fox",
+          "harrison",
+          "russellmitchell",
+          "shaw",
+          "wardbeck",
+          "wheeler",
+          "wilson"
+        ],
+        "train_windows": 7641,
+        "test_windows": 379,
+        "train_class_support": {
+          "cracking": 812,
+          "dirb": 4961,
+          "dnsteal": 1317,
+          "network_scans": 140,
+          "privilege_escalation": 51,
+          "reverse_shell": 18,
+          "service_scans": 145,
+          "service_stop": 7,
+          "webshell": 25,
+          "wpscan": 165
+        },
+        "test_class_support": {
+          "cracking": 147,
+          "dirb": 12,
+          "dnsteal": 163,
+          "network_scans": 9,
+          "privilege_escalation": 9,
+          "reverse_shell": 2,
+          "service_scans": 9,
+          "service_stop": 1,
+          "webshell": 5,
+          "wpscan": 22
+        },
+        "missing_training_classes": [],
+        "missing_test_classes": [],
+        "test_only_classes": [],
+        "test_identity_sha256": "c3fa7cab6c47b78aedab79d48dc78460131e6b95cdfdd935f34e31bbe18da87a"
+      },
+      {
+        "held_out_scenario": "shaw",
+        "training_scenarios": [
+          "fox",
+          "harrison",
+          "russellmitchell",
+          "santos",
+          "wardbeck",
+          "wheeler",
+          "wilson"
+        ],
+        "train_windows": 7840,
+        "test_windows": 180,
+        "train_class_support": {
+          "cracking": 851,
+          "dirb": 4960,
+          "dnsteal": 1447,
+          "network_scans": 147,
+          "privilege_escalation": 53,
+          "reverse_shell": 17,
+          "service_scans": 152,
+          "service_stop": 7,
+          "webshell": 29,
+          "wpscan": 177
+        },
+        "test_class_support": {
+          "cracking": 108,
+          "dirb": 13,
+          "dnsteal": 33,
+          "network_scans": 2,
+          "privilege_escalation": 7,
+          "reverse_shell": 3,
+          "service_scans": 2,
+          "service_stop": 1,
+          "webshell": 1,
+          "wpscan": 10
+        },
+        "missing_training_classes": [],
+        "missing_test_classes": [],
+        "test_only_classes": [],
+        "test_identity_sha256": "ddedc2b99e99286c7bec640b5267e32a9fe5d6270b81e74f9e3d1aaafa2fd7ec"
+      },
+      {
+        "held_out_scenario": "wardbeck",
+        "training_scenarios": [
+          "fox",
+          "harrison",
+          "russellmitchell",
+          "santos",
+          "shaw",
+          "wheeler",
+          "wilson"
+        ],
+        "train_windows": 7831,
+        "test_windows": 189,
+        "train_class_support": {
+          "cracking": 830,
+          "dirb": 4959,
+          "dnsteal": 1468,
+          "network_scans": 148,
+          "privilege_escalation": 54,
+          "reverse_shell": 18,
+          "service_scans": 147,
+          "service_stop": 7,
+          "webshell": 24,
+          "wpscan": 176
+        },
+        "test_class_support": {
+          "cracking": 129,
+          "dirb": 14,
+          "dnsteal": 12,
+          "network_scans": 1,
+          "privilege_escalation": 6,
+          "reverse_shell": 2,
+          "service_scans": 7,
+          "service_stop": 1,
+          "webshell": 6,
+          "wpscan": 11
+        },
+        "missing_training_classes": [],
+        "missing_test_classes": [],
+        "test_only_classes": [],
+        "test_identity_sha256": "f2337bdd4a3595f1730632104f2ef607f41ae614219dcbeec78e490f3175679e"
+      },
+      {
+        "held_out_scenario": "wheeler",
+        "training_scenarios": [
+          "fox",
+          "harrison",
+          "russellmitchell",
+          "santos",
+          "shaw",
+          "wardbeck",
+          "wilson"
+        ],
+        "train_windows": 6892,
+        "test_windows": 1128,
+        "train_class_support": {
+          "cracking": 959,
+          "dirb": 3989,
+          "dnsteal": 1411,
+          "network_scans": 125,
+          "privilege_escalation": 54,
+          "reverse_shell": 17,
+          "service_scans": 145,
+          "service_stop": 7,
+          "webshell": 27,
+          "wpscan": 158
+        },
+        "test_class_support": {
+          "dirb": 984,
+          "dnsteal": 69,
+          "network_scans": 24,
+          "privilege_escalation": 6,
+          "reverse_shell": 3,
+          "service_scans": 9,
+          "service_stop": 1,
+          "webshell": 3,
+          "wpscan": 29
+        },
+        "missing_training_classes": [],
+        "missing_test_classes": [
+          "cracking"
+        ],
+        "test_only_classes": [],
+        "test_identity_sha256": "225d46f4d8f3c66e1caa19d34224bf413cc8f50a6ef8955c1f264c8a7e951e71"
+      },
+      {
+        "held_out_scenario": "wilson",
+        "training_scenarios": [
+          "fox",
+          "harrison",
+          "russellmitchell",
+          "santos",
+          "shaw",
+          "wardbeck",
+          "wheeler"
+        ],
+        "train_windows": 6105,
+        "test_windows": 1915,
+        "train_class_support": {
+          "cracking": 753,
+          "dirb": 3770,
+          "dnsteal": 1032,
+          "network_scans": 142,
+          "privilege_escalation": 51,
+          "reverse_shell": 17,
+          "service_scans": 143,
+          "service_stop": 7,
+          "webshell": 25,
+          "wpscan": 165
+        },
+        "test_class_support": {
+          "cracking": 206,
+          "dirb": 1203,
+          "dnsteal": 448,
+          "network_scans": 7,
+          "privilege_escalation": 9,
+          "reverse_shell": 3,
+          "service_scans": 11,
+          "service_stop": 1,
+          "webshell": 5,
+          "wpscan": 22
+        },
+        "missing_training_classes": [],
+        "missing_test_classes": [],
+        "test_only_classes": [],
+        "test_identity_sha256": "18654f4e33ee861a17c480013966043a048f5d724eeac317d76b5e71f9cbf62b"
+      }
+    ],
+    "class_order": [
+      "cracking",
+      "dirb",
+      "dnsteal",
+      "network_scans",
+      "privilege_escalation",
+      "reverse_shell",
+      "service_scans",
+      "service_stop",
+      "webshell",
+      "wpscan"
+    ],
+    "macro_f1": "Mean over positive true support; absent true-class P/R/F1 null; pooled distinct from mean scenario",
+    "metrics": "Correct/total, accuracy, per-phase predicted counts/P/R/F1, ordered confusion matrices, timing, dimensions, context and vocabulary unknown rates; paired four-way correctness and incoming errors"
+  },
+  "slices": [
+    "with_aminer",
+    "without_aminer",
+    "recognized_only",
+    "unresolved_only",
+    "mixed_context"
+  ],
+  "example_selection": "Each model/weak true phase/corrected or regressed: minimum SHA256([aminer-context-v1,scenario,second]) among AMiner-containing windows; count all eligible",
+  "identities": {
+    "results/RICH_FEATURE_ERROR_ANALYSIS.md": "e3ff9a0edb5237ed11c65d12a6c7bfe846afb09675a2f22d97e64f1275fe61ff",
+    "results/RICH_FEATURE_COMPARISON.md": "9280d8350731fceb69a51cb51cec0dd9fafff822e3d8c94fed5266b9b74b4338",
+    "results/rich_feature_protocol.json": "17dde53c4f65789736f040b1d4112f4cd90bd72655cb876e810e5ba79264d12a",
+    "results/rich_feature_validation.json": "8d4a90dd5d3765558d13cbc9142dc2cb622d98ab3f7ab697cd2e25a2656d3fd5",
+    "results/rich_feature_comparison.json": "e2535b36f7e84d9292b892303be271c7897c9760df003b061b7b2fa1545012b5",
+    "results/rich_evidence_audit.json": "cabb2de40922cd865338848a9929ac6cf685e1eab902a202a8c9c1790c039546",
+    "results/rich_availability_audit.json": "22e004170430c92a9748db6a5bf6a63a46675a718a4ad188b757bb7d087f87e6",
+    "results/rich_detector_scope.json": "a3fe3d99c9eaeab65ad54165b2e4668b8fd92e35fd04d960dbb5d05c71f63bc5",
+    "results/frozen_candidates_v1.json": "2758624078d92e8024ae09cd85fa3633dc764b004a20731a9c1a1306c85ac502",
+    "results/temporal_feature_audit.json": "380b9948e872c7d3a78562e4ae270965fab6cfff71b814535a8de4f8117eb549",
+    "data/processed/temporal_context.npz": "ba96b007448d5f6e56ca7caa0f6f6eeb77395adcefc2e4b1a04c8d966c241488",
+    "outputs/rich_features/current_detector_observations.jsonl": "439a65e4ab68630870a28347e14eddd539be5a53d52602761d7e7c3663692c74",
+    "outputs/rich_features/detector_schema_audit.json": "219923f559ce1ed352b88dac8f67085819dbc971bcc90c4ae4f614a921b94339",
+    "outputs/rich_features/inspection_examples.jsonl": "fdf8ec91a5f477beea4219f5577f9433bf1ccf040573fe3eb4a524aafd769ba5",
+    "outputs/rich_features/predictions.jsonl": "a74d17bf157e268f49ebc603b0e669e08269b13ed58bef187b45b2287fc24b1c",
+    "results/AMINER_CONTEXT_ANALYSIS.md": "7c5058ce579a72e38fa6bfc8bc40ba76afb39d502a979638f34caf5ebe4439e9",
+    "results/aminer_context_mapping_audit.json": "b2c1cf08629a43e9cd3e8dba90002bd005932a73bb6b559ae2ad68737327c947",
+    "src/triage/aminer_context.py": "0731b1572e7ae29934e541f791b1c970fbc3858f848dfb696e21061a132c8bc9",
+    "src/triage/aminer_experiment.py": "6a46acef4534bda4064bd842dbdac9362c50e1711cd473e67f82a1b9a13e5910"
+  },
+  "variants_tried": 1
+}

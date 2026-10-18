@@ -728,7 +728,44 @@ PYTHONPATH=src OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 \
 PYTHONPATH=src .venv/bin/python scripts/report_rich_features.py
 ```
 
-The preparation command preserves the pre-fit diagnosis and representation protocol. New artifacts use `results/rich_*.json` and ignored `outputs/rich_features/`; prior frozen references remain unchanged. See [RICH_FEATURE_COMPARISON.md](results/RICH_FEATURE_COMPARISON.md) for all phase/scenario metrics, confusion matrices, corrections/regressions, unknown categories, timing and limitations. The single next proposed experiment compares AMiner type-only counts with vetted semantic component context, keeping all other controls fixed; it has not been run.
+The preparation command preserves the pre-fit diagnosis and representation protocol. New artifacts use `results/rich_*.json` and ignored `outputs/rich_features/`; prior frozen references remain unchanged. See [RICH_FEATURE_COMPARISON.md](results/RICH_FEATURE_COMPARISON.md) for all phase/scenario metrics, confusion matrices, corrections/regressions, unknown categories, timing and limitations. That experiment proposed adding vetted AMiner semantic context; the separate follow-up below now tests it.
+
+## AMiner semantic context: additive development experiment
+
+The [pre-score analysis](results/AMINER_CONTEXT_ANALYSIS.md) documents exact metadata rules for **web, DNS, audit and CPU/system** contexts. It uses vetted component descriptions/types and corroborating persistence metadata, never numeric component IDs or raw names as predictive categories. Generic new-event-type observations remain unknown. Current-second AMiner class × context counts are appended to every existing rich feature; original class counts and history remain unchanged. All 46,895 current AMiner alerts are conserved, including 6,164 with unknown context.
+
+Only **24 new fits** were run: three variants across the original eight scenario folds. Prior rich predictions, temporal arrays, extraction audits and model settings were reused and hash-verified. The same 8,020 labeled windows are scored; vocabularies and preprocessing use training scenarios only.
+
+| Enriched reference → plus semantic context | Correct / 8,020 | Pooled macro F1 | Mean scenario F1 |
+| --- | --- | --- | --- |
+| LR current | 6,177 → 6,438 | 0.491339 → 0.495632 | 0.551974 → 0.547346 |
+| Forest +10s | 6,640 → 6,701 | 0.515245 → 0.520485 | 0.532330 → 0.537023 |
+| Forest +30s | 6,604 → 6,530 | 0.533245 → 0.543090 | 0.538416 → 0.560746 |
+
+Results are mixed. LR loses 80 correct cracking windows; Forest +10s gains 87 cracking windows but loses 22 network scans; Forest +30s loses 94 cracking windows. Most changes occur in windows without current AMiner alerts, and correct-count effects concentrate in Harrison. The [full comparison](results/AMINER_CONTEXT_COMPARISON.md) includes per-phase precision/recall, all scenarios, paired outcomes, unknown-context slices, raw source references, timing and ordered confusion matrices. These are development results on repeatedly studied scenarios, not independent validation or proof of malicious-alert detection. No predictions are integrated into cards.
+
+Validate saved results without fitting again:
+
+```bash
+PYTHONPATH=src OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 .venv/bin/python scripts/validate_aminer_context.py
+PYTHONPATH=src OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 .venv/bin/python -m pytest -q
+PYTHONPATH=src .venv/bin/python scripts/report_aminer_context.py
+```
+
+To reproduce the experiment while preserving completed outputs, choose a nonexistent directory outside the repository. The helper copies code and compact references, symlinks the existing local inputs/environment, and runs no fits itself:
+
+```bash
+.venv/bin/python scripts/prepare_aminer_reproduction.py /tmp/aminer-context-reproduction
+cd /tmp/aminer-context-reproduction
+PYTHONPATH=src OPENBLAS_NUM_THREADS=1 .venv/bin/python scripts/prepare_aminer_context.py
+PYTHONPATH=src OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 .venv/bin/python scripts/compare_aminer_context.py
+PYTHONPATH=src OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 .venv/bin/python scripts/validate_aminer_context.py
+PYTHONPATH=src .venv/bin/python scripts/report_aminer_context.py
+```
+
+Existing raw/processed inputs and rich references must match their frozen hashes and dependency versions. Preparation refuses changed frozen protocol/analysis content; fitting refuses existing semantic outputs. Large extracts and predictions stay under ignored `outputs/aminer_context/`. The renderer does not run tests. No prior reports/manifests or incident-card behavior are changed.
+
+**One next experiment:** a dimension-matched class-only control, allocating each current AMiner class total using training-fold context proportions instead of the observed per-window context. This adds no context information and would help distinguish semantic benefit from redundant representation, regularization and the forest's changed effective `sqrt` feature-sampling width. It has not been run.
 
 ## Next work
 

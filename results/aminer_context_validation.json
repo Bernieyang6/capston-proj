@@ -1,0 +1,19 @@
+{
+  "passed": true,
+  "new_predictions_checked": 24060,
+  "reused_predictions_checked": 24060,
+  "metric_populations_checked": 84,
+  "new_fold_preprocessing_checks": 24,
+  "training_only_context_vocabularies_checked": 8,
+  "current_aminer_alerts_conserved": 46895,
+  "target_windows": 8020,
+  "new_example_windows_reconciled_to_raw": 6,
+  "new_example_raw_representatives": 8,
+  "old_fits_rerun": 0,
+  "metrics_sha256": "dffc9967238d455ba0960c45d3ed5ff13409ac411a13f4614792abd03ac0366a",
+  "predictions_sha256": "9c477ff2147642cc639defb877bcb271df1279c78a92957c5448265b8407338f",
+  "protocol_sha256": "11fad17f3ab9a1508ff971bf323352147d209f0b386aed064c368075bf8ff7dc",
+  "example_audit_sha256": "1d2d6e3808ed66bb0b96ee02e6c21dd6fe61dd1f2c5679fdbe3ef24b20d07dcd",
+  "checker_sha256": "0960c14a2c7d68b8ef5fc35fe9dcbb41728be174e0a93441083e5e3486d8026c",
+  "method": "Independent sklearn scoring, rule-table mapping, frequency/encoding reconstruction, scaler/weights, boolean paired outcomes and diagnostic populations; original raw examples joined by scenario/second"
+}
