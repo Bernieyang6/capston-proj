@@ -765,7 +765,47 @@ PYTHONPATH=src .venv/bin/python scripts/report_aminer_context.py
 
 Existing raw/processed inputs and rich references must match their frozen hashes and dependency versions. Preparation refuses changed frozen protocol/analysis content; fitting refuses existing semantic outputs. Large extracts and predictions stay under ignored `outputs/aminer_context/`. The renderer does not run tests. No prior reports/manifests or incident-card behavior are changed.
 
-**One next experiment:** a dimension-matched class-only control, allocating each current AMiner class total using training-fold context proportions instead of the observed per-window context. This adds no context information and would help distinguish semantic benefit from redundant representation, regularization and the forest's changed effective `sqrt` feature-sampling width. It has not been run.
+The proposed class-only control has now been completed as a separate experiment below. The semantic experiment's original report and references remain unchanged.
+
+## Does AMiner context add information? Matched class-only control
+
+The [controlled comparison](results/AMINER_CONTEXT_CONTROL.md) tests actual semantic features against fractional allocations that contain **no new per-window information**. In each training fold, AMiner class totals are distributed over the saved semantic columns using that class's training-alert proportions. The transformation accepts only class totals; actual context, descriptions, labels and scenario identity cannot enter it. Classes absent from training use the existing UNSEEN column. Semantic/control dimensions and order match exactly, and all AMiner counts are conserved.
+
+Both enriched-reference and actual-semantic predictions were reused after strict hash verification. Only **24 control fits** ran; there was no raw extraction, metadata inspection, reference refit, semantic refit or tuning.
+
+| Model | Correct: reference / semantics / control (of 8,020) | Pooled macro F1: reference / semantics / control |
+| --- | --- | --- |
+| LR current | 6,177 / 6,438 / 6,181 | 0.491339 / 0.495632 / 0.492316 |
+| Forest +10s | 6,640 / 6,701 / 6,617 | 0.515245 / 0.520485 / 0.542468 |
+| Forest +30s | 6,604 / 6,530 / 6,560 | 0.533245 / 0.543090 / 0.550199 |
+
+There is no consistent semantic benefit. The control has higher pooled F1 for both forests and higher mean scenario F1 for all three models. LR's small pooled-F1 advantage accompanies 80 fewer correctly recognized cracking windows than the control. Forest +10s semantics gains cracking but loses network scans, with effects concentrated in Harrison. On AMiner-containing windows, no weak-phase example is correct only under actual semantics across the three models; supports are small (43 cracking, eight reverse-shell, one network-scan and 11 webshell windows).
+
+The report includes all phase/scenario metrics, diagnostic populations, paired outcomes, seven predefined examples using existing evidence, allocation audits and limitations. Equal dimensions do not match distributions, sparsity or correlations. These remain one-seed development results using attack-time proxy labels, not confirmed malicious-alert detection.
+
+Validate existing outputs without fitting again:
+
+```bash
+PYTHONPATH=src OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 .venv/bin/python scripts/validate_aminer_control.py
+PYTHONPATH=src OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 .venv/bin/python -m pytest -q
+PYTHONPATH=src .venv/bin/python scripts/report_aminer_control.py
+```
+
+Reproduce only the control fits in a new directory, preserving both reference sets and completed outputs:
+
+```bash
+.venv/bin/python scripts/prepare_aminer_control_reproduction.py /tmp/aminer-control-reproduction
+cd /tmp/aminer-control-reproduction
+export PYTHONPATH=src OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+.venv/bin/python scripts/prepare_aminer_control.py
+.venv/bin/python scripts/compare_aminer_control.py
+.venv/bin/python scripts/validate_aminer_control.py
+.venv/bin/python scripts/report_aminer_control.py
+```
+
+Choose a nonexistent destination outside the repository. The helper copies code/compact artifacts and symlinks immutable local inputs and the environment; it performs no fits. Preparation refuses protocol changes; comparison refuses existing control outputs. Predictions remain under ignored `outputs/aminer_control/`. No incident-card, viewer or priority behavior changes.
+
+**One next experiment:** a pre-registered paired seed-robustness replication of the two forest semantic/control comparisons, with a fixed seed list and every result reported. Keep all other settings frozen and do not select a winning seed. This has not been run.
 
 ## Next work
 

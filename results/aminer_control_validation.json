@@ -1,0 +1,20 @@
+{
+  "passed": true,
+  "new_control_predictions": 24060,
+  "reused_predictions": 48120,
+  "metric_populations": 126,
+  "allocation_folds": 8,
+  "new_fold_preprocessing_checks": 24,
+  "matched_dimensions_and_column_order": true,
+  "existing_columns_and_identities_unchanged": true,
+  "aminer_alerts_conserved": 46895,
+  "reference_or_semantic_refits": 0,
+  "new_raw_records_extracted": 0,
+  "selected_existing_evidence_examples": 7,
+  "metrics_sha256": "faed2cb48cc62eda675779f1894e81ce3891f78dd5be154587f0bbb125d0a70d",
+  "allocation_sha256": "32e76abe640bb05111e1b8d5c0a2f58916b58dd3022e3338f8c5b827dad3ceb5",
+  "predictions_sha256": "8cb51ef6d679dd1b2652011c542851c93e884d17b2aef82ad0241ced3e6c6d40",
+  "protocol_sha256": "1ccf5e3e1182e6dc6e219d4b628726eee76de333b248a1c39bdd397deb23782d",
+  "checker_sha256": "f1907300ccbc1f4bd5836d84b6d74b0c54c8f9b811cb4dc7c1899318d3babae0",
+  "method": "Independent training-mass arithmetic and class-only projection, saved-array digests, sklearn metrics, boolean paired outcomes, diagnostic predicates and deterministic existing-evidence selection; verified reused artifact hashes"
+}

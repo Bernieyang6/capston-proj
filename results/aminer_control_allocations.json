@@ -1,0 +1,1306 @@
+[
+  {
+    "names": [
+      "CharsetDetector|missing",
+      "CharsetDetector|unknown",
+      "CharsetDetector|ambiguous",
+      "EntropyDetector|missing",
+      "EntropyDetector|unknown",
+      "EntropyDetector|ambiguous",
+      "EventCountClusterDetector|missing",
+      "EventCountClusterDetector|unknown",
+      "EventCountClusterDetector|ambiguous",
+      "EventFrequencyDetector|missing",
+      "EventFrequencyDetector|unknown",
+      "EventFrequencyDetector|ambiguous",
+      "MatchValueAverageChangeDetector|missing",
+      "MatchValueAverageChangeDetector|unknown",
+      "MatchValueAverageChangeDetector|ambiguous",
+      "NewMatchPathDetector|missing",
+      "NewMatchPathDetector|unknown",
+      "NewMatchPathDetector|ambiguous",
+      "NewMatchPathValueComboDetector|missing",
+      "NewMatchPathValueComboDetector|unknown",
+      "NewMatchPathValueComboDetector|ambiguous",
+      "NewMatchPathValueDetector|missing",
+      "NewMatchPathValueDetector|unknown",
+      "NewMatchPathValueDetector|ambiguous",
+      "ValueRangeDetector|missing",
+      "ValueRangeDetector|unknown",
+      "ValueRangeDetector|ambiguous",
+      "MISSING|missing",
+      "MISSING|unknown",
+      "MISSING|ambiguous",
+      "UNSEEN",
+      "CharsetDetector|web",
+      "EntropyDetector|web",
+      "EventCountClusterDetector|dns",
+      "EventCountClusterDetector|web",
+      "EventFrequencyDetector|dns",
+      "EventFrequencyDetector|web",
+      "MatchValueAverageChangeDetector|system_cpu",
+      "NewMatchPathValueComboDetector|audit",
+      "NewMatchPathValueDetector|dns",
+      "NewMatchPathValueDetector|web",
+      "ValueRangeDetector|system_cpu"
+    ],
+    "class_order": [
+      "CharsetDetector",
+      "EntropyDetector",
+      "EventCountClusterDetector",
+      "EventFrequencyDetector",
+      "MatchValueAverageChangeDetector",
+      "NewMatchPathDetector",
+      "NewMatchPathValueComboDetector",
+      "NewMatchPathValueDetector",
+      "ValueRangeDetector",
+      "MISSING"
+    ],
+    "training_alerts_by_class": {
+      "CharsetDetector": 7594,
+      "EntropyDetector": 26,
+      "EventCountClusterDetector": 23,
+      "EventFrequencyDetector": 7,
+      "MatchValueAverageChangeDetector": 8,
+      "NewMatchPathDetector": 4742,
+      "NewMatchPathValueComboDetector": 127,
+      "NewMatchPathValueDetector": 24967,
+      "ValueRangeDetector": 5,
+      "MISSING": 0
+    },
+    "training_mass": {
+      "CharsetDetector": {
+        "UNSEEN": 6,
+        "CharsetDetector|web": 7588
+      },
+      "EntropyDetector": {
+        "EntropyDetector|web": 26
+      },
+      "EventCountClusterDetector": {
+        "EventCountClusterDetector|dns": 10,
+        "EventCountClusterDetector|web": 13
+      },
+      "EventFrequencyDetector": {
+        "EventFrequencyDetector|dns": 3,
+        "EventFrequencyDetector|web": 4
+      },
+      "MatchValueAverageChangeDetector": {
+        "MatchValueAverageChangeDetector|system_cpu": 8
+      },
+      "NewMatchPathDetector": {
+        "NewMatchPathDetector|unknown": 4742
+      },
+      "NewMatchPathValueComboDetector": {
+        "NewMatchPathValueComboDetector|audit": 127
+      },
+      "NewMatchPathValueDetector": {
+        "NewMatchPathValueDetector|dns": 56,
+        "NewMatchPathValueDetector|web": 24911
+      },
+      "ValueRangeDetector": {
+        "ValueRangeDetector|system_cpu": 5
+      },
+      "MISSING": {}
+    },
+    "proportions": {
+      "CharsetDetector": {
+        "UNSEEN": 0.0007900974453515934,
+        "CharsetDetector|web": 0.9992099025546484
+      },
+      "EntropyDetector": {
+        "EntropyDetector|web": 1.0
+      },
+      "EventCountClusterDetector": {
+        "EventCountClusterDetector|dns": 0.43478260869565216,
+        "EventCountClusterDetector|web": 0.5652173913043478
+      },
+      "EventFrequencyDetector": {
+        "EventFrequencyDetector|dns": 0.42857142857142855,
+        "EventFrequencyDetector|web": 0.5714285714285714
+      },
+      "MatchValueAverageChangeDetector": {
+        "MatchValueAverageChangeDetector|system_cpu": 1.0
+      },
+      "NewMatchPathDetector": {
+        "NewMatchPathDetector|unknown": 1.0
+      },
+      "NewMatchPathValueComboDetector": {
+        "NewMatchPathValueComboDetector|audit": 1.0
+      },
+      "NewMatchPathValueDetector": {
+        "NewMatchPathValueDetector|dns": 0.002242960708134738,
+        "NewMatchPathValueDetector|web": 0.9977570392918652
+      },
+      "ValueRangeDetector": {
+        "ValueRangeDetector|system_cpu": 1.0
+      },
+      "MISSING": {
+        "UNSEEN": 1.0
+      }
+    },
+    "absent_training_classes": [
+      "MISSING"
+    ],
+    "fallback": "All mass to saved UNSEEN column for absent training classes",
+    "held_out_scenario": "fox",
+    "training_scenarios": [
+      "harrison",
+      "russellmitchell",
+      "santos",
+      "shaw",
+      "wardbeck",
+      "wheeler",
+      "wilson"
+    ],
+    "train_windows": 6587,
+    "held_out_windows": 1433,
+    "train_array_sha256": "1aad9e3f8bc169d4f8f645981110434d7ae1458c4c1e3e11c839323a6b2b1ace",
+    "test_array_sha256": "21128df53a9bec0d5badc20cbae31d7980a175afc066f620ab3ddc2a9ee3b5be",
+    "build_seconds": 0.05328919738531113,
+    "max_train_conservation_error": 5.684341886080802e-14,
+    "max_test_conservation_error": 5.684341886080802e-14
+  },
+  {
+    "names": [
+      "CharsetDetector|missing",
+      "CharsetDetector|unknown",
+      "CharsetDetector|ambiguous",
+      "EntropyDetector|missing",
+      "EntropyDetector|unknown",
+      "EntropyDetector|ambiguous",
+      "EventCountClusterDetector|missing",
+      "EventCountClusterDetector|unknown",
+      "EventCountClusterDetector|ambiguous",
+      "EventFrequencyDetector|missing",
+      "EventFrequencyDetector|unknown",
+      "EventFrequencyDetector|ambiguous",
+      "MatchValueAverageChangeDetector|missing",
+      "MatchValueAverageChangeDetector|unknown",
+      "MatchValueAverageChangeDetector|ambiguous",
+      "NewMatchPathDetector|missing",
+      "NewMatchPathDetector|unknown",
+      "NewMatchPathDetector|ambiguous",
+      "NewMatchPathValueComboDetector|missing",
+      "NewMatchPathValueComboDetector|unknown",
+      "NewMatchPathValueComboDetector|ambiguous",
+      "NewMatchPathValueDetector|missing",
+      "NewMatchPathValueDetector|unknown",
+      "NewMatchPathValueDetector|ambiguous",
+      "ValueRangeDetector|missing",
+      "ValueRangeDetector|unknown",
+      "ValueRangeDetector|ambiguous",
+      "MISSING|missing",
+      "MISSING|unknown",
+      "MISSING|ambiguous",
+      "UNSEEN",
+      "CharsetDetector|web",
+      "EntropyDetector|dns",
+      "EntropyDetector|web",
+      "EventCountClusterDetector|dns",
+      "EventCountClusterDetector|web",
+      "EventFrequencyDetector|dns",
+      "EventFrequencyDetector|web",
+      "MatchValueAverageChangeDetector|system_cpu",
+      "NewMatchPathValueComboDetector|audit",
+      "NewMatchPathValueDetector|dns",
+      "NewMatchPathValueDetector|web",
+      "ValueRangeDetector|system_cpu"
+    ],
+    "class_order": [
+      "CharsetDetector",
+      "EntropyDetector",
+      "EventCountClusterDetector",
+      "EventFrequencyDetector",
+      "MatchValueAverageChangeDetector",
+      "NewMatchPathDetector",
+      "NewMatchPathValueComboDetector",
+      "NewMatchPathValueDetector",
+      "ValueRangeDetector",
+      "MISSING"
+    ],
+    "training_alerts_by_class": {
+      "CharsetDetector": 7565,
+      "EntropyDetector": 32,
+      "EventCountClusterDetector": 25,
+      "EventFrequencyDetector": 8,
+      "MatchValueAverageChangeDetector": 7,
+      "NewMatchPathDetector": 4762,
+      "NewMatchPathValueComboDetector": 107,
+      "NewMatchPathValueDetector": 24881,
+      "ValueRangeDetector": 4,
+      "MISSING": 0
+    },
+    "training_mass": {
+      "CharsetDetector": {
+        "UNSEEN": 6,
+        "CharsetDetector|web": 7559
+      },
+      "EntropyDetector": {
+        "EntropyDetector|dns": 6,
+        "EntropyDetector|web": 26
+      },
+      "EventCountClusterDetector": {
+        "EventCountClusterDetector|dns": 11,
+        "EventCountClusterDetector|web": 14
+      },
+      "EventFrequencyDetector": {
+        "EventFrequencyDetector|dns": 4,
+        "EventFrequencyDetector|web": 4
+      },
+      "MatchValueAverageChangeDetector": {
+        "MatchValueAverageChangeDetector|system_cpu": 7
+      },
+      "NewMatchPathDetector": {
+        "NewMatchPathDetector|unknown": 4762
+      },
+      "NewMatchPathValueComboDetector": {
+        "NewMatchPathValueComboDetector|audit": 107
+      },
+      "NewMatchPathValueDetector": {
+        "NewMatchPathValueDetector|dns": 56,
+        "NewMatchPathValueDetector|web": 24825
+      },
+      "ValueRangeDetector": {
+        "ValueRangeDetector|system_cpu": 4
+      },
+      "MISSING": {}
+    },
+    "proportions": {
+      "CharsetDetector": {
+        "UNSEEN": 0.0007931262392597488,
+        "CharsetDetector|web": 0.9992068737607402
+      },
+      "EntropyDetector": {
+        "EntropyDetector|dns": 0.1875,
+        "EntropyDetector|web": 0.8125
+      },
+      "EventCountClusterDetector": {
+        "EventCountClusterDetector|dns": 0.44,
+        "EventCountClusterDetector|web": 0.56
+      },
+      "EventFrequencyDetector": {
+        "EventFrequencyDetector|dns": 0.5,
+        "EventFrequencyDetector|web": 0.5
+      },
+      "MatchValueAverageChangeDetector": {
+        "MatchValueAverageChangeDetector|system_cpu": 1.0
+      },
+      "NewMatchPathDetector": {
+        "NewMatchPathDetector|unknown": 1.0
+      },
+      "NewMatchPathValueComboDetector": {
+        "NewMatchPathValueComboDetector|audit": 1.0
+      },
+      "NewMatchPathValueDetector": {
+        "NewMatchPathValueDetector|dns": 0.002250713395763836,
+        "NewMatchPathValueDetector|web": 0.9977492866042361
+      },
+      "ValueRangeDetector": {
+        "ValueRangeDetector|system_cpu": 1.0
+      },
+      "MISSING": {
+        "UNSEEN": 1.0
+      }
+    },
+    "absent_training_classes": [
+      "MISSING"
+    ],
+    "fallback": "All mass to saved UNSEEN column for absent training classes",
+    "held_out_scenario": "harrison",
+    "training_scenarios": [
+      "fox",
+      "russellmitchell",
+      "santos",
+      "shaw",
+      "wardbeck",
+      "wheeler",
+      "wilson"
+    ],
+    "train_windows": 5434,
+    "held_out_windows": 2586,
+    "train_array_sha256": "fe4e6672cf56ae1bc7c376025e6a522cd91cc03713d7c9148ecf463affe49b13",
+    "test_array_sha256": "a7a95d76cb1726f2f3368078563972d2cd5d4a7b8b420819228e882f7812bf37",
+    "build_seconds": 0.050636427477002144,
+    "max_train_conservation_error": 5.684341886080802e-14,
+    "max_test_conservation_error": 2.842170943040401e-14
+  },
+  {
+    "names": [
+      "CharsetDetector|missing",
+      "CharsetDetector|unknown",
+      "CharsetDetector|ambiguous",
+      "EntropyDetector|missing",
+      "EntropyDetector|unknown",
+      "EntropyDetector|ambiguous",
+      "EventCountClusterDetector|missing",
+      "EventCountClusterDetector|unknown",
+      "EventCountClusterDetector|ambiguous",
+      "EventFrequencyDetector|missing",
+      "EventFrequencyDetector|unknown",
+      "EventFrequencyDetector|ambiguous",
+      "MatchValueAverageChangeDetector|missing",
+      "MatchValueAverageChangeDetector|unknown",
+      "MatchValueAverageChangeDetector|ambiguous",
+      "NewMatchPathDetector|missing",
+      "NewMatchPathDetector|unknown",
+      "NewMatchPathDetector|ambiguous",
+      "NewMatchPathValueComboDetector|missing",
+      "NewMatchPathValueComboDetector|unknown",
+      "NewMatchPathValueComboDetector|ambiguous",
+      "NewMatchPathValueDetector|missing",
+      "NewMatchPathValueDetector|unknown",
+      "NewMatchPathValueDetector|ambiguous",
+      "ValueRangeDetector|missing",
+      "ValueRangeDetector|unknown",
+      "ValueRangeDetector|ambiguous",
+      "MISSING|missing",
+      "MISSING|unknown",
+      "MISSING|ambiguous",
+      "UNSEEN",
+      "CharsetDetector|web",
+      "EntropyDetector|dns",
+      "EntropyDetector|web",
+      "EventCountClusterDetector|dns",
+      "EventCountClusterDetector|web",
+      "EventFrequencyDetector|dns",
+      "EventFrequencyDetector|web",
+      "MatchValueAverageChangeDetector|system_cpu",
+      "NewMatchPathValueComboDetector|audit",
+      "NewMatchPathValueDetector|dns",
+      "NewMatchPathValueDetector|web",
+      "ValueRangeDetector|system_cpu"
+    ],
+    "class_order": [
+      "CharsetDetector",
+      "EntropyDetector",
+      "EventCountClusterDetector",
+      "EventFrequencyDetector",
+      "MatchValueAverageChangeDetector",
+      "NewMatchPathDetector",
+      "NewMatchPathValueComboDetector",
+      "NewMatchPathValueDetector",
+      "ValueRangeDetector",
+      "MISSING"
+    ],
+    "training_alerts_by_class": {
+      "CharsetDetector": 10028,
+      "EntropyDetector": 32,
+      "EventCountClusterDetector": 26,
+      "EventFrequencyDetector": 7,
+      "MatchValueAverageChangeDetector": 8,
+      "NewMatchPathDetector": 5979,
+      "NewMatchPathValueComboDetector": 122,
+      "NewMatchPathValueDetector": 27245,
+      "ValueRangeDetector": 4,
+      "MISSING": 0
+    },
+    "training_mass": {
+      "CharsetDetector": {
+        "UNSEEN": 6,
+        "CharsetDetector|web": 10022
+      },
+      "EntropyDetector": {
+        "EntropyDetector|dns": 6,
+        "EntropyDetector|web": 26
+      },
+      "EventCountClusterDetector": {
+        "EventCountClusterDetector|dns": 11,
+        "EventCountClusterDetector|web": 15
+      },
+      "EventFrequencyDetector": {
+        "EventFrequencyDetector|dns": 3,
+        "EventFrequencyDetector|web": 4
+      },
+      "MatchValueAverageChangeDetector": {
+        "MatchValueAverageChangeDetector|system_cpu": 8
+      },
+      "NewMatchPathDetector": {
+        "NewMatchPathDetector|unknown": 5979
+      },
+      "NewMatchPathValueComboDetector": {
+        "NewMatchPathValueComboDetector|audit": 122
+      },
+      "NewMatchPathValueDetector": {
+        "NewMatchPathValueDetector|dns": 56,
+        "NewMatchPathValueDetector|web": 27189
+      },
+      "ValueRangeDetector": {
+        "ValueRangeDetector|system_cpu": 4
+      },
+      "MISSING": {}
+    },
+    "proportions": {
+      "CharsetDetector": {
+        "UNSEEN": 0.0005983246908655763,
+        "CharsetDetector|web": 0.9994016753091344
+      },
+      "EntropyDetector": {
+        "EntropyDetector|dns": 0.1875,
+        "EntropyDetector|web": 0.8125
+      },
+      "EventCountClusterDetector": {
+        "EventCountClusterDetector|dns": 0.4230769230769231,
+        "EventCountClusterDetector|web": 0.5769230769230769
+      },
+      "EventFrequencyDetector": {
+        "EventFrequencyDetector|dns": 0.42857142857142855,
+        "EventFrequencyDetector|web": 0.5714285714285714
+      },
+      "MatchValueAverageChangeDetector": {
+        "MatchValueAverageChangeDetector|system_cpu": 1.0
+      },
+      "NewMatchPathDetector": {
+        "NewMatchPathDetector|unknown": 1.0
+      },
+      "NewMatchPathValueComboDetector": {
+        "NewMatchPathValueComboDetector|audit": 1.0
+      },
+      "NewMatchPathValueDetector": {
+        "NewMatchPathValueDetector|dns": 0.0020554230133969535,
+        "NewMatchPathValueDetector|web": 0.997944576986603
+      },
+      "ValueRangeDetector": {
+        "ValueRangeDetector|system_cpu": 1.0
+      },
+      "MISSING": {
+        "UNSEEN": 1.0
+      }
+    },
+    "absent_training_classes": [
+      "MISSING"
+    ],
+    "fallback": "All mass to saved UNSEEN column for absent training classes",
+    "held_out_scenario": "russellmitchell",
+    "training_scenarios": [
+      "fox",
+      "harrison",
+      "santos",
+      "shaw",
+      "wardbeck",
+      "wheeler",
+      "wilson"
+    ],
+    "train_windows": 7810,
+    "held_out_windows": 210,
+    "train_array_sha256": "3e1148a024ee9bfd7b4929ecc9a3217ffb75faa7b7f745bca0b0a9542a507746",
+    "test_array_sha256": "06bc4ef3351f7e290d0ff3c0420c2f6df4bc4eafb2e05e38b07c7e75c95d3fcd",
+    "build_seconds": 0.053699687123298645,
+    "max_train_conservation_error": 5.684341886080802e-14,
+    "max_test_conservation_error": 5.684341886080802e-14
+  },
+  {
+    "names": [
+      "CharsetDetector|missing",
+      "CharsetDetector|unknown",
+      "CharsetDetector|ambiguous",
+      "EntropyDetector|missing",
+      "EntropyDetector|unknown",
+      "EntropyDetector|ambiguous",
+      "EventCountClusterDetector|missing",
+      "EventCountClusterDetector|unknown",
+      "EventCountClusterDetector|ambiguous",
+      "EventFrequencyDetector|missing",
+      "EventFrequencyDetector|unknown",
+      "EventFrequencyDetector|ambiguous",
+      "MatchValueAverageChangeDetector|missing",
+      "MatchValueAverageChangeDetector|unknown",
+      "MatchValueAverageChangeDetector|ambiguous",
+      "NewMatchPathDetector|missing",
+      "NewMatchPathDetector|unknown",
+      "NewMatchPathDetector|ambiguous",
+      "NewMatchPathValueComboDetector|missing",
+      "NewMatchPathValueComboDetector|unknown",
+      "NewMatchPathValueComboDetector|ambiguous",
+      "NewMatchPathValueDetector|missing",
+      "NewMatchPathValueDetector|unknown",
+      "NewMatchPathValueDetector|ambiguous",
+      "ValueRangeDetector|missing",
+      "ValueRangeDetector|unknown",
+      "ValueRangeDetector|ambiguous",
+      "MISSING|missing",
+      "MISSING|unknown",
+      "MISSING|ambiguous",
+      "UNSEEN",
+      "CharsetDetector|web",
+      "EntropyDetector|dns",
+      "EntropyDetector|web",
+      "EventCountClusterDetector|dns",
+      "EventCountClusterDetector|web",
+      "EventFrequencyDetector|dns",
+      "EventFrequencyDetector|web",
+      "MatchValueAverageChangeDetector|system_cpu",
+      "NewMatchPathValueComboDetector|audit",
+      "NewMatchPathValueDetector|dns",
+      "NewMatchPathValueDetector|web",
+      "ValueRangeDetector|system_cpu"
+    ],
+    "class_order": [
+      "CharsetDetector",
+      "EntropyDetector",
+      "EventCountClusterDetector",
+      "EventFrequencyDetector",
+      "MatchValueAverageChangeDetector",
+      "NewMatchPathDetector",
+      "NewMatchPathValueComboDetector",
+      "NewMatchPathValueDetector",
+      "ValueRangeDetector",
+      "MISSING"
+    ],
+    "training_alerts_by_class": {
+      "CharsetDetector": 10024,
+      "EntropyDetector": 32,
+      "EventCountClusterDetector": 26,
+      "EventFrequencyDetector": 9,
+      "MatchValueAverageChangeDetector": 8,
+      "NewMatchPathDetector": 6075,
+      "NewMatchPathValueComboDetector": 112,
+      "NewMatchPathValueDetector": 27173,
+      "ValueRangeDetector": 4,
+      "MISSING": 0
+    },
+    "training_mass": {
+      "CharsetDetector": {
+        "UNSEEN": 6,
+        "CharsetDetector|web": 10018
+      },
+      "EntropyDetector": {
+        "EntropyDetector|dns": 6,
+        "EntropyDetector|web": 26
+      },
+      "EventCountClusterDetector": {
+        "EventCountClusterDetector|dns": 10,
+        "EventCountClusterDetector|web": 16
+      },
+      "EventFrequencyDetector": {
+        "EventFrequencyDetector|dns": 4,
+        "EventFrequencyDetector|web": 5
+      },
+      "MatchValueAverageChangeDetector": {
+        "MatchValueAverageChangeDetector|system_cpu": 8
+      },
+      "NewMatchPathDetector": {
+        "NewMatchPathDetector|unknown": 6075
+      },
+      "NewMatchPathValueComboDetector": {
+        "NewMatchPathValueComboDetector|audit": 112
+      },
+      "NewMatchPathValueDetector": {
+        "NewMatchPathValueDetector|dns": 56,
+        "NewMatchPathValueDetector|web": 27117
+      },
+      "ValueRangeDetector": {
+        "ValueRangeDetector|system_cpu": 4
+      },
+      "MISSING": {}
+    },
+    "proportions": {
+      "CharsetDetector": {
+        "UNSEEN": 0.0005985634477254589,
+        "CharsetDetector|web": 0.9994014365522745
+      },
+      "EntropyDetector": {
+        "EntropyDetector|dns": 0.1875,
+        "EntropyDetector|web": 0.8125
+      },
+      "EventCountClusterDetector": {
+        "EventCountClusterDetector|dns": 0.38461538461538464,
+        "EventCountClusterDetector|web": 0.6153846153846154
+      },
+      "EventFrequencyDetector": {
+        "EventFrequencyDetector|dns": 0.4444444444444444,
+        "EventFrequencyDetector|web": 0.5555555555555556
+      },
+      "MatchValueAverageChangeDetector": {
+        "MatchValueAverageChangeDetector|system_cpu": 1.0
+      },
+      "NewMatchPathDetector": {
+        "NewMatchPathDetector|unknown": 1.0
+      },
+      "NewMatchPathValueComboDetector": {
+        "NewMatchPathValueComboDetector|audit": 1.0
+      },
+      "NewMatchPathValueDetector": {
+        "NewMatchPathValueDetector|dns": 0.0020608692452066387,
+        "NewMatchPathValueDetector|web": 0.9979391307547933
+      },
+      "ValueRangeDetector": {
+        "ValueRangeDetector|system_cpu": 1.0
+      },
+      "MISSING": {
+        "UNSEEN": 1.0
+      }
+    },
+    "absent_training_classes": [
+      "MISSING"
+    ],
+    "fallback": "All mass to saved UNSEEN column for absent training classes",
+    "held_out_scenario": "santos",
+    "training_scenarios": [
+      "fox",
+      "harrison",
+      "russellmitchell",
+      "shaw",
+      "wardbeck",
+      "wheeler",
+      "wilson"
+    ],
+    "train_windows": 7641,
+    "held_out_windows": 379,
+    "train_array_sha256": "663b2a9a959fed5fc66c31a2e43bf0504f622ae32de13f95c401ca31e386bce0",
+    "test_array_sha256": "838f3d442ddffcb57010fe6dfc27cb7d62bf4df8ba52b4a68954d52abd5f70be",
+    "build_seconds": 0.05332578159868717,
+    "max_train_conservation_error": 5.684341886080802e-14,
+    "max_test_conservation_error": 0.0
+  },
+  {
+    "names": [
+      "CharsetDetector|missing",
+      "CharsetDetector|unknown",
+      "CharsetDetector|ambiguous",
+      "EntropyDetector|missing",
+      "EntropyDetector|unknown",
+      "EntropyDetector|ambiguous",
+      "EventCountClusterDetector|missing",
+      "EventCountClusterDetector|unknown",
+      "EventCountClusterDetector|ambiguous",
+      "EventFrequencyDetector|missing",
+      "EventFrequencyDetector|unknown",
+      "EventFrequencyDetector|ambiguous",
+      "MatchValueAverageChangeDetector|missing",
+      "MatchValueAverageChangeDetector|unknown",
+      "MatchValueAverageChangeDetector|ambiguous",
+      "NewMatchPathDetector|missing",
+      "NewMatchPathDetector|unknown",
+      "NewMatchPathDetector|ambiguous",
+      "NewMatchPathValueComboDetector|missing",
+      "NewMatchPathValueComboDetector|unknown",
+      "NewMatchPathValueComboDetector|ambiguous",
+      "NewMatchPathValueDetector|missing",
+      "NewMatchPathValueDetector|unknown",
+      "NewMatchPathValueDetector|ambiguous",
+      "ValueRangeDetector|missing",
+      "ValueRangeDetector|unknown",
+      "ValueRangeDetector|ambiguous",
+      "MISSING|missing",
+      "MISSING|unknown",
+      "MISSING|ambiguous",
+      "UNSEEN",
+      "CharsetDetector|web",
+      "EntropyDetector|dns",
+      "EntropyDetector|web",
+      "EventCountClusterDetector|dns",
+      "EventCountClusterDetector|web",
+      "EventFrequencyDetector|dns",
+      "EventFrequencyDetector|web",
+      "MatchValueAverageChangeDetector|system_cpu",
+      "NewMatchPathValueComboDetector|audit",
+      "NewMatchPathValueDetector|web",
+      "ValueRangeDetector|system_cpu"
+    ],
+    "class_order": [
+      "CharsetDetector",
+      "EntropyDetector",
+      "EventCountClusterDetector",
+      "EventFrequencyDetector",
+      "MatchValueAverageChangeDetector",
+      "NewMatchPathDetector",
+      "NewMatchPathValueComboDetector",
+      "NewMatchPathValueDetector",
+      "ValueRangeDetector",
+      "MISSING"
+    ],
+    "training_alerts_by_class": {
+      "CharsetDetector": 10020,
+      "EntropyDetector": 32,
+      "EventCountClusterDetector": 27,
+      "EventFrequencyDetector": 8,
+      "MatchValueAverageChangeDetector": 8,
+      "NewMatchPathDetector": 6113,
+      "NewMatchPathValueComboDetector": 104,
+      "NewMatchPathValueDetector": 29650,
+      "ValueRangeDetector": 4,
+      "MISSING": 0
+    },
+    "training_mass": {
+      "CharsetDetector": {
+        "CharsetDetector|web": 10020
+      },
+      "EntropyDetector": {
+        "EntropyDetector|dns": 6,
+        "EntropyDetector|web": 26
+      },
+      "EventCountClusterDetector": {
+        "EventCountClusterDetector|dns": 11,
+        "EventCountClusterDetector|web": 16
+      },
+      "EventFrequencyDetector": {
+        "EventFrequencyDetector|dns": 4,
+        "EventFrequencyDetector|web": 4
+      },
+      "MatchValueAverageChangeDetector": {
+        "MatchValueAverageChangeDetector|system_cpu": 8
+      },
+      "NewMatchPathDetector": {
+        "NewMatchPathDetector|unknown": 6113
+      },
+      "NewMatchPathValueComboDetector": {
+        "NewMatchPathValueComboDetector|audit": 104
+      },
+      "NewMatchPathValueDetector": {
+        "NewMatchPathValueDetector|web": 29650
+      },
+      "ValueRangeDetector": {
+        "ValueRangeDetector|system_cpu": 4
+      },
+      "MISSING": {}
+    },
+    "proportions": {
+      "CharsetDetector": {
+        "CharsetDetector|web": 1.0
+      },
+      "EntropyDetector": {
+        "EntropyDetector|dns": 0.1875,
+        "EntropyDetector|web": 0.8125
+      },
+      "EventCountClusterDetector": {
+        "EventCountClusterDetector|dns": 0.4074074074074074,
+        "EventCountClusterDetector|web": 0.5925925925925926
+      },
+      "EventFrequencyDetector": {
+        "EventFrequencyDetector|dns": 0.5,
+        "EventFrequencyDetector|web": 0.5
+      },
+      "MatchValueAverageChangeDetector": {
+        "MatchValueAverageChangeDetector|system_cpu": 1.0
+      },
+      "NewMatchPathDetector": {
+        "NewMatchPathDetector|unknown": 1.0
+      },
+      "NewMatchPathValueComboDetector": {
+        "NewMatchPathValueComboDetector|audit": 1.0
+      },
+      "NewMatchPathValueDetector": {
+        "NewMatchPathValueDetector|web": 1.0
+      },
+      "ValueRangeDetector": {
+        "ValueRangeDetector|system_cpu": 1.0
+      },
+      "MISSING": {
+        "UNSEEN": 1.0
+      }
+    },
+    "absent_training_classes": [
+      "MISSING"
+    ],
+    "fallback": "All mass to saved UNSEEN column for absent training classes",
+    "held_out_scenario": "shaw",
+    "training_scenarios": [
+      "fox",
+      "harrison",
+      "russellmitchell",
+      "santos",
+      "wardbeck",
+      "wheeler",
+      "wilson"
+    ],
+    "train_windows": 7840,
+    "held_out_windows": 180,
+    "train_array_sha256": "144a16eb0fc3f6b95bd1018ee41d27a58df2958904515d4f08d0909e3000c5c4",
+    "test_array_sha256": "8807382d0c184234fd5f1d4d02efccb4ce36e0403ca8fccf83a5feb0c288c29c",
+    "build_seconds": 0.053399089723825455,
+    "max_train_conservation_error": 0.0,
+    "max_test_conservation_error": 0.0
+  },
+  {
+    "names": [
+      "CharsetDetector|missing",
+      "CharsetDetector|unknown",
+      "CharsetDetector|ambiguous",
+      "EntropyDetector|missing",
+      "EntropyDetector|unknown",
+      "EntropyDetector|ambiguous",
+      "EventCountClusterDetector|missing",
+      "EventCountClusterDetector|unknown",
+      "EventCountClusterDetector|ambiguous",
+      "EventFrequencyDetector|missing",
+      "EventFrequencyDetector|unknown",
+      "EventFrequencyDetector|ambiguous",
+      "MatchValueAverageChangeDetector|missing",
+      "MatchValueAverageChangeDetector|unknown",
+      "MatchValueAverageChangeDetector|ambiguous",
+      "NewMatchPathDetector|missing",
+      "NewMatchPathDetector|unknown",
+      "NewMatchPathDetector|ambiguous",
+      "NewMatchPathValueComboDetector|missing",
+      "NewMatchPathValueComboDetector|unknown",
+      "NewMatchPathValueComboDetector|ambiguous",
+      "NewMatchPathValueDetector|missing",
+      "NewMatchPathValueDetector|unknown",
+      "NewMatchPathValueDetector|ambiguous",
+      "ValueRangeDetector|missing",
+      "ValueRangeDetector|unknown",
+      "ValueRangeDetector|ambiguous",
+      "MISSING|missing",
+      "MISSING|unknown",
+      "MISSING|ambiguous",
+      "UNSEEN",
+      "CharsetDetector|web",
+      "EntropyDetector|dns",
+      "EntropyDetector|web",
+      "EventCountClusterDetector|dns",
+      "EventCountClusterDetector|web",
+      "EventFrequencyDetector|dns",
+      "EventFrequencyDetector|web",
+      "MatchValueAverageChangeDetector|system_cpu",
+      "NewMatchPathValueComboDetector|audit",
+      "NewMatchPathValueDetector|dns",
+      "NewMatchPathValueDetector|web",
+      "ValueRangeDetector|system_cpu"
+    ],
+    "class_order": [
+      "CharsetDetector",
+      "EntropyDetector",
+      "EventCountClusterDetector",
+      "EventFrequencyDetector",
+      "MatchValueAverageChangeDetector",
+      "NewMatchPathDetector",
+      "NewMatchPathValueComboDetector",
+      "NewMatchPathValueDetector",
+      "ValueRangeDetector",
+      "MISSING"
+    ],
+    "training_alerts_by_class": {
+      "CharsetDetector": 10026,
+      "EntropyDetector": 33,
+      "EventCountClusterDetector": 23,
+      "EventFrequencyDetector": 7,
+      "MatchValueAverageChangeDetector": 8,
+      "NewMatchPathDetector": 6036,
+      "NewMatchPathValueComboDetector": 117,
+      "NewMatchPathValueDetector": 29696,
+      "ValueRangeDetector": 4,
+      "MISSING": 0
+    },
+    "training_mass": {
+      "CharsetDetector": {
+        "UNSEEN": 6,
+        "CharsetDetector|web": 10020
+      },
+      "EntropyDetector": {
+        "EntropyDetector|dns": 6,
+        "EntropyDetector|web": 27
+      },
+      "EventCountClusterDetector": {
+        "EventCountClusterDetector|dns": 7,
+        "EventCountClusterDetector|web": 16
+      },
+      "EventFrequencyDetector": {
+        "EventFrequencyDetector|dns": 2,
+        "EventFrequencyDetector|web": 5
+      },
+      "MatchValueAverageChangeDetector": {
+        "MatchValueAverageChangeDetector|system_cpu": 8
+      },
+      "NewMatchPathDetector": {
+        "NewMatchPathDetector|unknown": 6036
+      },
+      "NewMatchPathValueComboDetector": {
+        "NewMatchPathValueComboDetector|audit": 117
+      },
+      "NewMatchPathValueDetector": {
+        "NewMatchPathValueDetector|dns": 56,
+        "NewMatchPathValueDetector|web": 29640
+      },
+      "ValueRangeDetector": {
+        "ValueRangeDetector|system_cpu": 4
+      },
+      "MISSING": {}
+    },
+    "proportions": {
+      "CharsetDetector": {
+        "UNSEEN": 0.0005984440454817474,
+        "CharsetDetector|web": 0.9994015559545183
+      },
+      "EntropyDetector": {
+        "EntropyDetector|dns": 0.18181818181818182,
+        "EntropyDetector|web": 0.8181818181818182
+      },
+      "EventCountClusterDetector": {
+        "EventCountClusterDetector|dns": 0.30434782608695654,
+        "EventCountClusterDetector|web": 0.6956521739130435
+      },
+      "EventFrequencyDetector": {
+        "EventFrequencyDetector|dns": 0.2857142857142857,
+        "EventFrequencyDetector|web": 0.7142857142857143
+      },
+      "MatchValueAverageChangeDetector": {
+        "MatchValueAverageChangeDetector|system_cpu": 1.0
+      },
+      "NewMatchPathDetector": {
+        "NewMatchPathDetector|unknown": 1.0
+      },
+      "NewMatchPathValueComboDetector": {
+        "NewMatchPathValueComboDetector|audit": 1.0
+      },
+      "NewMatchPathValueDetector": {
+        "NewMatchPathValueDetector|dns": 0.0018857758620689656,
+        "NewMatchPathValueDetector|web": 0.998114224137931
+      },
+      "ValueRangeDetector": {
+        "ValueRangeDetector|system_cpu": 1.0
+      },
+      "MISSING": {
+        "UNSEEN": 1.0
+      }
+    },
+    "absent_training_classes": [
+      "MISSING"
+    ],
+    "fallback": "All mass to saved UNSEEN column for absent training classes",
+    "held_out_scenario": "wardbeck",
+    "training_scenarios": [
+      "fox",
+      "harrison",
+      "russellmitchell",
+      "santos",
+      "shaw",
+      "wheeler",
+      "wilson"
+    ],
+    "train_windows": 7831,
+    "held_out_windows": 189,
+    "train_array_sha256": "f5bff82d0a8067fe237b4bf1446597233e62da73ec22d7d0dde3f86d7ae13e77",
+    "test_array_sha256": "4245ba976b6f28f23d9b448bc30809df187d4aaf23e4402c6fb2210fa8ae787f",
+    "build_seconds": 0.05372646078467369,
+    "max_train_conservation_error": 5.684341886080802e-14,
+    "max_test_conservation_error": 5.684341886080802e-14
+  },
+  {
+    "names": [
+      "CharsetDetector|missing",
+      "CharsetDetector|unknown",
+      "CharsetDetector|ambiguous",
+      "EntropyDetector|missing",
+      "EntropyDetector|unknown",
+      "EntropyDetector|ambiguous",
+      "EventCountClusterDetector|missing",
+      "EventCountClusterDetector|unknown",
+      "EventCountClusterDetector|ambiguous",
+      "EventFrequencyDetector|missing",
+      "EventFrequencyDetector|unknown",
+      "EventFrequencyDetector|ambiguous",
+      "MatchValueAverageChangeDetector|missing",
+      "MatchValueAverageChangeDetector|unknown",
+      "MatchValueAverageChangeDetector|ambiguous",
+      "NewMatchPathDetector|missing",
+      "NewMatchPathDetector|unknown",
+      "NewMatchPathDetector|ambiguous",
+      "NewMatchPathValueComboDetector|missing",
+      "NewMatchPathValueComboDetector|unknown",
+      "NewMatchPathValueComboDetector|ambiguous",
+      "NewMatchPathValueDetector|missing",
+      "NewMatchPathValueDetector|unknown",
+      "NewMatchPathValueDetector|ambiguous",
+      "ValueRangeDetector|missing",
+      "ValueRangeDetector|unknown",
+      "ValueRangeDetector|ambiguous",
+      "MISSING|missing",
+      "MISSING|unknown",
+      "MISSING|ambiguous",
+      "UNSEEN",
+      "CharsetDetector|web",
+      "EntropyDetector|dns",
+      "EntropyDetector|web",
+      "EventCountClusterDetector|dns",
+      "EventCountClusterDetector|web",
+      "EventFrequencyDetector|dns",
+      "EventFrequencyDetector|web",
+      "MatchValueAverageChangeDetector|system_cpu",
+      "NewMatchPathValueComboDetector|audit",
+      "NewMatchPathValueDetector|dns",
+      "NewMatchPathValueDetector|web",
+      "ValueRangeDetector|system_cpu"
+    ],
+    "class_order": [
+      "CharsetDetector",
+      "EntropyDetector",
+      "EventCountClusterDetector",
+      "EventFrequencyDetector",
+      "MatchValueAverageChangeDetector",
+      "NewMatchPathDetector",
+      "NewMatchPathValueComboDetector",
+      "NewMatchPathValueDetector",
+      "ValueRangeDetector",
+      "MISSING"
+    ],
+    "training_alerts_by_class": {
+      "CharsetDetector": 7571,
+      "EntropyDetector": 33,
+      "EventCountClusterDetector": 22,
+      "EventFrequencyDetector": 9,
+      "MatchValueAverageChangeDetector": 8,
+      "NewMatchPathDetector": 4733,
+      "NewMatchPathValueComboDetector": 117,
+      "NewMatchPathValueDetector": 23061,
+      "ValueRangeDetector": 5,
+      "MISSING": 0
+    },
+    "training_mass": {
+      "CharsetDetector": {
+        "UNSEEN": 6,
+        "CharsetDetector|web": 7565
+      },
+      "EntropyDetector": {
+        "EntropyDetector|dns": 6,
+        "EntropyDetector|web": 27
+      },
+      "EventCountClusterDetector": {
+        "EventCountClusterDetector|dns": 7,
+        "EventCountClusterDetector|web": 15
+      },
+      "EventFrequencyDetector": {
+        "EventFrequencyDetector|dns": 4,
+        "EventFrequencyDetector|web": 5
+      },
+      "MatchValueAverageChangeDetector": {
+        "MatchValueAverageChangeDetector|system_cpu": 8
+      },
+      "NewMatchPathDetector": {
+        "NewMatchPathDetector|unknown": 4733
+      },
+      "NewMatchPathValueComboDetector": {
+        "NewMatchPathValueComboDetector|audit": 117
+      },
+      "NewMatchPathValueDetector": {
+        "NewMatchPathValueDetector|dns": 56,
+        "NewMatchPathValueDetector|web": 23005
+      },
+      "ValueRangeDetector": {
+        "ValueRangeDetector|system_cpu": 5
+      },
+      "MISSING": {}
+    },
+    "proportions": {
+      "CharsetDetector": {
+        "UNSEEN": 0.0007924976885484084,
+        "CharsetDetector|web": 0.9992075023114516
+      },
+      "EntropyDetector": {
+        "EntropyDetector|dns": 0.18181818181818182,
+        "EntropyDetector|web": 0.8181818181818182
+      },
+      "EventCountClusterDetector": {
+        "EventCountClusterDetector|dns": 0.3181818181818182,
+        "EventCountClusterDetector|web": 0.6818181818181818
+      },
+      "EventFrequencyDetector": {
+        "EventFrequencyDetector|dns": 0.4444444444444444,
+        "EventFrequencyDetector|web": 0.5555555555555556
+      },
+      "MatchValueAverageChangeDetector": {
+        "MatchValueAverageChangeDetector|system_cpu": 1.0
+      },
+      "NewMatchPathDetector": {
+        "NewMatchPathDetector|unknown": 1.0
+      },
+      "NewMatchPathValueComboDetector": {
+        "NewMatchPathValueComboDetector|audit": 1.0
+      },
+      "NewMatchPathValueDetector": {
+        "NewMatchPathValueDetector|dns": 0.002428342222800399,
+        "NewMatchPathValueDetector|web": 0.9975716577771996
+      },
+      "ValueRangeDetector": {
+        "ValueRangeDetector|system_cpu": 1.0
+      },
+      "MISSING": {
+        "UNSEEN": 1.0
+      }
+    },
+    "absent_training_classes": [
+      "MISSING"
+    ],
+    "fallback": "All mass to saved UNSEEN column for absent training classes",
+    "held_out_scenario": "wheeler",
+    "training_scenarios": [
+      "fox",
+      "harrison",
+      "russellmitchell",
+      "santos",
+      "shaw",
+      "wardbeck",
+      "wilson"
+    ],
+    "train_windows": 6892,
+    "held_out_windows": 1128,
+    "train_array_sha256": "7a81d8298ed72e6ce4bb2e6927dcaacfb8943052cce08d1296f95615ae601666",
+    "test_array_sha256": "3c4002bfb46a660fcf460b21e53efd08e3588232a0f73d42b16d6d691125eb20",
+    "build_seconds": 0.05377601273357868,
+    "max_train_conservation_error": 5.684341886080802e-14,
+    "max_test_conservation_error": 5.684341886080802e-14
+  },
+  {
+    "names": [
+      "CharsetDetector|missing",
+      "CharsetDetector|unknown",
+      "CharsetDetector|ambiguous",
+      "EntropyDetector|missing",
+      "EntropyDetector|unknown",
+      "EntropyDetector|ambiguous",
+      "EventCountClusterDetector|missing",
+      "EventCountClusterDetector|unknown",
+      "EventCountClusterDetector|ambiguous",
+      "EventFrequencyDetector|missing",
+      "EventFrequencyDetector|unknown",
+      "EventFrequencyDetector|ambiguous",
+      "MatchValueAverageChangeDetector|missing",
+      "MatchValueAverageChangeDetector|unknown",
+      "MatchValueAverageChangeDetector|ambiguous",
+      "NewMatchPathDetector|missing",
+      "NewMatchPathDetector|unknown",
+      "NewMatchPathDetector|ambiguous",
+      "NewMatchPathValueComboDetector|missing",
+      "NewMatchPathValueComboDetector|unknown",
+      "NewMatchPathValueComboDetector|ambiguous",
+      "NewMatchPathValueDetector|missing",
+      "NewMatchPathValueDetector|unknown",
+      "NewMatchPathValueDetector|ambiguous",
+      "ValueRangeDetector|missing",
+      "ValueRangeDetector|unknown",
+      "ValueRangeDetector|ambiguous",
+      "MISSING|missing",
+      "MISSING|unknown",
+      "MISSING|ambiguous",
+      "UNSEEN",
+      "CharsetDetector|web",
+      "EntropyDetector|dns",
+      "EntropyDetector|web",
+      "EventCountClusterDetector|dns",
+      "EventCountClusterDetector|web",
+      "EventFrequencyDetector|dns",
+      "EventFrequencyDetector|web",
+      "MatchValueAverageChangeDetector|system_cpu",
+      "NewMatchPathValueComboDetector|audit",
+      "NewMatchPathValueDetector|dns",
+      "NewMatchPathValueDetector|web",
+      "ValueRangeDetector|system_cpu"
+    ],
+    "class_order": [
+      "CharsetDetector",
+      "EntropyDetector",
+      "EventCountClusterDetector",
+      "EventFrequencyDetector",
+      "MatchValueAverageChangeDetector",
+      "NewMatchPathDetector",
+      "NewMatchPathValueComboDetector",
+      "NewMatchPathValueDetector",
+      "ValueRangeDetector",
+      "MISSING"
+    ],
+    "training_alerts_by_class": {
+      "CharsetDetector": 7571,
+      "EntropyDetector": 32,
+      "EventCountClusterDetector": 24,
+      "EventFrequencyDetector": 8,
+      "MatchValueAverageChangeDetector": 8,
+      "NewMatchPathDetector": 4708,
+      "NewMatchPathValueComboDetector": 125,
+      "NewMatchPathValueDetector": 26505,
+      "ValueRangeDetector": 5,
+      "MISSING": 0
+    },
+    "training_mass": {
+      "CharsetDetector": {
+        "UNSEEN": 6,
+        "CharsetDetector|web": 7565
+      },
+      "EntropyDetector": {
+        "EntropyDetector|dns": 6,
+        "EntropyDetector|web": 26
+      },
+      "EventCountClusterDetector": {
+        "EventCountClusterDetector|dns": 10,
+        "EventCountClusterDetector|web": 14
+      },
+      "EventFrequencyDetector": {
+        "EventFrequencyDetector|dns": 4,
+        "EventFrequencyDetector|web": 4
+      },
+      "MatchValueAverageChangeDetector": {
+        "MatchValueAverageChangeDetector|system_cpu": 8
+      },
+      "NewMatchPathDetector": {
+        "NewMatchPathDetector|unknown": 4708
+      },
+      "NewMatchPathValueComboDetector": {
+        "NewMatchPathValueComboDetector|audit": 125
+      },
+      "NewMatchPathValueDetector": {
+        "NewMatchPathValueDetector|dns": 56,
+        "NewMatchPathValueDetector|web": 26449
+      },
+      "ValueRangeDetector": {
+        "ValueRangeDetector|system_cpu": 5
+      },
+      "MISSING": {}
+    },
+    "proportions": {
+      "CharsetDetector": {
+        "UNSEEN": 0.0007924976885484084,
+        "CharsetDetector|web": 0.9992075023114516
+      },
+      "EntropyDetector": {
+        "EntropyDetector|dns": 0.1875,
+        "EntropyDetector|web": 0.8125
+      },
+      "EventCountClusterDetector": {
+        "EventCountClusterDetector|dns": 0.4166666666666667,
+        "EventCountClusterDetector|web": 0.5833333333333334
+      },
+      "EventFrequencyDetector": {
+        "EventFrequencyDetector|dns": 0.5,
+        "EventFrequencyDetector|web": 0.5
+      },
+      "MatchValueAverageChangeDetector": {
+        "MatchValueAverageChangeDetector|system_cpu": 1.0
+      },
+      "NewMatchPathDetector": {
+        "NewMatchPathDetector|unknown": 1.0
+      },
+      "NewMatchPathValueComboDetector": {
+        "NewMatchPathValueComboDetector|audit": 1.0
+      },
+      "NewMatchPathValueDetector": {
+        "NewMatchPathValueDetector|dns": 0.002112808903980381,
+        "NewMatchPathValueDetector|web": 0.9978871910960196
+      },
+      "ValueRangeDetector": {
+        "ValueRangeDetector|system_cpu": 1.0
+      },
+      "MISSING": {
+        "UNSEEN": 1.0
+      }
+    },
+    "absent_training_classes": [
+      "MISSING"
+    ],
+    "fallback": "All mass to saved UNSEEN column for absent training classes",
+    "held_out_scenario": "wilson",
+    "training_scenarios": [
+      "fox",
+      "harrison",
+      "russellmitchell",
+      "santos",
+      "shaw",
+      "wardbeck",
+      "wheeler"
+    ],
+    "train_windows": 6105,
+    "held_out_windows": 1915,
+    "train_array_sha256": "77fb2a850d67471ded9e4e0d1a5891fb51aee1b14bf73e5d84b0865a0a320502",
+    "test_array_sha256": "f2b35e3dbfbe69425e0c963b0662cae3d7ac969bc735697f4f32c41e8237c3de",
+    "build_seconds": 0.05111847072839737,
+    "max_train_conservation_error": 5.684341886080802e-14,
+    "max_test_conservation_error": 5.684341886080802e-14
+  }
+]
