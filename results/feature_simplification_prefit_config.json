@@ -1,0 +1,108 @@
+{
+  "schema_version": 1,
+  "development_only": true,
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "horizons": [
+    10,
+    30
+  ],
+  "representations": {
+    "A": "current + historical broad counts",
+    "B": "A + current detector identities",
+    "C": "B + actual AMiner semantic counts",
+    "D": "B + saved class-only allocations"
+  },
+  "source_keys": {
+    "10": {
+      "A": "C",
+      "B": "D",
+      "C": "D_context",
+      "D": "D_control"
+    },
+    "30": {
+      "A": "E",
+      "B": "F",
+      "C": "F_context",
+      "D": "F_control"
+    }
+  },
+  "expected_new_fits": 256,
+  "reused_seed_zero_folds": 64,
+  "expected_predictions": 320800,
+  "labeled_windows": 8020,
+  "scenarios": [
+    "fox",
+    "harrison",
+    "russellmitchell",
+    "santos",
+    "shaw",
+    "wardbeck",
+    "wheeler",
+    "wilson"
+  ],
+  "classes": [
+    "cracking",
+    "dirb",
+    "dnsteal",
+    "network_scans",
+    "privilege_escalation",
+    "reverse_shell",
+    "service_scans",
+    "service_stop",
+    "webshell",
+    "wpscan"
+  ],
+  "model_parameters": {
+    "bootstrap": true,
+    "ccp_alpha": 0.0,
+    "class_weight": "balanced",
+    "criterion": "gini",
+    "max_depth": 12,
+    "max_features": "sqrt",
+    "max_leaf_nodes": null,
+    "max_samples": null,
+    "min_impurity_decrease": 0.0,
+    "min_samples_leaf": 2,
+    "min_samples_split": 2,
+    "min_weight_fraction_leaf": 0.0,
+    "monotonic_cst": null,
+    "n_estimators": 200,
+    "n_jobs": 1,
+    "oob_score": false,
+    "random_state": 0,
+    "verbose": 0,
+    "warm_start": false
+  },
+  "versions": {
+    "python": "3.12.15",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "scikit_learn": "1.9.1",
+    "threadpoolctl": "3.7.0"
+  },
+  "thread_limit": 1,
+  "seed_zero": "reuse exact compatible historical predictions",
+  "input_identity_labels_sha256": "44d64c47aae918d83284ce6121f27b8f8d8eaabeb801fe7a7cc3b214f7c60b50",
+  "identities": {
+    "src/triage/feature_simplification.py": "eeb8c22f70231e51917c521e26db3c4d46bf0ab0dde6bb2b64ea6ddf36dcef65",
+    "scripts/feature_simplification.py": "7d092a65ca81f2b14065df720501bf327b409357afe3843222710bd235f70aaf",
+    "results/aminer_control_protocol.json": "1ccf5e3e1182e6dc6e219d4b628726eee76de333b248a1c39bdd397deb23782d",
+    "results/aminer_control_comparison.json": "faed2cb48cc62eda675779f1894e81ce3891f78dd5be154587f0bbb125d0a70d",
+    "results/aminer_control_allocations.json": "32e76abe640bb05111e1b8d5c0a2f58916b58dd3022e3338f8c5b827dad3ceb5",
+    "outputs/aminer_control/predictions.jsonl": "8cb51ef6d679dd1b2652011c542851c93e884d17b2aef82ad0241ced3e6c6d40",
+    "results/aminer_control_validation.json": "469b54ed9f0551f643b476fad1fa567e97336ff7c54ff098c2604efbb55501da",
+    "results/rich_feature_comparison.json": "e2535b36f7e84d9292b892303be271c7897c9760df003b061b7b2fa1545012b5",
+    "results/aminer_context_comparison.json": "dffc9967238d455ba0960c45d3ed5ff13409ac411a13f4614792abd03ac0366a",
+    "outputs/rich_features/predictions.jsonl": "a74d17bf157e268f49ebc603b0e669e08269b13ed58bef187b45b2287fc24b1c",
+    "outputs/aminer_context/predictions.jsonl": "9c477ff2147642cc639defb877bcb271df1279c78a92957c5448265b8407338f"
+  },
+  "statistics": "population standard deviation (ddof=0), min/max; fixed datasets, not independent replications",
+  "metrics": "Existing present-true-class macro F1; pooled and equally weighted scenario means kept separate",
+  "preprocessing": "Frozen training-only vocabularies and saved allocation proportions; no scaling or column removal"
+}

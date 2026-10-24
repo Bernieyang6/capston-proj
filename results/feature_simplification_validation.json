@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "independently_recomputed_metric_populations": 360,
+  "predictions": 320800,
+  "reused_predictions": 64160,
+  "new_predictions": 256640,
+  "seed_zero_exact": true,
+  "feature_matrices_verified": 64,
+  "per_seed_array_digest_checks": 320,
+  "new_fits": 256,
+  "reused_folds": 64,
+  "metrics_sha256": "f72107e1ea1c1ff964e526115652b486768b620d793e4a0dcbe3de192f3b4a3b",
+  "config_sha256": "fa36d95ac580f066aab7198dda7fd4c75e978b29b6448f2592c2f751852d0dec",
+  "predictions_sha256": "b2494fe353f17b57d67b5ba2942e0f01281bbbce6a3fe50e9149f67bacbe89f9",
+  "checker_sha256": "6ef54ccb0851badea405d37fcca9a1dc59585a3f8c6c0ffca9a40aa9d902e41b",
+  "method": "Existing strict source/receipt/prediction validators; independent sklearn metrics for every pool/fold; reconstructed frozen arrays; exact seed-0 equality; recomputed summaries and paired differences"
+}

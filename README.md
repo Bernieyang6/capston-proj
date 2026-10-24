@@ -805,7 +805,24 @@ export PYTHONPATH=src OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
 
 Choose a nonexistent destination outside the repository. The helper copies code/compact artifacts and symlinks immutable local inputs and the environment; it performs no fits. Preparation refuses protocol changes; comparison refuses existing control outputs. Predictions remain under ignored `outputs/aminer_control/`. No incident-card, viewer or priority behavior changes.
 
-**One next experiment:** a pre-registered paired seed-robustness replication of the two forest semantic/control comparisons, with a fixed seed list and every result reported. Keep all other settings frozen and do not select a winning seed. This has not been run.
+The fixed-seed replication is now complete as part of the feature-simplification comparison below. The earlier one-seed reports remain unchanged.
+
+## Feature simplification across fixed seeds
+
+[Feature simplification results](results/FEATURE_SIMPLIFICATION.md) compare broad counts (A), detector identities (B), actual AMiner context (C), and class-only allocations (D) for Forest +10s and +30s at seeds `[0, 1, 2, 3, 4]`. All 64 compatible seed-0 folds were reused; only the 256 missing folds were fitted. Matrices, vocabularies, allocation proportions, labels and folds remain fixed across seeds.
+
+**Keep B as the simplest justified next development baseline**, with explicit weak-phase costs. Detector identities improve pooled F1 and accuracy at every seed for both horizons (mean F1 gains +0.044385 / +0.051157). Actual semantics also improves pooled F1 over B at every seed, but loses to the redundant control in all five +10s seeds and four of five +30s seeds; weak-phase effects remain mixed. Set aside both appended representations from the next baseline while preserving their experiments. These are repeated development-data results, not independent validation. All 320,800 predictions passed independent metric/coverage checks; the full suite passed 193 tests. The report documents one checker-only rounding correction and preserves the original pre-fit configuration.
+
+The report includes every seed, scenario and weak-phase tradeoff, training-column redundancy diagnostics, timing, machine-readable metrics and reproduction commands. Large predictions remain ignored. Validate saved results or reproduce into a fresh output directory from the repository root:
+
+```bash
+export PYTHONPATH=src OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+.venv/bin/python scripts/feature_simplification.py validate
+.venv/bin/python scripts/feature_simplification.py run --destination /tmp/feature-simplification-reproduction
+.venv/bin/python scripts/feature_simplification.py validate --destination /tmp/feature-simplification-reproduction
+```
+
+Reproduction requires the existing local inputs and validated historical artifacts. It preserves completed outputs and reuses historical seed-0 predictions.
 
 ## Next work
 
