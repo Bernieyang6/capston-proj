@@ -1,0 +1,123 @@
+{
+  "protocol_version": 1,
+  "frozen_on": "2026-10-24",
+  "baseline_git_commit": "5d96cbba05e5686084631d02845b98ad8a4b4db5",
+  "experiment_a": {
+    "window_seconds": [
+      1,
+      10,
+      30,
+      60
+    ],
+    "alignment": "UTC Unix epoch multiples; [start,start+duration)",
+    "prediction_time": "window end; no rolling history",
+    "observation_envelope": "[first observed second,last observed second+1) per scenario; does not establish sensor uptime",
+    "partial_edges": "exclude bins not entirely within observation envelope",
+    "empty_windows": "count within envelope, exclude from fitting/scoring/prediction",
+    "labels": "entire bin must lie in one labels.csv interval; crossing/gaps excluded, not majority labeled; unmatched never benign",
+    "features": "sum the unchanged 21 counts from ALL complete one-second rows, including unlabeled rows; no rate normalization",
+    "model": "logistic_regression",
+    "parameters": {
+      "C": 1.0,
+      "class_weight": "balanced",
+      "dual": false,
+      "fit_intercept": true,
+      "intercept_scaling": 1,
+      "l1_ratio": 0.0,
+      "max_iter": 5000,
+      "n_jobs": null,
+      "penalty": "deprecated",
+      "random_state": 0,
+      "solver": "lbfgs",
+      "tol": 0.0001,
+      "verbose": 0,
+      "warm_start": false
+    },
+    "preprocessing": "log1p counts then training-fold StandardScaler",
+    "balance": "training-only n/(k*class_count)",
+    "splits": "leave one entire scenario out, both sources together",
+    "seed": 0,
+    "metrics": "historical macro F1 over supported classes; null for absent-class P/R/F1; full ten-class matrices; also descriptive fixed-class macro with absent=0",
+    "timing": "one thread, sequential folds; feature construction, fit, predict separately; wall-clock observations not speed benchmarks"
+  },
+  "experiment_b": {
+    "window_seconds": 1,
+    "chosen_before_experiment_a": true,
+    "rationale": "Existing completed comparison directly answers B and preserves original 1-second baseline. Not selected using new A results. Previously developed scenarios are not untouched.",
+    "features": "original 21 current-window counts",
+    "reuse": "results/model_comparison.json plus saved predictions; validate before reuse",
+    "models": {
+      "logistic_regression": {
+        "C": 1.0,
+        "class_weight": "balanced",
+        "dual": false,
+        "fit_intercept": true,
+        "intercept_scaling": 1,
+        "l1_ratio": 0.0,
+        "max_iter": 5000,
+        "n_jobs": null,
+        "penalty": "deprecated",
+        "random_state": 0,
+        "solver": "lbfgs",
+        "tol": 0.0001,
+        "verbose": 0,
+        "warm_start": false
+      },
+      "random_forest": {
+        "bootstrap": true,
+        "ccp_alpha": 0.0,
+        "class_weight": "balanced",
+        "criterion": "gini",
+        "max_depth": 12,
+        "max_features": "sqrt",
+        "max_leaf_nodes": null,
+        "max_samples": null,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 2,
+        "min_samples_split": 2,
+        "min_weight_fraction_leaf": 0.0,
+        "monotonic_cst": null,
+        "n_estimators": 200,
+        "n_jobs": 1,
+        "oob_score": false,
+        "random_state": 0,
+        "verbose": 0,
+        "warm_start": false
+      },
+      "hist_gradient_boosting": {
+        "categorical_features": "from_dtype",
+        "class_weight": null,
+        "early_stopping": false,
+        "interaction_cst": null,
+        "l2_regularization": 1.0,
+        "learning_rate": 0.1,
+        "loss": "log_loss",
+        "max_bins": 255,
+        "max_depth": null,
+        "max_features": 1.0,
+        "max_iter": 100,
+        "max_leaf_nodes": 15,
+        "min_samples_leaf": 20,
+        "monotonic_cst": null,
+        "n_iter_no_change": 10,
+        "random_state": 0,
+        "scoring": "loss",
+        "tol": 1e-07,
+        "validation_fraction": 0.1,
+        "verbose": 0,
+        "warm_start": false
+      }
+    }
+  },
+  "inputs": {
+    "data/processed/windows_1s.jsonl": "27d576930364c5c14d108c9bfd58c2e7afdb69ca53da678a00af97a169794617",
+    "data/raw/ait_ads/labels.csv": "633e09b42772eabbbe5b48598220860eead60b7352efb01973fc45a5034290c0",
+    "results/model_comparison.json": "638c6c8c752210b17c441c6887127df2689d7e9cfb2df8cdf8443e7a6872ae92"
+  },
+  "limitations": [
+    "All eight scenarios previously informed development. No final untouched evaluation.",
+    "Interval phase proxies are not verified alert maliciousness, benign labels, or calibrated risk.",
+    "Window durations change eligible examples, class support and alert coverage; metric differences are not pure model gains.",
+    "Scoring is isolated from all ML features and labels."
+  ]
+}

@@ -1,0 +1,2060 @@
+{
+  "status": "complete",
+  "scenarios": {
+    "fox_incidents": {
+      "input": "outputs/ait_ads_v3_15m/fox_incidents.json",
+      "input_sha256": "dceae413a295733565a17080d7489129aa7d57b362926b30bcbc170827aa43ae",
+      "cards": 1460,
+      "severity_counts": {
+        "high": 122,
+        "medium": 99,
+        "low": 977,
+        "unknown": 262
+      },
+      "coverage_counts": {
+        "partial": 41,
+        "complete": 1157,
+        "unavailable": 262
+      },
+      "alert_counts_by_source": {
+        "wazuh": 462523,
+        "aminer": 10560
+      },
+      "unknown_severity_by_source": {
+        "aminer": 10560
+      },
+      "legacy_score_by_new_severity": {
+        "high": {
+          "70": 13,
+          "68": 1,
+          "60": 1,
+          "58": 107
+        },
+        "medium": {
+          "58": 22,
+          "56": 1,
+          "46": 53,
+          "36": 2,
+          "32": 2,
+          "30": 2,
+          "28": 4,
+          "24": 13
+        },
+        "low": {
+          "44": 3,
+          "34": 1,
+          "30": 598,
+          "22": 3,
+          "20": 1,
+          "18": 13,
+          "16": 4,
+          "12": 14,
+          "10": 340
+        },
+        "unknown": {
+          "40": 1,
+          "38": 1,
+          "36": 2,
+          "28": 1,
+          "26": 18,
+          "24": 3,
+          "22": 9,
+          "18": 18,
+          "14": 24,
+          "10": 71,
+          "6": 114
+        }
+      },
+      "output": "outputs/reference_cases_reviewed/fox_cases.jsonl",
+      "output_sha256": "06b0642050abea38b5fecd4ae1a2bda02a8bbfb89051cb0d069a308793a08f4b"
+    },
+    "harrison_incidents": {
+      "input": "outputs/ait_ads_v3_15m/harrison_incidents.json",
+      "input_sha256": "98d72d0b8e01eb9cf333b40ebb1ac02231f932bee8f0512fab5eb1de17180212",
+      "cards": 2037,
+      "severity_counts": {
+        "high": 612,
+        "medium": 476,
+        "unknown": 197,
+        "low": 752
+      },
+      "coverage_counts": {
+        "partial": 70,
+        "complete": 1770,
+        "unavailable": 197
+      },
+      "alert_counts_by_source": {
+        "aminer": 10186,
+        "wazuh": 583754
+      },
+      "unknown_severity_by_source": {
+        "aminer": 10186
+      },
+      "legacy_score_by_new_severity": {
+        "high": {
+          "70": 3,
+          "68": 2,
+          "66": 1,
+          "60": 1,
+          "58": 605
+        },
+        "medium": {
+          "58": 32,
+          "54": 1,
+          "46": 441,
+          "34": 1,
+          "30": 1
+        },
+        "unknown": {
+          "38": 1,
+          "36": 1,
+          "28": 1,
+          "26": 9,
+          "22": 4,
+          "18": 1,
+          "14": 16,
+          "10": 32,
+          "6": 132
+        },
+        "low": {
+          "30": 558,
+          "22": 3,
+          "20": 1,
+          "18": 9,
+          "16": 11,
+          "12": 28,
+          "10": 142
+        }
+      },
+      "output": "outputs/reference_cases_reviewed/harrison_cases.jsonl",
+      "output_sha256": "42b68b2d06c69e435d2fb47c204d5170f1f2bf3e13d6f5d4862f492bca414452"
+    },
+    "russellmitchell_incidents": {
+      "input": "outputs/ait_ads_v3_15m/russellmitchell_incidents.json",
+      "input_sha256": "9fa21a198cf88bbc74661938a65ed2199f8ebb9e3239bc010845a585f32b95d8",
+      "cards": 879,
+      "severity_counts": {
+        "high": 93,
+        "medium": 180,
+        "low": 504,
+        "unknown": 102
+      },
+      "coverage_counts": {
+        "partial": 35,
+        "complete": 742,
+        "unavailable": 102
+      },
+      "alert_counts_by_source": {
+        "wazuh": 41488,
+        "aminer": 4022
+      },
+      "unknown_severity_by_source": {
+        "aminer": 4022
+      },
+      "legacy_score_by_new_severity": {
+        "high": {
+          "70": 5,
+          "60": 2,
+          "58": 86
+        },
+        "medium": {
+          "58": 17,
+          "48": 1,
+          "46": 161,
+          "24": 1
+        },
+        "low": {
+          "44": 2,
+          "42": 1,
+          "30": 359,
+          "22": 1,
+          "18": 7,
+          "14": 1,
+          "10": 133
+        },
+        "unknown": {
+          "38": 2,
+          "28": 1,
+          "26": 10,
+          "18": 6,
+          "14": 10,
+          "10": 21,
+          "6": 52
+        }
+      },
+      "output": "outputs/reference_cases_reviewed/russellmitchell_cases.jsonl",
+      "output_sha256": "a332ce73e292d4b74c19a15c7d305cdf5870ed117f4a2c32ba71f61047fa717a"
+    },
+    "santos_incidents": {
+      "input": "outputs/ait_ads_v3_15m/santos_incidents.json",
+      "input_sha256": "dea0fb5280213409c8b85958e7ded0fafee83a558e3c824e08f7efcb9cedf96d",
+      "cards": 1434,
+      "severity_counts": {
+        "high": 409,
+        "medium": 282,
+        "low": 578,
+        "unknown": 165
+      },
+      "coverage_counts": {
+        "partial": 72,
+        "complete": 1197,
+        "unavailable": 165
+      },
+      "alert_counts_by_source": {
+        "aminer": 4256,
+        "wazuh": 126513
+      },
+      "unknown_severity_by_source": {
+        "aminer": 4256
+      },
+      "legacy_score_by_new_severity": {
+        "high": {
+          "80": 1,
+          "70": 11,
+          "58": 396,
+          "46": 1
+        },
+        "medium": {
+          "68": 1,
+          "58": 25,
+          "54": 1,
+          "46": 253,
+          "34": 2
+        },
+        "low": {
+          "44": 1,
+          "30": 461,
+          "22": 1,
+          "18": 3,
+          "16": 1,
+          "12": 7,
+          "10": 104
+        },
+        "unknown": {
+          "38": 1,
+          "36": 1,
+          "32": 1,
+          "26": 16,
+          "22": 3,
+          "18": 6,
+          "16": 1,
+          "14": 22,
+          "10": 34,
+          "6": 80
+        }
+      },
+      "output": "outputs/reference_cases_reviewed/santos_cases.jsonl",
+      "output_sha256": "a0f20d2254f50d458aba8b99ff570e2b56b0ee67008f19369618b19c13404bfa"
+    },
+    "shaw_incidents": {
+      "input": "outputs/ait_ads_v3_15m/shaw_incidents.json",
+      "input_sha256": "365aa25e83f829c5899d301f1628003cfa52f04ec148d967f679ac99be4e2e2c",
+      "cards": 1392,
+      "severity_counts": {
+        "high": 155,
+        "medium": 125,
+        "low": 906,
+        "unknown": 206
+      },
+      "coverage_counts": {
+        "complete": 1147,
+        "partial": 39,
+        "unavailable": 206
+      },
+      "alert_counts_by_source": {
+        "wazuh": 68539,
+        "aminer": 2032
+      },
+      "unknown_severity_by_source": {
+        "aminer": 2032
+      },
+      "legacy_score_by_new_severity": {
+        "high": {
+          "70": 9,
+          "66": 1,
+          "58": 144,
+          "54": 1
+        },
+        "medium": {
+          "68": 1,
+          "58": 26,
+          "54": 1,
+          "46": 55,
+          "32": 2,
+          "30": 1,
+          "28": 12,
+          "24": 27
+        },
+        "low": {
+          "44": 4,
+          "30": 532,
+          "20": 1,
+          "18": 3,
+          "12": 2,
+          "10": 364
+        },
+        "unknown": {
+          "40": 12,
+          "38": 1,
+          "32": 3,
+          "28": 1,
+          "26": 26,
+          "24": 4,
+          "22": 1,
+          "18": 8,
+          "14": 11,
+          "10": 30,
+          "6": 109
+        }
+      },
+      "output": "outputs/reference_cases_reviewed/shaw_cases.jsonl",
+      "output_sha256": "75b652e481e05c9a924119961815ec87645ef6b1a9dd13976768ca8a58454f08"
+    },
+    "wardbeck_incidents": {
+      "input": "outputs/ait_ads_v3_15m/wardbeck_incidents.json",
+      "input_sha256": "453b75bfc203eb6776b074965cc7b66ad5d279d104922bad232ef330625ce919",
+      "cards": 1477,
+      "severity_counts": {
+        "high": 185,
+        "medium": 201,
+        "low": 877,
+        "unknown": 214
+      },
+      "coverage_counts": {
+        "partial": 99,
+        "complete": 1164,
+        "unavailable": 214
+      },
+      "alert_counts_by_source": {
+        "wazuh": 88204,
+        "aminer": 2786
+      },
+      "unknown_severity_by_source": {
+        "aminer": 2786
+      },
+      "legacy_score_by_new_severity": {
+        "high": {
+          "80": 1,
+          "70": 11,
+          "58": 173
+        },
+        "medium": {
+          "68": 1,
+          "58": 28,
+          "56": 1,
+          "54": 1,
+          "46": 153,
+          "36": 2,
+          "32": 1,
+          "28": 11,
+          "24": 3
+        },
+        "low": {
+          "44": 3,
+          "36": 1,
+          "34": 2,
+          "30": 529,
+          "22": 1,
+          "20": 4,
+          "18": 5,
+          "16": 20,
+          "14": 1,
+          "12": 39,
+          "10": 272
+        },
+        "unknown": {
+          "40": 4,
+          "38": 1,
+          "36": 1,
+          "28": 1,
+          "26": 44,
+          "24": 2,
+          "22": 1,
+          "18": 9,
+          "16": 1,
+          "14": 21,
+          "10": 36,
+          "6": 93
+        }
+      },
+      "output": "outputs/reference_cases_reviewed/wardbeck_cases.jsonl",
+      "output_sha256": "0cf4f47a307d624e0c3bab78879115afa4cf51f7ad4a639b5cd7b7501c3815be"
+    },
+    "wheeler_incidents": {
+      "input": "outputs/ait_ads_v3_15m/wheeler_incidents.json",
+      "input_sha256": "7391b36d9522bc6132b3c9037bf94ec6e50936dcc5465b5f6ab3efb8d55f495b",
+      "cards": 1849,
+      "severity_counts": {
+        "high": 365,
+        "medium": 243,
+        "unknown": 143,
+        "low": 1098
+      },
+      "coverage_counts": {
+        "partial": 51,
+        "complete": 1655,
+        "unavailable": 143
+      },
+      "alert_counts_by_source": {
+        "wazuh": 603939,
+        "aminer": 12205
+      },
+      "unknown_severity_by_source": {
+        "aminer": 12205
+      },
+      "legacy_score_by_new_severity": {
+        "high": {
+          "80": 3,
+          "78": 1,
+          "70": 26,
+          "68": 1,
+          "58": 333,
+          "42": 1
+        },
+        "medium": {
+          "58": 19,
+          "54": 1,
+          "46": 130,
+          "42": 1,
+          "38": 39,
+          "30": 53
+        },
+        "unknown": {
+          "38": 1,
+          "26": 17,
+          "22": 5,
+          "18": 6,
+          "16": 1,
+          "14": 17,
+          "10": 27,
+          "6": 69
+        },
+        "low": {
+          "30": 781,
+          "18": 5,
+          "10": 312
+        }
+      },
+      "output": "outputs/reference_cases_reviewed/wheeler_cases.jsonl",
+      "output_sha256": "44c484d695d0f58a3976356ce54c1a8a00597bda6ec54fc66fce613d221cf785"
+    },
+    "wilson_incidents": {
+      "input": "outputs/ait_ads_v3_15m/wilson_incidents.json",
+      "input_sha256": "8fcd5aebdae9e2d8fd1caf767f26ae4d33a9a28553747faf179085052dec9ea0",
+      "cards": 1876,
+      "severity_counts": {
+        "high": 500,
+        "medium": 135,
+        "low": 1025,
+        "unknown": 216
+      },
+      "coverage_counts": {
+        "partial": 74,
+        "complete": 1586,
+        "unavailable": 216
+      },
+      "alert_counts_by_source": {
+        "aminer": 8926,
+        "wazuh": 625303
+      },
+      "unknown_severity_by_source": {
+        "aminer": 8926
+      },
+      "legacy_score_by_new_severity": {
+        "high": {
+          "70": 28,
+          "68": 1,
+          "66": 1,
+          "60": 3,
+          "58": 466,
+          "42": 1
+        },
+        "medium": {
+          "68": 1,
+          "58": 21,
+          "56": 2,
+          "48": 2,
+          "46": 106,
+          "24": 3
+        },
+        "low": {
+          "44": 2,
+          "34": 1,
+          "32": 2,
+          "30": 816,
+          "26": 1,
+          "22": 2,
+          "20": 3,
+          "18": 2,
+          "16": 17,
+          "12": 39,
+          "10": 140
+        },
+        "unknown": {
+          "38": 2,
+          "28": 1,
+          "26": 21,
+          "22": 4,
+          "18": 9,
+          "16": 1,
+          "14": 30,
+          "10": 59,
+          "6": 89
+        }
+      },
+      "output": "outputs/reference_cases_reviewed/wilson_cases.jsonl",
+      "output_sha256": "8c366d47e7ba51d673ba172901b950c711b77d327d6ecfbf92234c2f21ec57a3"
+    }
+  },
+  "examples": {
+    "high/partial": {
+      "representation": "TheHive 5 case/linked-alert/observable local projection v1",
+      "representation_sources": [
+        "https://docs.strangebee.com/thehive/user-guides/analyst-corner/cases/about-cases/",
+        "https://docs.strangebee.com/thehive/user-guides/analyst-corner/alerts/about-alerts/"
+      ],
+      "local_id": "fox:incident-127",
+      "case": {
+        "title": "Candidate incident fox:incident-127",
+        "description": "Automatically correlated group of 204 observed alerts; requires investigation.",
+        "startDate": 1642237524000,
+        "status": "New",
+        "tags": [
+          "scenario:fox",
+          "candidate-incident"
+        ],
+        "assignee": null
+      },
+      "assessment": {
+        "candidate_incident": true,
+        "confirmation": "unconfirmed",
+        "disposition": null,
+        "business_impact": null,
+        "asset_criticality": null,
+        "confidence": null,
+        "analyst_priority": null,
+        "note": "New is local investigation workflow state, not evidence of confirmation."
+      },
+      "observed_time_end": "2022-01-15T09:19:43Z",
+      "incident_severity": {
+        "method": "maximum_linked_alert_severity",
+        "source": "https://support.kaspersky.com/kedr-expert/221314",
+        "severity": "high",
+        "scale": [
+          "low",
+          "medium",
+          "high",
+          "critical"
+        ],
+        "interpretation": "ordinal incident severity, not probability or analyst-assigned incident priority",
+        "coverage": "partial",
+        "known_alerts": 185,
+        "unknown_alerts": 19,
+        "severity_counts": {
+          "high": 2,
+          "low": 137,
+          "medium": 46,
+          "unknown": 19
+        },
+        "adaptation": "Maximum over known source-normalized severities only; unknown stays missing."
+      },
+      "observables": [
+        {
+          "dataType": "ip",
+          "data": "10.35.32.1",
+          "tags": [
+            "role:host"
+          ],
+          "assessment": "observed; IOC status not assessed"
+        },
+        {
+          "dataType": "ip",
+          "data": "172.17.130.196",
+          "tags": [
+            "role:host"
+          ],
+          "assessment": "observed; IOC status not assessed"
+        },
+        {
+          "dataType": "ip",
+          "data": "172.17.131.81",
+          "tags": [
+            "role:host"
+          ],
+          "assessment": "observed; IOC status not assessed"
+        },
+        {
+          "dataType": "hostname",
+          "data": "mail",
+          "tags": [
+            "role:host"
+          ],
+          "assessment": "observed; IOC status not assessed"
+        },
+        {
+          "dataType": "other",
+          "data": "hwarren",
+          "tags": [
+            "role:user"
+          ],
+          "assessment": "observed; IOC status not assessed"
+        },
+        {
+          "dataType": "ip",
+          "data": "151.101.2.79",
+          "tags": [
+            "role:source_ip"
+          ],
+          "assessment": "observed; IOC status not assessed"
+        },
+        {
+          "dataType": "ip",
+          "data": "172.17.130.196",
+          "tags": [
+            "role:source_ip"
+          ],
+          "assessment": "observed; IOC status not assessed"
+        },
+        {
+          "dataType": "ip",
+          "data": "192.168.128.4",
+          "tags": [
+            "role:source_ip"
+          ],
+          "assessment": "observed; IOC status not assessed"
+        },
+        {
+          "dataType": "ip",
+          "data": "23.47.208.198",
+          "tags": [
+            "role:source_ip"
+          ],
+          "assessment": "observed; IOC status not assessed"
+        },
+        {
+          "dataType": "ip",
+          "data": "3.121.70.200",
+          "tags": [
+            "role:source_ip"
+          ],
+          "assessment": "observed; IOC status not assessed"
+        },
+        {
+          "dataType": "ip",
+          "data": "34.249.33.178",
+          "tags": [
+            "role:source_ip"
+          ],
+          "assessment": "observed; IOC status not assessed"
+        },
+        {
+          "dataType": "ip",
+          "data": "34.252.113.152",
+          "tags": [
+            "role:source_ip"
+          ],
+          "assessment": "observed; IOC status not assessed"
+        },
+        {
+          "dataType": "ip",
+          "data": "52.48.116.89",
+          "tags": [
+            "role:source_ip"
+          ],
+          "assessment": "observed; IOC status not assessed"
+        },
+        {
+          "dataType": "ip",
+          "data": "81.3.192.89",
+          "tags": [
+            "role:source_ip"
+          ],
+          "assessment": "observed; IOC status not assessed"
+        },
+        {
+          "dataType": "ip",
+          "data": "151.101.2.79",
+          "tags": [
+            "role:destination_ip"
+          ],
+          "assessment": "observed; IOC status not assessed"
+        },
+        {
+          "dataType": "ip",
+          "data": "172.17.130.196",
+          "tags": [
+            "role:destination_ip"
+          ],
+          "assessment": "observed; IOC status not assessed"
+        },
+        {
+          "dataType": "ip",
+          "data": "192.168.128.4",
+          "tags": [
+            "role:destination_ip"
+          ],
+          "assessment": "observed; IOC status not assessed"
+        },
+        {
+          "dataType": "ip",
+          "data": "23.47.208.198",
+          "tags": [
+            "role:destination_ip"
+          ],
+          "assessment": "observed; IOC status not assessed"
+        },
+        {
+          "dataType": "ip",
+          "data": "3.121.70.200",
+          "tags": [
+            "role:destination_ip"
+          ],
+          "assessment": "observed; IOC status not assessed"
+        },
+        {
+          "dataType": "ip",
+          "data": "34.249.33.178",
+          "tags": [
+            "role:destination_ip"
+          ],
+          "assessment": "observed; IOC status not assessed"
+        },
+        {
+          "dataType": "ip",
+          "data": "34.252.113.152",
+          "tags": [
+            "role:destination_ip"
+          ],
+          "assessment": "observed; IOC status not assessed"
+        },
+        {
+          "dataType": "ip",
+          "data": "52.48.116.89",
+          "tags": [
+            "role:destination_ip"
+          ],
+          "assessment": "observed; IOC status not assessed"
+        },
+        {
+          "dataType": "ip",
+          "data": "81.3.192.89",
+          "tags": [
+            "role:destination_ip"
+          ],
+          "assessment": "observed; IOC status not assessed"
+        }
+      ],
+      "unconfirmed_technique_annotations": [
+        {
+          "id": "T1136",
+          "name": "Create Account",
+          "basis": "deterministic event/message marker; not confirmed technique execution",
+          "evidence_alert_ids": [
+            "aminer-053ba975063b0285",
+            "aminer-23d3e53b3b56d181",
+            "aminer-b5ff4eb73935f405",
+            "aminer-bfe4c51308653ff5"
+          ],
+          "evidence_refs": [
+            "evidence-9307bf1132be44149fe599cad8d6d44f8cd16357e37676131f3fca6b6b9ec7ab",
+            "evidence-cd00607b577cab4c1410358477ea473b5954bffcd9746890ae0662987e679f2e",
+            "evidence-19a4f218d4249bfab6b0f811deaecb7ece47d13d883e8014dc165d9954edf402",
+            "evidence-b755f8fefc1a1aab32634f839e0abfa99c96421a51be7f838590d931ea7a75eb"
+          ]
+        }
+      ],
+      "grouping": {
+        "policy": "bounded",
+        "max_duration_minutes": 15,
+        "inactivity_minutes": 15,
+        "entity_policy": "any"
+      },
+      "legacy_baseline": {
+        "risk_score": 70,
+        "risk_level": "high",
+        "risk_reason": {
+          "maximum_severity": 8,
+          "severity_points": 32,
+          "alert_volume_points": 20,
+          "entity_points": 8,
+          "attack_mapping_points": 10,
+          "cap": 100
+        },
+        "priority_method": "rule-based",
+        "summary": "Candidate incident in scenario fox: 204 observed alerts over 2022-01-15T09:05:24Z to 2022-01-15T09:19:43Z (859 seconds). Observed event types: suricata_tls_invalid_handshake_message_ids_suricata (24), suricata_tls_invalid_record_traffic_ids_suricata (24), EntropyDetector (12); 80 other event types. Entities \u2014 host: 10.35.32.1, 172.17.130.196, 172.17.131.81 (+1 more); user: hwarren; source_ip: 151.101.2.79, 172.17.130.196, 192.168.128.4 (+6 more); destination_ip: 151.101.2.79, 172.17.130.196, 192.168.128.4 (+6 more). Rule-based priority: high (70/100); not an attack probability. These observations do not establish causality or a confirmed attack. Missing evidence fields (alert counts): user=194, source_ip=104, destination_ip=108, severity=19."
+      },
+      "unavailable_workflow_fields": [
+        "closure date",
+        "disposition",
+        "assignee",
+        "TLP",
+        "PAP",
+        "analyst tasks"
+      ],
+      "alert_count": 204,
+      "first_three_alerts": [
+        {
+          "type": "dovecot_authentication_success_jan_15_09_05_24_mail_dovecot_imap_login_login_use",
+          "source": "wazuh",
+          "sourceRef": "a9e18367b23a7977e2c6ed46059f975a277979dc0aaf439a6f18c4023d2822ce",
+          "date": 1642237524000,
+          "title": "dovecot_authentication_success_jan_15_09_05_24_mail_dovecot_imap_login_login_use",
+          "description": "Dovecot Authentication Success.",
+          "evidence_locator": {
+            "card_file": "outputs/ait_ads_v3_15m/fox_incidents.json",
+            "card_file_sha256": "dceae413a295733565a17080d7489129aa7d57b362926b30bcbc170827aa43ae",
+            "incident_id": "incident-127",
+            "evidence_index": 0,
+            "evidence_ref": "evidence-45d6c52499959830d750233be25039024993715c5e5f742848609a21318b12fe",
+            "source_file": "data/raw/ait_ads/fox_wazuh.json",
+            "source_record": 1202,
+            "raw_fingerprint": "13d07fe0682a75831b9cc281fb3f6f809e1843955cf4a89316b837e9f50dbec5"
+          }
+        },
+        {
+          "type": "dovecot_authentication_success_jan_15_09_05_24_mail_dovecot_imap_login_login_use",
+          "source": "wazuh",
+          "sourceRef": "e039376ca472ffb947d6e4aaf1fffd65bb0113d904e718c8c7104179b8012f3b",
+          "date": 1642237524000,
+          "title": "dovecot_authentication_success_jan_15_09_05_24_mail_dovecot_imap_login_login_use",
+          "description": "Dovecot Authentication Success.",
+          "evidence_locator": {
+            "card_file": "outputs/ait_ads_v3_15m/fox_incidents.json",
+            "card_file_sha256": "dceae413a295733565a17080d7489129aa7d57b362926b30bcbc170827aa43ae",
+            "incident_id": "incident-127",
+            "evidence_index": 1,
+            "evidence_ref": "evidence-affa6dd5ec03f57c7bb3bbfafd7a703b7ba6126919febb5ea0e742ddae3db043",
+            "source_file": "data/raw/ait_ads/fox_wazuh.json",
+            "source_record": 1200,
+            "raw_fingerprint": "b1033dbd15b5213f16aa01e2b1a4c63219e91d4d053ea05061078ff2b1c091d5"
+          }
+        },
+        {
+          "type": "dovecot_authentication_success_jan_15_09_05_24_mail_dovecot_imap_login_login_use",
+          "source": "wazuh",
+          "sourceRef": "5bdcfcb6e15ea9c185edd9ecca09030f9bc7bb86a98e116c328c160daaad174f",
+          "date": 1642237524000,
+          "title": "dovecot_authentication_success_jan_15_09_05_24_mail_dovecot_imap_login_login_use",
+          "description": "Dovecot Authentication Success.",
+          "evidence_locator": {
+            "card_file": "outputs/ait_ads_v3_15m/fox_incidents.json",
+            "card_file_sha256": "dceae413a295733565a17080d7489129aa7d57b362926b30bcbc170827aa43ae",
+            "incident_id": "incident-127",
+            "evidence_index": 2,
+            "evidence_ref": "evidence-f76f0e374c685a5811ab1ca5a1670280b4ab4400454e8625e98a38ac3960e8ba",
+            "source_file": "data/raw/ait_ads/fox_wazuh.json",
+            "source_record": 1201,
+            "raw_fingerprint": "4930892a7e29579960ea45363d407193b2a4b05bd45260922cfddcd86f89b598"
+          }
+        }
+      ]
+    },
+    "high/complete": {
+      "representation": "TheHive 5 case/linked-alert/observable local projection v1",
+      "representation_sources": [
+        "https://docs.strangebee.com/thehive/user-guides/analyst-corner/cases/about-cases/",
+        "https://docs.strangebee.com/thehive/user-guides/analyst-corner/alerts/about-alerts/"
+      ],
+      "local_id": "fox:incident-184",
+      "case": {
+        "title": "Candidate incident fox:incident-184",
+        "description": "Automatically correlated group of 26 observed alerts; requires investigation.",
+        "startDate": 1642249268000,
+        "status": "New",
+        "tags": [
+          "scenario:fox",
+          "candidate-incident"
+        ],
+        "assignee": null
+      },
+      "assessment": {
+        "candidate_incident": true,
+        "confirmation": "unconfirmed",
+        "disposition": null,
+        "business_impact": null,
+        "asset_criticality": null,
+        "confidence": null,
+        "analyst_priority": null,
+        "note": "New is local investigation workflow state, not evidence of confirmation."
+      },
+      "observed_time_end": "2022-01-15T12:36:04Z",
+      "incident_severity": {
+        "method": "maximum_linked_alert_severity",
+        "source": "https://support.kaspersky.com/kedr-expert/221314",
+        "severity": "high",
+        "scale": [
+          "low",
+          "medium",
+          "high",
+          "critical"
+        ],
+        "interpretation": "ordinal incident severity, not probability or analyst-assigned incident priority",
+        "coverage": "complete",
+        "known_alerts": 26,
+        "unknown_alerts": 0,
+        "severity_counts": {
+          "high": 1,
+          "low": 12,
+          "medium": 13
+        },
+        "adaptation": null
+      },
+      "observables": [
+        {
+          "dataType": "hostname",
+          "data": "mail",
+          "tags": [
+            "role:host"
+          ],
+          "assessment": "observed; IOC status not assessed"
+        },
+        {
+          "dataType": "other",
+          "data": "<michael.davis>",
+          "tags": [
+            "role:user"
+          ],
+          "assessment": "observed; IOC status not assessed"
+        },
+        {
+          "dataType": "other",
+          "data": "michael.davis",
+          "tags": [
+            "role:user"
+          ],
+          "assessment": "observed; IOC status not assessed"
+        },
+        {
+          "dataType": "ip",
+          "data": "172.17.131.81",
+          "tags": [
+            "role:source_ip"
+          ],
+          "assessment": "observed; IOC status not assessed"
+        },
+        {
+          "dataType": "ip",
+          "data": "172.17.131.81",
+          "tags": [
+            "role:destination_ip"
+          ],
+          "assessment": "observed; IOC status not assessed"
+        }
+      ],
+      "unconfirmed_technique_annotations": [
+        {
+          "id": "T1110",
+          "name": "Brute Force",
+          "basis": "deterministic event/message marker; not confirmed technique execution",
+          "evidence_alert_ids": [
+            "1686182509.1528",
+            "1686182517.5059",
+            "1686182525.5646",
+            "1686182529.6233",
+            "1686182533.6820",
+            "1686182537.7407",
+            "1686182537.7994",
+            "1686182537.8609",
+            "1686182537.9223",
+            "1686182541.9835",
+            "1686182545.10422",
+            "1686182549.12257",
+            "1686182549.12873",
+            "1686182549.13488"
+          ],
+          "evidence_refs": [
+            "evidence-8ef7cd13fcf1eedc9c36e06012f434f4157ca535d890b2e0ba69b357e4baa909",
+            "evidence-cc5306a684c4529ee8153701894f524d0f3c0e7ff79ab76f65597d1002e3374d",
+            "evidence-99a68fc7ec6ddd91dd427591ab63cd81ab011514513674af5f0d76ee1aba99eb",
+            "evidence-8aefd2635b6bcbf0782c41a24987b67f5be8f768993b10c053cbbfd72fe7a5d6",
+            "evidence-7b95edeaa1fe03cacd9714ca64c8fceb0462118194c719c3e36070fcc5f46d37",
+            "evidence-8c319bf3a7d0998a0a03286272c64b280270a5f5ead90f1679de4e981ecdab92",
+            "evidence-c0fcde735adccd3a0152042527d1db15f8dcb180b70ccb9db7ee81c5d74b84a7",
+            "evidence-e8e5888a0d3875fe7ba3397f0bdeb6c2dac26dc26c93cc12c83f06684ffdc664",
+            "evidence-79240aecaf637d3748988360112c5d21c561bf86750cdb61f2a03e5869d8799c",
+            "evidence-8f8b04a3c95776053c5c04e2dfd7f5762463416a089a5a263512f0c3e0927d57",
+            "evidence-0ccb50d47ffbc75c500fd918fdf8223feb6968e97d5ffe9d28ea11ac62a75020",
+            "evidence-daf8862232179de6a12f7d64be9727b37a5812b16cabba93a684fb47ee5e2130",
+            "evidence-47ccfcec3fd775624f57ae5e0fb96183fb3c33ae4b160ad0e8ed73c01742ca6f",
+            "evidence-4703ade050f61eb6c0b285f2c9c3c9da07aa2e513d819ab445bc27a00139a56d"
+          ]
+        }
+      ],
+      "grouping": {
+        "policy": "bounded",
+        "max_duration_minutes": 15,
+        "inactivity_minutes": 15,
+        "entity_policy": "any"
+      },
+      "legacy_baseline": {
+        "risk_score": 70,
+        "risk_level": "high",
+        "risk_reason": {
+          "maximum_severity": 8,
+          "severity_points": 32,
+          "alert_volume_points": 20,
+          "entity_points": 8,
+          "attack_mapping_points": 10,
+          "cap": 100
+        },
+        "priority_method": "rule-based",
+        "summary": "Candidate incident in scenario fox: 26 observed alerts over 2022-01-15T12:21:08Z to 2022-01-15T12:36:04Z (896 seconds). Observed event types: failed_login (14), dovecot_authentication_success_jan_15_12_21_08_mail_dovecot_imap_login_login_use (3), dovecot_authentication_success_jan_15_12_21_09_mail_dovecot_imap_login_login_use (3); 4 other event types. Entities \u2014 host: mail; user: <michael.davis>, michael.davis; source_ip: 172.17.131.81; destination_ip: 172.17.131.81. Rule-based priority: high (70/100); not an attack probability. These observations do not establish causality or a confirmed attack. Missing evidence fields (alert counts): user=12, source_ip=12, destination_ip=20."
+      },
+      "unavailable_workflow_fields": [
+        "closure date",
+        "disposition",
+        "assignee",
+        "TLP",
+        "PAP",
+        "analyst tasks"
+      ],
+      "alert_count": 26,
+      "first_three_alerts": [
+        {
+          "type": "dovecot_authentication_success_jan_15_12_21_08_mail_dovecot_imap_login_login_use",
+          "source": "wazuh",
+          "sourceRef": "8d6332f327644eea2431a1626ead302295c182b266f41e1be0950ca877d2697e",
+          "date": 1642249268000,
+          "title": "dovecot_authentication_success_jan_15_12_21_08_mail_dovecot_imap_login_login_use",
+          "description": "Dovecot Authentication Success.",
+          "evidence_locator": {
+            "card_file": "outputs/ait_ads_v3_15m/fox_incidents.json",
+            "card_file_sha256": "dceae413a295733565a17080d7489129aa7d57b362926b30bcbc170827aa43ae",
+            "incident_id": "incident-184",
+            "evidence_index": 0,
+            "evidence_ref": "evidence-137149f9aaa2891c40c6190919a089557b5373b74c9d67324d375be85d5e0bb7",
+            "source_file": "data/raw/ait_ads/fox_wazuh.json",
+            "source_record": 3884,
+            "raw_fingerprint": "3e7ce35fbdbf5e6f616ff429acd46f51f1f22494f22f2bb86e6bb3ee478633ff"
+          }
+        },
+        {
+          "type": "dovecot_authentication_success_jan_15_12_21_08_mail_dovecot_imap_login_login_use",
+          "source": "wazuh",
+          "sourceRef": "5f423b187b50c033174cdc927abab058d0cff995d3c0fe191dafc4a2412dbdc3",
+          "date": 1642249268000,
+          "title": "dovecot_authentication_success_jan_15_12_21_08_mail_dovecot_imap_login_login_use",
+          "description": "Dovecot Authentication Success.",
+          "evidence_locator": {
+            "card_file": "outputs/ait_ads_v3_15m/fox_incidents.json",
+            "card_file_sha256": "dceae413a295733565a17080d7489129aa7d57b362926b30bcbc170827aa43ae",
+            "incident_id": "incident-184",
+            "evidence_index": 1,
+            "evidence_ref": "evidence-a5f84fd3fb5e320fe77402d105a1f31716aea947c726291e8d4f24bedfabd8b9",
+            "source_file": "data/raw/ait_ads/fox_wazuh.json",
+            "source_record": 3882,
+            "raw_fingerprint": "95e65b8e798073d793221d50ba1ac4467a14f1c274e64b5a829da46afca02bd8"
+          }
+        },
+        {
+          "type": "dovecot_authentication_success_jan_15_12_21_08_mail_dovecot_imap_login_login_use",
+          "source": "wazuh",
+          "sourceRef": "67decc2f0380a4c286b07af1a457a7a6b0983c476600690cbb68c7e58a059d66",
+          "date": 1642249268000,
+          "title": "dovecot_authentication_success_jan_15_12_21_08_mail_dovecot_imap_login_login_use",
+          "description": "Dovecot Authentication Success.",
+          "evidence_locator": {
+            "card_file": "outputs/ait_ads_v3_15m/fox_incidents.json",
+            "card_file_sha256": "dceae413a295733565a17080d7489129aa7d57b362926b30bcbc170827aa43ae",
+            "incident_id": "incident-184",
+            "evidence_index": 2,
+            "evidence_ref": "evidence-e135de09687088325ce7894993ce500cd160c48ae408aba438826f1e0cbb099d",
+            "source_file": "data/raw/ait_ads/fox_wazuh.json",
+            "source_record": 3883,
+            "raw_fingerprint": "16cc3d0d4a1bb0c83b91a92a5dc46d83ffbbb47205a7793aeaafdf786c286401"
+          }
+        }
+      ]
+    },
+    "medium/partial": {
+      "representation": "TheHive 5 case/linked-alert/observable local projection v1",
+      "representation_sources": [
+        "https://docs.strangebee.com/thehive/user-guides/analyst-corner/cases/about-cases/",
+        "https://docs.strangebee.com/thehive/user-guides/analyst-corner/alerts/about-alerts/"
+      ],
+      "local_id": "fox:incident-118",
+      "case": {
+        "title": "Candidate incident fox:incident-118",
+        "description": "Automatically correlated group of 33 observed alerts; requires investigation.",
+        "startDate": 1642236199000,
+        "status": "New",
+        "tags": [
+          "scenario:fox",
+          "candidate-incident"
+        ],
+        "assignee": null
+      },
+      "assessment": {
+        "candidate_incident": true,
+        "confirmation": "unconfirmed",
+        "disposition": null,
+        "business_impact": null,
+        "asset_criticality": null,
+        "confidence": null,
+        "analyst_priority": null,
+        "note": "New is local investigation workflow state, not evidence of confirmation."
+      },
+      "observed_time_end": "2022-01-15T08:57:30Z",
+      "incident_severity": {
+        "method": "maximum_linked_alert_severity",
+        "source": "https://support.kaspersky.com/kedr-expert/221314",
+        "severity": "medium",
+        "scale": [
+          "low",
+          "medium",
+          "high",
+          "critical"
+        ],
+        "interpretation": "ordinal incident severity, not probability or analyst-assigned incident priority",
+        "coverage": "partial",
+        "known_alerts": 30,
+        "unknown_alerts": 3,
+        "severity_counts": {
+          "low": 24,
+          "medium": 6,
+          "unknown": 3
+        },
+        "adaptation": "Maximum over known source-normalized severities only; unknown stays missing."
+      },
+      "observables": [
+        {
+          "dataType": "ip",
+          "data": "192.168.128.195",
+          "tags": [
+            "role:host"
+          ],
+          "assessment": "observed; IOC status not assessed"
+        },
+        {
+          "dataType": "hostname",
+          "data": "whittaker-mail",
+          "tags": [
+            "role:host"
+          ],
+          "assessment": "observed; IOC status not assessed"
+        },
+        {
+          "dataType": "other",
+          "data": "<john.hammond>",
+          "tags": [
+            "role:user"
+          ],
+          "assessment": "observed; IOC status not assessed"
+        },
+        {
+          "dataType": "other",
+          "data": "<john.hammond>,",
+          "tags": [
+            "role:user"
+          ],
+          "assessment": "observed; IOC status not assessed"
+        },
+        {
+          "dataType": "other",
+          "data": "john.hammond",
+          "tags": [
+            "role:user"
+          ],
+          "assessment": "observed; IOC status not assessed"
+        },
+        {
+          "dataType": "ip",
+          "data": "192.168.131.228",
+          "tags": [
+            "role:source_ip"
+          ],
+          "assessment": "observed; IOC status not assessed"
+        },
+        {
+          "dataType": "ip",
+          "data": "192.168.131.228",
+          "tags": [
+            "role:destination_ip"
+          ],
+          "assessment": "observed; IOC status not assessed"
+        }
+      ],
+      "unconfirmed_technique_annotations": [
+        {
+          "id": "T1110",
+          "name": "Brute Force",
+          "basis": "deterministic event/message marker; not confirmed technique execution",
+          "evidence_alert_ids": [
+            "1686170273.800982",
+            "1686170277.801583",
+            "1686170277.802217",
+            "1686170277.802850",
+            "1686170277.803381",
+            "1686170277.804012",
+            "aminer-fdb4dbca910f7118"
+          ],
+          "evidence_refs": [
+            "evidence-5792bf5dfb79e7263982fe57931095c7dc81da830193696060177e1129c9d94f",
+            "evidence-5061456033a5953d84e5377952f24cfbbe09eb08970d50da9cd53af8da4e3adf",
+            "evidence-9bc47f65f5885580adf95bfc103b7f6ce385d28a22cfb3d6af8fed323597100c",
+            "evidence-c591e5de8aace64c7fca484d7319241af0e5574d476e310f651707b0047f3754",
+            "evidence-64ec3bfdc8f9b1d91eca1c6ae92e46eb0a33ba6801d1ad78c936fdb42838cb6a",
+            "evidence-5ac25924342d7711174d2a181a5496b9b42d8f46371fbdacc81aca4d9b4d3d95",
+            "evidence-02133ed7f09fb6bc2baa3c4466fdc6229e58144873af4913d1d1f9b23d2f320c"
+          ]
+        }
+      ],
+      "grouping": {
+        "policy": "bounded",
+        "max_duration_minutes": 15,
+        "inactivity_minutes": 15,
+        "entity_policy": "any"
+      },
+      "legacy_baseline": {
+        "risk_score": 58,
+        "risk_level": "high",
+        "risk_reason": {
+          "maximum_severity": 5,
+          "severity_points": 20,
+          "alert_volume_points": 20,
+          "entity_points": 8,
+          "attack_mapping_points": 10,
+          "cap": 100
+        },
+        "priority_method": "rule-based",
+        "summary": "Candidate incident in scenario fox: 33 observed alerts over 2022-01-15T08:43:19Z to 2022-01-15T08:57:30Z (851 seconds). Observed event types: dovecot_authentication_success_jan_15_08_57_30_whittaker_mail_dovecot_imap_login (12), failed_login (6), NewMatchPathDetector (3); 4 other event types. Entities \u2014 host: 192.168.128.195, whittaker-mail; user: <john.hammond>, <john.hammond>,, john.hammond; source_ip: 192.168.131.228; destination_ip: 192.168.131.228. Rule-based priority: high (58/100); not an attack probability. These observations do not establish causality or a confirmed attack. Missing evidence fields (alert counts): user=27, source_ip=29, destination_ip=30, severity=3."
+      },
+      "unavailable_workflow_fields": [
+        "closure date",
+        "disposition",
+        "assignee",
+        "TLP",
+        "PAP",
+        "analyst tasks"
+      ],
+      "alert_count": 33,
+      "first_three_alerts": [
+        {
+          "type": "dovecot_authentication_success_jan_15_08_43_19_whittaker_mail_dovecot_imap_login",
+          "source": "wazuh",
+          "sourceRef": "f1bf9cf5a55c4dbce6b863981f1f5695f5b685683027df58275118accbe40f92",
+          "date": 1642236199000,
+          "title": "dovecot_authentication_success_jan_15_08_43_19_whittaker_mail_dovecot_imap_login",
+          "description": "Dovecot Authentication Success.",
+          "evidence_locator": {
+            "card_file": "outputs/ait_ads_v3_15m/fox_incidents.json",
+            "card_file_sha256": "dceae413a295733565a17080d7489129aa7d57b362926b30bcbc170827aa43ae",
+            "incident_id": "incident-118",
+            "evidence_index": 0,
+            "evidence_ref": "evidence-603d3d132e4d397a795493f466443828b0d7dc52339ffe4c7996ba95915e078c",
+            "source_file": "data/raw/ait_ads/fox_wazuh.json",
+            "source_record": 865,
+            "raw_fingerprint": "11a60f046e32fccadd0d5af58f10477e470e194eaa8f2844e1af101bd1af5e87"
+          }
+        },
+        {
+          "type": "dovecot_authentication_success_jan_15_08_43_19_whittaker_mail_dovecot_imap_login",
+          "source": "wazuh",
+          "sourceRef": "324c57c703348ea6e08692151cd13e5a07df8e58e5240e0f3e81565e00cd126f",
+          "date": 1642236199000,
+          "title": "dovecot_authentication_success_jan_15_08_43_19_whittaker_mail_dovecot_imap_login",
+          "description": "Dovecot Authentication Success.",
+          "evidence_locator": {
+            "card_file": "outputs/ait_ads_v3_15m/fox_incidents.json",
+            "card_file_sha256": "dceae413a295733565a17080d7489129aa7d57b362926b30bcbc170827aa43ae",
+            "incident_id": "incident-118",
+            "evidence_index": 1,
+            "evidence_ref": "evidence-7c475265a43addc6200a5da392a4503676c0fac9b280be8f8957f9f2a35e5b4e",
+            "source_file": "data/raw/ait_ads/fox_wazuh.json",
+            "source_record": 863,
+            "raw_fingerprint": "016517761026052ce327d3abbcf44f9c180d1059efbf6a92aa0c3a0c81efcace"
+          }
+        },
+        {
+          "type": "dovecot_authentication_success_jan_15_08_43_19_whittaker_mail_dovecot_imap_login",
+          "source": "wazuh",
+          "sourceRef": "5e975a613f06ebac7a4fbad922aa24196262390908f92959c5cc181f536a52ce",
+          "date": 1642236199000,
+          "title": "dovecot_authentication_success_jan_15_08_43_19_whittaker_mail_dovecot_imap_login",
+          "description": "Dovecot Authentication Success.",
+          "evidence_locator": {
+            "card_file": "outputs/ait_ads_v3_15m/fox_incidents.json",
+            "card_file_sha256": "dceae413a295733565a17080d7489129aa7d57b362926b30bcbc170827aa43ae",
+            "incident_id": "incident-118",
+            "evidence_index": 2,
+            "evidence_ref": "evidence-bbe1281d8b4d685c91db44bd55f2128f7c5262ddf1e71758feb4a98242f542da",
+            "source_file": "data/raw/ait_ads/fox_wazuh.json",
+            "source_record": 864,
+            "raw_fingerprint": "7d4e39e76c00c682357ccad6eae5df02da3d22614c4040e8dcb18af245bb10b8"
+          }
+        }
+      ]
+    },
+    "medium/complete": {
+      "representation": "TheHive 5 case/linked-alert/observable local projection v1",
+      "representation_sources": [
+        "https://docs.strangebee.com/thehive/user-guides/analyst-corner/cases/about-cases/",
+        "https://docs.strangebee.com/thehive/user-guides/analyst-corner/alerts/about-alerts/"
+      ],
+      "local_id": "fox:incident-204",
+      "case": {
+        "title": "Candidate incident fox:incident-204",
+        "description": "Automatically correlated group of 19 observed alerts; requires investigation.",
+        "startDate": 1642253524000,
+        "status": "New",
+        "tags": [
+          "scenario:fox",
+          "candidate-incident"
+        ],
+        "assignee": null
+      },
+      "assessment": {
+        "candidate_incident": true,
+        "confirmation": "unconfirmed",
+        "disposition": null,
+        "business_impact": null,
+        "asset_criticality": null,
+        "confidence": null,
+        "analyst_priority": null,
+        "note": "New is local investigation workflow state, not evidence of confirmation."
+      },
+      "observed_time_end": "2022-01-15T13:37:58Z",
+      "incident_severity": {
+        "method": "maximum_linked_alert_severity",
+        "source": "https://support.kaspersky.com/kedr-expert/221314",
+        "severity": "medium",
+        "scale": [
+          "low",
+          "medium",
+          "high",
+          "critical"
+        ],
+        "interpretation": "ordinal incident severity, not probability or analyst-assigned incident priority",
+        "coverage": "complete",
+        "known_alerts": 19,
+        "unknown_alerts": 0,
+        "severity_counts": {
+          "low": 13,
+          "medium": 6
+        },
+        "adaptation": null
+      },
+      "observables": [
+        {
+          "dataType": "hostname",
+          "data": "whittaker-mail",
+          "tags": [
+            "role:host"
+          ],
+          "assessment": "observed; IOC status not assessed"
+        },
+        {
+          "dataType": "other",
+          "data": "<john.hammond>",
+          "tags": [
+            "role:user"
+          ],
+          "assessment": "observed; IOC status not assessed"
+        },
+        {
+          "dataType": "other",
+          "data": "john.hammond",
+          "tags": [
+            "role:user"
+          ],
+          "assessment": "observed; IOC status not assessed"
+        },
+        {
+          "dataType": "ip",
+          "data": "192.168.131.228",
+          "tags": [
+            "role:source_ip"
+          ],
+          "assessment": "observed; IOC status not assessed"
+        },
+        {
+          "dataType": "ip",
+          "data": "192.168.131.228",
+          "tags": [
+            "role:destination_ip"
+          ],
+          "assessment": "observed; IOC status not assessed"
+        }
+      ],
+      "unconfirmed_technique_annotations": [
+        {
+          "id": "T1110",
+          "name": "Brute Force",
+          "basis": "deterministic event/message marker; not confirmed technique execution",
+          "evidence_alert_ids": [
+            "1686186764.940271",
+            "1686186768.940872",
+            "1686186768.941506",
+            "1686186768.942139",
+            "1686186768.942670",
+            "1686186768.943301"
+          ],
+          "evidence_refs": [
+            "evidence-6dd3051c8b8f250258a709ff8f19b64bd593bd5a13079e9b0cba32e10225eb90",
+            "evidence-43fc00764be1152e246b6c12ddf8db6bb8dece4e37606596c14140f56219c810",
+            "evidence-d2b100079350eae1dda9733f5c9edcc4d9e908841729e981c8c114f854a84eb9",
+            "evidence-fb6c84a55d8806382f3eee2acb8490ba3768ff992ef57cdbc9c9756ea1a87c29",
+            "evidence-0614f71fae185344c94474674a8a6cb16b1d62f2bcf60ed613dd5c7710c74fad",
+            "evidence-6a2994aea82f6941b6c968dba80a14c6c9390f5ce0a1d24b10d6510d032ee4a8"
+          ]
+        }
+      ],
+      "grouping": {
+        "policy": "bounded",
+        "max_duration_minutes": 15,
+        "inactivity_minutes": 15,
+        "entity_policy": "any"
+      },
+      "legacy_baseline": {
+        "risk_score": 58,
+        "risk_level": "high",
+        "risk_reason": {
+          "maximum_severity": 5,
+          "severity_points": 20,
+          "alert_volume_points": 20,
+          "entity_points": 8,
+          "attack_mapping_points": 10,
+          "cap": 100
+        },
+        "priority_method": "rule-based",
+        "summary": "Candidate incident in scenario fox: 19 observed alerts over 2022-01-15T13:32:04Z to 2022-01-15T13:37:58Z (354 seconds). Observed event types: dovecot_authentication_success_jan_15_13_32_20_whittaker_mail_dovecot_imap_login (12), failed_login (6), clamav_database_update_jan_15_13_37_58_whittaker_mail_freshclam_29026_sat_jan_15 (1). Entities \u2014 host: whittaker-mail; user: <john.hammond>, john.hammond; source_ip: 192.168.131.228; destination_ip: 192.168.131.228. Rule-based priority: high (58/100); not an attack probability. These observations do not establish causality or a confirmed attack. Missing evidence fields (alert counts): user=15, source_ip=15, destination_ip=16."
+      },
+      "unavailable_workflow_fields": [
+        "closure date",
+        "disposition",
+        "assignee",
+        "TLP",
+        "PAP",
+        "analyst tasks"
+      ],
+      "alert_count": 19,
+      "first_three_alerts": [
+        {
+          "type": "failed_login",
+          "source": "wazuh",
+          "sourceRef": "4af474c04fb5ba691208b87ae97604d8e933ed1358ab4a3398a0b0bd649239c6",
+          "date": 1642253524000,
+          "title": "failed_login",
+          "description": "PAM: User login failed.",
+          "evidence_locator": {
+            "card_file": "outputs/ait_ads_v3_15m/fox_incidents.json",
+            "card_file_sha256": "dceae413a295733565a17080d7489129aa7d57b362926b30bcbc170827aa43ae",
+            "incident_id": "incident-204",
+            "evidence_index": 0,
+            "evidence_ref": "evidence-6dd3051c8b8f250258a709ff8f19b64bd593bd5a13079e9b0cba32e10225eb90",
+            "source_file": "data/raw/ait_ads/fox_wazuh.json",
+            "source_record": 4956,
+            "raw_fingerprint": "ba0c3dba29b58e7fc24a0c8e8d60db19c9a3a738e53d0cbec4067a89610056f7"
+          }
+        },
+        {
+          "type": "failed_login",
+          "source": "wazuh",
+          "sourceRef": "2bfc12f683b7f3bd8d31fb80a1bc4cbb86d19ed4e3d26c6e15d1399ae726074b",
+          "date": 1642253528000,
+          "title": "failed_login",
+          "description": "Dovecot Invalid User Login Attempt.",
+          "evidence_locator": {
+            "card_file": "outputs/ait_ads_v3_15m/fox_incidents.json",
+            "card_file_sha256": "dceae413a295733565a17080d7489129aa7d57b362926b30bcbc170827aa43ae",
+            "incident_id": "incident-204",
+            "evidence_index": 1,
+            "evidence_ref": "evidence-0614f71fae185344c94474674a8a6cb16b1d62f2bcf60ed613dd5c7710c74fad",
+            "source_file": "data/raw/ait_ads/fox_wazuh.json",
+            "source_record": 4960,
+            "raw_fingerprint": "95f230719993484adb24a6312495d9cc85329b9e41334d3499e518bfcdf94b51"
+          }
+        },
+        {
+          "type": "failed_login",
+          "source": "wazuh",
+          "sourceRef": "ddf90f72a72f026d6b7f6c33c4d002dc1f86e5e4a06f750b8aeacf0d51010a47",
+          "date": 1642253528000,
+          "title": "failed_login",
+          "description": "Dovecot Invalid User Login Attempt.",
+          "evidence_locator": {
+            "card_file": "outputs/ait_ads_v3_15m/fox_incidents.json",
+            "card_file_sha256": "dceae413a295733565a17080d7489129aa7d57b362926b30bcbc170827aa43ae",
+            "incident_id": "incident-204",
+            "evidence_index": 2,
+            "evidence_ref": "evidence-43fc00764be1152e246b6c12ddf8db6bb8dece4e37606596c14140f56219c810",
+            "source_file": "data/raw/ait_ads/fox_wazuh.json",
+            "source_record": 4958,
+            "raw_fingerprint": "d512c1cd22a183fb7e4a811b677d909b98c1b16b8782b3bf661b1f7ba7be04dc"
+          }
+        }
+      ]
+    },
+    "low/partial": {
+      "representation": "TheHive 5 case/linked-alert/observable local projection v1",
+      "representation_sources": [
+        "https://docs.strangebee.com/thehive/user-guides/analyst-corner/cases/about-cases/",
+        "https://docs.strangebee.com/thehive/user-guides/analyst-corner/alerts/about-alerts/"
+      ],
+      "local_id": "fox:incident-069",
+      "case": {
+        "title": "Candidate incident fox:incident-069",
+        "description": "Automatically correlated group of 47 observed alerts; requires investigation.",
+        "startDate": 1642227905000,
+        "status": "New",
+        "tags": [
+          "scenario:fox",
+          "candidate-incident"
+        ],
+        "assignee": null
+      },
+      "assessment": {
+        "candidate_incident": true,
+        "confirmation": "unconfirmed",
+        "disposition": null,
+        "business_impact": null,
+        "asset_criticality": null,
+        "confidence": null,
+        "analyst_priority": null,
+        "note": "New is local investigation workflow state, not evidence of confirmation."
+      },
+      "observed_time_end": "2022-01-15T06:34:13Z",
+      "incident_severity": {
+        "method": "maximum_linked_alert_severity",
+        "source": "https://support.kaspersky.com/kedr-expert/221314",
+        "severity": "low",
+        "scale": [
+          "low",
+          "medium",
+          "high",
+          "critical"
+        ],
+        "interpretation": "ordinal incident severity, not probability or analyst-assigned incident priority",
+        "coverage": "partial",
+        "known_alerts": 29,
+        "unknown_alerts": 18,
+        "severity_counts": {
+          "low": 29,
+          "unknown": 18
+        },
+        "adaptation": "Maximum over known source-normalized severities only; unknown stays missing."
+      },
+      "observables": [
+        {
+          "dataType": "ip",
+          "data": "172.17.131.81",
+          "tags": [
+            "role:host"
+          ],
+          "assessment": "observed; IOC status not assessed"
+        },
+        {
+          "dataType": "hostname",
+          "data": "mail",
+          "tags": [
+            "role:host"
+          ],
+          "assessment": "observed; IOC status not assessed"
+        },
+        {
+          "dataType": "other",
+          "data": "<daniel.morgan>,",
+          "tags": [
+            "role:user"
+          ],
+          "assessment": "observed; IOC status not assessed"
+        },
+        {
+          "dataType": "other",
+          "data": "daniel.morgan",
+          "tags": [
+            "role:user"
+          ],
+          "assessment": "observed; IOC status not assessed"
+        },
+        {
+          "dataType": "other",
+          "data": "hwarren",
+          "tags": [
+            "role:user"
+          ],
+          "assessment": "observed; IOC status not assessed"
+        },
+        {
+          "dataType": "ip",
+          "data": "172.17.130.196",
+          "tags": [
+            "role:source_ip"
+          ],
+          "assessment": "observed; IOC status not assessed"
+        },
+        {
+          "dataType": "ip",
+          "data": "172.17.131.81",
+          "tags": [
+            "role:source_ip"
+          ],
+          "assessment": "observed; IOC status not assessed"
+        }
+      ],
+      "unconfirmed_technique_annotations": [
+        {
+          "id": "T1136",
+          "name": "Create Account",
+          "basis": "deterministic event/message marker; not confirmed technique execution",
+          "evidence_alert_ids": [
+            "aminer-018408ab1eea6e51",
+            "aminer-e9f707802a4dd62f",
+            "aminer-9ac4badccf91a430"
+          ],
+          "evidence_refs": [
+            "evidence-dfcc7de204dcdf8586154a394240232d249742fd9e85d5b8c7f4c524bdd4b1fc",
+            "evidence-befd02d3f27f6ecb0d1e9a024feaf46a26f044fa6fc82da58404e462843b7c6a",
+            "evidence-2f217262020be84c30b2272bd300c442abd57a7649b430c4b3ade115ce44626a"
+          ]
+        }
+      ],
+      "grouping": {
+        "policy": "bounded",
+        "max_duration_minutes": 15,
+        "inactivity_minutes": 15,
+        "entity_policy": "any"
+      },
+      "legacy_baseline": {
+        "risk_score": 44,
+        "risk_level": "medium",
+        "risk_reason": {
+          "maximum_severity": 2,
+          "severity_points": 8,
+          "alert_volume_points": 20,
+          "entity_points": 6,
+          "attack_mapping_points": 10,
+          "cap": 100
+        },
+        "priority_method": "rule-based",
+        "summary": "Candidate incident in scenario fox: 47 observed alerts over 2022-01-15T06:25:05Z to 2022-01-15T06:34:13Z (548 seconds). Observed event types: NewMatchPathDetector (13), dovecot_authentication_success_jan_15_06_26_59_mail_dovecot_imap_login_login_use (9), dovecot_authentication_success_jan_15_06_28_13_mail_dovecot_imap_login_login_use (6); 10 other event types. Entities \u2014 host: 172.17.131.81, mail; user: <daniel.morgan>,, daniel.morgan, hwarren; source_ip: 172.17.130.196, 172.17.131.81; destination_ip: unknown. Rule-based priority: medium (44/100); not an attack probability. These observations do not establish causality or a confirmed attack. Missing evidence fields (alert counts): user=39, source_ip=42, destination_ip=47, severity=18."
+      },
+      "unavailable_workflow_fields": [
+        "closure date",
+        "disposition",
+        "assignee",
+        "TLP",
+        "PAP",
+        "analyst tasks"
+      ],
+      "alert_count": 47,
+      "first_three_alerts": [
+        {
+          "type": "NewMatchPathDetector",
+          "source": "aminer",
+          "sourceRef": "370b21de4d364d028e60a3d13911e43af1cde604042c71a89aadf41e3e80c0b8",
+          "date": 1642227905000,
+          "title": "NewMatchPathDetector",
+          "description": "AMiner: New event type. \u2014 2022-01-15 06:25:05 1n8cUq-0002NE-W0 Completed",
+          "evidence_locator": {
+            "card_file": "outputs/ait_ads_v3_15m/fox_incidents.json",
+            "card_file_sha256": "dceae413a295733565a17080d7489129aa7d57b362926b30bcbc170827aa43ae",
+            "incident_id": "incident-069",
+            "evidence_index": 0,
+            "evidence_ref": "evidence-7f7ce5be7f16f3842637422babf2ceaea5ce8f44a5cb2241c5874144e0278422",
+            "source_file": "data/raw/ait_ads/fox_aminer.json",
+            "source_record": 351,
+            "raw_fingerprint": "d5d2a9a5a5e1161b342aac1d885c8365cbf89f0fb4f9059757aacf57a83e0703"
+          }
+        },
+        {
+          "type": "NewMatchPathDetector",
+          "source": "aminer",
+          "sourceRef": "02a9ec7c33286437e18697dd3a157d95db737d74068381a31584a50f1d5aface",
+          "date": 1642227905000,
+          "title": "NewMatchPathDetector",
+          "description": "AMiner: New event type. \u2014 2022-01-15 06:25:05 1n8cUq-0002NE-W0 <= root@mailserver.price.fox.org U=root P=local S=2213",
+          "evidence_locator": {
+            "card_file": "outputs/ait_ads_v3_15m/fox_incidents.json",
+            "card_file_sha256": "dceae413a295733565a17080d7489129aa7d57b362926b30bcbc170827aa43ae",
+            "incident_id": "incident-069",
+            "evidence_index": 1,
+            "evidence_ref": "evidence-c1e4a1d2e60e1a068e16d405ba8ac76f629d5ac30677c35ba35958b9c37717d5",
+            "source_file": "data/raw/ait_ads/fox_aminer.json",
+            "source_record": 349,
+            "raw_fingerprint": "4ad9b47b5b508d6b227cdfbe8c86580adc5a789f09180dd35c91bd2b44083ee2"
+          }
+        },
+        {
+          "type": "NewMatchPathDetector",
+          "source": "aminer",
+          "sourceRef": "af0a0442cda2defbe47139c66d11a18a5ff2eea7366957b6f28f528b6ed12df1",
+          "date": 1642227905000,
+          "title": "NewMatchPathDetector",
+          "description": "AMiner: New event type. \u2014 2022-01-15 06:25:05 1n8cUq-0002NE-W0 => /var/mail/mail <root@mailserver.price.fox.org> R=mail4root T=address_file",
+          "evidence_locator": {
+            "card_file": "outputs/ait_ads_v3_15m/fox_incidents.json",
+            "card_file_sha256": "dceae413a295733565a17080d7489129aa7d57b362926b30bcbc170827aa43ae",
+            "incident_id": "incident-069",
+            "evidence_index": 2,
+            "evidence_ref": "evidence-f03923c57b12cdd90b89b9ce95786c6becddb65340e95ebfb63e33fde89dfd30",
+            "source_file": "data/raw/ait_ads/fox_aminer.json",
+            "source_record": 350,
+            "raw_fingerprint": "6026cab60f794fbe136c0a5b14a981d88c644b407a6c748708bba4b10096f926"
+          }
+        }
+      ]
+    },
+    "unknown/unavailable": {
+      "representation": "TheHive 5 case/linked-alert/observable local projection v1",
+      "representation_sources": [
+        "https://docs.strangebee.com/thehive/user-guides/analyst-corner/cases/about-cases/",
+        "https://docs.strangebee.com/thehive/user-guides/analyst-corner/alerts/about-alerts/"
+      ],
+      "local_id": "fox:incident-823",
+      "case": {
+        "title": "Candidate incident fox:incident-823",
+        "description": "Automatically correlated group of 12 observed alerts; requires investigation.",
+        "startDate": 1642445810000,
+        "status": "New",
+        "tags": [
+          "scenario:fox",
+          "candidate-incident"
+        ],
+        "assignee": null
+      },
+      "assessment": {
+        "candidate_incident": true,
+        "confirmation": "unconfirmed",
+        "disposition": null,
+        "business_impact": null,
+        "asset_criticality": null,
+        "confidence": null,
+        "analyst_priority": null,
+        "note": "New is local investigation workflow state, not evidence of confirmation."
+      },
+      "observed_time_end": "2022-01-17T18:59:26Z",
+      "incident_severity": {
+        "method": "maximum_linked_alert_severity",
+        "source": "https://support.kaspersky.com/kedr-expert/221314",
+        "severity": null,
+        "scale": [
+          "low",
+          "medium",
+          "high",
+          "critical"
+        ],
+        "interpretation": "ordinal incident severity, not probability or analyst-assigned incident priority",
+        "coverage": "unavailable",
+        "known_alerts": 0,
+        "unknown_alerts": 12,
+        "severity_counts": {
+          "unknown": 12
+        },
+        "adaptation": "Maximum over known source-normalized severities only; unknown stays missing."
+      },
+      "observables": [
+        {
+          "dataType": "ip",
+          "data": "172.17.131.81",
+          "tags": [
+            "role:host"
+          ],
+          "assessment": "observed; IOC status not assessed"
+        },
+        {
+          "dataType": "other",
+          "data": "hannah.warren",
+          "tags": [
+            "role:user"
+          ],
+          "assessment": "observed; IOC status not assessed"
+        },
+        {
+          "dataType": "ip",
+          "data": "172.17.131.81",
+          "tags": [
+            "role:source_ip"
+          ],
+          "assessment": "observed; IOC status not assessed"
+        }
+      ],
+      "unconfirmed_technique_annotations": [
+        {
+          "id": "T1136",
+          "name": "Create Account",
+          "basis": "deterministic event/message marker; not confirmed technique execution",
+          "evidence_alert_ids": [
+            "aminer-2f86d2d82aed3d43",
+            "aminer-3777c78b37349cf5",
+            "aminer-3a33b4f9804875c5",
+            "aminer-e27ab2a9a0ba9ded",
+            "aminer-e5b25ffdd09eb020",
+            "aminer-f04f4d076478f87c",
+            "aminer-033b55f6cbf2da05",
+            "aminer-20a85a4acd30a2fb",
+            "aminer-248248cc6dcb96bf",
+            "aminer-adbad7c61b76fc95",
+            "aminer-6413aa74098c5a62",
+            "aminer-7f78681608fcf96b"
+          ],
+          "evidence_refs": [
+            "evidence-6707c7b8d69a0e1d4fc707e6d748c0f42c95d27a71c60a36ba9dfa79ace16502",
+            "evidence-ab808c0317e6ebcfaf09d34fd5b87905aeea67322ce0196f85a643d3184fbfc9",
+            "evidence-f2e032eb912ce000d8e8fe631eeb2006e32feab317a157a107f145a970545548",
+            "evidence-90bc5757028055d847f470e1b9a9fe3925643673dc2397fe19fed3c4ee7c46d3",
+            "evidence-ac7cde98e715cf34f2622e4000b04ab16516a3803b3abc3c190674e81061c8de",
+            "evidence-ae91108464f2b497933d8780261e00995fa305156a69d08de5223690c506ada6",
+            "evidence-4dbef91dcac8bc58e768c5a120fdfa9a159c0d6a8ec4567ef9c84cd92b26de8e",
+            "evidence-97f95712da84679ec5f8a56719c767bc7b9a1dd637c097f81b0e8462da55e8c5",
+            "evidence-9f9ce06827609f710db2c67039624deec91d6c7843cd2502a92c4501c8d9f448",
+            "evidence-b577a0f3542752e4fc24a5a542e26ea3f924faa9ca6c16fc7601992f0dd826c6",
+            "evidence-f2bee546cc8bfd5d3c44bfc8094a9ceaaceba3b2d8aad0a0c5b988349f62a55a",
+            "evidence-93e4fd80830bfff69cbfc4f3d8262989eb1ebc45184e99ba0342b2c37c88bbc1"
+          ]
+        }
+      ],
+      "grouping": {
+        "policy": "bounded",
+        "max_duration_minutes": 15,
+        "inactivity_minutes": 15,
+        "entity_policy": "any"
+      },
+      "legacy_baseline": {
+        "risk_score": 40,
+        "risk_level": "medium",
+        "risk_reason": {
+          "maximum_severity": 1,
+          "severity_points": 4,
+          "alert_volume_points": 20,
+          "entity_points": 6,
+          "attack_mapping_points": 10,
+          "cap": 100
+        },
+        "priority_method": "rule-based",
+        "summary": "Candidate incident in scenario fox: 12 observed alerts over 2022-01-17T18:56:50Z to 2022-01-17T18:59:26Z (156 seconds). Observed event types: NewMatchPathValueComboDetector (12). Entities \u2014 host: 172.17.131.81; user: hannah.warren; source_ip: 172.17.131.81; destination_ip: unknown. Rule-based priority: medium (40/100); not an attack probability. These observations do not establish causality or a confirmed attack. Missing evidence fields (alert counts): destination_ip=12, severity=12."
+      },
+      "unavailable_workflow_fields": [
+        "closure date",
+        "disposition",
+        "assignee",
+        "TLP",
+        "PAP",
+        "analyst tasks"
+      ],
+      "alert_count": 12,
+      "first_three_alerts": [
+        {
+          "type": "NewMatchPathValueComboDetector",
+          "source": "aminer",
+          "sourceRef": "e67b5c791d1fcbbac31c3c7e826096312d15fcbd82c464868e2cfec9a49183d5",
+          "date": 1642445810000,
+          "title": "NewMatchPathValueComboDetector",
+          "description": "AMiner: New user_acct parameter combination in Audit logs. \u2014 type=USER_ACCT msg=audit(1642445810.525:7560): pid=4864 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:accounting acct=\"hannah.warren\" exe=\"/usr/lib/dovecot/auth\" hostname=172.17.131.81 addr=172.17.131.81 terminal=dovecot res=success'",
+          "evidence_locator": {
+            "card_file": "outputs/ait_ads_v3_15m/fox_incidents.json",
+            "card_file_sha256": "dceae413a295733565a17080d7489129aa7d57b362926b30bcbc170827aa43ae",
+            "incident_id": "incident-823",
+            "evidence_index": 0,
+            "evidence_ref": "evidence-6707c7b8d69a0e1d4fc707e6d748c0f42c95d27a71c60a36ba9dfa79ace16502",
+            "source_file": "data/raw/ait_ads/fox_aminer.json",
+            "source_record": 896,
+            "raw_fingerprint": "2f86d2d82aed3d43a770ac38b819fe6cd1762d0e7e0fdd89ca06fc64505377de"
+          }
+        },
+        {
+          "type": "NewMatchPathValueComboDetector",
+          "source": "aminer",
+          "sourceRef": "c880ef745943e78d84b4f3dfdf98ee6e066e9e67af8d3570c84e5cd816db4e12",
+          "date": 1642445810000,
+          "title": "NewMatchPathValueComboDetector",
+          "description": "AMiner: New user_acct parameter combination in Audit logs. \u2014 type=USER_ACCT msg=audit(1642445810.413:7556): pid=4864 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:accounting acct=\"hannah.warren\" exe=\"/usr/lib/dovecot/auth\" hostname=172.17.131.81 addr=172.17.131.81 terminal=dovecot res=success'",
+          "evidence_locator": {
+            "card_file": "outputs/ait_ads_v3_15m/fox_incidents.json",
+            "card_file_sha256": "dceae413a295733565a17080d7489129aa7d57b362926b30bcbc170827aa43ae",
+            "incident_id": "incident-823",
+            "evidence_index": 1,
+            "evidence_ref": "evidence-90bc5757028055d847f470e1b9a9fe3925643673dc2397fe19fed3c4ee7c46d3",
+            "source_file": "data/raw/ait_ads/fox_aminer.json",
+            "source_record": 892,
+            "raw_fingerprint": "e27ab2a9a0ba9dede9a8b9b55eeb111de3ff72ced794946f78a9345925be2f2a"
+          }
+        },
+        {
+          "type": "NewMatchPathValueComboDetector",
+          "source": "aminer",
+          "sourceRef": "b99aa9f4b71ac9389a23bd867fb7e52321ba08a599cb2685bc22d11fc636659c",
+          "date": 1642445810000,
+          "title": "NewMatchPathValueComboDetector",
+          "description": "AMiner: New user_auth parameter combination in Audit logs. \u2014 type=USER_AUTH msg=audit(1642445810.413:7555): pid=4864 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:authentication acct=\"hannah.warren\" exe=\"/usr/lib/dovecot/auth\" hostname=172.17.131.81 addr=172.17.131.81 terminal=dovecot res=success'",
+          "evidence_locator": {
+            "card_file": "outputs/ait_ads_v3_15m/fox_incidents.json",
+            "card_file_sha256": "dceae413a295733565a17080d7489129aa7d57b362926b30bcbc170827aa43ae",
+            "incident_id": "incident-823",
+            "evidence_index": 2,
+            "evidence_ref": "evidence-ab808c0317e6ebcfaf09d34fd5b87905aeea67322ce0196f85a643d3184fbfc9",
+            "source_file": "data/raw/ait_ads/fox_aminer.json",
+            "source_record": 891,
+            "raw_fingerprint": "3777c78b37349cf5f44f82c25fbfa62c1b109b0cee59cffe9b446f5c6d9acc99"
+          }
+        }
+      ]
+    },
+    "low/complete": {
+      "representation": "TheHive 5 case/linked-alert/observable local projection v1",
+      "representation_sources": [
+        "https://docs.strangebee.com/thehive/user-guides/analyst-corner/cases/about-cases/",
+        "https://docs.strangebee.com/thehive/user-guides/analyst-corner/alerts/about-alerts/"
+      ],
+      "local_id": "fox:incident-822",
+      "case": {
+        "title": "Candidate incident fox:incident-822",
+        "description": "Automatically correlated group of 65 observed alerts; requires investigation.",
+        "startDate": 1642445574000,
+        "status": "New",
+        "tags": [
+          "scenario:fox",
+          "candidate-incident"
+        ],
+        "assignee": null
+      },
+      "assessment": {
+        "candidate_incident": true,
+        "confirmation": "unconfirmed",
+        "disposition": null,
+        "business_impact": null,
+        "asset_criticality": null,
+        "confidence": null,
+        "analyst_priority": null,
+        "note": "New is local investigation workflow state, not evidence of confirmation."
+      },
+      "observed_time_end": "2022-01-17T19:05:09Z",
+      "incident_severity": {
+        "method": "maximum_linked_alert_severity",
+        "source": "https://support.kaspersky.com/kedr-expert/221314",
+        "severity": "low",
+        "scale": [
+          "low",
+          "medium",
+          "high",
+          "critical"
+        ],
+        "interpretation": "ordinal incident severity, not probability or analyst-assigned incident priority",
+        "coverage": "complete",
+        "known_alerts": 65,
+        "unknown_alerts": 0,
+        "severity_counts": {
+          "low": 65
+        },
+        "adaptation": null
+      },
+      "observables": [
+        {
+          "dataType": "hostname",
+          "data": "mail",
+          "tags": [
+            "role:host"
+          ],
+          "assessment": "observed; IOC status not assessed"
+        },
+        {
+          "dataType": "other",
+          "data": "hwarren",
+          "tags": [
+            "role:user"
+          ],
+          "assessment": "observed; IOC status not assessed"
+        },
+        {
+          "dataType": "ip",
+          "data": "172.17.130.196",
+          "tags": [
+            "role:source_ip"
+          ],
+          "assessment": "observed; IOC status not assessed"
+        }
+      ],
+      "unconfirmed_technique_annotations": [],
+      "grouping": {
+        "policy": "bounded",
+        "max_duration_minutes": 15,
+        "inactivity_minutes": 15,
+        "entity_policy": "any"
+      },
+      "legacy_baseline": {
+        "risk_score": 34,
+        "risk_level": "medium",
+        "risk_reason": {
+          "maximum_severity": 2,
+          "severity_points": 8,
+          "alert_volume_points": 20,
+          "entity_points": 6,
+          "attack_mapping_points": 0,
+          "cap": 100
+        },
+        "priority_method": "rule-based",
+        "summary": "Candidate incident in scenario fox: 65 observed alerts over 2022-01-17T18:52:54Z to 2022-01-17T19:05:09Z (735 seconds). Observed event types: dovecot_authentication_success_jan_17_18_56_50_mail_dovecot_imap_login_login_use (9), dovecot_authentication_success_jan_17_18_52_54_mail_dovecot_imap_login_login_use (3), dovecot_authentication_success_jan_17_18_55_31_mail_dovecot_imap_login_login_use (3); 20 other event types. Entities \u2014 host: mail; user: hwarren; source_ip: 172.17.130.196; destination_ip: unknown. Rule-based priority: medium (34/100); not an attack probability. These observations do not establish causality or a confirmed attack. Missing evidence fields (alert counts): user=60, source_ip=64, destination_ip=65."
+      },
+      "unavailable_workflow_fields": [
+        "closure date",
+        "disposition",
+        "assignee",
+        "TLP",
+        "PAP",
+        "analyst tasks"
+      ],
+      "alert_count": 65,
+      "first_three_alerts": [
+        {
+          "type": "dovecot_authentication_success_jan_17_18_52_54_mail_dovecot_imap_login_login_use",
+          "source": "wazuh",
+          "sourceRef": "f8ed4165d19db19c4100678d7c2fb660282189baf1bcece74b383ab3e35de33f",
+          "date": 1642445574000,
+          "title": "dovecot_authentication_success_jan_17_18_52_54_mail_dovecot_imap_login_login_use",
+          "description": "Dovecot Authentication Success.",
+          "evidence_locator": {
+            "card_file": "outputs/ait_ads_v3_15m/fox_incidents.json",
+            "card_file_sha256": "dceae413a295733565a17080d7489129aa7d57b362926b30bcbc170827aa43ae",
+            "incident_id": "incident-822",
+            "evidence_index": 0,
+            "evidence_ref": "evidence-84a266a0143e152617d27745a9bb5a1b5ac1ac2c3943395e17592e3b4621bc8a",
+            "source_file": "data/raw/ait_ads/fox_wazuh.json",
+            "source_record": 30664,
+            "raw_fingerprint": "0a89c0622a8e210578a9cef9c029d80d48ca452a27affc0bb356a27aa7b5e886"
+          }
+        },
+        {
+          "type": "dovecot_authentication_success_jan_17_18_52_54_mail_dovecot_imap_login_login_use",
+          "source": "wazuh",
+          "sourceRef": "565e692f81140bd0f92e130bf1fa70234709a3aefc50c58eccf563c6166c14dc",
+          "date": 1642445574000,
+          "title": "dovecot_authentication_success_jan_17_18_52_54_mail_dovecot_imap_login_login_use",
+          "description": "Dovecot Authentication Success.",
+          "evidence_locator": {
+            "card_file": "outputs/ait_ads_v3_15m/fox_incidents.json",
+            "card_file_sha256": "dceae413a295733565a17080d7489129aa7d57b362926b30bcbc170827aa43ae",
+            "incident_id": "incident-822",
+            "evidence_index": 1,
+            "evidence_ref": "evidence-b19d112890b8400f4c43e8f3979ece1bf438581857b6a8b0eebb6c7d86c999ff",
+            "source_file": "data/raw/ait_ads/fox_wazuh.json",
+            "source_record": 30663,
+            "raw_fingerprint": "ff0127bfe371ec6295e33d2a91682ab9f5e3a4ff12b88dcf225d530f9a6236bb"
+          }
+        },
+        {
+          "type": "dovecot_authentication_success_jan_17_18_52_54_mail_dovecot_imap_login_login_use",
+          "source": "wazuh",
+          "sourceRef": "fb51e88e505aa31efc8592952cd15a6d00c8c56977609cc671c4c376c2843689",
+          "date": 1642445574000,
+          "title": "dovecot_authentication_success_jan_17_18_52_54_mail_dovecot_imap_login_login_use",
+          "description": "Dovecot Authentication Success.",
+          "evidence_locator": {
+            "card_file": "outputs/ait_ads_v3_15m/fox_incidents.json",
+            "card_file_sha256": "dceae413a295733565a17080d7489129aa7d57b362926b30bcbc170827aa43ae",
+            "incident_id": "incident-822",
+            "evidence_index": 2,
+            "evidence_ref": "evidence-ff5e5869f5387d0bb68d9364eb8c94b50859babc7ced0b01c63b4bf014f6083d",
+            "source_file": "data/raw/ait_ads/fox_wazuh.json",
+            "source_record": 30662,
+            "raw_fingerprint": "d27856962b4d9c03e1d257f71f2514e3eff6448f9fa5eaab89a9e598e94707a0"
+          }
+        }
+      ]
+    }
+  },
+  "scope": "All cards in the specified directory; no ranking ground truth or analyst validation.",
+  "code_sha256": {
+    "src/triage/reference_cases.py": "7d428283647d8ac5b2458769b24aac96b8594c4200a468bedf596c0ab871de81",
+    "scripts/adopt_reference_cases.py": "93d907c0ce519dc0e579452391b6ccf768babd99c47c640974baadb667a3d9f7"
+  }
+}

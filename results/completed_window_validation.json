@@ -1,0 +1,51 @@
+{
+  "validation_passed": true,
+  "metrics_sha256": "4f3c02186ca9caabe9e0db47e49431a64a7925e51c869ced457c968dc209ad30",
+  "durations": {
+    "1": {
+      "all_nonempty_feature_rows_checked": 158025,
+      "predictions_checked": 8020,
+      "fixed_ten_class_macro_f1_absent_zero": 0.390493,
+      "one_second_predictions_match_historical": true,
+      "test_only_classes": {}
+    },
+    "10": {
+      "all_nonempty_feature_rows_checked": 106005,
+      "predictions_checked": 2287,
+      "fixed_ten_class_macro_f1_absent_zero": 0.349161,
+      "one_second_predictions_match_historical": null,
+      "test_only_classes": {}
+    },
+    "30": {
+      "all_nonempty_feature_rows_checked": 59261,
+      "predictions_checked": 1145,
+      "fixed_ten_class_macro_f1_absent_zero": 0.313602,
+      "one_second_predictions_match_historical": null,
+      "test_only_classes": {
+        "wardbeck": [
+          "privilege_escalation"
+        ]
+      }
+    },
+    "60": {
+      "all_nonempty_feature_rows_checked": 35341,
+      "predictions_checked": 663,
+      "fixed_ten_class_macro_f1_absent_zero": 0.182434,
+      "one_second_predictions_match_historical": null,
+      "test_only_classes": {
+        "harrison": [
+          "service_scans"
+        ],
+        "santos": [
+          "webshell"
+        ]
+      }
+    }
+  },
+  "checks": [
+    "Every nonempty row independently reconstructed by sorted prefix sums and timestamp search",
+    "All labels and exclusion reasons; empty/partial counts; alert and second coverage; observed waiting time",
+    "Complete unique held-out prediction coverage; sklearn pooled and fold matrices and P/R/F1/support",
+    "Whole-scenario folds; training-only scaler and balancing; exact historical 1s predictions"
+  ]
+}

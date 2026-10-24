@@ -1,9 +1,36 @@
 # capston-proj
 # AI-Assisted Security Alert Triage
 
-This capstone project builds an **offline security-alert triage prototype**. It organizes alerts from different detection tools into candidate incident cards, ranks those cards using explicit rules, and preserves supporting alert evidence.
+This capstone project builds an **offline security-alert triage prototype**. It organizes alerts from different detection tools into candidate investigations and preserves supporting alert evidence. The current reference export adopts TheHive's case/linked-alert/observable structure and a documented maximum-linked-alert severity method, with unknown inputs disclosed. The original numeric priority formula remains a historical baseline.
 
-A separate machine-learning experiment compares **attack-phase classification from one-second alert windows** using Logistic Regression, Random Forest, and histogram gradient boosting. Its predictions are not attached to incident cards and do not determine their risk scores.
+Separate machine-learning experiments compare **completed observation-window durations** using fixed Logistic Regression, then **models on identical one-second windows** using Logistic Regression, Random Forest, and histogram gradient boosting. Predictions do not determine incident severity. All AIT interval labels are phase proxies, and all eight scenarios have already informed development.
+
+## Current study: reference cases and controlled experiments (October 24, 2026)
+
+Read [the incident-method research and field mapping](results/REFERENCE_INCIDENT_METHODS.md) and [the controlled experimental report](results/CONTROLLED_EXPERIMENTS.md) for sources, policies, comparison tables, per-class/per-scenario results, confusion matrices, timings, limitations and reproduction commands.
+
+- **Incident representation and scoring:** local projection of TheHive investigation cases, linked alerts and observables; Kaspersky EDR Expert's maximum-linked-alert **severity**, not an attack probability or an invented 0–100 score. All 12,404 existing bounded candidate groups and 2,655,236 alert links are preserved. There are 481 partial-severity and 1,505 unscored cases; no missing AMiner severity is imputed. Native TheHive API compatibility and ranking accuracy are not claimed.
+- **Experiment A — fixed model, varying completed windows:** pooled macro F1 is **0.390493 / 0.387957 / 0.348446 / 0.304056** for 1/10/30/60 seconds, with **8,020 / 2,287 / 1,145 / 663** scored examples. Larger windows change class mix, exclude short phases and introduce waiting delay. They do not improve the reference under this protocol.
+- **Experiment B — fixed one-second data, varying models:** the completed historical comparison directly answers the question and has been independently revalidated. LR / RF / histogram boosting macro F1 is **0.390493 / 0.393938 / 0.390222**. RF's small pooled gain is uneven, and both trees retain serious weak-phase failures. The one-second representation was fixed independently of A's new results.
+- **Recommendation:** retain one-second Logistic Regression as the completed-window reference. Keep the existing trailing-history results separate: adding past 30-second evidence to a one-second target is not a 30-second completed target. These are development comparisons, not an untouched final evaluation or calibrated risk assessment.
+
+The [frozen protocol](configs/completed_window_protocol.json), [ML results](results/completed_window_comparison.json), [ML validation](results/completed_window_validation.json), [case/scoring audit](results/reference_case_adoption.json), and [case validation](results/reference_case_validation.json) provide inspectable provenance. The full suite passed **208 tests**. Generated JSONL stays under Git-ignored `outputs/`; raw inputs must be available to reproduce full-data runs.
+
+From the repository root, the new entry points are:
+
+```bash
+PYTHONPATH=src OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 \
+  .venv/bin/python scripts/compare_completed_windows.py
+PYTHONPATH=src OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 \
+  .venv/bin/python scripts/validate_completed_windows.py
+PYTHONPATH=src .venv/bin/python scripts/report_completed_windows.py
+PYTHONPATH=src OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 \
+  .venv/bin/python scripts/adopt_reference_cases.py
+PYTHONPATH=src OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 \
+  .venv/bin/python scripts/validate_reference_cases.py
+```
+
+These defaults name the saved run. To repeat it, select fresh output paths as documented in the two reports; experiment/export commands refuse existing outputs. The sections below retain the historical pipeline and development milestones. `triage.main` and the existing viewer still expose the legacy cards and score; the new `adopt_reference_cases.py` command produces the adopted reference view without altering those baselines.
 
 ## Problem and goal
 

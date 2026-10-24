@@ -1,0 +1,13 @@
+{
+  "validation_passed": true,
+  "adoption_audit_sha256": "0f41ab60e0bff9c3f6f100abfba0bcf52597d623b7ee9d1ca3fa12a7bbf21b3c",
+  "cases_checked": 12404,
+  "alert_links_checked": 2655236,
+  "checks": [
+    "Every original card and alert conserved; hashes and unique alert source references",
+    "Every severity independently recomputed; unknown/partial coverage checked",
+    "Every evidence/raw-source locator and original message reconciled",
+    "All historical score/reason/summary values preserved; all groups remain unconfirmed"
+  ],
+  "limits": "No analyst ground truth; no claim of ranking accuracy or full TheHive API compatibility."
+}
