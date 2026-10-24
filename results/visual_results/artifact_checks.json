@@ -1,0 +1,32 @@
+{
+  "validation_passed": true,
+  "png_count": 9,
+  "svg_count": 9,
+  "outputs": {
+    "00_professor_overview.png": "9544839ae33c1d5586d8e0162f5c249ecae8ab75a60758a39baf82669243d059",
+    "00_professor_overview.svg": "b354d0d249db8b87bcff43f3fca5840449a8f93968c377470e485829a0c2ede7",
+    "01_window_overview.png": "0c593016e24946c1c724d66453bff4b73180f8ddae7437b80251f8330d74dbff",
+    "01_window_overview.svg": "541512553445bb224cd3c2b01b91abd83ffb94e87b457db81bce4e344dedee0a",
+    "02_window_phase_heatmap.png": "46c99eca92337b52e147734169444d049591e11b4b27d7118b1b3579b42e8a56",
+    "02_window_phase_heatmap.svg": "57477bab0ae2872824a1d0b5969d6cef8f4d349172ecdc1cc29b93fd9429b1c7",
+    "03_model_overview.png": "924e692376e371740e4897dbae263705354f69fe8e9b57a6780f0c8693ef9754",
+    "03_model_overview.svg": "3823c4e9777381df28d3a7c7ec7f8466ec34f9a3c96f508216d1277d6ca412b6",
+    "04_model_scenario_consistency.png": "836d5b9ca88135657b6203e1ed7218f245d3fffdc358f32ab67668f43301ee21",
+    "04_model_scenario_consistency.svg": "cae0bec4871cc9d5f7e37d6e8e3c02751beb3c1be70788138d5e52b86c44e38d",
+    "07_incident_severity_legacy.png": "073fa51de998893dd9fd3d2d8bc7cda7e2e072e48529bbc2132025891c1edc8f",
+    "07_incident_severity_legacy.svg": "934a7d2b22cd997d85d96eb8bcd87f50656fd68c4a270b74f9d957ad8bd2597d",
+    "08_traceable_case.png": "9515a0435c18a3ecf148f86fa51fb90f7e97030241fd7e3c4a223f00dbec5875",
+    "08_traceable_case.svg": "e43d894b89c14f8f1ea3f10c870716119fa98a86aab86cd023fd5fd1a860b433",
+    "05_window_confusion_matrices.png": "483c699b4e4fcba844bba819eb98753aa148636a5d326d8f565a2a61a2ddf568",
+    "05_window_confusion_matrices.svg": "4a7ef2234c40337e1315c53c435b2569d4fdad139d16bbf58f425b2ec599867c",
+    "06_model_confusion_matrices.png": "4259731a374bea8468494a2624691cc0528ade4c04dff953ab78134606cc6521",
+    "06_model_confusion_matrices.svg": "a105d05b943891c0ebbf285fe1e259efdb538fa48c833f82e381b2691c744d2e",
+    "FIGURE_BOOKLET.pdf": "df8a1b464ec28e7167242144e3c0800d067013ecc0b4425f1dc0b7e4c7083c7d"
+  },
+  "seven_confusion_table_pairs_reconciled": true,
+  "pdf_pages": 9,
+  "pdf_has_raster_images": false,
+  "all_original_source_hashes_unchanged": true,
+  "plotting_script_matches_verification": true,
+  "csv_tables": 21
+}

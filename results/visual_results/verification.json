@@ -1,0 +1,130 @@
+{
+  "checks": [
+    "All three saved independent validations pass and match current result SHA-256 hashes",
+    "Frozen protocol, model parameters and measured A/B/reference implementation hashes match",
+    "Every plotted pooled/fold metric independently recomputed from confusion counts; supports, means and differences reconcile",
+    "Severity/coverage/legacy frequency totals reconcile; real case maximum and missingness reconcile"
+  ],
+  "prediction_checks": {
+    "B": "Verified identical identities/labels and matrices from saved prediction JSONL",
+    "A_1s": "Saved prediction hash verified",
+    "A_10s": "Saved prediction hash verified",
+    "A_30s": "Saved prediction hash verified",
+    "A_60s": "Saved prediction hash verified"
+  },
+  "real_case_checked_in_local_export": true,
+  "viewer_still_uses_legacy_score": true,
+  "git_head": "a8b8d32fb01b66f41231d733fb740e2f8c532660",
+  "git_status_before": "?? requirements-visual.txt\n?? results/VISUAL_RESULTS.md\n?? results/visual_results/\n?? scripts/plot_visual_results.py\n",
+  "source_sha256": {
+    "configs/completed_window_protocol.json": "059bd456d0b6f66d1ec9048c1947037d236df2ceef5b6735883e32686d1fa7de",
+    "results/CONTROLLED_EXPERIMENTS.md": "8a8162f5eb8a95cd627caade6b00dba46ef74ed2ee1baff553ae94dadb3c9281",
+    "results/REFERENCE_INCIDENT_METHODS.md": "234a33a1631cdb4ea8aef07e6fb6cdcf08553299d2b1282d56fd2d6d062c2fbd",
+    "results/completed_window_comparison.json": "4f3c02186ca9caabe9e0db47e49431a64a7925e51c869ced457c968dc209ad30",
+    "results/completed_window_validation.json": "6402d38ee86ad53be8f216f53f3e723e8f5665375e7ae90852691fcaa4626778",
+    "results/model_comparison.json": "638c6c8c752210b17c441c6887127df2689d7e9cfb2df8cdf8443e7a6872ae92",
+    "results/model_comparison_validation.json": "2237ae1fb41fa30d5c4925cc15ef46a157ed7e775750376aa9f5e461adf987cb",
+    "results/reference_case_adoption.json": "0f41ab60e0bff9c3f6f100abfba0bcf52597d623b7ee9d1ca3fa12a7bbf21b3c",
+    "results/reference_case_validation.json": "564753dc9b1133fc7b75bf62b0510e2a843680311a7f835eef2354b0fd7953b8",
+    "scripts/adopt_reference_cases.py": "93d907c0ce519dc0e579452391b6ccf768babd99c47c640974baadb667a3d9f7",
+    "scripts/compare_completed_windows.py": "e713d99bc64f82fcb9aea8f21d41d46233a6f00811502ab63a4ad4386410273e",
+    "scripts/validate_model_comparison.py": "ef4893ec6dfbc2a2bb9169cfda69c59a1bd459e5652cc1ca6f192830773de0a7",
+    "src/triage/completed_windows.py": "24051b0e1066a1046279793afc402cf4a558200ab63487e30a4a44daa77590c3",
+    "src/triage/label.py": "9a9a7a7b111eea4d61ff605ed35da73d83503a65759ae88cd4fae5f0c34cd68d",
+    "src/triage/ml_evaluation.py": "071d0a264ac3f1e3dd9f54c7ffde6a5365b24296e21f774ccfe293161cc7c1bc",
+    "src/triage/ml_features.py": "66069adf88c6a4f71b6ad2b2443222bf597db7ebdaef37558cdbf5bf6f8b0063",
+    "src/triage/model_comparison.py": "a5790a395005e318db353beef32dc141e19c4f8b3fb8186f77ff08f55d225b07",
+    "src/triage/reference_cases.py": "7d428283647d8ac5b2458769b24aac96b8594c4200a468bedf596c0ab871de81",
+    "src/triage/summarize.py": "c0b3edfb76b42ece656fec8b89d1bad5297cc1dc7038e81d297d21af52517fd9",
+    "src/triage/viewer.py": "0d2048045d90817b80d80fb4b29af09a49626443b72ab901eee31ecd2369be17"
+  },
+  "python": "3.12.15",
+  "numpy": "2.5.3",
+  "matplotlib": "3.10.8",
+  "script_sha256": "a5b9e62a5ac1f701bf3c7a12ea9d00f4003229070f956be0551d965431b17dd6",
+  "figures": [
+    {
+      "name": "00_professor_overview",
+      "size_inches": [
+        16.0,
+        9.0
+      ],
+      "png_dpi": 300,
+      "text_bounds_check": "passed"
+    },
+    {
+      "name": "01_window_overview",
+      "size_inches": [
+        12.0,
+        12.0
+      ],
+      "png_dpi": 300,
+      "text_bounds_check": "passed"
+    },
+    {
+      "name": "02_window_phase_heatmap",
+      "size_inches": [
+        11.0,
+        9.0
+      ],
+      "png_dpi": 300,
+      "text_bounds_check": "passed"
+    },
+    {
+      "name": "03_model_overview",
+      "size_inches": [
+        13.0,
+        6.5
+      ],
+      "png_dpi": 300,
+      "text_bounds_check": "passed"
+    },
+    {
+      "name": "04_model_scenario_consistency",
+      "size_inches": [
+        14.0,
+        7.5
+      ],
+      "png_dpi": 300,
+      "text_bounds_check": "passed"
+    },
+    {
+      "name": "07_incident_severity_legacy",
+      "size_inches": [
+        15.0,
+        10.0
+      ],
+      "png_dpi": 300,
+      "text_bounds_check": "passed"
+    },
+    {
+      "name": "08_traceable_case",
+      "size_inches": [
+        13.0,
+        7.0
+      ],
+      "png_dpi": 300,
+      "text_bounds_check": "passed"
+    },
+    {
+      "name": "05_window_confusion_matrices",
+      "size_inches": [
+        17.0,
+        15.0
+      ],
+      "png_dpi": 300,
+      "text_bounds_check": "passed"
+    },
+    {
+      "name": "06_model_confusion_matrices",
+      "size_inches": [
+        17.0,
+        15.0
+      ],
+      "png_dpi": 300,
+      "text_bounds_check": "passed"
+    }
+  ],
+  "original_sources_preserved": true,
+  "validation_passed": true
+}

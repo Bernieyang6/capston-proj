@@ -1,0 +1,342 @@
+{
+  "representation": "TheHive 5 case/linked-alert/observable local projection v1",
+  "representation_sources": [
+    "https://docs.strangebee.com/thehive/user-guides/analyst-corner/cases/about-cases/",
+    "https://docs.strangebee.com/thehive/user-guides/analyst-corner/alerts/about-alerts/"
+  ],
+  "local_id": "fox:incident-127",
+  "case": {
+    "title": "Candidate incident fox:incident-127",
+    "description": "Automatically correlated group of 204 observed alerts; requires investigation.",
+    "startDate": 1642237524000,
+    "status": "New",
+    "tags": [
+      "scenario:fox",
+      "candidate-incident"
+    ],
+    "assignee": null
+  },
+  "assessment": {
+    "candidate_incident": true,
+    "confirmation": "unconfirmed",
+    "disposition": null,
+    "business_impact": null,
+    "asset_criticality": null,
+    "confidence": null,
+    "analyst_priority": null,
+    "note": "New is local investigation workflow state, not evidence of confirmation."
+  },
+  "observed_time_end": "2022-01-15T09:19:43Z",
+  "incident_severity": {
+    "method": "maximum_linked_alert_severity",
+    "source": "https://support.kaspersky.com/kedr-expert/221314",
+    "severity": "high",
+    "scale": [
+      "low",
+      "medium",
+      "high",
+      "critical"
+    ],
+    "interpretation": "ordinal incident severity, not probability or analyst-assigned incident priority",
+    "coverage": "partial",
+    "known_alerts": 185,
+    "unknown_alerts": 19,
+    "severity_counts": {
+      "high": 2,
+      "low": 137,
+      "medium": 46,
+      "unknown": 19
+    },
+    "adaptation": "Maximum over known source-normalized severities only; unknown stays missing."
+  },
+  "observables": [
+    {
+      "dataType": "ip",
+      "data": "10.35.32.1",
+      "tags": [
+        "role:host"
+      ],
+      "assessment": "observed; IOC status not assessed"
+    },
+    {
+      "dataType": "ip",
+      "data": "172.17.130.196",
+      "tags": [
+        "role:host"
+      ],
+      "assessment": "observed; IOC status not assessed"
+    },
+    {
+      "dataType": "ip",
+      "data": "172.17.131.81",
+      "tags": [
+        "role:host"
+      ],
+      "assessment": "observed; IOC status not assessed"
+    },
+    {
+      "dataType": "hostname",
+      "data": "mail",
+      "tags": [
+        "role:host"
+      ],
+      "assessment": "observed; IOC status not assessed"
+    },
+    {
+      "dataType": "other",
+      "data": "hwarren",
+      "tags": [
+        "role:user"
+      ],
+      "assessment": "observed; IOC status not assessed"
+    },
+    {
+      "dataType": "ip",
+      "data": "151.101.2.79",
+      "tags": [
+        "role:source_ip"
+      ],
+      "assessment": "observed; IOC status not assessed"
+    },
+    {
+      "dataType": "ip",
+      "data": "172.17.130.196",
+      "tags": [
+        "role:source_ip"
+      ],
+      "assessment": "observed; IOC status not assessed"
+    },
+    {
+      "dataType": "ip",
+      "data": "192.168.128.4",
+      "tags": [
+        "role:source_ip"
+      ],
+      "assessment": "observed; IOC status not assessed"
+    },
+    {
+      "dataType": "ip",
+      "data": "23.47.208.198",
+      "tags": [
+        "role:source_ip"
+      ],
+      "assessment": "observed; IOC status not assessed"
+    },
+    {
+      "dataType": "ip",
+      "data": "3.121.70.200",
+      "tags": [
+        "role:source_ip"
+      ],
+      "assessment": "observed; IOC status not assessed"
+    },
+    {
+      "dataType": "ip",
+      "data": "34.249.33.178",
+      "tags": [
+        "role:source_ip"
+      ],
+      "assessment": "observed; IOC status not assessed"
+    },
+    {
+      "dataType": "ip",
+      "data": "34.252.113.152",
+      "tags": [
+        "role:source_ip"
+      ],
+      "assessment": "observed; IOC status not assessed"
+    },
+    {
+      "dataType": "ip",
+      "data": "52.48.116.89",
+      "tags": [
+        "role:source_ip"
+      ],
+      "assessment": "observed; IOC status not assessed"
+    },
+    {
+      "dataType": "ip",
+      "data": "81.3.192.89",
+      "tags": [
+        "role:source_ip"
+      ],
+      "assessment": "observed; IOC status not assessed"
+    },
+    {
+      "dataType": "ip",
+      "data": "151.101.2.79",
+      "tags": [
+        "role:destination_ip"
+      ],
+      "assessment": "observed; IOC status not assessed"
+    },
+    {
+      "dataType": "ip",
+      "data": "172.17.130.196",
+      "tags": [
+        "role:destination_ip"
+      ],
+      "assessment": "observed; IOC status not assessed"
+    },
+    {
+      "dataType": "ip",
+      "data": "192.168.128.4",
+      "tags": [
+        "role:destination_ip"
+      ],
+      "assessment": "observed; IOC status not assessed"
+    },
+    {
+      "dataType": "ip",
+      "data": "23.47.208.198",
+      "tags": [
+        "role:destination_ip"
+      ],
+      "assessment": "observed; IOC status not assessed"
+    },
+    {
+      "dataType": "ip",
+      "data": "3.121.70.200",
+      "tags": [
+        "role:destination_ip"
+      ],
+      "assessment": "observed; IOC status not assessed"
+    },
+    {
+      "dataType": "ip",
+      "data": "34.249.33.178",
+      "tags": [
+        "role:destination_ip"
+      ],
+      "assessment": "observed; IOC status not assessed"
+    },
+    {
+      "dataType": "ip",
+      "data": "34.252.113.152",
+      "tags": [
+        "role:destination_ip"
+      ],
+      "assessment": "observed; IOC status not assessed"
+    },
+    {
+      "dataType": "ip",
+      "data": "52.48.116.89",
+      "tags": [
+        "role:destination_ip"
+      ],
+      "assessment": "observed; IOC status not assessed"
+    },
+    {
+      "dataType": "ip",
+      "data": "81.3.192.89",
+      "tags": [
+        "role:destination_ip"
+      ],
+      "assessment": "observed; IOC status not assessed"
+    }
+  ],
+  "unconfirmed_technique_annotations": [
+    {
+      "id": "T1136",
+      "name": "Create Account",
+      "basis": "deterministic event/message marker; not confirmed technique execution",
+      "evidence_alert_ids": [
+        "aminer-053ba975063b0285",
+        "aminer-23d3e53b3b56d181",
+        "aminer-b5ff4eb73935f405",
+        "aminer-bfe4c51308653ff5"
+      ],
+      "evidence_refs": [
+        "evidence-9307bf1132be44149fe599cad8d6d44f8cd16357e37676131f3fca6b6b9ec7ab",
+        "evidence-cd00607b577cab4c1410358477ea473b5954bffcd9746890ae0662987e679f2e",
+        "evidence-19a4f218d4249bfab6b0f811deaecb7ece47d13d883e8014dc165d9954edf402",
+        "evidence-b755f8fefc1a1aab32634f839e0abfa99c96421a51be7f838590d931ea7a75eb"
+      ]
+    }
+  ],
+  "grouping": {
+    "policy": "bounded",
+    "max_duration_minutes": 15,
+    "inactivity_minutes": 15,
+    "entity_policy": "any"
+  },
+  "legacy_baseline": {
+    "risk_score": 70,
+    "risk_level": "high",
+    "risk_reason": {
+      "maximum_severity": 8,
+      "severity_points": 32,
+      "alert_volume_points": 20,
+      "entity_points": 8,
+      "attack_mapping_points": 10,
+      "cap": 100
+    },
+    "priority_method": "rule-based",
+    "summary": "Candidate incident in scenario fox: 204 observed alerts over 2022-01-15T09:05:24Z to 2022-01-15T09:19:43Z (859 seconds). Observed event types: suricata_tls_invalid_handshake_message_ids_suricata (24), suricata_tls_invalid_record_traffic_ids_suricata (24), EntropyDetector (12); 80 other event types. Entities \u2014 host: 10.35.32.1, 172.17.130.196, 172.17.131.81 (+1 more); user: hwarren; source_ip: 151.101.2.79, 172.17.130.196, 192.168.128.4 (+6 more); destination_ip: 151.101.2.79, 172.17.130.196, 192.168.128.4 (+6 more). Rule-based priority: high (70/100); not an attack probability. These observations do not establish causality or a confirmed attack. Missing evidence fields (alert counts): user=194, source_ip=104, destination_ip=108, severity=19."
+  },
+  "unavailable_workflow_fields": [
+    "closure date",
+    "disposition",
+    "assignee",
+    "TLP",
+    "PAP",
+    "analyst tasks"
+  ],
+  "alert_count": 204,
+  "first_three_alerts": [
+    {
+      "type": "dovecot_authentication_success_jan_15_09_05_24_mail_dovecot_imap_login_login_use",
+      "source": "wazuh",
+      "sourceRef": "a9e18367b23a7977e2c6ed46059f975a277979dc0aaf439a6f18c4023d2822ce",
+      "date": 1642237524000,
+      "title": "dovecot_authentication_success_jan_15_09_05_24_mail_dovecot_imap_login_login_use",
+      "description": "Dovecot Authentication Success.",
+      "evidence_locator": {
+        "card_file": "outputs/ait_ads_v3_15m/fox_incidents.json",
+        "card_file_sha256": "dceae413a295733565a17080d7489129aa7d57b362926b30bcbc170827aa43ae",
+        "incident_id": "incident-127",
+        "evidence_index": 0,
+        "evidence_ref": "evidence-45d6c52499959830d750233be25039024993715c5e5f742848609a21318b12fe",
+        "source_file": "data/raw/ait_ads/fox_wazuh.json",
+        "source_record": 1202,
+        "raw_fingerprint": "13d07fe0682a75831b9cc281fb3f6f809e1843955cf4a89316b837e9f50dbec5"
+      }
+    },
+    {
+      "type": "dovecot_authentication_success_jan_15_09_05_24_mail_dovecot_imap_login_login_use",
+      "source": "wazuh",
+      "sourceRef": "e039376ca472ffb947d6e4aaf1fffd65bb0113d904e718c8c7104179b8012f3b",
+      "date": 1642237524000,
+      "title": "dovecot_authentication_success_jan_15_09_05_24_mail_dovecot_imap_login_login_use",
+      "description": "Dovecot Authentication Success.",
+      "evidence_locator": {
+        "card_file": "outputs/ait_ads_v3_15m/fox_incidents.json",
+        "card_file_sha256": "dceae413a295733565a17080d7489129aa7d57b362926b30bcbc170827aa43ae",
+        "incident_id": "incident-127",
+        "evidence_index": 1,
+        "evidence_ref": "evidence-affa6dd5ec03f57c7bb3bbfafd7a703b7ba6126919febb5ea0e742ddae3db043",
+        "source_file": "data/raw/ait_ads/fox_wazuh.json",
+        "source_record": 1200,
+        "raw_fingerprint": "b1033dbd15b5213f16aa01e2b1a4c63219e91d4d053ea05061078ff2b1c091d5"
+      }
+    },
+    {
+      "type": "dovecot_authentication_success_jan_15_09_05_24_mail_dovecot_imap_login_login_use",
+      "source": "wazuh",
+      "sourceRef": "5bdcfcb6e15ea9c185edd9ecca09030f9bc7bb86a98e116c328c160daaad174f",
+      "date": 1642237524000,
+      "title": "dovecot_authentication_success_jan_15_09_05_24_mail_dovecot_imap_login_login_use",
+      "description": "Dovecot Authentication Success.",
+      "evidence_locator": {
+        "card_file": "outputs/ait_ads_v3_15m/fox_incidents.json",
+        "card_file_sha256": "dceae413a295733565a17080d7489129aa7d57b362926b30bcbc170827aa43ae",
+        "incident_id": "incident-127",
+        "evidence_index": 2,
+        "evidence_ref": "evidence-f76f0e374c685a5811ab1ca5a1670280b4ab4400454e8625e98a38ac3960e8ba",
+        "source_file": "data/raw/ait_ads/fox_wazuh.json",
+        "source_record": 1201,
+        "raw_fingerprint": "4930892a7e29579960ea45363d407193b2a4b05bd45260922cfddcd86f89b598"
+      }
+    }
+  ]
+}

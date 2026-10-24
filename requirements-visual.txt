@@ -1,0 +1,2 @@
+# Plotting only; does not change frozen model requirements.
+matplotlib==3.10.8
