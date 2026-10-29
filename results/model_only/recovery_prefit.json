@@ -1,0 +1,29 @@
+{
+  "source_progress_sha256": "b954ecccaebe1fc59b434021613e77d6812a40d750c640557590e24ebbe68950",
+  "source_partial_sha256": "5508c3409200d9ac2ab5526fd8395b18efecc053a70c813e3f9b78d0f60d3dfa",
+  "recovery_script_sha256": "a865d5bd943236d7349f8b7d6f6d9cf292facca53057d51d635644e3ebff389c",
+  "reused_complete_runs": [
+    "logistic_regression/0",
+    "alert_count_rule/0",
+    "random_forest/0",
+    "random_forest/1",
+    "random_forest/2",
+    "hist_gradient_boosting/0",
+    "hist_gradient_boosting/1",
+    "hist_gradient_boosting/2",
+    "catboost/0",
+    "catboost/1",
+    "catboost/2",
+    "lightgbm/0",
+    "lightgbm/1",
+    "lightgbm/2",
+    "rbf_svm/0"
+  ],
+  "reused_folds": 120,
+  "retained_prediction_rows": 120300,
+  "uncheckpointed_prediction_rows": 4019,
+  "reason_for_refitting_orphans": "Original runner saved training and timing audits only after all eight scenarios of a seed; orphan rows alone cannot recover those audits.",
+  "original_files_preserved": true,
+  "frozen_fitting_code_unchanged": true,
+  "timing_caveat": "Reused fits ran October 28; remaining MLP fits ran October 29 on the same recorded platform/environment. Host load differs. No uninterrupted total wall time is claimed."
+}

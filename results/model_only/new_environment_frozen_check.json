@@ -1,0 +1,6 @@
+{
+  "passed": false,
+  "reason": "Dependency versions differ from the frozen environment",
+  "expected_environment_difference": true,
+  "frozen_expectations_modified": false
+}

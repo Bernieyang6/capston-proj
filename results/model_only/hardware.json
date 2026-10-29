@@ -1,0 +1,7 @@
+{
+  "machine": "x86_64",
+  "processor": "Intel(R) Xeon(R) Gold 5218 CPU @ 2.30GHz",
+  "logical_cpus_visible": 64,
+  "affinity_cpus": 64,
+  "scope": "CPU metadata only; timing is local wall time with no exclusive-host reservation."
+}

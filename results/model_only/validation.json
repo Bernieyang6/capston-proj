@@ -1,0 +1,403 @@
+{
+  "passed": true,
+  "prediction_rows": 144360,
+  "runs": 18,
+  "checks": [
+    "input, prediction, protocol and fitting-code hashes",
+    "all model/seed/fold identities",
+    "unknown exclusion",
+    "training weights and scalers",
+    "all pooled/fold confusion matrices and P/R/F1/support",
+    "mean scenario macro F1",
+    "fixed MLP epochs"
+  ],
+  "historical_seed0_comparison": {
+    "logistic_regression": {
+      "changed_predictions": 0,
+      "total": 8020
+    },
+    "alert_count_rule": {
+      "changed_predictions": 0,
+      "total": 8020
+    },
+    "random_forest": {
+      "changed_predictions": 0,
+      "total": 8020
+    },
+    "hist_gradient_boosting": {
+      "changed_predictions": 0,
+      "total": 8020
+    }
+  },
+  "collisions": {
+    "unique_vectors": 3055,
+    "mixed_label_vectors": 51,
+    "windows_in_mixed_vectors": 2746,
+    "mixed_window_class_support": {
+      "service_stop": 7,
+      "dnsteal": 1453,
+      "service_scans": 100,
+      "cracking": 940,
+      "privilege_escalation": 35,
+      "webshell": 29,
+      "network_scans": 145,
+      "wpscan": 12,
+      "dirb": 6,
+      "reverse_shell": 19
+    },
+    "within_scenario_mixed_vectors": 88,
+    "within_scenario_conflicting_windows": 2461,
+    "largest_conflicting_vectors": [
+      {
+        "features": [
+          3,
+          3,
+          0,
+          0,
+          0,
+          3,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          3
+        ],
+        "label_counts": {
+          "dnsteal": 880,
+          "network_scans": 45,
+          "service_scans": 18,
+          "wpscan": 3,
+          "dirb": 2,
+          "cracking": 474,
+          "privilege_escalation": 17,
+          "webshell": 7,
+          "reverse_shell": 6
+        },
+        "windows": 1452
+      },
+      {
+        "features": [
+          8,
+          8,
+          0,
+          0,
+          0,
+          4,
+          4,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          4,
+          0,
+          0,
+          0,
+          4
+        ],
+        "label_counts": {
+          "dnsteal": 179,
+          "network_scans": 16,
+          "cracking": 80,
+          "service_scans": 5,
+          "reverse_shell": 1,
+          "wpscan": 3,
+          "webshell": 4,
+          "privilege_escalation": 2
+        },
+        "windows": 290
+      },
+      {
+        "features": [
+          4,
+          4,
+          0,
+          0,
+          0,
+          2,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          2
+        ],
+        "label_counts": {
+          "network_scans": 33,
+          "service_scans": 40,
+          "wpscan": 1,
+          "dirb": 1,
+          "webshell": 1,
+          "cracking": 126,
+          "reverse_shell": 2,
+          "privilege_escalation": 2
+        },
+        "windows": 206
+      },
+      {
+        "features": [
+          6,
+          6,
+          0,
+          0,
+          0,
+          6,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          6
+        ],
+        "label_counts": {
+          "dnsteal": 68,
+          "network_scans": 5,
+          "cracking": 29,
+          "service_scans": 1,
+          "privilege_escalation": 2
+        },
+        "windows": 105
+      },
+      {
+        "features": [
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "label_counts": {
+          "dnsteal": 58,
+          "cracking": 36,
+          "privilege_escalation": 1,
+          "service_scans": 1,
+          "network_scans": 6
+        },
+        "windows": 102
+      },
+      {
+        "features": [
+          11,
+          11,
+          0,
+          0,
+          0,
+          7,
+          4,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          4,
+          0,
+          0,
+          0,
+          7
+        ],
+        "label_counts": {
+          "network_scans": 2,
+          "wpscan": 2,
+          "webshell": 1,
+          "cracking": 26,
+          "dnsteal": 54,
+          "dirb": 1
+        },
+        "windows": 86
+      },
+      {
+        "features": [
+          16,
+          16,
+          0,
+          0,
+          0,
+          8,
+          8,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          8,
+          0,
+          0,
+          0,
+          8
+        ],
+        "label_counts": {
+          "network_scans": 6,
+          "cracking": 31,
+          "service_scans": 2,
+          "dnsteal": 37
+        },
+        "windows": 76
+      },
+      {
+        "features": [
+          9,
+          9,
+          0,
+          0,
+          0,
+          9,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          9
+        ],
+        "label_counts": {
+          "dnsteal": 45,
+          "network_scans": 2,
+          "cracking": 18,
+          "service_scans": 1,
+          "webshell": 1
+        },
+        "windows": 67
+      },
+      {
+        "features": [
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "label_counts": {
+          "dnsteal": 7,
+          "webshell": 10,
+          "cracking": 29,
+          "reverse_shell": 6,
+          "privilege_escalation": 2,
+          "service_scans": 2
+        },
+        "windows": 56
+      },
+      {
+        "features": [
+          8,
+          8,
+          0,
+          0,
+          0,
+          4,
+          3,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          4,
+          0,
+          0,
+          0,
+          4
+        ],
+        "label_counts": {
+          "cracking": 5,
+          "service_scans": 1,
+          "dnsteal": 27,
+          "reverse_shell": 1
+        },
+        "windows": 34
+      }
+    ],
+    "scope": "Descriptive full-population collisions, not a generalization ceiling: each held-out fold has a different fitted mapping."
+  },
+  "metrics_sha256": "8842b027b12970cc4e78f3d44b98a27d7b69a5489a57dabe23216ecab839e66a",
+  "predictions_sha256": "fa073bbaad34dc2e9ad4d41def7cd37e1a8cfcc373fb73a7a86d808f95ffd1a3",
+  "recovery_validation": {
+    "reused_runs_and_rows_unchanged": true,
+    "retained_rows": 120300,
+    "refitted_orphan_rows": 4019,
+    "changed_refitted_orphan_predictions": 0,
+    "recovery_sha256": "c6b5fbc4d887636bbacbf517b014e39aaf07fb2e6a8c501542d92c490b5850b3"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "prior_head": "67f3c236f53be3da3620c7b0d54f7f7f361e7ebb",
+  "original_tracked_files_checked": 211,
+  "changed_original_tracked_files": [],
+  "all_original_tracked_bytes_preserved": true,
+  "prediction_rows": 144360,
+  "uncompressed_prediction_sha256": "fa073bbaad34dc2e9ad4d41def7cd37e1a8cfcc373fb73a7a86d808f95ffd1a3",
+  "prediction_gzip_sha256": "80156b7ddc2879ca408d0893f0921af011829f25bd04d090379494138a455b86",
+  "complete_runs": 18,
+  "fitted_folds": 144,
+  "study_tests": "22 passed; see resume_tests.log. Original 208-test receipt from October 28 retained.",
+  "raw_examples": {
+    "selected_records": 315,
+    "unique_seconds": 101,
+    "all_reconstructed_from_raw": true
+  },
+  "browser_rendered_verification": "Unavailable: no browser tool or local browser installed. Compiled interactive report is supplementary; static research figures inspected separately.",
+  "no_model_deployment": true,
+  "no_later_stage_experiments": true
+}

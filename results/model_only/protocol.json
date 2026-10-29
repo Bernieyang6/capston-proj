@@ -1,0 +1,375 @@
+{
+  "schema_version": 1,
+  "research_question": "Does model choice improve cross-scenario phase classification with fixed one-second inputs and targets?",
+  "target": "Completed nonempty [t,t+1); only current alerts; full phase-interval containment; unlabeled unknown and excluded.",
+  "feature_names": [
+    "alert_count",
+    "source_wazuh",
+    "source_aminer",
+    "source_other",
+    "severity_unknown",
+    "severity_low",
+    "severity_medium",
+    "severity_high",
+    "severity_critical",
+    "type_failed_login",
+    "type_successful_login",
+    "type_powershell",
+    "type_registry",
+    "type_new_user",
+    "type_web_server",
+    "type_multiple_web_server",
+    "type_suricata_tls",
+    "type_et_info",
+    "type_et_policy",
+    "type_aminer_detector",
+    "type_other"
+  ],
+  "windows_sha256": "27d576930364c5c14d108c9bfd58c2e7afdb69ca53da678a00af97a169794617",
+  "input_audit_sha256": "950e47c1ad5ef3a559322be711f79665fc0ac0fc2f325d09d63b972af758c363",
+  "window_population": {
+    "unlabeled": 150005,
+    "service_stop": 8,
+    "dnsteal": 1480,
+    "network_scans": 149,
+    "service_scans": 154,
+    "wpscan": 187,
+    "dirb": 4973,
+    "webshell": 30,
+    "cracking": 959,
+    "reverse_shell": 20,
+    "privilege_escalation": 60
+  },
+  "scenarios": [
+    "fox",
+    "harrison",
+    "russellmitchell",
+    "santos",
+    "shaw",
+    "wardbeck",
+    "wheeler",
+    "wilson"
+  ],
+  "classes": [
+    "cracking",
+    "dirb",
+    "dnsteal",
+    "network_scans",
+    "privilege_escalation",
+    "reverse_shell",
+    "service_scans",
+    "service_stop",
+    "webshell",
+    "wpscan"
+  ],
+  "models": {
+    "logistic_regression": {
+      "seeds": [
+        0
+      ],
+      "parameters": {
+        "C": 1.0,
+        "class_weight": "balanced",
+        "dual": false,
+        "fit_intercept": true,
+        "intercept_scaling": 1,
+        "l1_ratio": 0.0,
+        "max_iter": 5000,
+        "n_jobs": null,
+        "penalty": "deprecated",
+        "random_state": 0,
+        "solver": "lbfgs",
+        "tol": 0.0001,
+        "verbose": 0,
+        "warm_start": false
+      },
+      "preprocessing": "log1p then training-only StandardScaler",
+      "imbalance": "training-only n/(k*count); class_weight=balanced",
+      "rationale": "Historical linear boundary on log-scaled counts."
+    },
+    "alert_count_rule": {
+      "seeds": [
+        0
+      ],
+      "parameters": {
+        "threshold": 10
+      },
+      "preprocessing": "raw counts",
+      "imbalance": "none; training-only majority in each branch",
+      "rationale": "Historical training-majority branches at alert count 10; no balancing."
+    },
+    "random_forest": {
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "parameters": {
+        "bootstrap": true,
+        "ccp_alpha": 0.0,
+        "class_weight": "balanced",
+        "criterion": "gini",
+        "max_depth": 12,
+        "max_features": "sqrt",
+        "max_leaf_nodes": null,
+        "max_samples": null,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 2,
+        "min_samples_split": 2,
+        "min_weight_fraction_leaf": 0.0,
+        "monotonic_cst": null,
+        "n_estimators": 200,
+        "n_jobs": 1,
+        "oob_score": false,
+        "random_state": 0,
+        "verbose": 0,
+        "warm_start": false
+      },
+      "preprocessing": "raw counts",
+      "imbalance": "training-only n/(k*count); class_weight=balanced",
+      "rationale": "Bagged nonlinear trees and count interactions; retain historical capacity."
+    },
+    "hist_gradient_boosting": {
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "parameters": {
+        "categorical_features": "from_dtype",
+        "class_weight": null,
+        "early_stopping": false,
+        "interaction_cst": null,
+        "l2_regularization": 1.0,
+        "learning_rate": 0.1,
+        "loss": "log_loss",
+        "max_bins": 255,
+        "max_depth": null,
+        "max_features": 1.0,
+        "max_iter": 100,
+        "max_leaf_nodes": 15,
+        "min_samples_leaf": 20,
+        "monotonic_cst": null,
+        "n_iter_no_change": 10,
+        "random_state": 0,
+        "scoring": "loss",
+        "tol": 1e-07,
+        "validation_fraction": 0.1,
+        "verbose": 0,
+        "warm_start": false
+      },
+      "preprocessing": "raw counts",
+      "imbalance": "training-only n/(k*count); sample_weight, no resampling",
+      "rationale": "Historical sequential residual fitting with histogram splits."
+    },
+    "catboost": {
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "parameters": {
+        "iterations": 200,
+        "learning_rate": 0.05,
+        "depth": 6,
+        "l2_leaf_reg": 3.0,
+        "loss_function": "MultiClass",
+        "thread_count": 1,
+        "random_seed": 0,
+        "use_best_model": false,
+        "verbose": false,
+        "bagging_temperature": 1.0,
+        "allow_writing_files": false,
+        "boosting_type": "Ordered",
+        "bootstrap_type": "Bayesian"
+      },
+      "preprocessing": "raw counts",
+      "imbalance": "training-only n/(k*count); sample_weight, no resampling",
+      "rationale": "Regularized symmetric trees with ordered boosting; numeric counts only, no categorical encoding or temporal sequence."
+    },
+    "lightgbm": {
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "parameters": {
+        "boosting_type": "gbdt",
+        "class_weight": null,
+        "colsample_bytree": 0.8,
+        "importance_type": "split",
+        "learning_rate": 0.05,
+        "max_depth": -1,
+        "min_child_samples": 20,
+        "min_child_weight": 0.001,
+        "min_split_gain": 0.0,
+        "n_estimators": 200,
+        "n_jobs": 1,
+        "num_leaves": 15,
+        "objective": null,
+        "random_state": 0,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 0.8,
+        "subsample_for_bin": 200000,
+        "subsample_freq": 1,
+        "deterministic": true,
+        "force_col_wise": true,
+        "verbosity": -1
+      },
+      "preprocessing": "raw counts",
+      "imbalance": "training-only n/(k*count); sample_weight, no resampling",
+      "rationale": "Leaf-wise histogram boosting with bounded leaves and stochastic row/column sampling; standard GBDT, not GOSS."
+    },
+    "rbf_svm": {
+      "seeds": [
+        0
+      ],
+      "parameters": {
+        "C": 1.0,
+        "break_ties": false,
+        "cache_size": 512,
+        "class_weight": "balanced",
+        "coef0": 0.0,
+        "decision_function_shape": "ovr",
+        "degree": 3,
+        "gamma": "scale",
+        "kernel": "rbf",
+        "max_iter": -1,
+        "probability": false,
+        "random_state": null,
+        "shrinking": true,
+        "tol": 0.001,
+        "verbose": false
+      },
+      "preprocessing": "log1p then training-only StandardScaler",
+      "imbalance": "training-only n/(k*count); class_weight=balanced",
+      "rationale": "Smooth nonlinear kernel boundaries with balanced training penalties; no probability calibration."
+    },
+    "mlp": {
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "parameters": {
+        "activation": "relu",
+        "alpha": 0.001,
+        "batch_size": 256,
+        "beta_1": 0.9,
+        "beta_2": 0.999,
+        "early_stopping": false,
+        "epsilon": 1e-08,
+        "hidden_layer_sizes": [
+          64,
+          32
+        ],
+        "learning_rate": "constant",
+        "learning_rate_init": 0.001,
+        "max_fun": 15000,
+        "max_iter": 150,
+        "momentum": 0.9,
+        "n_iter_no_change": 10,
+        "nesterovs_momentum": true,
+        "power_t": 0.5,
+        "random_state": 0,
+        "shuffle": true,
+        "solver": "adam",
+        "tol": 0.0001,
+        "validation_fraction": 0.1,
+        "verbose": false,
+        "warm_start": false
+      },
+      "preprocessing": "log1p then training-only StandardScaler",
+      "imbalance": "training-only n/(k*count); sample_weight, no resampling",
+      "rationale": "Small two-hidden-layer feed-forward network learns nonlinear count interactions; fixed epochs, no validation selection."
+    }
+  },
+  "mlp_exact_epochs": 150,
+  "evaluation": "Eight leave-one-scenario-out folds; all sources together; sequential fits, one thread; no tuning, calibration, threshold selection or validation-based stopping.",
+  "metric_convention": "Mean unrounded F1 over positive true support, round to six decimals. Absent class P/R/F1=null; retain predictions in full confusion matrix.",
+  "seed_summary": "Arithmetic mean, sample SD and min/max across complete seeded runs; never choose best seed. Deterministic references one run. Seed 0 examples fixed in advance.",
+  "examples": "For each model/true phase/correction-regression-shared failure vs LR, first two identities in scenario then epoch order; report full available counts.",
+  "latency": "Preloaded model and prebuilt 1x21 ndarray; transform+predict only; one warmup, first 32 evenly spaced held-out windows, 3 repetitions each. Excludes interval wait, parsing, feature creation, I/O, model load and scoring.",
+  "development_only": true,
+  "environment": {
+    "python": "3.12.15",
+    "platform": "Linux-6.12.0-211.67.1.el10_2.x86_64-x86_64-with-glibc2.39",
+    "packages": {
+      "Pygments": "2.21.0",
+      "catboost": "1.2.10",
+      "cloudpickle": "3.1.2",
+      "contourpy": "1.4.0",
+      "cycler": "0.12.1",
+      "fonttools": "4.68.0",
+      "graphviz": "0.21",
+      "iniconfig": "2.3.1",
+      "joblib": "1.6.0",
+      "kiwisolver": "1.5.1",
+      "lightgbm": "4.7.0",
+      "matplotlib": "3.11.2",
+      "narwhals": "2.28.0",
+      "numpy": "2.5.4",
+      "packaging": "26.3",
+      "pandas": "3.1.0",
+      "pillow": "13.0.0",
+      "pip": "23.3.2",
+      "plotly": "7.1.0",
+      "pluggy": "1.7.0",
+      "pyparsing": "3.3.3",
+      "pytest": "9.2.0",
+      "python-dateutil": "3.0.0",
+      "scikit-learn": "1.9.1",
+      "scipy": "1.18.1",
+      "six": "1.17.0",
+      "threadpoolctl": "3.7.0",
+      "tzdata": "2026.6"
+    },
+    "threadpools": [
+      {
+        "user_api": "openmp",
+        "internal_api": "openmp",
+        "num_threads": 64,
+        "prefix": "libgomp",
+        "filepath": "/usr/lib64/libgomp.so.1.0.0",
+        "version": null
+      },
+      {
+        "user_api": "openmp",
+        "internal_api": "openmp",
+        "num_threads": 64,
+        "prefix": "libgomp",
+        "filepath": "/home/ugrads/majors/ybernie/.venvs/ait-model-only/lib/python3.12/site-packages/scikit_learn.libs/libgomp-e985bcbb.so.1.0.0",
+        "version": null
+      },
+      {
+        "user_api": "blas",
+        "internal_api": "openblas",
+        "num_threads": 64,
+        "prefix": "libscipy_openblas",
+        "filepath": "/home/ugrads/majors/ybernie/.venvs/ait-model-only/lib/python3.12/site-packages/scipy.libs/libscipy_openblas-5f890258.so",
+        "version": "0.3.31.dev",
+        "threading_layer": "pthreads",
+        "architecture": "SkylakeX"
+      },
+      {
+        "user_api": "blas",
+        "internal_api": "openblas",
+        "num_threads": 64,
+        "prefix": "libscipy_openblas",
+        "filepath": "/home/ugrads/majors/ybernie/.venvs/ait-model-only/lib/python3.12/site-packages/numpy.libs/libscipy_openblas64_-f48b354e.so",
+        "version": "0.3.34.106.0",
+        "threading_layer": "pthreads",
+        "architecture": "SkylakeX"
+      }
+    ]
+  },
+  "code_sha256": {
+    "/home/ugrads/majors/ybernie/capston/src/triage/model_only.py": "5b783571d8dfae6299a4dfe986beda2ff99e93903b05787e499a3dfcf99068fb",
+    "/home/ugrads/majors/ybernie/capston/src/triage/model_comparison.py": "a5790a395005e318db353beef32dc141e19c4f8b3fb8186f77ff08f55d225b07",
+    "src/triage/ml_evaluation.py": "071d0a264ac3f1e3dd9f54c7ffde6a5365b24296e21f774ccfe293161cc7c1bc",
+    "src/triage/ml_features.py": "66069adf88c6a4f71b6ad2b2443222bf597db7ebdaef37558cdbf5bf6f8b0063",
+    "scripts/compare_model_only.py": "bc9a0e009a18f768ea6910fbdcb11016cc0abd6ba9562665c707d663a13ee3ca"
+  },
+  "git_head": "67f3c236f53be3da3620c7b0d54f7f7f361e7ebb"
+}
