@@ -1,0 +1,493 @@
+{
+  "status": "passed",
+  "scope": "Saved-result reconciliation, figure exports and visual review only; no experiments",
+  "git_head": "dee2ac049922e72377eeb3525fe232bd0f835e97",
+  "environment": {
+    "python": "3.12.15",
+    "matplotlib": "3.11.2",
+    "numpy": "2.5.4"
+  },
+  "metric_precision": "Full precision from integer confusion matrices; saved six-decimal summaries reconciled within rounding tolerance",
+  "checks": [
+    "class order agrees across completed studies",
+    "model-only input has original 21 features",
+    "model_only: all saved runs cover identical 8,020 labeled target identities",
+    "model_only: saved prediction counts reproduce every pooled confusion matrix",
+    "temporal_final: all saved runs cover identical 8,020 labeled target identities",
+    "temporal_final: saved prediction counts reproduce every pooled confusion matrix",
+    "mlp/0: current-only predictions identical between studies",
+    "mlp/1: current-only predictions identical between studies",
+    "mlp/2: current-only predictions identical between studies",
+    "rbf_svm/0: current-only predictions identical between studies",
+    "logistic_regression: all declared seeds included",
+    "logistic_regression: mean and sample SD reconcile with saved summary",
+    "alert_count_rule: all declared seeds included",
+    "alert_count_rule: mean and sample SD reconcile with saved summary",
+    "random_forest: all declared seeds included",
+    "random_forest: mean and sample SD reconcile with saved summary",
+    "hist_gradient_boosting: all declared seeds included",
+    "hist_gradient_boosting: mean and sample SD reconcile with saved summary",
+    "catboost: all declared seeds included",
+    "catboost: mean and sample SD reconcile with saved summary",
+    "lightgbm: all declared seeds included",
+    "lightgbm: mean and sample SD reconcile with saved summary",
+    "rbf_svm: all declared seeds included",
+    "rbf_svm: mean and sample SD reconcile with saved summary",
+    "mlp: all declared seeds included",
+    "mlp: mean and sample SD reconcile with saved summary",
+    "all context means, seed sample SDs, scenario scores and phase counts reconcile",
+    "duration metrics and eligible supports reconcile with feature audit",
+    "one-second LR confusion matrix agrees with model-only study",
+    "v3 original_alerts: sum of all eight scenario partitions agrees",
+    "v3 displayed_groups: sum of all eight scenario partitions agrees",
+    "v3 card_count: sum of all eight scenario partitions agrees",
+    "v3 group-size histogram conserves both groups and evidence",
+    "v3 reduction denominator and evidence checks agree",
+    "actual reference export retains all 204 matching evidence references and messages",
+    "card and reference export hashes match the saved adoption audit",
+    "card matches reference-case audit and original bounded policy",
+    "illustrated card groups partition all original evidence once",
+    "illustrated ordinal severity and missingness match evidence",
+    "collision affected-target counts reconcile with phase subtotals",
+    "all 54 exports exist; PNGs at 300 dpi; SVG/PDF contain vector marks",
+    "all 18 layouts pass text-within-canvas check",
+    "all 18 PDFs and 18 SVGs independently render consistently with PNG exports",
+    "visual review covers all 18 current layouts and the exact plotted data",
+    "all 301 previous result/plot files remain byte-identical",
+    "authoritative source bytes unchanged during figure generation"
+  ],
+  "exports": [
+    {
+      "path": "results/milestone2_figures/report/01_incident_card.png",
+      "sha256": "3ee246f6a69d582c9393a860e22157db2063ae7e4c4bf164fedccc2a9b509483",
+      "bytes": 297863,
+      "data_sha256": "e2d93e3e4372b2884da5f7073bfe3bd512c6c5e0a7846bd594db70b386300d4c"
+    },
+    {
+      "path": "results/milestone2_figures/report/01_incident_card.svg",
+      "sha256": "0e906f96def64bd52ce585705093ed4e6d1e67c22c7ffabc3a62e99064e6bda5",
+      "bytes": 7690,
+      "data_sha256": "e2d93e3e4372b2884da5f7073bfe3bd512c6c5e0a7846bd594db70b386300d4c"
+    },
+    {
+      "path": "results/milestone2_figures/report/01_incident_card.pdf",
+      "sha256": "14a4a042d5241e37e2667b31eb7dcf85a6b8977d29a9c538bf4af6ada3f05895",
+      "bytes": 30969,
+      "data_sha256": "e2d93e3e4372b2884da5f7073bfe3bd512c6c5e0a7846bd594db70b386300d4c"
+    },
+    {
+      "path": "results/milestone2_figures/report/02_displayed_evidence.png",
+      "sha256": "4a72adc75c0ecacba3581bcd60db94adaa1d199984046c86f3f23d9038416d1b",
+      "bytes": 140216,
+      "data_sha256": "e2d93e3e4372b2884da5f7073bfe3bd512c6c5e0a7846bd594db70b386300d4c"
+    },
+    {
+      "path": "results/milestone2_figures/report/02_displayed_evidence.svg",
+      "sha256": "9c241e4dd7df9222640d3c2314fc6bb508744ad49663e7958f1b0fb8ad2f4bd4",
+      "bytes": 7865,
+      "data_sha256": "e2d93e3e4372b2884da5f7073bfe3bd512c6c5e0a7846bd594db70b386300d4c"
+    },
+    {
+      "path": "results/milestone2_figures/report/02_displayed_evidence.pdf",
+      "sha256": "993aeb68c5b3b679082fbdfff800a9fc2e38b2b5a9cf28f8a8c468aa9130138c",
+      "bytes": 21698,
+      "data_sha256": "e2d93e3e4372b2884da5f7073bfe3bd512c6c5e0a7846bd594db70b386300d4c"
+    },
+    {
+      "path": "results/milestone2_figures/report/03_model_comparison.png",
+      "sha256": "b6a46bd0907a5787d3a64d28d7f3bb0b15cc81c9eaa4cfabb30070e21bde2307",
+      "bytes": 169018,
+      "data_sha256": "e2d93e3e4372b2884da5f7073bfe3bd512c6c5e0a7846bd594db70b386300d4c"
+    },
+    {
+      "path": "results/milestone2_figures/report/03_model_comparison.svg",
+      "sha256": "e3e6793deb1043904ad1379b4b1cbeafa81b469c436b8360958d7e756fbe5154",
+      "bytes": 14764,
+      "data_sha256": "e2d93e3e4372b2884da5f7073bfe3bd512c6c5e0a7846bd594db70b386300d4c"
+    },
+    {
+      "path": "results/milestone2_figures/report/03_model_comparison.pdf",
+      "sha256": "268b9ded50f6f65988f0eabd3b894d4def5d5b2d97107fe31985becb37b274c7",
+      "bytes": 30486,
+      "data_sha256": "e2d93e3e4372b2884da5f7073bfe3bd512c6c5e0a7846bd594db70b386300d4c"
+    },
+    {
+      "path": "results/milestone2_figures/report/04_completed_window_performance.png",
+      "sha256": "e7ac7b0e416b07326dd5a2f211a51b791590278655d57ea9d5b862d070a3eba5",
+      "bytes": 142525,
+      "data_sha256": "e2d93e3e4372b2884da5f7073bfe3bd512c6c5e0a7846bd594db70b386300d4c"
+    },
+    {
+      "path": "results/milestone2_figures/report/04_completed_window_performance.svg",
+      "sha256": "0a6ed24a1094eb002f05a4a9493de92ff00719c90b28b759b86e16c5d0210a30",
+      "bytes": 10848,
+      "data_sha256": "e2d93e3e4372b2884da5f7073bfe3bd512c6c5e0a7846bd594db70b386300d4c"
+    },
+    {
+      "path": "results/milestone2_figures/report/04_completed_window_performance.pdf",
+      "sha256": "7c44218d9d1aba47ed2c87032bf580ed9907515a53d6077fa5da3f8e14f4fa58",
+      "bytes": 24654,
+      "data_sha256": "e2d93e3e4372b2884da5f7073bfe3bd512c6c5e0a7846bd594db70b386300d4c"
+    },
+    {
+      "path": "results/milestone2_figures/report/05_completed_window_population.png",
+      "sha256": "ba446e4368ab436d378a71c34218bba744d38569ddb156b15f3ca593da5e1f38",
+      "bytes": 137797,
+      "data_sha256": "e2d93e3e4372b2884da5f7073bfe3bd512c6c5e0a7846bd594db70b386300d4c"
+    },
+    {
+      "path": "results/milestone2_figures/report/05_completed_window_population.svg",
+      "sha256": "ddd8a86d3d12bfa4e1d086d0b317dbf779638f11bd0937da3c14a60bdc858ce1",
+      "bytes": 10797,
+      "data_sha256": "e2d93e3e4372b2884da5f7073bfe3bd512c6c5e0a7846bd594db70b386300d4c"
+    },
+    {
+      "path": "results/milestone2_figures/report/05_completed_window_population.pdf",
+      "sha256": "f17028303d3bb791033a1fd3b1cac05c225d64d44ea1f220d47f0ace59d84455",
+      "bytes": 20573,
+      "data_sha256": "e2d93e3e4372b2884da5f7073bfe3bd512c6c5e0a7846bd594db70b386300d4c"
+    },
+    {
+      "path": "results/milestone2_figures/report/06_preceding_context.png",
+      "sha256": "a2853b219181ea9cc3d46e44505d07bb346f703e18c045de883e1ed85253b667",
+      "bytes": 168089,
+      "data_sha256": "e2d93e3e4372b2884da5f7073bfe3bd512c6c5e0a7846bd594db70b386300d4c"
+    },
+    {
+      "path": "results/milestone2_figures/report/06_preceding_context.svg",
+      "sha256": "38917f01efeded488b8e43dd8f1ef749e895f95893dd39dafc789caa47ca048f",
+      "bytes": 12847,
+      "data_sha256": "e2d93e3e4372b2884da5f7073bfe3bd512c6c5e0a7846bd594db70b386300d4c"
+    },
+    {
+      "path": "results/milestone2_figures/report/06_preceding_context.pdf",
+      "sha256": "23cee9ee10d356af66e0cc68b6c05aa7031c764e12349cdf16320ad103ad72de",
+      "bytes": 26580,
+      "data_sha256": "e2d93e3e4372b2884da5f7073bfe3bd512c6c5e0a7846bd594db70b386300d4c"
+    },
+    {
+      "path": "results/milestone2_figures/report/07_scenario_breadth.png",
+      "sha256": "902b31f72f70831fca1c363bf69f37b2298dba4751bbf214ef0405a137c3d4fd",
+      "bytes": 156582,
+      "data_sha256": "e2d93e3e4372b2884da5f7073bfe3bd512c6c5e0a7846bd594db70b386300d4c"
+    },
+    {
+      "path": "results/milestone2_figures/report/07_scenario_breadth.svg",
+      "sha256": "cb6e9c9c91288335757bc73e8663c8363d3ed42f1571c9a9834c427ef8b9acec",
+      "bytes": 14045,
+      "data_sha256": "e2d93e3e4372b2884da5f7073bfe3bd512c6c5e0a7846bd594db70b386300d4c"
+    },
+    {
+      "path": "results/milestone2_figures/report/07_scenario_breadth.pdf",
+      "sha256": "4a4108d80eac841bc0b13740c9a31aa4be7c565a48b37684f5a78338f265068c",
+      "bytes": 26416,
+      "data_sha256": "e2d93e3e4372b2884da5f7073bfe3bd512c6c5e0a7846bd594db70b386300d4c"
+    },
+    {
+      "path": "results/milestone2_figures/report/08_phase_tradeoffs.png",
+      "sha256": "339882c982ebd4df70989eb31272065c173e6def36756a263d9c2bbf40404346",
+      "bytes": 215232,
+      "data_sha256": "e2d93e3e4372b2884da5f7073bfe3bd512c6c5e0a7846bd594db70b386300d4c"
+    },
+    {
+      "path": "results/milestone2_figures/report/08_phase_tradeoffs.svg",
+      "sha256": "6225a7d93e52106214b3f7fa11f2023974397ea9a142a2ab524392eed0a1f74d",
+      "bytes": 15541,
+      "data_sha256": "e2d93e3e4372b2884da5f7073bfe3bd512c6c5e0a7846bd594db70b386300d4c"
+    },
+    {
+      "path": "results/milestone2_figures/report/08_phase_tradeoffs.pdf",
+      "sha256": "f9b8999497c6d0f34aa72aa1d5f945525bc79497fba16b72b72912277c735e6c",
+      "bytes": 27873,
+      "data_sha256": "e2d93e3e4372b2884da5f7073bfe3bd512c6c5e0a7846bd594db70b386300d4c"
+    },
+    {
+      "path": "results/milestone2_figures/report/09_input_conflicts.png",
+      "sha256": "37211ef2dabab8f1f898b8b04b86c85b5f59539bc0997027c842db98f052cdf7",
+      "bytes": 123905,
+      "data_sha256": "e2d93e3e4372b2884da5f7073bfe3bd512c6c5e0a7846bd594db70b386300d4c"
+    },
+    {
+      "path": "results/milestone2_figures/report/09_input_conflicts.svg",
+      "sha256": "74a0c2948dabd7c200c2395fda351c4f972672ba6a9f857ad044c26540cd3f69",
+      "bytes": 9281,
+      "data_sha256": "e2d93e3e4372b2884da5f7073bfe3bd512c6c5e0a7846bd594db70b386300d4c"
+    },
+    {
+      "path": "results/milestone2_figures/report/09_input_conflicts.pdf",
+      "sha256": "273508cba174b17eb4cd3216cee569f64dc1ab83bf6a967a45e118f735173399",
+      "bytes": 29808,
+      "data_sha256": "e2d93e3e4372b2884da5f7073bfe3bd512c6c5e0a7846bd594db70b386300d4c"
+    },
+    {
+      "path": "results/milestone2_figures/slides/01_incident_card.png",
+      "sha256": "de08411e89d17523958269ee620ffdd2fd29b7f0270fb4ee3a8aff3f6d694b4f",
+      "bytes": 525507,
+      "data_sha256": "e2d93e3e4372b2884da5f7073bfe3bd512c6c5e0a7846bd594db70b386300d4c"
+    },
+    {
+      "path": "results/milestone2_figures/slides/01_incident_card.svg",
+      "sha256": "8b8b2be2ab05ae45f77f6e66317d768853e064ca6c0ec58f3fe882c9583bedab",
+      "bytes": 7860,
+      "data_sha256": "e2d93e3e4372b2884da5f7073bfe3bd512c6c5e0a7846bd594db70b386300d4c"
+    },
+    {
+      "path": "results/milestone2_figures/slides/01_incident_card.pdf",
+      "sha256": "1909f5624f7c6a5590b28736a6b0543a6a879d0c38061b8594af34363518d195",
+      "bytes": 30833,
+      "data_sha256": "e2d93e3e4372b2884da5f7073bfe3bd512c6c5e0a7846bd594db70b386300d4c"
+    },
+    {
+      "path": "results/milestone2_figures/slides/02_displayed_evidence.png",
+      "sha256": "fde7cc144a55ea54d5e4b43a8ff1c61e888570e0831386193c8752acba980520",
+      "bytes": 264197,
+      "data_sha256": "e2d93e3e4372b2884da5f7073bfe3bd512c6c5e0a7846bd594db70b386300d4c"
+    },
+    {
+      "path": "results/milestone2_figures/slides/02_displayed_evidence.svg",
+      "sha256": "d235299396da9b845eb8349b6b71a6f5d36b8a97b842edfd9ff31e981c4ef12e",
+      "bytes": 8051,
+      "data_sha256": "e2d93e3e4372b2884da5f7073bfe3bd512c6c5e0a7846bd594db70b386300d4c"
+    },
+    {
+      "path": "results/milestone2_figures/slides/02_displayed_evidence.pdf",
+      "sha256": "0d6ef946e91390aa56e0001984edfd225bdbf27ed7521d488382c675f1a24196",
+      "bytes": 21638,
+      "data_sha256": "e2d93e3e4372b2884da5f7073bfe3bd512c6c5e0a7846bd594db70b386300d4c"
+    },
+    {
+      "path": "results/milestone2_figures/slides/03_model_comparison.png",
+      "sha256": "7aca97da0cc6615e0b2bfca8d7ca0d7452807b0a2deb4a8991747a41b595c3f7",
+      "bytes": 311875,
+      "data_sha256": "e2d93e3e4372b2884da5f7073bfe3bd512c6c5e0a7846bd594db70b386300d4c"
+    },
+    {
+      "path": "results/milestone2_figures/slides/03_model_comparison.svg",
+      "sha256": "6d7f09abd9828d808cf0a9394885401c57fd0e775d13275ed2e58bcaed3b6a7f",
+      "bytes": 15081,
+      "data_sha256": "e2d93e3e4372b2884da5f7073bfe3bd512c6c5e0a7846bd594db70b386300d4c"
+    },
+    {
+      "path": "results/milestone2_figures/slides/03_model_comparison.pdf",
+      "sha256": "436468de3a57699f8053bcdaf888562d1fbbbaff08b2b9a401bdb8daba4c0b1e",
+      "bytes": 30404,
+      "data_sha256": "e2d93e3e4372b2884da5f7073bfe3bd512c6c5e0a7846bd594db70b386300d4c"
+    },
+    {
+      "path": "results/milestone2_figures/slides/04_completed_window_performance.png",
+      "sha256": "c7277cbdec3fb00b13b37718d9d49692fa49f137ca9b11e2957468f58c1e3307",
+      "bytes": 274491,
+      "data_sha256": "e2d93e3e4372b2884da5f7073bfe3bd512c6c5e0a7846bd594db70b386300d4c"
+    },
+    {
+      "path": "results/milestone2_figures/slides/04_completed_window_performance.svg",
+      "sha256": "6934beedeedb37e437f3d61ddb2217b876a30396fbb1aa5946ed52c0499ae412",
+      "bytes": 11120,
+      "data_sha256": "e2d93e3e4372b2884da5f7073bfe3bd512c6c5e0a7846bd594db70b386300d4c"
+    },
+    {
+      "path": "results/milestone2_figures/slides/04_completed_window_performance.pdf",
+      "sha256": "c358242a2e2a27bd931fe465345976261bd2d70cd30a01af3d0551952ea1fb6a",
+      "bytes": 24613,
+      "data_sha256": "e2d93e3e4372b2884da5f7073bfe3bd512c6c5e0a7846bd594db70b386300d4c"
+    },
+    {
+      "path": "results/milestone2_figures/slides/05_completed_window_population.png",
+      "sha256": "7d301ced14d6c9e6d00adb1a836c83b706a73dae25f2ef38ceb4efcd6dcaf0da",
+      "bytes": 255986,
+      "data_sha256": "e2d93e3e4372b2884da5f7073bfe3bd512c6c5e0a7846bd594db70b386300d4c"
+    },
+    {
+      "path": "results/milestone2_figures/slides/05_completed_window_population.svg",
+      "sha256": "f9768e9818c4c8f3a9d95353ff324e91b77aff4b96cb90b6a573088eadcd970d",
+      "bytes": 11016,
+      "data_sha256": "e2d93e3e4372b2884da5f7073bfe3bd512c6c5e0a7846bd594db70b386300d4c"
+    },
+    {
+      "path": "results/milestone2_figures/slides/05_completed_window_population.pdf",
+      "sha256": "d9dd875334ead299e308a6607f839cc6ed36f026ca7c6f110e0d820364de0938",
+      "bytes": 20523,
+      "data_sha256": "e2d93e3e4372b2884da5f7073bfe3bd512c6c5e0a7846bd594db70b386300d4c"
+    },
+    {
+      "path": "results/milestone2_figures/slides/06_preceding_context.png",
+      "sha256": "684d38aa776c16a17cde13b6463a39c1603fc504fc21236b744b9985864dbd53",
+      "bytes": 312364,
+      "data_sha256": "e2d93e3e4372b2884da5f7073bfe3bd512c6c5e0a7846bd594db70b386300d4c"
+    },
+    {
+      "path": "results/milestone2_figures/slides/06_preceding_context.svg",
+      "sha256": "48cb879b7a12959d30a3104c5136771da7f110038ec02c409fa1355455caeea3",
+      "bytes": 13105,
+      "data_sha256": "e2d93e3e4372b2884da5f7073bfe3bd512c6c5e0a7846bd594db70b386300d4c"
+    },
+    {
+      "path": "results/milestone2_figures/slides/06_preceding_context.pdf",
+      "sha256": "933270d4711c4e3e1c0dc6b39a97a68a863b04af8072891fa60dcce37ec0d455",
+      "bytes": 26459,
+      "data_sha256": "e2d93e3e4372b2884da5f7073bfe3bd512c6c5e0a7846bd594db70b386300d4c"
+    },
+    {
+      "path": "results/milestone2_figures/slides/07_scenario_breadth.png",
+      "sha256": "271104be8dce135ea33bae29cdb1ac7b53686d08fa7e69357272bdec2830f643",
+      "bytes": 278300,
+      "data_sha256": "e2d93e3e4372b2884da5f7073bfe3bd512c6c5e0a7846bd594db70b386300d4c"
+    },
+    {
+      "path": "results/milestone2_figures/slides/07_scenario_breadth.svg",
+      "sha256": "57704ff1b3a86dafd5f23ad634dead86eecdf271ece79ee2f489dec7b8ed9105",
+      "bytes": 14204,
+      "data_sha256": "e2d93e3e4372b2884da5f7073bfe3bd512c6c5e0a7846bd594db70b386300d4c"
+    },
+    {
+      "path": "results/milestone2_figures/slides/07_scenario_breadth.pdf",
+      "sha256": "f459635f78f1de97f806cacc61bb6d80c604d5d2d263f95388d78a369fdc7eeb",
+      "bytes": 26339,
+      "data_sha256": "e2d93e3e4372b2884da5f7073bfe3bd512c6c5e0a7846bd594db70b386300d4c"
+    },
+    {
+      "path": "results/milestone2_figures/slides/08_phase_tradeoffs.png",
+      "sha256": "590f885d10e7ef15e242b4433aeafacc3bad66a613fa66805f8df1307b60ec75",
+      "bytes": 380376,
+      "data_sha256": "e2d93e3e4372b2884da5f7073bfe3bd512c6c5e0a7846bd594db70b386300d4c"
+    },
+    {
+      "path": "results/milestone2_figures/slides/08_phase_tradeoffs.svg",
+      "sha256": "a59912391449aa3dbf6c76781cca982b26b19506dbf00e20502dd35d9780691e",
+      "bytes": 15705,
+      "data_sha256": "e2d93e3e4372b2884da5f7073bfe3bd512c6c5e0a7846bd594db70b386300d4c"
+    },
+    {
+      "path": "results/milestone2_figures/slides/08_phase_tradeoffs.pdf",
+      "sha256": "760af6534752dffbfa51dd9a499081e6a9a7305f28fba23bb059183ecfb7bfbe",
+      "bytes": 27752,
+      "data_sha256": "e2d93e3e4372b2884da5f7073bfe3bd512c6c5e0a7846bd594db70b386300d4c"
+    },
+    {
+      "path": "results/milestone2_figures/slides/09_input_conflicts.png",
+      "sha256": "ce9cd37878e76c072882223a393ad348dbad7a65fa390b9965020b9e216053ef",
+      "bytes": 229819,
+      "data_sha256": "e2d93e3e4372b2884da5f7073bfe3bd512c6c5e0a7846bd594db70b386300d4c"
+    },
+    {
+      "path": "results/milestone2_figures/slides/09_input_conflicts.svg",
+      "sha256": "5c8f5faf11457d8367b2a7f465e813095e1c462b812b9f6a1f02f4f03a3b04d3",
+      "bytes": 9503,
+      "data_sha256": "e2d93e3e4372b2884da5f7073bfe3bd512c6c5e0a7846bd594db70b386300d4c"
+    },
+    {
+      "path": "results/milestone2_figures/slides/09_input_conflicts.pdf",
+      "sha256": "a98a91ec5c377b18b7f1f79383a613248bc28edf344daaf0f52050c0dc23ddfa",
+      "bytes": 29749,
+      "data_sha256": "e2d93e3e4372b2884da5f7073bfe3bd512c6c5e0a7846bd594db70b386300d4c"
+    }
+  ],
+  "layout_text_bounds": [
+    {
+      "layout": "report",
+      "figure": "01_incident_card",
+      "text_outside_canvas": []
+    },
+    {
+      "layout": "report",
+      "figure": "02_displayed_evidence",
+      "text_outside_canvas": []
+    },
+    {
+      "layout": "report",
+      "figure": "03_model_comparison",
+      "text_outside_canvas": []
+    },
+    {
+      "layout": "report",
+      "figure": "04_completed_window_performance",
+      "text_outside_canvas": []
+    },
+    {
+      "layout": "report",
+      "figure": "05_completed_window_population",
+      "text_outside_canvas": []
+    },
+    {
+      "layout": "report",
+      "figure": "06_preceding_context",
+      "text_outside_canvas": []
+    },
+    {
+      "layout": "report",
+      "figure": "07_scenario_breadth",
+      "text_outside_canvas": []
+    },
+    {
+      "layout": "report",
+      "figure": "08_phase_tradeoffs",
+      "text_outside_canvas": []
+    },
+    {
+      "layout": "report",
+      "figure": "09_input_conflicts",
+      "text_outside_canvas": []
+    },
+    {
+      "layout": "slides",
+      "figure": "01_incident_card",
+      "text_outside_canvas": []
+    },
+    {
+      "layout": "slides",
+      "figure": "02_displayed_evidence",
+      "text_outside_canvas": []
+    },
+    {
+      "layout": "slides",
+      "figure": "03_model_comparison",
+      "text_outside_canvas": []
+    },
+    {
+      "layout": "slides",
+      "figure": "04_completed_window_performance",
+      "text_outside_canvas": []
+    },
+    {
+      "layout": "slides",
+      "figure": "05_completed_window_population",
+      "text_outside_canvas": []
+    },
+    {
+      "layout": "slides",
+      "figure": "06_preceding_context",
+      "text_outside_canvas": []
+    },
+    {
+      "layout": "slides",
+      "figure": "07_scenario_breadth",
+      "text_outside_canvas": []
+    },
+    {
+      "layout": "slides",
+      "figure": "08_phase_tradeoffs",
+      "text_outside_canvas": []
+    },
+    {
+      "layout": "slides",
+      "figure": "09_input_conflicts",
+      "text_outside_canvas": []
+    }
+  ],
+  "visual_review": {
+    "status": "passed",
+    "record": "data/visual_review.json",
+    "layouts": 18
+  },
+  "vector_render_check": {
+    "status": "passed",
+    "record": "data/export_render_check.json",
+    "exports": 36
+  },
+  "limitations": [
+    "Reference image was not attached; written style used.",
+    "Optional grouping ECDF omitted: saved audited distributions unavailable.",
+    "No fresh remote Git fetch; local HEAD and tracking state inspected.",
+    "No claim to have repeated original raw-data/feature audits or model training."
+  ]
+}

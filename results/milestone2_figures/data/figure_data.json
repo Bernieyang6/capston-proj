@@ -1,0 +1,880 @@
+{
+  "models": [
+    {
+      "model": "logistic_regression",
+      "mean": 0.39049324395134705,
+      "sd": null,
+      "n_seeds": 1,
+      "seeds": [
+        0
+      ],
+      "scores": [
+        0.39049324395134705
+      ],
+      "saved_scores": [
+        0.390493
+      ]
+    },
+    {
+      "model": "alert_count_rule",
+      "mean": 0.1602072068145933,
+      "sd": null,
+      "n_seeds": 1,
+      "seeds": [
+        0
+      ],
+      "scores": [
+        0.1602072068145933
+      ],
+      "saved_scores": [
+        0.160207
+      ]
+    },
+    {
+      "model": "random_forest",
+      "mean": 0.38863920382246864,
+      "sd": 0.004623123487424181,
+      "n_seeds": 3,
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "scores": [
+        0.39393785036467627,
+        0.3854272710993145,
+        0.3865524900034151
+      ],
+      "saved_scores": [
+        0.393938,
+        0.385427,
+        0.386552
+      ]
+    },
+    {
+      "model": "hist_gradient_boosting",
+      "mean": 0.3902218529781701,
+      "sd": 0.0,
+      "n_seeds": 3,
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "scores": [
+        0.3902218529781701,
+        0.3902218529781701,
+        0.3902218529781701
+      ],
+      "saved_scores": [
+        0.390222,
+        0.390222,
+        0.390222
+      ]
+    },
+    {
+      "model": "catboost",
+      "mean": 0.39967768859331665,
+      "sd": 0.012254772437766195,
+      "n_seeds": 3,
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "scores": [
+        0.39220073690374596,
+        0.39301179792325347,
+        0.4138205309529507
+      ],
+      "saved_scores": [
+        0.392201,
+        0.393012,
+        0.413821
+      ]
+    },
+    {
+      "model": "lightgbm",
+      "mean": 0.40628199078021887,
+      "sd": 0.008336166096552852,
+      "n_seeds": 3,
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "scores": [
+        0.39666298257165417,
+        0.4107789632829138,
+        0.41140402648608865
+      ],
+      "saved_scores": [
+        0.396663,
+        0.410779,
+        0.411404
+      ]
+    },
+    {
+      "model": "rbf_svm",
+      "mean": 0.4202658907112287,
+      "sd": null,
+      "n_seeds": 1,
+      "seeds": [
+        0
+      ],
+      "scores": [
+        0.4202658907112287
+      ],
+      "saved_scores": [
+        0.420266
+      ]
+    },
+    {
+      "model": "mlp",
+      "mean": 0.4312232207987463,
+      "sd": 0.007489586695181005,
+      "n_seeds": 3,
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "scores": [
+        0.4225813910449925,
+        0.4352560510613458,
+        0.4358322202899007
+      ],
+      "saved_scores": [
+        0.422581,
+        0.435256,
+        0.435832
+      ]
+    }
+  ],
+  "context": [
+    {
+      "model": "mlp",
+      "horizon": 0,
+      "mean": 0.4312232207987463,
+      "sd": 0.007489586695181005,
+      "scores": [
+        0.4225813910449925,
+        0.4352560510613458,
+        0.4358322202899007
+      ],
+      "n": 8020
+    },
+    {
+      "model": "mlp",
+      "horizon": 10,
+      "mean": 0.42636311860875536,
+      "sd": 0.007368722794641769,
+      "scores": [
+        0.41846772752746214,
+        0.4275639658865108,
+        0.4330576624122934
+      ],
+      "n": 8020
+    },
+    {
+      "model": "mlp",
+      "horizon": 30,
+      "mean": 0.4472481627173461,
+      "sd": 0.016774844002985956,
+      "scores": [
+        0.46660014798149285,
+        0.43685044224411795,
+        0.43829389792642737
+      ],
+      "n": 8020
+    },
+    {
+      "model": "mlp",
+      "horizon": 60,
+      "mean": 0.45001839506286245,
+      "sd": 0.011700972704329127,
+      "scores": [
+        0.4564462939468578,
+        0.4365124900642029,
+        0.4570964011775267
+      ],
+      "n": 8020
+    },
+    {
+      "model": "rbf_svm",
+      "horizon": 0,
+      "mean": 0.4202658907112287,
+      "sd": null,
+      "scores": [
+        0.4202658907112287
+      ],
+      "n": 8020
+    },
+    {
+      "model": "rbf_svm",
+      "horizon": 10,
+      "mean": 0.4622637074911526,
+      "sd": null,
+      "scores": [
+        0.4622637074911526
+      ],
+      "n": 8020
+    },
+    {
+      "model": "rbf_svm",
+      "horizon": 30,
+      "mean": 0.45239053010747227,
+      "sd": null,
+      "scores": [
+        0.45239053010747227
+      ],
+      "n": 8020
+    },
+    {
+      "model": "rbf_svm",
+      "horizon": 60,
+      "mean": 0.4543133721609486,
+      "sd": null,
+      "scores": [
+        0.4543133721609486
+      ],
+      "n": 8020
+    }
+  ],
+  "windows": [
+    {
+      "seconds": 1,
+      "macro": 0.39049324395134705,
+      "n": 8020,
+      "supported_phases": 10
+    },
+    {
+      "seconds": 10,
+      "macro": 0.3879570506011912,
+      "n": 2287,
+      "supported_phases": 9
+    },
+    {
+      "seconds": 30,
+      "macro": 0.34844632716636026,
+      "n": 1145,
+      "supported_phases": 9
+    },
+    {
+      "seconds": 60,
+      "macro": 0.3040559235977374,
+      "n": 663,
+      "supported_phases": 6
+    }
+  ],
+  "scenarios": [
+    {
+      "horizon": 0,
+      "scenario": "fox",
+      "macro": 0.4286522117980292,
+      "n": 1433
+    },
+    {
+      "horizon": 0,
+      "scenario": "harrison",
+      "macro": 0.3534848945578911,
+      "n": 2586
+    },
+    {
+      "horizon": 0,
+      "scenario": "russellmitchell",
+      "macro": 0.4978567728567729,
+      "n": 210
+    },
+    {
+      "horizon": 0,
+      "scenario": "santos",
+      "macro": 0.4434157869659268,
+      "n": 379
+    },
+    {
+      "horizon": 0,
+      "scenario": "shaw",
+      "macro": 0.352243919150394,
+      "n": 180
+    },
+    {
+      "horizon": 0,
+      "scenario": "wardbeck",
+      "macro": 0.4394578519537033,
+      "n": 189
+    },
+    {
+      "horizon": 0,
+      "scenario": "wheeler",
+      "macro": 0.5772591382567877,
+      "n": 1128
+    },
+    {
+      "horizon": 0,
+      "scenario": "wilson",
+      "macro": 0.42277563916042354,
+      "n": 1915
+    },
+    {
+      "horizon": 10,
+      "scenario": "fox",
+      "macro": 0.44849435716020275,
+      "n": 1433
+    },
+    {
+      "horizon": 10,
+      "scenario": "harrison",
+      "macro": 0.3585430480108424,
+      "n": 2586
+    },
+    {
+      "horizon": 10,
+      "scenario": "russellmitchell",
+      "macro": 0.5374358974358975,
+      "n": 210
+    },
+    {
+      "horizon": 10,
+      "scenario": "santos",
+      "macro": 0.5123329179810054,
+      "n": 379
+    },
+    {
+      "horizon": 10,
+      "scenario": "shaw",
+      "macro": 0.3683275835499348,
+      "n": 180
+    },
+    {
+      "horizon": 10,
+      "scenario": "wardbeck",
+      "macro": 0.5288637288637289,
+      "n": 189
+    },
+    {
+      "horizon": 10,
+      "scenario": "wheeler",
+      "macro": 0.6700409445152097,
+      "n": 1128
+    },
+    {
+      "horizon": 10,
+      "scenario": "wilson",
+      "macro": 0.4902925232435417,
+      "n": 1915
+    }
+  ],
+  "phases": [
+    {
+      "horizon": 0,
+      "phase": "cracking",
+      "support": 959,
+      "predicted": 48,
+      "tp": 8,
+      "false_assignments": 40,
+      "precision": 0.16666666666666666,
+      "recall": 0.008342022940563087,
+      "f1": 0.015888778550148957
+    },
+    {
+      "horizon": 0,
+      "phase": "dirb",
+      "support": 4973,
+      "predicted": 4953,
+      "tp": 4952,
+      "false_assignments": 1,
+      "precision": 0.9997981021603068,
+      "recall": 0.9957771968630605,
+      "f1": 0.997783598629861
+    },
+    {
+      "horizon": 0,
+      "phase": "dnsteal",
+      "support": 1480,
+      "predicted": 1820,
+      "tp": 1087,
+      "false_assignments": 733,
+      "precision": 0.5972527472527472,
+      "recall": 0.7344594594594595,
+      "f1": 0.6587878787878788
+    },
+    {
+      "horizon": 0,
+      "phase": "network_scans",
+      "support": 149,
+      "predicted": 638,
+      "tp": 57,
+      "false_assignments": 581,
+      "precision": 0.08934169278996865,
+      "recall": 0.3825503355704698,
+      "f1": 0.144853875476493
+    },
+    {
+      "horizon": 0,
+      "phase": "privilege_escalation",
+      "support": 60,
+      "predicted": 43,
+      "tp": 29,
+      "false_assignments": 14,
+      "precision": 0.6744186046511628,
+      "recall": 0.48333333333333334,
+      "f1": 0.5631067961165048
+    },
+    {
+      "horizon": 0,
+      "phase": "reverse_shell",
+      "support": 20,
+      "predicted": 17,
+      "tp": 0,
+      "false_assignments": 17,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    {
+      "horizon": 0,
+      "phase": "service_scans",
+      "support": 154,
+      "predicted": 63,
+      "tp": 46,
+      "false_assignments": 17,
+      "precision": 0.7301587301587301,
+      "recall": 0.2987012987012987,
+      "f1": 0.423963133640553
+    },
+    {
+      "horizon": 0,
+      "phase": "service_stop",
+      "support": 8,
+      "predicted": 31,
+      "tp": 7,
+      "false_assignments": 24,
+      "precision": 0.22580645161290322,
+      "recall": 0.875,
+      "f1": 0.358974358974359
+    },
+    {
+      "horizon": 0,
+      "phase": "webshell",
+      "support": 30,
+      "predicted": 239,
+      "tp": 14,
+      "false_assignments": 225,
+      "precision": 0.058577405857740586,
+      "recall": 0.4666666666666667,
+      "f1": 0.10408921933085502
+    },
+    {
+      "horizon": 0,
+      "phase": "wpscan",
+      "support": 187,
+      "predicted": 168,
+      "tp": 166,
+      "false_assignments": 2,
+      "precision": 0.9880952380952381,
+      "recall": 0.8877005347593583,
+      "f1": 0.9352112676056338
+    },
+    {
+      "horizon": 10,
+      "phase": "cracking",
+      "support": 959,
+      "predicted": 237,
+      "tp": 25,
+      "false_assignments": 212,
+      "precision": 0.10548523206751055,
+      "recall": 0.026068821689259645,
+      "f1": 0.04180602006688963
+    },
+    {
+      "horizon": 10,
+      "phase": "dirb",
+      "support": 4973,
+      "predicted": 4951,
+      "tp": 4951,
+      "false_assignments": 0,
+      "precision": 1.0,
+      "recall": 0.9955761109993967,
+      "f1": 0.9977831519548569
+    },
+    {
+      "horizon": 10,
+      "phase": "dnsteal",
+      "support": 1480,
+      "predicted": 1844,
+      "tp": 1093,
+      "false_assignments": 751,
+      "precision": 0.5927331887201736,
+      "recall": 0.7385135135135135,
+      "f1": 0.6576413959085439
+    },
+    {
+      "horizon": 10,
+      "phase": "network_scans",
+      "support": 149,
+      "predicted": 380,
+      "tp": 65,
+      "false_assignments": 315,
+      "precision": 0.17105263157894737,
+      "recall": 0.436241610738255,
+      "f1": 0.24574669187145556
+    },
+    {
+      "horizon": 10,
+      "phase": "privilege_escalation",
+      "support": 60,
+      "predicted": 53,
+      "tp": 37,
+      "false_assignments": 16,
+      "precision": 0.6981132075471698,
+      "recall": 0.6166666666666667,
+      "f1": 0.6548672566371682
+    },
+    {
+      "horizon": 10,
+      "phase": "reverse_shell",
+      "support": 20,
+      "predicted": 88,
+      "tp": 8,
+      "false_assignments": 80,
+      "precision": 0.09090909090909091,
+      "recall": 0.4,
+      "f1": 0.14814814814814814
+    },
+    {
+      "horizon": 10,
+      "phase": "service_scans",
+      "support": 154,
+      "predicted": 83,
+      "tp": 59,
+      "false_assignments": 24,
+      "precision": 0.7108433734939759,
+      "recall": 0.38311688311688313,
+      "f1": 0.4978902953586498
+    },
+    {
+      "horizon": 10,
+      "phase": "service_stop",
+      "support": 8,
+      "predicted": 22,
+      "tp": 6,
+      "false_assignments": 16,
+      "precision": 0.2727272727272727,
+      "recall": 0.75,
+      "f1": 0.4
+    },
+    {
+      "horizon": 10,
+      "phase": "webshell",
+      "support": 30,
+      "predicted": 190,
+      "tp": 9,
+      "false_assignments": 181,
+      "precision": 0.04736842105263158,
+      "recall": 0.3,
+      "f1": 0.08181818181818182
+    },
+    {
+      "horizon": 10,
+      "phase": "wpscan",
+      "support": 187,
+      "predicted": 172,
+      "tp": 161,
+      "false_assignments": 11,
+      "precision": 0.936046511627907,
+      "recall": 0.8609625668449198,
+      "f1": 0.8969359331476323
+    }
+  ],
+  "collisions": [
+    {
+      "horizon": 0,
+      "mixed_label_vectors": 51,
+      "mixed_window_phase_support": {
+        "cracking": 940,
+        "dirb": 6,
+        "dnsteal": 1453,
+        "network_scans": 145,
+        "privilege_escalation": 35,
+        "reverse_shell": 19,
+        "service_scans": 100,
+        "service_stop": 7,
+        "webshell": 29,
+        "wpscan": 12
+      },
+      "unique_vectors": 3055,
+      "windows_in_mixed_vectors": 2746,
+      "within_scenario_conflicting_windows": 2461,
+      "within_scenario_mixed_vectors": 88
+    },
+    {
+      "horizon": 10,
+      "mixed_label_vectors": 114,
+      "mixed_window_phase_support": {
+        "cracking": 773,
+        "dnsteal": 1222,
+        "network_scans": 111,
+        "privilege_escalation": 10,
+        "reverse_shell": 16,
+        "service_scans": 58,
+        "service_stop": 5,
+        "webshell": 20,
+        "wpscan": 2
+      },
+      "unique_vectors": 5860,
+      "windows_in_mixed_vectors": 2217,
+      "within_scenario_conflicting_windows": 1793,
+      "within_scenario_mixed_vectors": 142
+    },
+    {
+      "horizon": 30,
+      "mixed_label_vectors": 166,
+      "mixed_window_phase_support": {
+        "cracking": 608,
+        "dnsteal": 1007,
+        "network_scans": 88,
+        "reverse_shell": 10,
+        "service_scans": 44,
+        "service_stop": 4,
+        "webshell": 6,
+        "wpscan": 1
+      },
+      "unique_vectors": 6285,
+      "windows_in_mixed_vectors": 1768,
+      "within_scenario_conflicting_windows": 997,
+      "within_scenario_mixed_vectors": 143
+    },
+    {
+      "horizon": 60,
+      "mixed_label_vectors": 164,
+      "mixed_window_phase_support": {
+        "cracking": 417,
+        "dnsteal": 803,
+        "network_scans": 71,
+        "reverse_shell": 5,
+        "service_scans": 22,
+        "service_stop": 2
+      },
+      "unique_vectors": 6707,
+      "windows_in_mixed_vectors": 1320,
+      "within_scenario_conflicting_windows": 619,
+      "within_scenario_mixed_vectors": 130
+    }
+  ],
+  "case": {
+    "scenario": "fox",
+    "incident_id": "incident-127",
+    "alert_count": 204,
+    "time_start": "2022-01-15T09:05:24Z",
+    "time_end": "2022-01-15T09:19:43Z",
+    "entities": {
+      "host": [
+        "10.35.32.1",
+        "172.17.130.196",
+        "172.17.131.81",
+        "mail"
+      ],
+      "user": [
+        "hwarren"
+      ],
+      "source_ip": [
+        "151.101.2.79",
+        "172.17.130.196",
+        "192.168.128.4",
+        "23.47.208.198",
+        "3.121.70.200",
+        "34.249.33.178",
+        "34.252.113.152",
+        "52.48.116.89",
+        "81.3.192.89"
+      ],
+      "destination_ip": [
+        "151.101.2.79",
+        "172.17.130.196",
+        "192.168.128.4",
+        "23.47.208.198",
+        "3.121.70.200",
+        "34.249.33.178",
+        "34.252.113.152",
+        "52.48.116.89",
+        "81.3.192.89"
+      ]
+    },
+    "risk_score": 70,
+    "grouping": {
+      "policy": "bounded",
+      "max_duration_minutes": 15,
+      "inactivity_minutes": 15,
+      "entity_policy": "any"
+    },
+    "repeated_group_count": 143,
+    "severity": {
+      "method": "maximum_linked_alert_severity",
+      "source": "https://support.kaspersky.com/kedr-expert/221314",
+      "severity": "high",
+      "scale": [
+        "low",
+        "medium",
+        "high",
+        "critical"
+      ],
+      "interpretation": "ordinal incident severity, not probability or analyst-assigned incident priority",
+      "coverage": "partial",
+      "known_alerts": 185,
+      "unknown_alerts": 19,
+      "severity_counts": {
+        "high": 2,
+        "low": 137,
+        "medium": 46,
+        "unknown": 19
+      },
+      "adaptation": "Maximum over known source-normalized severities only; unknown stays missing."
+    },
+    "groups": [
+      {
+        "group_ref": "observation-a59864dac2e93479f4f9772f18511f46847d1e9d254af85147db5f2304a54495",
+        "fields": {
+          "source": "wazuh",
+          "event_type": "dovecot_authentication_success_jan_15_09_07_51_mail_dovecot_imap_login_login_use",
+          "severity": "low",
+          "host": "mail",
+          "user": null,
+          "source_ip": null,
+          "destination_ip": null,
+          "message": "Dovecot Authentication Success.",
+          "detector_ids": {
+            "wazuh_rule": "9701",
+            "suricata_gid": null,
+            "suricata_signature": null,
+            "suricata_revision": null
+          }
+        },
+        "alert_count": 9,
+        "time_first": "2022-01-15T09:07:51Z",
+        "time_last": "2022-01-15T09:07:51Z",
+        "unknown_timestamp_count": 0,
+        "member_indices": [
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32
+        ],
+        "representative_evidence_refs": [
+          "evidence-109f6414a854bda840d9254c5362bd387f48848c155f292aa004d58a9c1d9467",
+          "evidence-65b2e70fcdd1ef86fed8f210a3edcca486a57ab3b8712bf65c7290a3ffe44b68",
+          "evidence-ffc3361b9a00061ddaae5abcf8d7986ad5f9d4e2ba3b17375160fb4055410241"
+        ]
+      },
+      {
+        "group_ref": "observation-07c4aaad8638bbe395672e657fa2f3bdda1f5da2dacbdfe069f999860d058d18",
+        "fields": {
+          "source": "wazuh",
+          "event_type": "dovecot_authentication_success_jan_15_09_08_00_mail_dovecot_imap_login_login_use",
+          "severity": "low",
+          "host": "mail",
+          "user": null,
+          "source_ip": null,
+          "destination_ip": null,
+          "message": "Dovecot Authentication Success.",
+          "detector_ids": {
+            "wazuh_rule": "9701",
+            "suricata_gid": null,
+            "suricata_signature": null,
+            "suricata_revision": null
+          }
+        },
+        "alert_count": 3,
+        "time_first": "2022-01-15T09:08:00Z",
+        "time_last": "2022-01-15T09:08:00Z",
+        "unknown_timestamp_count": 0,
+        "member_indices": [
+          36,
+          37,
+          38
+        ],
+        "representative_evidence_refs": [
+          "evidence-26641e236462ebeec83301436d0e8198f3f7a4cc267f4655090687f73310806b",
+          "evidence-c88043f47eb358bd38d871aa53c3904ec0843425a64510b2aaad5a185ee48f93",
+          "evidence-fc9f835512da58c9fef34fb2a2cf24ad6463bf6604b9330c6836a6250324771f"
+        ]
+      }
+    ],
+    "excerpts": [
+      {
+        "index": 24,
+        "alert_id": "1686170910.940519",
+        "timestamp": "2022-01-15T09:07:51Z",
+        "scenario": "fox",
+        "source": "wazuh",
+        "event_type": "dovecot_authentication_success_jan_15_09_07_51_mail_dovecot_imap_login_login_use",
+        "severity": "low",
+        "message": "Dovecot Authentication Success.",
+        "host": "mail",
+        "user": null,
+        "source_ip": null,
+        "destination_ip": null,
+        "source_file": "data/raw/ait_ads/fox_wazuh.json",
+        "source_record": 1234,
+        "raw_fingerprint": "b450b4b0f6b7e883eaffefb0322256641afee9d94886637497f3071b0d10a6dd",
+        "detector_ids": {
+          "wazuh_rule": "9701",
+          "suricata_gid": null,
+          "suricata_signature": null,
+          "suricata_revision": null
+        },
+        "evidence_ref": "evidence-109f6414a854bda840d9254c5362bd387f48848c155f292aa004d58a9c1d9467"
+      },
+      {
+        "index": 25,
+        "alert_id": "1686170910.939037",
+        "timestamp": "2022-01-15T09:07:51Z",
+        "scenario": "fox",
+        "source": "wazuh",
+        "event_type": "dovecot_authentication_success_jan_15_09_07_51_mail_dovecot_imap_login_login_use",
+        "severity": "low",
+        "message": "Dovecot Authentication Success.",
+        "host": "mail",
+        "user": null,
+        "source_ip": null,
+        "destination_ip": null,
+        "source_file": "data/raw/ait_ads/fox_wazuh.json",
+        "source_record": 1227,
+        "raw_fingerprint": "cc6fa826467f411b102c3f87f1c67fc14676f0fa0d5f2bd27c2be79f1ee32b3b",
+        "detector_ids": {
+          "wazuh_rule": "9701",
+          "suricata_gid": null,
+          "suricata_signature": null,
+          "suricata_revision": null
+        },
+        "evidence_ref": "evidence-45176479704649c7a40126eba8826a6e942409363fb45a5fec2c98c91c8259ef"
+      }
+    ],
+    "original_card_file": "outputs/ait_ads_v3_15m/fox_incidents.json",
+    "reference_case_file": "outputs/reference_cases_reviewed/fox_cases.jsonl",
+    "evidence_ref_sha256": "a32dc4935100f3d6968a13c01abea52b06031766cce7e25a79ef2365b10eadc0"
+  },
+  "compression": {
+    "original_alerts": 2655236,
+    "displayed_groups": 588780,
+    "card_count": 12404,
+    "display_row_reduction": 0.7782569986246044
+  },
+  "classes": [
+    "cracking",
+    "dirb",
+    "dnsteal",
+    "network_scans",
+    "privilege_escalation",
+    "reverse_shell",
+    "service_scans",
+    "service_stop",
+    "webshell",
+    "wpscan"
+  ]
+}

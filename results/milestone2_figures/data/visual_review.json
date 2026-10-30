@@ -1,0 +1,35 @@
+{
+  "status": "passed",
+  "reviewed_on": "2026-10-30",
+  "reviewer": "Codex agent visual inspection",
+  "method": "Inspected each of the nine report PNGs and nine slide PNGs individually, both color contact sheets, and both grayscale contact sheets. Also inspected the incident-card PDF and SVG rasterizations directly. Vector consistency for every export is checked independently in export_render_check.json.",
+  "criteria": [
+    "All titles, labels, values, legends and footnotes are readable without clipping or overlap.",
+    "Card rows and evidence-access labels remain inside both card boundaries.",
+    "Bars start at zero; focused line/dot scales are disclosed; numerical time spacing is preserved.",
+    "MLP and SVM remain distinguishable by line style/marker shape in grayscale; current-only/context dots use open circles versus filled squares.",
+    "All ten phase supports and regressions are shown; captions distinguish proxy agreement, changing completed-window populations and fixed-target preceding context."
+  ],
+  "findings": "No remaining layout repair required. Previous card-spacing and context-footer fixes are present in all reviewed exports.",
+  "png_sha256": {
+    "results/milestone2_figures/report/01_incident_card.png": "3ee246f6a69d582c9393a860e22157db2063ae7e4c4bf164fedccc2a9b509483",
+    "results/milestone2_figures/report/02_displayed_evidence.png": "4a72adc75c0ecacba3581bcd60db94adaa1d199984046c86f3f23d9038416d1b",
+    "results/milestone2_figures/report/03_model_comparison.png": "b6a46bd0907a5787d3a64d28d7f3bb0b15cc81c9eaa4cfabb30070e21bde2307",
+    "results/milestone2_figures/report/04_completed_window_performance.png": "e7ac7b0e416b07326dd5a2f211a51b791590278655d57ea9d5b862d070a3eba5",
+    "results/milestone2_figures/report/05_completed_window_population.png": "ba446e4368ab436d378a71c34218bba744d38569ddb156b15f3ca593da5e1f38",
+    "results/milestone2_figures/report/06_preceding_context.png": "a2853b219181ea9cc3d46e44505d07bb346f703e18c045de883e1ed85253b667",
+    "results/milestone2_figures/report/07_scenario_breadth.png": "902b31f72f70831fca1c363bf69f37b2298dba4751bbf214ef0405a137c3d4fd",
+    "results/milestone2_figures/report/08_phase_tradeoffs.png": "339882c982ebd4df70989eb31272065c173e6def36756a263d9c2bbf40404346",
+    "results/milestone2_figures/report/09_input_conflicts.png": "37211ef2dabab8f1f898b8b04b86c85b5f59539bc0997027c842db98f052cdf7",
+    "results/milestone2_figures/slides/01_incident_card.png": "de08411e89d17523958269ee620ffdd2fd29b7f0270fb4ee3a8aff3f6d694b4f",
+    "results/milestone2_figures/slides/02_displayed_evidence.png": "fde7cc144a55ea54d5e4b43a8ff1c61e888570e0831386193c8752acba980520",
+    "results/milestone2_figures/slides/03_model_comparison.png": "7aca97da0cc6615e0b2bfca8d7ca0d7452807b0a2deb4a8991747a41b595c3f7",
+    "results/milestone2_figures/slides/04_completed_window_performance.png": "c7277cbdec3fb00b13b37718d9d49692fa49f137ca9b11e2957468f58c1e3307",
+    "results/milestone2_figures/slides/05_completed_window_population.png": "7d301ced14d6c9e6d00adb1a836c83b706a73dae25f2ef38ceb4efcd6dcaf0da",
+    "results/milestone2_figures/slides/06_preceding_context.png": "684d38aa776c16a17cde13b6463a39c1603fc504fc21236b744b9985864dbd53",
+    "results/milestone2_figures/slides/07_scenario_breadth.png": "271104be8dce135ea33bae29cdb1ac7b53686d08fa7e69357272bdec2830f643",
+    "results/milestone2_figures/slides/08_phase_tradeoffs.png": "590f885d10e7ef15e242b4433aeafacc3bad66a613fa66805f8df1307b60ec75",
+    "results/milestone2_figures/slides/09_input_conflicts.png": "ce9cd37878e76c072882223a393ad348dbad7a65fa390b9965020b9e216053ef"
+  },
+  "data_sha256": "e2d93e3e4372b2884da5f7073bfe3bd512c6c5e0a7846bd594db70b386300d4c"
+}

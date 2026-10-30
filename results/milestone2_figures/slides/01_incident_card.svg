@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="959.999976pt" height="540pt" viewBox="0 0 959.999976 540" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <title>Same evidence, clearer incident cards</title>
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:title>Same evidence, clearer incident cards</dc:title>
+    <dc:date>2026-10-30T15:08:39.052080</dc:date>
+    <dc:description>figure_data.json SHA256 e2d93e3e4372b2884da5f7073bfe3bd512c6c5e0a7846bd594db70b386300d4c</dc:description>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>plot_milestone2_figures.py</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 540 
+L 959.999976 540 
+L 959.999976 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="patch_2">
+   <path d="M 52.799999 480.6 
+L 455.999989 480.6 
+L 455.999989 113.4 
+L 52.799999 113.4 
+z
+" style="fill: #ffffff; stroke: #cdd3d9; stroke-width: 0.8; stroke-linejoin: miter"/>
+  </g>
+  <g id="patch_3">
+   <path d="M 503.999987 480.6 
+L 907.199977 480.6 
+L 907.199977 113.4 
+L 503.999987 113.4 
+z
+" style="fill: #ffffff; stroke: #cdd3d9; stroke-width: 0.8; stroke-linejoin: miter"/>
+  </g>
+  <g id="text_1">
+   <text style="font-weight: 700; font-size: 26px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #242b33" x="52.799999" y="47.835938" transform="rotate(-0 52.799999 47.835938)">Same evidence, clearer incident cards</text>
+  </g>
+  <g id="text_2">
+   <text style="font-size: 19px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #56616d" x="52.799999" y="82.020156" transform="rotate(-0 52.799999 82.020156)">Fox · incident-127  |  same 204 retained alerts</text>
+  </g>
+  <g id="text_3">
+   <text style="font-weight: 700; font-size: 20px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #242b33" x="68.159998" y="144.796875" transform="rotate(-0 68.159998 144.796875)">Before · individual evidence</text>
+  </g>
+  <g id="text_4">
+   <text style="font-weight: 700; font-size: 20px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #242b33" x="519.359987" y="144.796875" transform="rotate(-0 519.359987 144.796875)">After · grouped observations</text>
+  </g>
+  <g id="text_5">
+   <text style="font-size: 17px; font-family: 'DejaVu Sans'; fill: #242b33" transform="translate(68.159998 180.782266)">15 Jan 2022 · UTC</text>
+   <text style="font-size: 17px; font-family: 'DejaVu Sans'; fill: #242b33" transform="translate(68.159998 205.312734)">09:05:24–09:19:43</text>
+  </g>
+  <g id="text_6">
+   <text style="font-size: 17px; font-family: 'DejaVu Sans'; fill: #242b33" transform="translate(68.159998 229.465937)">Entities (excerpt)</text>
+   <text style="font-size: 17px; font-family: 'DejaVu Sans'; fill: #242b33" transform="translate(68.159998 254.062813)">host: mail · user: hwarren</text>
+  </g>
+  <g id="text_7">
+   <text style="font-size: 17px; font-family: 'DejaVu Sans'; fill: #242b33" transform="translate(519.359987 180.782266)">15 Jan 2022 · UTC</text>
+   <text style="font-size: 17px; font-family: 'DejaVu Sans'; fill: #242b33" transform="translate(519.359987 205.312734)">09:05:24–09:19:43</text>
+  </g>
+  <g id="text_8">
+   <text style="font-size: 17px; font-family: 'DejaVu Sans'; fill: #242b33" transform="translate(519.359987 229.465937)">Entities (excerpt)</text>
+   <text style="font-size: 17px; font-family: 'DejaVu Sans'; fill: #242b33" transform="translate(519.359987 254.062813)">host: mail · user: hwarren</text>
+  </g>
+  <g id="text_9">
+   <text style="font-size: 17px; font-family: 'DejaVu Sans'; fill: #242b33" transform="translate(68.159998 279.044766)">Historical score: 70/100</text>
+   <text style="font-size: 17px; font-family: 'DejaVu Sans'; fill: #242b33" transform="translate(68.159998 302.662812)">Uncalibrated rule score</text>
+  </g>
+  <g id="text_10">
+   <text style="font-size: 17px; font-family: 'DejaVu Sans'; fill: #242b33" transform="translate(519.359987 278.065937)">Observed severity: High</text>
+   <text style="font-size: 17px; font-family: 'DejaVu Sans'; fill: #242b33" transform="translate(519.359987 301.015937)">185 known · 19 unknown (partial)</text>
+  </g>
+  <g id="text_11">
+   <text style="font-weight: 700; font-size: 17px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #242b33" x="68.159998" y="331.525938" transform="rotate(-0 68.159998 331.525938)">Evidence excerpts</text>
+  </g>
+  <g id="text_12">
+   <text style="font-weight: 700; font-size: 17px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #242b33" x="519.359987" y="331.459531" transform="rotate(-0 519.359987 331.459531)">143 groups from 204 alerts</text>
+  </g>
+  <g id="text_13">
+   <text style="font-size: 17px; font-family: 'DejaVu Sans'; fill: #242b33" transform="translate(68.159998 358.402734)">09:07:51  ·  Low</text>
+   <text style="font-size: 17px; font-family: 'DejaVu Sans'; fill: #242b33" transform="translate(68.159998 381.502813)">Dovecot Authentication Success.</text>
+  </g>
+  <g id="text_14">
+   <text style="font-size: 17px; font-family: 'DejaVu Sans'; fill: #242b33" transform="translate(68.159998 407.002734)">09:07:51  ·  Low</text>
+   <text style="font-size: 17px; font-family: 'DejaVu Sans'; fill: #242b33" transform="translate(68.159998 430.102812)">Dovecot Authentication Success.</text>
+  </g>
+  <g id="text_15">
+   <text style="font-size: 17px; font-family: 'DejaVu Sans'; fill: #242b33" transform="translate(519.359987 358.552813)">9 × Dovecot Authentication Success.</text>
+   <text style="font-size: 17px; font-family: 'DejaVu Sans'; fill: #242b33" transform="translate(519.359987 381.352734)">09:07:51 · Low</text>
+  </g>
+  <g id="text_16">
+   <text style="font-size: 17px; font-family: 'DejaVu Sans'; fill: #242b33" transform="translate(519.359987 407.152812)">3 × Dovecot Authentication Success.</text>
+   <text style="font-size: 17px; font-family: 'DejaVu Sans'; fill: #242b33" transform="translate(519.359987 429.952734)">09:08:00 · Low</text>
+  </g>
+  <g id="text_17">
+   <text style="font-size: 17px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #242b33" x="68.159998" y="452.512812" transform="rotate(-0 68.159998 452.512812)">+ 202 other records</text>
+  </g>
+  <g id="text_18">
+   <text style="font-size: 17px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #242b33" x="519.359987" y="450.865937" transform="rotate(-0 519.359987 450.865937)">+ 141 other groups</text>
+  </g>
+  <g id="text_19">
+   <text style="font-size: 17px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #236a9f" x="68.159998" y="476.812813" transform="rotate(-0 68.159998 476.812813)">Browse all 204 evidence records</text>
+  </g>
+  <g id="text_20">
+   <text style="font-size: 17px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #236a9f" x="519.359987" y="475.165937" transform="rotate(-0 519.359987 475.165937)">Expand groups → original evidence</text>
+  </g>
+  <g id="text_21">
+   <text style="font-size: 16px; font-family: 'DejaVu Sans'; fill: #56616d" transform="translate(52.799999 504.550313)">Reconstructed illustrations from saved outputs · unconfirmed candidate case</text>
+   <text style="font-size: 16px; font-family: 'DejaVu Sans'; fill: #56616d" transform="translate(52.799999 523.754688)">Same bounded grouping; historical score and ordinal severity are different measures.</text>
+  </g>
+ </g>
+</svg>

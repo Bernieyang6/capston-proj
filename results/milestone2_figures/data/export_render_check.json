@@ -1,0 +1,330 @@
+{
+  "status": "passed",
+  "method": "Ghostscript PDF and librsvg SVG rasterization at 100 dpi compared with downsampled 300-dpi PNG, with one-pixel Gaussian blur to tolerate font hinting. Blurred whole-canvas RGB MAE < 0.035 and ink-region RGB MAE < 0.20. Raw RGB MAE is also recorded. These are rendering smoke checks, supplemented by visual review.",
+  "checks": [
+    {
+      "path": "results/milestone2_figures/report/01_incident_card.pdf",
+      "sha256": "14a4a042d5241e37e2667b31eb7dcf85a6b8977d29a9c538bf4af6ada3f05895",
+      "reference_png_sha256": "3ee246f6a69d582c9393a860e22157db2063ae7e4c4bf164fedccc2a9b509483",
+      "rendered": true,
+      "raw_rgb_mae": 0.04162139473526413,
+      "blurred_rgb_mae": 0.020681921208850516,
+      "blurred_ink_region_rgb_mae": 0.1286240268124896
+    },
+    {
+      "path": "results/milestone2_figures/report/01_incident_card.svg",
+      "sha256": "0e906f96def64bd52ce585705093ed4e6d1e67c22c7ffabc3a62e99064e6bda5",
+      "reference_png_sha256": "3ee246f6a69d582c9393a860e22157db2063ae7e4c4bf164fedccc2a9b509483",
+      "rendered": true,
+      "raw_rgb_mae": 0.03426598480370741,
+      "blurred_rgb_mae": 0.016860377423140515,
+      "blurred_ink_region_rgb_mae": 0.1039993178578085
+    },
+    {
+      "path": "results/milestone2_figures/report/02_displayed_evidence.pdf",
+      "sha256": "993aeb68c5b3b679082fbdfff800a9fc2e38b2b5a9cf28f8a8c468aa9130138c",
+      "reference_png_sha256": "4a72adc75c0ecacba3581bcd60db94adaa1d199984046c86f3f23d9038416d1b",
+      "rendered": true,
+      "raw_rgb_mae": 0.016923962312197605,
+      "blurred_rgb_mae": 0.010490268228503522,
+      "blurred_ink_region_rgb_mae": 0.03870854210362003
+    },
+    {
+      "path": "results/milestone2_figures/report/02_displayed_evidence.svg",
+      "sha256": "9c241e4dd7df9222640d3c2314fc6bb508744ad49663e7958f1b0fb8ad2f4bd4",
+      "reference_png_sha256": "4a72adc75c0ecacba3581bcd60db94adaa1d199984046c86f3f23d9038416d1b",
+      "rendered": true,
+      "raw_rgb_mae": 0.010839932942874119,
+      "blurred_rgb_mae": 0.006551650963415669,
+      "blurred_ink_region_rgb_mae": 0.02547770017445998
+    },
+    {
+      "path": "results/milestone2_figures/report/03_model_comparison.pdf",
+      "sha256": "268b9ded50f6f65988f0eabd3b894d4def5d5b2d97107fe31985becb37b274c7",
+      "reference_png_sha256": "b6a46bd0907a5787d3a64d28d7f3bb0b15cc81c9eaa4cfabb30070e21bde2307",
+      "rendered": true,
+      "raw_rgb_mae": 0.02226868108945706,
+      "blurred_rgb_mae": 0.014034145856924328,
+      "blurred_ink_region_rgb_mae": 0.04423458596443742
+    },
+    {
+      "path": "results/milestone2_figures/report/03_model_comparison.svg",
+      "sha256": "e3e6793deb1043904ad1379b4b1cbeafa81b469c436b8360958d7e756fbe5154",
+      "reference_png_sha256": "b6a46bd0907a5787d3a64d28d7f3bb0b15cc81c9eaa4cfabb30070e21bde2307",
+      "rendered": true,
+      "raw_rgb_mae": 0.014403452728609174,
+      "blurred_rgb_mae": 0.008461902775294515,
+      "blurred_ink_region_rgb_mae": 0.02722018458551265
+    },
+    {
+      "path": "results/milestone2_figures/report/04_completed_window_performance.pdf",
+      "sha256": "7c44218d9d1aba47ed2c87032bf580ed9907515a53d6077fa5da3f8e14f4fa58",
+      "reference_png_sha256": "e7ac7b0e416b07326dd5a2f211a51b791590278655d57ea9d5b862d070a3eba5",
+      "rendered": true,
+      "raw_rgb_mae": 0.01668573550632374,
+      "blurred_rgb_mae": 0.010147440794499618,
+      "blurred_ink_region_rgb_mae": 0.11477309888370067
+    },
+    {
+      "path": "results/milestone2_figures/report/04_completed_window_performance.svg",
+      "sha256": "0a6ed24a1094eb002f05a4a9493de92ff00719c90b28b759b86e16c5d0210a30",
+      "reference_png_sha256": "e7ac7b0e416b07326dd5a2f211a51b791590278655d57ea9d5b862d070a3eba5",
+      "rendered": true,
+      "raw_rgb_mae": 0.0124884984296749,
+      "blurred_rgb_mae": 0.007022693319752143,
+      "blurred_ink_region_rgb_mae": 0.08606475556468447
+    },
+    {
+      "path": "results/milestone2_figures/report/05_completed_window_population.pdf",
+      "sha256": "f17028303d3bb791033a1fd3b1cac05c225d64d44ea1f220d47f0ace59d84455",
+      "reference_png_sha256": "ba446e4368ab436d378a71c34218bba744d38569ddb156b15f3ca593da5e1f38",
+      "rendered": true,
+      "raw_rgb_mae": 0.019405801714625245,
+      "blurred_rgb_mae": 0.01170341227400051,
+      "blurred_ink_region_rgb_mae": 0.06100494872497809
+    },
+    {
+      "path": "results/milestone2_figures/report/05_completed_window_population.svg",
+      "sha256": "ddd8a86d3d12bfa4e1d086d0b317dbf779638f11bd0937da3c14a60bdc858ce1",
+      "reference_png_sha256": "ba446e4368ab436d378a71c34218bba744d38569ddb156b15f3ca593da5e1f38",
+      "rendered": true,
+      "raw_rgb_mae": 0.012930952380952382,
+      "blurred_rgb_mae": 0.007647534165181225,
+      "blurred_ink_region_rgb_mae": 0.041259767993841484
+    },
+    {
+      "path": "results/milestone2_figures/report/06_preceding_context.pdf",
+      "sha256": "23cee9ee10d356af66e0cc68b6c05aa7031c764e12349cdf16320ad103ad72de",
+      "reference_png_sha256": "a2853b219181ea9cc3d46e44505d07bb346f703e18c045de883e1ed85253b667",
+      "rendered": true,
+      "raw_rgb_mae": 0.02275801290213055,
+      "blurred_rgb_mae": 0.013886206603853663,
+      "blurred_ink_region_rgb_mae": 0.09167888642330968
+    },
+    {
+      "path": "results/milestone2_figures/report/06_preceding_context.svg",
+      "sha256": "38917f01efeded488b8e43dd8f1ef749e895f95893dd39dafc789caa47ca048f",
+      "reference_png_sha256": "a2853b219181ea9cc3d46e44505d07bb346f703e18c045de883e1ed85253b667",
+      "rendered": true,
+      "raw_rgb_mae": 0.017217888973771328,
+      "blurred_rgb_mae": 0.010038778541719718,
+      "blurred_ink_region_rgb_mae": 0.06940069853095295
+    },
+    {
+      "path": "results/milestone2_figures/report/07_scenario_breadth.pdf",
+      "sha256": "4a4108d80eac841bc0b13740c9a31aa4be7c565a48b37684f5a78338f265068c",
+      "reference_png_sha256": "902b31f72f70831fca1c363bf69f37b2298dba4751bbf214ef0405a137c3d4fd",
+      "rendered": true,
+      "raw_rgb_mae": 0.018501932672710664,
+      "blurred_rgb_mae": 0.011323181028683873,
+      "blurred_ink_region_rgb_mae": 0.13752411974592285
+    },
+    {
+      "path": "results/milestone2_figures/report/07_scenario_breadth.svg",
+      "sha256": "cb6e9c9c91288335757bc73e8663c8363d3ed42f1571c9a9834c427ef8b9acec",
+      "reference_png_sha256": "902b31f72f70831fca1c363bf69f37b2298dba4751bbf214ef0405a137c3d4fd",
+      "rendered": true,
+      "raw_rgb_mae": 0.014174131301266024,
+      "blurred_rgb_mae": 0.008418236398502053,
+      "blurred_ink_region_rgb_mae": 0.1090258468081342
+    },
+    {
+      "path": "results/milestone2_figures/report/08_phase_tradeoffs.pdf",
+      "sha256": "f9b8999497c6d0f34aa72aa1d5f945525bc79497fba16b72b72912277c735e6c",
+      "reference_png_sha256": "339882c982ebd4df70989eb31272065c173e6def36756a263d9c2bbf40404346",
+      "rendered": true,
+      "raw_rgb_mae": 0.019459315521080225,
+      "blurred_rgb_mae": 0.012010902822667528,
+      "blurred_ink_region_rgb_mae": 0.13127836576732843
+    },
+    {
+      "path": "results/milestone2_figures/report/08_phase_tradeoffs.svg",
+      "sha256": "6225a7d93e52106214b3f7fa11f2023974397ea9a142a2ab524392eed0a1f74d",
+      "reference_png_sha256": "339882c982ebd4df70989eb31272065c173e6def36756a263d9c2bbf40404346",
+      "rendered": true,
+      "raw_rgb_mae": 0.019727447389212092,
+      "blurred_rgb_mae": 0.011717456726280256,
+      "blurred_ink_region_rgb_mae": 0.12960885595265811
+    },
+    {
+      "path": "results/milestone2_figures/report/09_input_conflicts.pdf",
+      "sha256": "273508cba174b17eb4cd3216cee569f64dc1ab83bf6a967a45e118f735173399",
+      "reference_png_sha256": "37211ef2dabab8f1f898b8b04b86c85b5f59539bc0997027c842db98f052cdf7",
+      "rendered": true,
+      "raw_rgb_mae": 0.019774845089550974,
+      "blurred_rgb_mae": 0.012416993464052286,
+      "blurred_ink_region_rgb_mae": 0.04220951259115468
+    },
+    {
+      "path": "results/milestone2_figures/report/09_input_conflicts.svg",
+      "sha256": "74a0c2948dabd7c200c2395fda351c4f972672ba6a9f857ad044c26540cd3f69",
+      "reference_png_sha256": "37211ef2dabab8f1f898b8b04b86c85b5f59539bc0997027c842db98f052cdf7",
+      "rendered": true,
+      "raw_rgb_mae": 0.014225931584755113,
+      "blurred_rgb_mae": 0.008608882947118241,
+      "blurred_ink_region_rgb_mae": 0.030576434939344456
+    },
+    {
+      "path": "results/milestone2_figures/slides/01_incident_card.pdf",
+      "sha256": "1909f5624f7c6a5590b28736a6b0543a6a879d0c38061b8594af34363518d195",
+      "reference_png_sha256": "de08411e89d17523958269ee620ffdd2fd29b7f0270fb4ee3a8aff3f6d694b4f",
+      "rendered": true,
+      "raw_rgb_mae": 0.031014845214571613,
+      "blurred_rgb_mae": 0.020494060770094486,
+      "blurred_ink_region_rgb_mae": 0.14730516065849303
+    },
+    {
+      "path": "results/milestone2_figures/slides/01_incident_card.svg",
+      "sha256": "8b8b2be2ab05ae45f77f6e66317d768853e064ca6c0ec58f3fe882c9583bedab",
+      "reference_png_sha256": "de08411e89d17523958269ee620ffdd2fd29b7f0270fb4ee3a8aff3f6d694b4f",
+      "rendered": true,
+      "raw_rgb_mae": 0.027353698555357794,
+      "blurred_rgb_mae": 0.018520686380745513,
+      "blurred_ink_region_rgb_mae": 0.13381102498780287
+    },
+    {
+      "path": "results/milestone2_figures/slides/02_displayed_evidence.pdf",
+      "sha256": "0d6ef946e91390aa56e0001984edfd225bdbf27ed7521d488382c675f1a24196",
+      "reference_png_sha256": "fde7cc144a55ea54d5e4b43a8ff1c61e888570e0831386193c8752acba980520",
+      "rendered": true,
+      "raw_rgb_mae": 0.011871583582170055,
+      "blurred_rgb_mae": 0.008543074330674172,
+      "blurred_ink_region_rgb_mae": 0.03453997327415048
+    },
+    {
+      "path": "results/milestone2_figures/slides/02_displayed_evidence.svg",
+      "sha256": "d235299396da9b845eb8349b6b71a6f5d36b8a97b842edfd9ff31e981c4ef12e",
+      "reference_png_sha256": "fde7cc144a55ea54d5e4b43a8ff1c61e888570e0831386193c8752acba980520",
+      "rendered": true,
+      "raw_rgb_mae": 0.009066014215972295,
+      "blurred_rgb_mae": 0.006431066590176956,
+      "blurred_ink_region_rgb_mae": 0.026584646275222928
+    },
+    {
+      "path": "results/milestone2_figures/slides/03_model_comparison.pdf",
+      "sha256": "436468de3a57699f8053bcdaf888562d1fbbbaff08b2b9a401bdb8daba4c0b1e",
+      "reference_png_sha256": "7aca97da0cc6615e0b2bfca8d7ca0d7452807b0a2deb4a8991747a41b595c3f7",
+      "rendered": true,
+      "raw_rgb_mae": 0.01787325262688221,
+      "blurred_rgb_mae": 0.012681043463480247,
+      "blurred_ink_region_rgb_mae": 0.043207222255781795
+    },
+    {
+      "path": "results/milestone2_figures/slides/03_model_comparison.svg",
+      "sha256": "6d7f09abd9828d808cf0a9394885401c57fd0e775d13275ed2e58bcaed3b6a7f",
+      "reference_png_sha256": "7aca97da0cc6615e0b2bfca8d7ca0d7452807b0a2deb4a8991747a41b595c3f7",
+      "rendered": true,
+      "raw_rgb_mae": 0.015808223951412688,
+      "blurred_rgb_mae": 0.011720429453768671,
+      "blurred_ink_region_rgb_mae": 0.04299468102177399
+    },
+    {
+      "path": "results/milestone2_figures/slides/04_completed_window_performance.pdf",
+      "sha256": "c358242a2e2a27bd931fe465345976261bd2d70cd30a01af3d0551952ea1fb6a",
+      "reference_png_sha256": "c7277cbdec3fb00b13b37718d9d49692fa49f137ca9b11e2957468f58c1e3307",
+      "rendered": true,
+      "raw_rgb_mae": 0.012377920623946837,
+      "blurred_rgb_mae": 0.00879655207919627,
+      "blurred_ink_region_rgb_mae": 0.1412890194689282
+    },
+    {
+      "path": "results/milestone2_figures/slides/04_completed_window_performance.svg",
+      "sha256": "6934beedeedb37e437f3d61ddb2217b876a30396fbb1aa5946ed52c0499ae412",
+      "reference_png_sha256": "c7277cbdec3fb00b13b37718d9d49692fa49f137ca9b11e2957468f58c1e3307",
+      "rendered": true,
+      "raw_rgb_mae": 0.009481280123952556,
+      "blurred_rgb_mae": 0.0065497250129525845,
+      "blurred_ink_region_rgb_mae": 0.11180061606236544
+    },
+    {
+      "path": "results/milestone2_figures/slides/05_completed_window_population.pdf",
+      "sha256": "d9dd875334ead299e308a6607f839cc6ed36f026ca7c6f110e0d820364de0938",
+      "reference_png_sha256": "7d301ced14d6c9e6d00adb1a836c83b706a73dae25f2ef38ceb4efcd6dcaf0da",
+      "rendered": true,
+      "raw_rgb_mae": 0.012792913260994986,
+      "blurred_rgb_mae": 0.008915341253614057,
+      "blurred_ink_region_rgb_mae": 0.05125418979078621
+    },
+    {
+      "path": "results/milestone2_figures/slides/05_completed_window_population.svg",
+      "sha256": "f9768e9818c4c8f3a9d95353ff324e91b77aff4b96cb90b6a573088eadcd970d",
+      "reference_png_sha256": "7d301ced14d6c9e6d00adb1a836c83b706a73dae25f2ef38ceb4efcd6dcaf0da",
+      "rendered": true,
+      "raw_rgb_mae": 0.009622566425920204,
+      "blurred_rgb_mae": 0.00658237108296682,
+      "blurred_ink_region_rgb_mae": 0.03869228783988495
+    },
+    {
+      "path": "results/milestone2_figures/slides/06_preceding_context.pdf",
+      "sha256": "933270d4711c4e3e1c0dc6b39a97a68a863b04af8072891fa60dcce37ec0d455",
+      "reference_png_sha256": "684d38aa776c16a17cde13b6463a39c1603fc504fc21236b744b9985864dbd53",
+      "rendered": true,
+      "raw_rgb_mae": 0.016741798521525804,
+      "blurred_rgb_mae": 0.011943213254293965,
+      "blurred_ink_region_rgb_mae": 0.09526686872452536
+    },
+    {
+      "path": "results/milestone2_figures/slides/06_preceding_context.svg",
+      "sha256": "48cb879b7a12959d30a3104c5136771da7f110038ec02c409fa1355455caeea3",
+      "reference_png_sha256": "684d38aa776c16a17cde13b6463a39c1603fc504fc21236b744b9985864dbd53",
+      "rendered": true,
+      "raw_rgb_mae": 0.01332191740745644,
+      "blurred_rgb_mae": 0.009316400995673756,
+      "blurred_ink_region_rgb_mae": 0.07606468012441803
+    },
+    {
+      "path": "results/milestone2_figures/slides/07_scenario_breadth.pdf",
+      "sha256": "f459635f78f1de97f806cacc61bb6d80c604d5d2d263f95388d78a369fdc7eeb",
+      "reference_png_sha256": "271104be8dce135ea33bae29cdb1ac7b53686d08fa7e69357272bdec2830f643",
+      "rendered": true,
+      "raw_rgb_mae": 0.012724038525971362,
+      "blurred_rgb_mae": 0.00894794286806996,
+      "blurred_ink_region_rgb_mae": 0.14407635817915623
+    },
+    {
+      "path": "results/milestone2_figures/slides/07_scenario_breadth.svg",
+      "sha256": "57704ff1b3a86dafd5f23ad634dead86eecdf271ece79ee2f489dec7b8ed9105",
+      "reference_png_sha256": "271104be8dce135ea33bae29cdb1ac7b53686d08fa7e69357272bdec2830f643",
+      "rendered": true,
+      "raw_rgb_mae": 0.010069755347333566,
+      "blurred_rgb_mae": 0.006881906097439393,
+      "blurred_ink_region_rgb_mae": 0.11555216666243771
+    },
+    {
+      "path": "results/milestone2_figures/slides/08_phase_tradeoffs.pdf",
+      "sha256": "760af6534752dffbfa51dd9a499081e6a9a7305f28fba23bb059183ecfb7bfbe",
+      "reference_png_sha256": "590f885d10e7ef15e242b4433aeafacc3bad66a613fa66805f8df1307b60ec75",
+      "rendered": true,
+      "raw_rgb_mae": 0.016516752717591163,
+      "blurred_rgb_mae": 0.011379685444236875,
+      "blurred_ink_region_rgb_mae": 0.1495624090997479
+    },
+    {
+      "path": "results/milestone2_figures/slides/08_phase_tradeoffs.svg",
+      "sha256": "a59912391449aa3dbf6c76781cca982b26b19506dbf00e20502dd35d9780691e",
+      "reference_png_sha256": "590f885d10e7ef15e242b4433aeafacc3bad66a613fa66805f8df1307b60ec75",
+      "rendered": true,
+      "raw_rgb_mae": 0.017621415811469206,
+      "blurred_rgb_mae": 0.012842852543201161,
+      "blurred_ink_region_rgb_mae": 0.17071671916664777
+    },
+    {
+      "path": "results/milestone2_figures/slides/09_input_conflicts.pdf",
+      "sha256": "a98a91ec5c377b18b7f1f79383a613248bc28edf344daaf0f52050c0dc23ddfa",
+      "reference_png_sha256": "ce9cd37878e76c072882223a393ad348dbad7a65fa390b9965020b9e216053ef",
+      "rendered": true,
+      "raw_rgb_mae": 0.012596090199020343,
+      "blurred_rgb_mae": 0.009024624783646892,
+      "blurred_ink_region_rgb_mae": 0.03246632639857765
+    },
+    {
+      "path": "results/milestone2_figures/slides/09_input_conflicts.svg",
+      "sha256": "5c8f5faf11457d8367b2a7f465e813095e1c462b812b9f6a1f02f4f03a3b04d3",
+      "reference_png_sha256": "ce9cd37878e76c072882223a393ad348dbad7a65fa390b9965020b9e216053ef",
+      "rendered": true,
+      "raw_rgb_mae": 0.01064212589094986,
+      "blurred_rgb_mae": 0.007675968665368954,
+      "blurred_ink_region_rgb_mae": 0.028548178948316672
+    }
+  ]
+}
