@@ -1,0 +1,9 @@
+# Standalone PNG review
+
+All twelve final PNGs were opened and visually inspected: macro F1, phase changes, scenario changes, eight model/horizon confusion matrices, and the milestone summary. Labels, supports, axis meanings, counts, legends and footnotes are readable without clipping. Numerical tables and independently checked saved predictions are adjacent to the figures.
+
+The initial 0–1 line-chart scale made seed variation and horizon differences difficult to read. The final macro and summary line panels share an explicitly labeled **0.38–0.52 focused scale**. The comparison includes every MLP seed with thin distinguishable line styles, the seed mean, and a min–max band labeled as algorithmic variation rather than uncertainty on new scenarios. SVM uses different markers and color. The summary’s paired bars identify MLP seed means and distinguish regressions by side, lighter fill and hatching.
+
+Phase/scenario heatmaps use signed numeric annotations and one symmetric scale shared by every condition within each figure. Their scale bounds differ because they show different quantities/ranges; color bars state their respective units. All eight confusion matrices use the same class order and 0–1 within-true-phase color scale, with integer counts in every cell and supports alongside rows. They use the predeclared seed 0 for illustration; every seed and every scenario’s matrix remains in metrics.json.
+
+The eight confusion PNGs were individually inspected. The two changed line/summary PNGs were reopened after the scale/label repair. Phase/scenario heatmap layout and content were unchanged by that repair. Signs, counts, markers, line styles and hatching keep key distinctions available without color alone. No formal color-vision simulation was performed. No interactive dashboard or browser check was required for these standalone files.

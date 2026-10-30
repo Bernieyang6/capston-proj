@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "table_rows_checked": {
+    "per_seed.csv": 16,
+    "per_phase.csv": 160,
+    "per_scenario.csv": 128,
+    "paired.csv": 304,
+    "boundary.csv": 64,
+    "boundary_phase.csv": 640,
+    "scenario_exclusion.csv": 96
+  },
+  "examples_checked": 319,
+  "collision_horizons_checked": 4,
+  "method": "Direct sklearn metrics and independent paired/boundary/example calculations from saved predictions."
+}

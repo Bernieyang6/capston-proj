@@ -1,0 +1,7 @@
+{
+  "platform": "Linux-6.12.0-211.67.1.el10_2.x86_64-x86_64-with-glibc2.39",
+  "cpu_model": "Intel(R) Xeon(R) Gold 5218 CPU @ 2.30GHz",
+  "logical_cpus_visible": 64,
+  "training_compute_threads": 1,
+  "timing_caveat": "Shared host; H0 costs reused from completed study, new folds run sequentially. Host load not controlled."
+}

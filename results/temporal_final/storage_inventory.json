@@ -1,0 +1,377 @@
+{
+  "scope": "Repository; snapshot after initial duplicate/cache cleanup, before raw extraction removal",
+  "directories": [
+    {
+      "path": "data/raw",
+      "allocated_bytes": 2950871040,
+      "action": "retain",
+      "reason": "Git/source/history or prior study, validation, viewer or reproduction evidence; not disposable solely because ignored."
+    },
+    {
+      "path": "data/processed",
+      "allocated_bytes": 39502848,
+      "action": "retain",
+      "reason": "Git/source/history or prior study, validation, viewer or reproduction evidence; not disposable solely because ignored."
+    },
+    {
+      "path": "outputs/ait_ads",
+      "allocated_bytes": 845285376,
+      "action": "retain",
+      "reason": "Git/source/history or prior study, validation, viewer or reproduction evidence; not disposable solely because ignored."
+    },
+    {
+      "path": "outputs/ait_ads_v3_15m",
+      "allocated_bytes": 3285207040,
+      "action": "retain",
+      "reason": "Git/source/history or prior study, validation, viewer or reproduction evidence; not disposable solely because ignored."
+    },
+    {
+      "path": "outputs/reference_cases_reviewed",
+      "allocated_bytes": 2183979008,
+      "action": "retain",
+      "reason": "Git/source/history or prior study, validation, viewer or reproduction evidence; not disposable solely because ignored."
+    },
+    {
+      "path": "outputs/completed_windows",
+      "allocated_bytes": 85496832,
+      "action": "retain",
+      "reason": "Git/source/history or prior study, validation, viewer or reproduction evidence; not disposable solely because ignored."
+    },
+    {
+      "path": "outputs/model_only",
+      "allocated_bytes": 42732544,
+      "action": "retain",
+      "reason": "Git/source/history or prior study, validation, viewer or reproduction evidence; not disposable solely because ignored."
+    },
+    {
+      "path": "outputs/model_comparison",
+      "allocated_bytes": 4401152,
+      "action": "retain",
+      "reason": "Git/source/history or prior study, validation, viewer or reproduction evidence; not disposable solely because ignored."
+    },
+    {
+      "path": "outputs/temporal_context",
+      "allocated_bytes": 19078656,
+      "action": "retain",
+      "reason": "Git/source/history or prior study, validation, viewer or reproduction evidence; not disposable solely because ignored."
+    },
+    {
+      "path": "outputs/rich_features",
+      "allocated_bytes": 16062464,
+      "action": "retain",
+      "reason": "Git/source/history or prior study, validation, viewer or reproduction evidence; not disposable solely because ignored."
+    },
+    {
+      "path": "outputs/aminer_context",
+      "allocated_bytes": 3335168,
+      "action": "retain",
+      "reason": "Git/source/history or prior study, validation, viewer or reproduction evidence; not disposable solely because ignored."
+    },
+    {
+      "path": "outputs/aminer_control",
+      "allocated_bytes": 3291136,
+      "action": "retain",
+      "reason": "Git/source/history or prior study, validation, viewer or reproduction evidence; not disposable solely because ignored."
+    },
+    {
+      "path": "outputs/feature_simplification",
+      "allocated_bytes": 42914304,
+      "action": "retain",
+      "reason": "Git/source/history or prior study, validation, viewer or reproduction evidence; not disposable solely because ignored."
+    },
+    {
+      "path": ".git",
+      "allocated_bytes": 10065408,
+      "action": "retain",
+      "reason": "Git/source/history or prior study, validation, viewer or reproduction evidence; not disposable solely because ignored."
+    },
+    {
+      "path": ".venv",
+      "allocated_bytes": 585233920,
+      "action": "retain",
+      "reason": "Git/source/history or prior study, validation, viewer or reproduction evidence; not disposable solely because ignored."
+    },
+    {
+      "path": "outputs/plotting-venv",
+      "allocated_bytes": 139214848,
+      "action": "retain",
+      "reason": "Git/source/history or prior study, validation, viewer or reproduction evidence; not disposable solely because ignored."
+    },
+    {
+      "path": "results",
+      "allocated_bytes": 19899904,
+      "action": "retain",
+      "reason": "Git/source/history or prior study, validation, viewer or reproduction evidence; not disposable solely because ignored."
+    }
+  ],
+  "large_files": [
+    {
+      "path": "outputs/ait_ads_v3_15m/wilson_incidents.json",
+      "bytes": 758382684,
+      "tracked": false
+    },
+    {
+      "path": "outputs/ait_ads_v3_15m/wheeler_incidents.json",
+      "bytes": 740831178,
+      "tracked": false
+    },
+    {
+      "path": "outputs/ait_ads_v3_15m/harrison_incidents.json",
+      "bytes": 708964369,
+      "tracked": false
+    },
+    {
+      "path": "data/raw/ait_ads/wilson_wazuh.json",
+      "bytes": 673722526,
+      "tracked": false
+    },
+    {
+      "path": "data/raw/ait_ads/wheeler_wazuh.json",
+      "bytes": 650679741,
+      "tracked": false
+    },
+    {
+      "path": "data/raw/ait_ads/harrison_wazuh.json",
+      "bytes": 632912134,
+      "tracked": false
+    },
+    {
+      "path": "outputs/reference_cases_reviewed/wilson_cases.jsonl",
+      "bytes": 518220852,
+      "tracked": false
+    },
+    {
+      "path": "outputs/ait_ads_v3_15m/fox_incidents.json",
+      "bytes": 517029860,
+      "tracked": false
+    },
+    {
+      "path": "outputs/reference_cases_reviewed/wheeler_cases.jsonl",
+      "bytes": 505025252,
+      "tracked": false
+    },
+    {
+      "path": "data/raw/ait_ads/fox_wazuh.json",
+      "bytes": 491410473,
+      "tracked": false
+    },
+    {
+      "path": "outputs/reference_cases_reviewed/harrison_cases.jsonl",
+      "bytes": 488193050,
+      "tracked": false
+    },
+    {
+      "path": "outputs/reference_cases_reviewed/fox_cases.jsonl",
+      "bytes": 386755781,
+      "tracked": false
+    },
+    {
+      "path": "outputs/ait_ads_v3_15m/santos_incidents.json",
+      "bytes": 209551133,
+      "tracked": false
+    },
+    {
+      "path": "outputs/ait_ads/wilson_incidents.json",
+      "bytes": 201100319,
+      "tracked": false
+    },
+    {
+      "path": "outputs/ait_ads/wheeler_incidents.json",
+      "bytes": 195926187,
+      "tracked": false
+    },
+    {
+      "path": "outputs/ait_ads/harrison_incidents.json",
+      "bytes": 188575946,
+      "tracked": false
+    },
+    {
+      "path": "outputs/ait_ads_v3_15m/wardbeck_incidents.json",
+      "bytes": 154580472,
+      "tracked": false
+    },
+    {
+      "path": "outputs/ait_ads/fox_incidents.json",
+      "bytes": 152384364,
+      "tracked": false
+    },
+    {
+      "path": "data/raw/ait_ads/santos_wazuh.json",
+      "bytes": 145438925,
+      "tracked": false
+    },
+    {
+      "path": "outputs/ait_ads_v3_15m/shaw_incidents.json",
+      "bytes": 118303162,
+      "tracked": false
+    },
+    {
+      "path": "outputs/reference_cases_reviewed/santos_cases.jsonl",
+      "bytes": 108043438,
+      "tracked": false
+    },
+    {
+      "path": "data/raw/ait_ads/wardbeck_wazuh.json",
+      "bytes": 96564119,
+      "tracked": false
+    },
+    {
+      "path": "data/raw/ait_ads_original_exports.tar.gz",
+      "bytes": 93159017,
+      "tracked": false
+    },
+    {
+      "path": "outputs/reference_cases_reviewed/wardbeck_cases.jsonl",
+      "bytes": 77352211,
+      "tracked": false
+    },
+    {
+      "path": "outputs/ait_ads_v3_15m/russellmitchell_incidents.json",
+      "bytes": 77349169,
+      "tracked": false
+    },
+    {
+      "path": "data/raw/ait_ads/shaw_wazuh.json",
+      "bytes": 74755213,
+      "tracked": false
+    },
+    {
+      "path": "outputs/reference_cases_reviewed/shaw_cases.jsonl",
+      "bytes": 60124444,
+      "tracked": false
+    },
+    {
+      "path": "data/raw/ait_ads/russellmitchell_wazuh.json",
+      "bytes": 45282051,
+      "tracked": false
+    },
+    {
+      "path": "outputs/feature_simplification/predictions.jsonl",
+      "bytes": 42891477,
+      "tracked": false
+    },
+    {
+      "path": "outputs/ait_ads/santos_incidents.json",
+      "bytes": 40846853,
+      "tracked": false
+    },
+    {
+      "path": "outputs/reference_cases_reviewed/russellmitchell_cases.jsonl",
+      "bytes": 40261423,
+      "tracked": false
+    },
+    {
+      "path": "outputs/russellmitchell_wazuh_v2_30m.json",
+      "bytes": 38174582,
+      "tracked": false
+    },
+    {
+      "path": "outputs/completed_windows/windows_1s.jsonl",
+      "bytes": 36866351,
+      "tracked": false
+    },
+    {
+      "path": "outputs/ait_ads/wardbeck_incidents.json",
+      "bytes": 28779397,
+      "tracked": false
+    },
+    {
+      "path": "outputs/plotting-venv/lib/python3.12/site-packages/numpy.libs/libscipy_openblas64_-56d6093b.so",
+      "bytes": 25021457,
+      "tracked": false
+    },
+    {
+      "path": "outputs/completed_windows/windows_10s.jsonl",
+      "bytes": 24876409,
+      "tracked": false
+    },
+    {
+      "path": "outputs/ait_ads/shaw_incidents.json",
+      "bytes": 22523085,
+      "tracked": false
+    },
+    {
+      "path": "data/processed/windows_1s_reproduced.jsonl",
+      "bytes": 19539741,
+      "tracked": false
+    },
+    {
+      "path": "data/processed/windows_1s.jsonl",
+      "bytes": 19539741,
+      "tracked": false
+    },
+    {
+      "path": "outputs/temporal_context/predictions.jsonl",
+      "bytes": 19078192,
+      "tracked": false
+    },
+    {
+      "path": "outputs/model_only/predictions.jsonl.partial",
+      "bytes": 17585778,
+      "tracked": false
+    },
+    {
+      "path": "outputs/ait_ads/russellmitchell_incidents.json",
+      "bytes": 15146706,
+      "tracked": false
+    },
+    {
+      "path": "outputs/completed_windows/windows_30s.jsonl",
+      "bytes": 13962058,
+      "tracked": false
+    },
+    {
+      "path": "outputs/plotting-venv/lib/python3.12/site-packages/numpy/_core/_multiarray_umath.cpython-312-x86_64-linux-gnu.so",
+      "bytes": 10510625,
+      "tracked": false
+    },
+    {
+      "path": "data/raw/ait_ads/wheeler_aminer.json",
+      "bytes": 10220678,
+      "tracked": false
+    },
+    {
+      "path": "outputs/model_only/aborted_auto_thread_prediction/predictions.jsonl.partial",
+      "bytes": 9932644,
+      "tracked": false
+    },
+    {
+      "path": "outputs/rich_features/current_detector_observations.jsonl",
+      "bytes": 9359301,
+      "tracked": false
+    },
+    {
+      "path": "data/raw/ait_ads/fox_aminer.json",
+      "bytes": 8879125,
+      "tracked": false
+    },
+    {
+      "path": "data/raw/ait_ads/harrison_aminer.json",
+      "bytes": 8693273,
+      "tracked": false
+    },
+    {
+      "path": "outputs/completed_windows/windows_60s.jsonl",
+      "bytes": 8370097,
+      "tracked": false
+    },
+    {
+      "path": "data/raw/ait_ads/wilson_aminer.json",
+      "bytes": 7570675,
+      "tracked": false
+    },
+    {
+      "path": "outputs/rich_features/predictions.jsonl",
+      "bytes": 6196413,
+      "tracked": false
+    },
+    {
+      "path": "outputs/plotting-venv/lib/python3.12/site-packages/kiwisolver/_cext.cpython-312-x86_64-linux-gnu.so",
+      "bytes": 5739552,
+      "tracked": false
+    }
+  ],
+  "environment_policy": "Retain original historical .venv (strict frozen checks), isolated ait-model-only (exact final fit environment), and plotting-venv (historical plotting dependencies).",
+  "raw_archive_policy": "Only remove raw originals after archive member hashes match and final analysis completes.",
+  "historical_intermediates": "Retain completed-window tables, feature representations, incomplete run/recovery evidence and report build/source; no further experiment or uncertain-purpose deletion."
+}
