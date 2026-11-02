@@ -3,10 +3,34 @@ from __future__ import annotations
 
 import json
 import math
+import re
 from pathlib import Path
 
 from triage.correlate import ENTITY_FIELDS, _parse_timestamp
 from triage.repeated import add_repeated_groups, chronological_indices, member_page
+
+
+def discover_card_files(output_dir: Path) -> list[str]:
+    """Find likely card exports using small headers, not full evidence loads."""
+    matches = []
+    if output_dir.is_dir():
+        for path in output_dir.rglob("*.json"):
+            try:
+                with path.open(encoding="utf-8") as handle:
+                    prefix = handle.read(16384).lstrip()
+                if prefix.startswith("[") and re.search(r'"incident_id"\s*:', prefix):
+                    matches.append(str(path.resolve()))
+            except (OSError, UnicodeError):
+                continue
+    return sorted(matches)
+
+
+def load_sample_cards(path: str) -> list[dict]:
+    """Use the repository's existing small sample, without writing outputs."""
+    from triage.main import run_pipeline
+
+    _, _, cards = run_pipeline(path)
+    return sorted(cards, key=lambda card: -float(card.get("risk_score") or 0))
 
 
 def load_cards(path: str) -> list[dict]:
@@ -100,36 +124,133 @@ def render_repeated(st, card: dict, selected: int) -> None:
         st.json(rows[detail])
 
 
+def render_experiment_results(st) -> None:
+    """Display saved milestone figures without loading incident outputs."""
+    st.header("Milestone 2: What we tested")
+    st.write(
+        "These comparisons examine model choice, completed observation "
+        "windows, and preceding alert history."
+    )
+    figures = (
+        Path(__file__).resolve().parents[2]
+        / "results/milestone2_figures/report"
+    )
+    sections = [
+        (
+            "Model comparison",
+            "03_model_comparison.png",
+            "We compared models using the same one-second inputs. "
+            "More flexible models helped, but difficult phases remained.",
+        ),
+        (
+            "Completed-window comparison",
+            "04_completed_window_performance.png",
+            "We compared 1, 10, 30, and 60-second observation windows. "
+            "Longer windows did not improve performance in this study "
+            "and changed which targets could be evaluated.",
+        ),
+        (
+            "Preceding-history comparison",
+            "06_preceding_context.png",
+            "We kept the same one-second targets and added preceding alerts. "
+            "SVM performed best with 10 seconds of history; "
+            "more history was not always better.",
+        ),
+    ]
+    for title, filename, explanation in sections:
+        st.subheader(title)
+        image_path = figures / filename
+        if image_path.is_file():
+            st.image(str(image_path))
+        else:
+            st.info(
+                f"Missing plot: {filename}. Add the saved plot under "
+                "results/milestone2_figures/report to display it here."
+            )
+        st.write(explanation)
+    st.caption(
+        "These are saved research results on phase-time proxy labels. "
+        "They do not determine the selected incident's severity."
+    )
+
+
 def main() -> None:
     import streamlit as st
 
     st.set_page_config(page_title="Candidate incident review", layout="wide")
     st.title("Candidate incident review")
     st.caption("Offline prototype • Rule-based priorities are not attack probabilities • ATT&CK marker matches are not confirmed attacks")
-    path_text = st.sidebar.text_input("Card file or directory", "outputs/demo_v3.json")
-    path = Path(path_text).expanduser()
-    if path.is_dir():
-        files = sorted(path.glob("*.json"))
-        if not files:
-            st.info("No JSON card files in this directory.")
-            return
-        path = Path(st.sidebar.selectbox("Scenario output file", [str(p) for p in files]))
-        st.sidebar.caption("One file is loaded at a time to bound memory. Select another file to review its evidence.")
+    selected_page = st.sidebar.radio(
+        "Page", ["Incident explorer", "Experiment results"]
+    )
+    if selected_page == "Experiment results":
+        render_experiment_results(st)
+        return
+
+    root = Path(__file__).resolve().parents[2]
+    source_mode = st.sidebar.selectbox(
+        "Data source", ["Saved incident cards", "Sample alerts (small demo)"],
+        key="source-mode",
+    )
+    if source_mode == "Sample alerts (small demo)":
+        path = root / "data/sample_alerts.json"
+        st.info("Small demonstration from the repository's sample alerts. These are demo incidents, not the full dataset.")
+    else:
+        found = st.cache_data(ttl=30, show_spinner=False)(discover_card_files)(root / "outputs")
+        chosen_file = st.sidebar.selectbox(
+            "Saved card file", ["Enter a path below"] + found,
+            format_func=lambda p: str(Path(p).relative_to(root)) if Path(p).is_relative_to(root) else p,
+            key="saved-card-file",
+        )
+        if chosen_file == "Enter a path below":
+            path_text = st.sidebar.text_input("Card file or directory", "outputs/demo_v3.json")
+            path = Path(path_text).expanduser()
+            if not path.is_absolute():
+                path = root / path
+        else:
+            path = Path(chosen_file)
+        if path.is_dir():
+            files = sorted(path.glob("*.json"))
+            if not files:
+                st.info("No JSON card files in this directory. Choose another source or Sample alerts (small demo).")
+                return
+            path = Path(st.sidebar.selectbox("Scenario output file", [str(p) for p in files]))
+            st.sidebar.caption("One file is loaded at a time. Select another file to review more incidents.")
     try:
         # Resource cache avoids copying huge evidence arrays on every interaction.
-        cached_load = st.cache_resource(max_entries=1)(lambda name, modified, size: load_cards(name))
+        cached_load = st.cache_resource(max_entries=1)(
+            lambda name, modified, size, sample: load_sample_cards(name) if sample else load_cards(name))
         stat = path.stat()
-        cards = cached_load(str(path.resolve()), stat.st_mtime_ns, stat.st_size)
+        cards = cached_load(str(path.resolve()), stat.st_mtime_ns, stat.st_size,
+                            source_mode == "Sample alerts (small demo)")
     except (OSError, ValueError, TypeError) as error:
         st.error(f"Cannot load cards: {error}")
+        st.info("Choose another saved card file, or select Sample alerts (small demo) in Data source.")
         return
+    # A different source must not inherit the previous source's selected rows or pages.
+    source_identity = (source_mode, str(path.resolve()), stat.st_mtime_ns, stat.st_size)
+    if st.session_state.get("loaded-source") != source_identity:
+        for key in list(st.session_state):
+            if key in {"scenario-filter", "priority-filter", "card-page", "candidate-choice"} or key.startswith((
+                "show-groups-", "group-", "member-", "entities-", "technique-", "query-", "evidence-", "detail-"
+            )):
+                del st.session_state[key]
+        st.session_state["loaded-source"] = source_identity
     if not cards:
         st.info("This output contains no candidate incidents.")
         return
     scenarios = sorted({scenario_name(c) for c in cards})
-    priorities = [p for p in ("critical", "high", "medium", "low", "unknown") if any((c.get("risk_level") or "unknown") == p for c in cards)]
-    selected_scenarios = st.sidebar.multiselect("Scenario", scenarios, default=scenarios)
-    selected_priorities = st.sidebar.multiselect("Rule-based priority", priorities, default=priorities)
+    priorities = ["critical", "high", "medium", "low", "unknown"]
+    counts = {p: sum((c.get("risk_level") or "unknown") == p for c in cards) for p in priorities}
+    st.caption(f"Loaded {len(cards):,} incidents from {path.name}. " + " · ".join(f"{p}: {n:,}" for p, n in counts.items()))
+    if len(cards) == 1:
+        st.info("This file contains only one incident. To browse more, choose another Saved card file or select Sample alerts (small demo).")
+    selected_scenarios = st.sidebar.multiselect("Scenario", scenarios, default=scenarios, key="scenario-filter")
+    selected_priorities = st.sidebar.multiselect(
+        "Rule-based priority", priorities, default=priorities, key="priority-filter",
+        format_func=lambda p: f"{p} ({counts[p]:,} in loaded file)",
+    )
+    st.sidebar.caption("Priority filters which incidents are shown; it does not change their rating. Clear the selection, then choose low to view only low-priority incidents.")
     entity = st.sidebar.text_input("Entity contains")
     start_text = st.sidebar.text_input("Start UTC (inclusive, optional)", placeholder="2026-01-01T00:00:00Z")
     end_text = st.sidebar.text_input("End UTC (inclusive, optional)", placeholder="2026-01-02T00:00:00Z")
@@ -141,11 +262,12 @@ def main() -> None:
     filtered = filter_cards(cards, selected_scenarios, selected_priorities, entity, start, end, include_unknown)
     st.write(f"{len(filtered):,} of {len(cards):,} candidate incidents match. Time filters use overlapping card ranges.")
     if not filtered:
-        st.info("No candidates match these filters.")
+        st.info("No candidates match these filters in the loaded file. Select a priority with a nonzero count, clear other filters, or load another card file.")
         return
     page_size = st.sidebar.selectbox("Cards per page", [10, 25, 50], index=1)
     pages = max(1, math.ceil(len(filtered) / page_size))
-    page = int(st.sidebar.number_input("Card page", min_value=1, max_value=pages, value=1))
+    st.session_state["card-page"] = min(max(int(st.session_state.get("card-page", 1)), 1), pages)
+    page = int(st.sidebar.number_input("Card page", min_value=1, max_value=pages, value=1, key="card-page"))
     visible = filtered[(page - 1) * page_size:page * page_size]
     st.dataframe([{"ID": c.get("incident_id", "unknown"), "Scenario": scenario_name(c),
                    "Rule-based score / 100": c.get("risk_score"), "Priority": c.get("risk_level"),
@@ -153,7 +275,10 @@ def main() -> None:
                    "Displayed groups": c.get("repeated_group_count"),
                    "Start": c.get("time_start"), "End": c.get("time_end"), "Duration (s)": c.get("duration_seconds")}
                   for _, c in visible], hide_index=True)
-    selected = st.selectbox("Inspect candidate on this page", [index for index, _ in visible],
+    visible_indices = [index for index, _ in visible]
+    if st.session_state.get("candidate-choice") not in visible_indices:
+        st.session_state["candidate-choice"] = visible_indices[0]
+    selected = st.selectbox("Inspect candidate on this page", visible_indices, key="candidate-choice",
                             format_func=lambda i: f"{cards[i].get('incident_id', 'unknown')} · {scenario_name(cards[i])}")
     card = cards[selected]
     with st.expander("Candidate summary and evidence", expanded=True):
