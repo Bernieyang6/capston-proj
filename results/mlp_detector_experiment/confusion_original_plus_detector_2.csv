@@ -1,0 +1,11 @@
+true_phase / predicted_phase,cracking,dirb,dnsteal,network_scans,privilege_escalation,reverse_shell,service_scans,service_stop,webshell,wpscan
+cracking,33,0,563,143,0,132,5,2,69,12
+dirb,2,4964,2,2,0,1,0,0,1,1
+dnsteal,25,0,1047,238,0,22,14,0,134,0
+network_scans,3,0,75,23,0,34,6,0,7,1
+privilege_escalation,0,0,18,1,37,2,0,2,0,0
+reverse_shell,1,0,7,2,0,2,1,0,7,0
+service_scans,0,0,26,20,0,41,62,0,5,0
+service_stop,0,1,0,0,0,0,0,7,0,0
+webshell,1,0,10,5,0,2,2,0,10,0
+wpscan,2,2,6,2,0,1,0,0,2,172

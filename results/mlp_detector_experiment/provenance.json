@@ -1,0 +1,124 @@
+{
+  "checkout_resolution": "Requested /capston absent; used /home/ugrads/majors/ybernie/capston. Clean at initial inspection. Saved code hashes match; recorded HEAD alone is incomplete provenance.",
+  "code": [
+    {
+      "path": "src/triage/model_only.py",
+      "present_in_recorded_commit": false,
+      "recorded_head": "67f3c236f53be3da3620c7b0d54f7f7f361e7ebb",
+      "sha256": "5b783571d8dfae6299a4dfe986beda2ff99e93903b05787e499a3dfcf99068fb",
+      "study": "model_only"
+    },
+    {
+      "path": "src/triage/model_comparison.py",
+      "present_in_recorded_commit": true,
+      "recorded_head": "67f3c236f53be3da3620c7b0d54f7f7f361e7ebb",
+      "sha256": "a5790a395005e318db353beef32dc141e19c4f8b3fb8186f77ff08f55d225b07",
+      "study": "model_only"
+    },
+    {
+      "path": "src/triage/ml_evaluation.py",
+      "present_in_recorded_commit": true,
+      "recorded_head": "67f3c236f53be3da3620c7b0d54f7f7f361e7ebb",
+      "sha256": "071d0a264ac3f1e3dd9f54c7ffde6a5365b24296e21f774ccfe293161cc7c1bc",
+      "study": "model_only"
+    },
+    {
+      "path": "src/triage/ml_features.py",
+      "present_in_recorded_commit": true,
+      "recorded_head": "67f3c236f53be3da3620c7b0d54f7f7f361e7ebb",
+      "sha256": "66069adf88c6a4f71b6ad2b2443222bf597db7ebdaef37558cdbf5bf6f8b0063",
+      "study": "model_only"
+    },
+    {
+      "path": "scripts/compare_model_only.py",
+      "present_in_recorded_commit": false,
+      "recorded_head": "67f3c236f53be3da3620c7b0d54f7f7f361e7ebb",
+      "sha256": "bc9a0e009a18f768ea6910fbdcb11016cc0abd6ba9562665c707d663a13ee3ca",
+      "study": "model_only"
+    },
+    {
+      "path": "src/triage/model_comparison.py",
+      "present_in_recorded_commit": true,
+      "recorded_head": "a624fffa155b63a26c5c132213e781dfbfa1f8d4",
+      "sha256": "a5790a395005e318db353beef32dc141e19c4f8b3fb8186f77ff08f55d225b07",
+      "study": "temporal_final"
+    },
+    {
+      "path": "src/triage/model_only.py",
+      "present_in_recorded_commit": true,
+      "recorded_head": "a624fffa155b63a26c5c132213e781dfbfa1f8d4",
+      "sha256": "5b783571d8dfae6299a4dfe986beda2ff99e93903b05787e499a3dfcf99068fb",
+      "study": "temporal_final"
+    },
+    {
+      "path": "src/triage/temporal_final.py",
+      "present_in_recorded_commit": false,
+      "recorded_head": "a624fffa155b63a26c5c132213e781dfbfa1f8d4",
+      "sha256": "dfc8902a6b533a92c58f5ebcd4a419091fe69ec8fb8e5862ca7e74b0bf9de15f",
+      "study": "temporal_final"
+    },
+    {
+      "path": "scripts/compare_temporal_final.py",
+      "present_in_recorded_commit": false,
+      "recorded_head": "a624fffa155b63a26c5c132213e781dfbfa1f8d4",
+      "sha256": "c35e175a3e216782bf7442f4cde88e8cc853a544f249f3ab43d26e765c9c9e58",
+      "study": "temporal_final"
+    },
+    {
+      "path": "src/triage/label.py",
+      "present_in_recorded_commit": true,
+      "recorded_head": "a624fffa155b63a26c5c132213e781dfbfa1f8d4",
+      "sha256": "9a9a7a7b111eea4d61ff605ed35da73d83503a65759ae88cd4fae5f0c34cd68d",
+      "study": "temporal_final"
+    },
+    {
+      "path": "src/triage/ml_evaluation.py",
+      "present_in_recorded_commit": true,
+      "recorded_head": "a624fffa155b63a26c5c132213e781dfbfa1f8d4",
+      "sha256": "071d0a264ac3f1e3dd9f54c7ffde6a5365b24296e21f774ccfe293161cc7c1bc",
+      "study": "temporal_final"
+    },
+    {
+      "path": "src/triage/ml_features.py",
+      "present_in_recorded_commit": true,
+      "recorded_head": "a624fffa155b63a26c5c132213e781dfbfa1f8d4",
+      "sha256": "66069adf88c6a4f71b6ad2b2443222bf597db7ebdaef37558cdbf5bf6f8b0063",
+      "study": "temporal_final"
+    },
+    {
+      "path": "src/triage/temporal_features.py",
+      "present_in_recorded_commit": true,
+      "recorded_head": "a624fffa155b63a26c5c132213e781dfbfa1f8d4",
+      "sha256": "5bf6ad2e15ef611ce41ace4029a2030c29356ff036e88eb73537fd639e28912d",
+      "study": "temporal_final"
+    }
+  ],
+  "current_head": "d28d19632038c7c0f1176c733ce6ff13002910e6",
+  "missing_requested_documents": [
+    "/Users/bernie/Downloads/Bernie's Milestone2/Capston_Report (4).pdf",
+    "/Users/bernie/Downloads/Bernie's Milestone2/CS4094_Milestone_2_Presentation.pptx"
+  ],
+  "status_before_writes": "?? scripts/audit_mlp_conflicts.py\n",
+  "verified_files": {
+    "data/processed/windows_1s.jsonl": "27d576930364c5c14d108c9bfd58c2e7afdb69ca53da678a00af97a169794617",
+    "data/raw/ait_ads/labels.csv": "633e09b42772eabbbe5b48598220860eead60b7352efb01973fc45a5034290c0",
+    "data/raw/ait_ads_original_exports.tar.gz": "2b7aeea393f189d42a0c3d530dcba58b9fad45d4de597ba4672cf4b73f2fbd89",
+    "outputs/ait_ads/fox_incidents.json": "48b7cb72bcc976c684f725f603d20abecd0ddc660bc852044af6291ef9a7f699",
+    "outputs/ait_ads/harrison_incidents.json": "bcbabe3e727abb6203cfd8292a724c463a49f99eb358770cef7612524c02cb44",
+    "outputs/ait_ads/russellmitchell_incidents.json": "6970695ba95218c3e1159c3d9707477515c0c51a79019e6ac41d44c897d34de2",
+    "outputs/ait_ads/santos_incidents.json": "b6d47e4255dc4727690c1ccca6812323db50094638121caef4b72dfff3715759",
+    "outputs/ait_ads/shaw_incidents.json": "cff4d49053799747c3b3f35fbf1cb874da6d789926e090ad4513310be2aa148c",
+    "outputs/ait_ads/wardbeck_incidents.json": "c86ccc1e1f9b7e7e05071b1674e1206d29f2f87d159b9751d0b842d970d3b69c",
+    "outputs/ait_ads/wheeler_incidents.json": "449e99efc528f7279460a5344a00e7f14b6ebea3026f8a0a891f4a3167bdfe80",
+    "outputs/ait_ads/wilson_incidents.json": "7f0dfbb6edd79ea9e2ff4a45c110775fdbc63986184bfd5d826149f3aff49a7a",
+    "outputs/rich_features/current_detector_observations.jsonl": "439a65e4ab68630870a28347e14eddd539be5a53d52602761d7e7c3663692c74",
+    "results/model_only/input_audit.json": "950e47c1ad5ef3a559322be711f79665fc0ac0fc2f325d09d63b972af758c363",
+    "results/model_only/metrics.json": "8842b027b12970cc4e78f3d44b98a27d7b69a5489a57dabe23216ecab839e66a",
+    "results/model_only/predictions.jsonl.gz": "80156b7ddc2879ca408d0893f0921af011829f25bd04d090379494138a455b86",
+    "results/model_only/protocol.json": "ae6600f3a1027a53ec96c02f667ae2ba358efab9c6d540a4034935b33aafd65c",
+    "results/temporal_final/input_audit.json": "88d3eee122f523341f71d3e18552a13ddda49dad96d4dad5376d9cc06d3476b9",
+    "results/temporal_final/metrics.json": "20a2967d090cc6560919ac274c3777f0d55263f58555b073c4f3862cfbf7b1bc",
+    "results/temporal_final/predictions.jsonl.gz": "257a6a133443f95f85aefd50a036d07e02311e6cb867fd557ac7c80f67ad21df",
+    "results/temporal_final/protocol.json": "35f580920e36826ae37c33332e5c99b929c0e7d89adceb7d8a8d57a4d8d533b9"
+  }
+}

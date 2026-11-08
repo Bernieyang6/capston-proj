@@ -1,0 +1,29 @@
+{
+  "all_target_detector_counts_conserved": true,
+  "current_and_history_vectors_match": true,
+  "examples": 17,
+  "labels_rechecked": 158025,
+  "member_sha256": {
+    "data/raw/ait_ads/fox_aminer.json": "3de2f6d87c843b99dbc5ca3d5225fcd42f60938187d6391dc33d01c216fffcb4",
+    "data/raw/ait_ads/fox_wazuh.json": "e03787f1a4402b034c4c2648c0632d92c5982aecaa6146837695ca7aa3023b51",
+    "data/raw/ait_ads/harrison_aminer.json": "bf10cf4aae7513f02da68b6bf5221c8bdc2a7ecffde25d534455da7f1823dd92",
+    "data/raw/ait_ads/harrison_wazuh.json": "6c5571aca9b55812f7497a929008a740515c9f866f026f25ddf94cc01ac1ad10",
+    "data/raw/ait_ads/russellmitchell_aminer.json": "f8f7698833836d0e24624d53981474795ec6f8991a1b33d5fb2e9e411c24752f",
+    "data/raw/ait_ads/russellmitchell_wazuh.json": "da4b882de7df765d4fbedd772a5bf892e7a440580d3654c585d6d124bfb94832",
+    "data/raw/ait_ads/santos_aminer.json": "45d9e531e66b047df69dfe128548e1d8f314b8c6c2df976a026cc47709b7df9f",
+    "data/raw/ait_ads/santos_wazuh.json": "df298d52ab555a75b1e6a60e80aae973e845d85ba9875d001bd2f5f4f3b5097b",
+    "data/raw/ait_ads/shaw_aminer.json": "1e18cd6b3f94ec32c72741351887f975c3157c7c271adcd5e4589617c70c161c",
+    "data/raw/ait_ads/shaw_wazuh.json": "45e34b65ce08c6a49b0ba52a4f36dbe5829d26240a2acccf8b3842201b6afca8",
+    "data/raw/ait_ads/wardbeck_aminer.json": "cc4f073ff9f7bea57b17aa263d58c7cc0b4a7a3b9499cdf3491cf1510d3a98bd",
+    "data/raw/ait_ads/wardbeck_wazuh.json": "b4e483c67e4de2a20b1b559692981e912fb83f1d1831b6e1f7e5760b16fe7117",
+    "data/raw/ait_ads/wheeler_aminer.json": "aa2f2240d627f6cd37916f1ab7ad6452edf51a01f8ab831b29f9d0e2567b357e",
+    "data/raw/ait_ads/wheeler_wazuh.json": "3dbbb2da0d190eb5d0b9384a724806c1c65d170e8e84955650b778f3019e40fc",
+    "data/raw/ait_ads/wilson_aminer.json": "08f87d83a5b4095b7fc7b2fb07ed105bc3cfd5bf23ca25529f2f1b932d51613f",
+    "data/raw/ait_ads/wilson_wazuh.json": "dddc4b891425750c25bfe7fceb95f68e0dd5bd4e93f7a1d16577024703c41478"
+  },
+  "passed": true,
+  "raw_retention_policy": "Exact raw deduplication per scenario; complete canonical multiset match, not native-ID join.",
+  "retained_alerts_traced": 3385,
+  "selected_canonical_multiset_match": true,
+  "selected_seconds_including_history": 172
+}

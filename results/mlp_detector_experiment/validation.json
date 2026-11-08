@@ -1,0 +1,20 @@
+{
+  "checks": [
+    "Target identity and label equality",
+    "Complete scenario exclusion",
+    "Train-only vocabulary and scaler reconstruction",
+    "Frozen code/input hashes",
+    "150 epochs and training-only class weights",
+    "Prediction-derived matrices and metrics",
+    "Seed mean and sample SD",
+    "Paired correction/error reconstruction",
+    "Exact global/within-scenario/by-phase conflicts, including actual fold encodings",
+    "Raw fingerprints, canonical joins, locators and past-only audit boundaries"
+  ],
+  "examples_checked": 17,
+  "folds_checked": 24,
+  "paired_targets_checked": 24060,
+  "passed": true,
+  "predictions_checked": 48120,
+  "raw_records_rehashed": 3385
+}

@@ -1,0 +1,7 @@
+{
+  "scripts/audit_mlp_conflicts.py": "8ea04e5426dbcb385d1809efd89da6e4fccfd78a880a3e4658dab6ca4edfe6d8",
+  "scripts/run_mlp_detector_experiment.py": "d50ff49daba10d688750007303e47f46dda5b30b9f36c9b2f8fe26942e92f22e",
+  "scripts/validate_mlp_detector_experiment.py": "4a1f1bb26824f375db40ef0a3e1e4a5205d7c3a8423c1db45b824b2426237e36",
+  "scripts/report_mlp_detector_experiment.py": "d58aecabe6e3ba9905a3f5e86aa732c1faa5367d259838b3850694cb23924fe6",
+  "tests/test_mlp_detector_experiment.py": "5a8131b1ba961c70393fc5bf6b3ae9336c736776a806196ab5572414203069e5"
+}

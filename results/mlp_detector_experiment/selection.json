@@ -1,0 +1,277 @@
+{
+  "largest_vector_support": {
+    "cracking": 474,
+    "dirb": 2,
+    "dnsteal": 880,
+    "network_scans": 45,
+    "privilege_escalation": 17,
+    "reverse_shell": 6,
+    "service_scans": 18,
+    "webshell": 7,
+    "wpscan": 3
+  },
+  "pairs": [
+    {
+      "current_detector_difference": false,
+      "group_labels": {
+        "cracking": 80,
+        "dnsteal": 179,
+        "network_scans": 16,
+        "privilege_escalation": 2,
+        "reverse_shell": 1,
+        "service_scans": 5,
+        "webshell": 4,
+        "wpscan": 3
+      },
+      "group_size": 290,
+      "left": 1369,
+      "pair": "cracking/mixed_vector_rank_1",
+      "right": 7
+    },
+    {
+      "current_detector_difference": false,
+      "group_labels": {
+        "cracking": 126,
+        "dirb": 1,
+        "network_scans": 33,
+        "privilege_escalation": 2,
+        "reverse_shell": 2,
+        "service_scans": 40,
+        "webshell": 1,
+        "wpscan": 1
+      },
+      "group_size": 206,
+      "left": 3212,
+      "pair": "cracking/mixed_vector_rank_2",
+      "right": 1435
+    },
+    {
+      "current_detector_difference": false,
+      "group_labels": {
+        "cracking": 80,
+        "dnsteal": 179,
+        "network_scans": 16,
+        "privilege_escalation": 2,
+        "reverse_shell": 1,
+        "service_scans": 5,
+        "webshell": 4,
+        "wpscan": 3
+      },
+      "group_size": 290,
+      "left": 134,
+      "pair": "network_scans/mixed_vector_rank_1",
+      "right": 7
+    },
+    {
+      "current_detector_difference": true,
+      "group_labels": {
+        "cracking": 126,
+        "dirb": 1,
+        "network_scans": 33,
+        "privilege_escalation": 2,
+        "reverse_shell": 2,
+        "service_scans": 40,
+        "webshell": 1,
+        "wpscan": 1
+      },
+      "group_size": 206,
+      "left": 1435,
+      "pair": "network_scans/mixed_vector_rank_2",
+      "right": 4571
+    },
+    {
+      "current_detector_difference": false,
+      "group_labels": {
+        "cracking": 80,
+        "dnsteal": 179,
+        "network_scans": 16,
+        "privilege_escalation": 2,
+        "reverse_shell": 1,
+        "service_scans": 5,
+        "webshell": 4,
+        "wpscan": 3
+      },
+      "group_size": 290,
+      "left": 3489,
+      "pair": "reverse_shell/mixed_vector_rank_1",
+      "right": 7
+    },
+    {
+      "current_detector_difference": true,
+      "group_labels": {
+        "cracking": 126,
+        "dirb": 1,
+        "network_scans": 33,
+        "privilege_escalation": 2,
+        "reverse_shell": 2,
+        "service_scans": 40,
+        "webshell": 1,
+        "wpscan": 1
+      },
+      "group_size": 206,
+      "left": 3488,
+      "pair": "reverse_shell/mixed_vector_rank_2",
+      "right": 4571
+    }
+  ],
+  "rule": "Largest mixed vector: first target in scenario/time order per phase. Then, for each of cracking/network_scans/reverse_shell, two largest other mixed vectors (tie: vector lexicographic); first focal target, first other-label target with different structured detector counts if available, else first other-label target. No predictions used. Purposeful illustrations, not prevalence sample.",
+  "selected": [
+    {
+      "index": 1,
+      "phase": "dnsteal",
+      "reasons": [
+        "largest_shared_vector/first_dnsteal"
+      ],
+      "scenario": "fox",
+      "second": 1642410444
+    },
+    {
+      "index": 7,
+      "phase": "dnsteal",
+      "reasons": [
+        "cracking/mixed_vector_rank_1",
+        "network_scans/mixed_vector_rank_1",
+        "reverse_shell/mixed_vector_rank_1"
+      ],
+      "scenario": "fox",
+      "second": 1642411082
+    },
+    {
+      "index": 110,
+      "phase": "network_scans",
+      "reasons": [
+        "largest_shared_vector/first_network_scans"
+      ],
+      "scenario": "fox",
+      "second": 1642507140
+    },
+    {
+      "index": 134,
+      "phase": "network_scans",
+      "reasons": [
+        "network_scans/mixed_vector_rank_1"
+      ],
+      "scenario": "fox",
+      "second": 1642507872
+    },
+    {
+      "index": 149,
+      "phase": "service_scans",
+      "reasons": [
+        "largest_shared_vector/first_service_scans"
+      ],
+      "scenario": "fox",
+      "second": 1642508225
+    },
+    {
+      "index": 183,
+      "phase": "wpscan",
+      "reasons": [
+        "largest_shared_vector/first_wpscan"
+      ],
+      "scenario": "fox",
+      "second": 1642508301
+    },
+    {
+      "index": 1345,
+      "phase": "dirb",
+      "reasons": [
+        "largest_shared_vector/first_dirb"
+      ],
+      "scenario": "fox",
+      "second": 1642509475
+    },
+    {
+      "index": 1348,
+      "phase": "cracking",
+      "reasons": [
+        "largest_shared_vector/first_cracking"
+      ],
+      "scenario": "fox",
+      "second": 1642509524
+    },
+    {
+      "index": 1369,
+      "phase": "cracking",
+      "reasons": [
+        "cracking/mixed_vector_rank_1"
+      ],
+      "scenario": "fox",
+      "second": 1642509759
+    },
+    {
+      "index": 1431,
+      "phase": "privilege_escalation",
+      "reasons": [
+        "largest_shared_vector/first_privilege_escalation"
+      ],
+      "scenario": "fox",
+      "second": 1642511683
+    },
+    {
+      "index": 1435,
+      "phase": "network_scans",
+      "reasons": [
+        "cracking/mixed_vector_rank_2",
+        "network_scans/mixed_vector_rank_2"
+      ],
+      "scenario": "harrison",
+      "second": 1644303922
+    },
+    {
+      "index": 3205,
+      "phase": "webshell",
+      "reasons": [
+        "largest_shared_vector/first_webshell"
+      ],
+      "scenario": "harrison",
+      "second": 1644306972
+    },
+    {
+      "index": 3212,
+      "phase": "cracking",
+      "reasons": [
+        "cracking/mixed_vector_rank_2"
+      ],
+      "scenario": "harrison",
+      "second": 1644307007
+    },
+    {
+      "index": 3488,
+      "phase": "reverse_shell",
+      "reasons": [
+        "reverse_shell/mixed_vector_rank_2"
+      ],
+      "scenario": "harrison",
+      "second": 1644309367
+    },
+    {
+      "index": 3489,
+      "phase": "reverse_shell",
+      "reasons": [
+        "reverse_shell/mixed_vector_rank_1"
+      ],
+      "scenario": "harrison",
+      "second": 1644309372
+    },
+    {
+      "index": 3490,
+      "phase": "reverse_shell",
+      "reasons": [
+        "largest_shared_vector/first_reverse_shell"
+      ],
+      "scenario": "harrison",
+      "second": 1644309374
+    },
+    {
+      "index": 4571,
+      "phase": "cracking",
+      "reasons": [
+        "network_scans/mixed_vector_rank_2",
+        "reverse_shell/mixed_vector_rank_2"
+      ],
+      "scenario": "santos",
+      "second": 1642420305
+    }
+  ]
+}

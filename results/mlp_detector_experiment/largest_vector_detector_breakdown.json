@@ -1,0 +1,30 @@
+[
+  {
+    "detectors": {
+      "wazuh:rule=9701": 3
+    },
+    "n": 1449,
+    "phase_support": {
+      "cracking": 474,
+      "dirb": 2,
+      "dnsteal": 880,
+      "network_scans": 45,
+      "privilege_escalation": 14,
+      "reverse_shell": 6,
+      "service_scans": 18,
+      "webshell": 7,
+      "wpscan": 3
+    }
+  },
+  {
+    "detectors": {
+      "wazuh:rule=5402": 1,
+      "wazuh:rule=5501": 1,
+      "wazuh:rule=5502": 1
+    },
+    "n": 3,
+    "phase_support": {
+      "privilege_escalation": 3
+    }
+  }
+]

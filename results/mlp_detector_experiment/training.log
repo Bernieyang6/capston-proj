@@ -1,0 +1,53 @@
+Enriched seed=0 fox: F1=0.592902
+Enriched seed=1 fox: F1=0.591434
+Enriched seed=2 fox: F1=0.586160
+Enriched seed=0 harrison: F1=0.308370
+Enriched seed=1 harrison: F1=0.307489
+Enriched seed=2 harrison: F1=0.342307
+Enriched seed=0 russellmitchell: F1=0.642091
+Enriched seed=1 russellmitchell: F1=0.629072
+Enriched seed=2 russellmitchell: F1=0.613946
+Enriched seed=0 santos: F1=0.480632
+Enriched seed=1 santos: F1=0.498621
+Enriched seed=2 santos: F1=0.499937
+Enriched seed=0 shaw: F1=0.446623
+Enriched seed=1 shaw: F1=0.446848
+Enriched seed=2 shaw: F1=0.446848
+Enriched seed=0 wardbeck: F1=0.485456
+Enriched seed=1 wardbeck: F1=0.494318
+Enriched seed=2 wardbeck: F1=0.489279
+Enriched seed=0 wheeler: F1=0.646739
+Enriched seed=1 wheeler: F1=0.644987
+Enriched seed=2 wheeler: F1=0.650526
+Enriched seed=0 wilson: F1=0.526243
+Enriched seed=1 wilson: F1=0.506498
+Enriched seed=2 wilson: F1=0.504057
+{
+  "original": {
+    "seeds": [
+      0.4225813910449925,
+      0.4352560510613458,
+      0.4358322202899007
+    ],
+    "mean": 0.4312232207987463,
+    "sample_sd": 0.007489586695181005
+  },
+  "original_plus_detector": {
+    "seeds": [
+      0.4828625002274256,
+      0.4803360745976309,
+      0.48104614180173827
+    ],
+    "mean": 0.4814149055422649,
+    "sample_sd": 0.001302956882619802
+  },
+  "paired_delta": {
+    "seeds": [
+      0.060281109182433124,
+      0.045080023536285097,
+      0.04521392151183756
+    ],
+    "mean": 0.050191684743518594,
+    "sample_sd": 0.008737954354331943
+  }
+}

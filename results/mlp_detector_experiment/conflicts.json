@@ -1,0 +1,315 @@
+{
+  "note": "Symbolic detector identity counts do not fit a global vocabulary. Actual per-fold encoded counts are also saved in fold_preprocessing.json; do not pool different coordinate systems.",
+  "original": {
+    "by_phase": {
+      "cracking": 940,
+      "dirb": 6,
+      "dnsteal": 1453,
+      "network_scans": 145,
+      "privilege_escalation": 35,
+      "reverse_shell": 19,
+      "service_scans": 100,
+      "service_stop": 7,
+      "webshell": 29,
+      "wpscan": 12
+    },
+    "mixed_vectors": 51,
+    "targets": 2746,
+    "unique_vectors": 3055,
+    "within_scenario_targets": 2461,
+    "within_scenarios": {
+      "fox": {
+        "by_phase": {
+          "cracking": 70,
+          "dirb": 1,
+          "dnsteal": 108,
+          "network_scans": 38,
+          "privilege_escalation": 4,
+          "reverse_shell": 1,
+          "service_scans": 3,
+          "service_stop": 1,
+          "webshell": 2,
+          "wpscan": 2
+        },
+        "mixed_vectors": 13,
+        "targets": 230,
+        "unique_vectors": 801
+      },
+      "harrison": {
+        "by_phase": {
+          "cracking": 272,
+          "dirb": 2,
+          "dnsteal": 484,
+          "network_scans": 60,
+          "privilege_escalation": 10,
+          "reverse_shell": 5,
+          "service_scans": 80,
+          "service_stop": 0,
+          "webshell": 6,
+          "wpscan": 3
+        },
+        "mixed_vectors": 23,
+        "targets": 922,
+        "unique_vectors": 892
+      },
+      "russellmitchell": {
+        "by_phase": {
+          "cracking": 11,
+          "dirb": 0,
+          "dnsteal": 7,
+          "network_scans": 7,
+          "privilege_escalation": 0,
+          "reverse_shell": 0,
+          "service_scans": 0,
+          "service_stop": 0,
+          "webshell": 1,
+          "wpscan": 0
+        },
+        "mixed_vectors": 3,
+        "targets": 26,
+        "unique_vectors": 69
+      },
+      "santos": {
+        "by_phase": {
+          "cracking": 140,
+          "dirb": 0,
+          "dnsteal": 151,
+          "network_scans": 8,
+          "privilege_escalation": 5,
+          "reverse_shell": 2,
+          "service_scans": 3,
+          "service_stop": 0,
+          "webshell": 4,
+          "wpscan": 0
+        },
+        "mixed_vectors": 13,
+        "targets": 313,
+        "unique_vectors": 73
+      },
+      "shaw": {
+        "by_phase": {
+          "cracking": 78,
+          "dirb": 0,
+          "dnsteal": 32,
+          "network_scans": 2,
+          "privilege_escalation": 3,
+          "reverse_shell": 3,
+          "service_scans": 2,
+          "service_stop": 0,
+          "webshell": 1,
+          "wpscan": 0
+        },
+        "mixed_vectors": 7,
+        "targets": 121,
+        "unique_vectors": 49
+      },
+      "wardbeck": {
+        "by_phase": {
+          "cracking": 100,
+          "dirb": 0,
+          "dnsteal": 10,
+          "network_scans": 1,
+          "privilege_escalation": 1,
+          "reverse_shell": 2,
+          "service_scans": 0,
+          "service_stop": 0,
+          "webshell": 6,
+          "wpscan": 1
+        },
+        "mixed_vectors": 5,
+        "targets": 121,
+        "unique_vectors": 56
+      },
+      "wheeler": {
+        "by_phase": {
+          "cracking": 0,
+          "dirb": 0,
+          "dnsteal": 46,
+          "network_scans": 13,
+          "privilege_escalation": 2,
+          "reverse_shell": 1,
+          "service_scans": 0,
+          "service_stop": 1,
+          "webshell": 3,
+          "wpscan": 2
+        },
+        "mixed_vectors": 5,
+        "targets": 68,
+        "unique_vectors": 916
+      },
+      "wilson": {
+        "by_phase": {
+          "cracking": 201,
+          "dirb": 1,
+          "dnsteal": 437,
+          "network_scans": 4,
+          "privilege_escalation": 5,
+          "reverse_shell": 2,
+          "service_scans": 2,
+          "service_stop": 1,
+          "webshell": 5,
+          "wpscan": 2
+        },
+        "mixed_vectors": 19,
+        "targets": 660,
+        "unique_vectors": 891
+      }
+    }
+  },
+  "original_plus_symbolic_detector": {
+    "by_phase": {
+      "cracking": 915,
+      "dirb": 6,
+      "dnsteal": 1435,
+      "network_scans": 143,
+      "privilege_escalation": 23,
+      "reverse_shell": 18,
+      "service_scans": 90,
+      "service_stop": 6,
+      "webshell": 27,
+      "wpscan": 11
+    },
+    "mixed_vectors": 54,
+    "targets": 2674,
+    "unique_vectors": 3269,
+    "within_scenario_targets": 2387,
+    "within_scenarios": {
+      "fox": {
+        "by_phase": {
+          "cracking": 66,
+          "dirb": 1,
+          "dnsteal": 104,
+          "network_scans": 37,
+          "privilege_escalation": 0,
+          "reverse_shell": 1,
+          "service_scans": 2,
+          "service_stop": 0,
+          "webshell": 2,
+          "wpscan": 2
+        },
+        "mixed_vectors": 11,
+        "targets": 215,
+        "unique_vectors": 846
+      },
+      "harrison": {
+        "by_phase": {
+          "cracking": 269,
+          "dirb": 2,
+          "dnsteal": 479,
+          "network_scans": 59,
+          "privilege_escalation": 9,
+          "reverse_shell": 5,
+          "service_scans": 78,
+          "service_stop": 0,
+          "webshell": 6,
+          "wpscan": 3
+        },
+        "mixed_vectors": 22,
+        "targets": 910,
+        "unique_vectors": 967
+      },
+      "russellmitchell": {
+        "by_phase": {
+          "cracking": 9,
+          "dirb": 0,
+          "dnsteal": 7,
+          "network_scans": 7,
+          "privilege_escalation": 0,
+          "reverse_shell": 0,
+          "service_scans": 0,
+          "service_stop": 0,
+          "webshell": 1,
+          "wpscan": 0
+        },
+        "mixed_vectors": 3,
+        "targets": 24,
+        "unique_vectors": 71
+      },
+      "santos": {
+        "by_phase": {
+          "cracking": 137,
+          "dirb": 0,
+          "dnsteal": 148,
+          "network_scans": 8,
+          "privilege_escalation": 4,
+          "reverse_shell": 2,
+          "service_scans": 2,
+          "service_stop": 0,
+          "webshell": 3,
+          "wpscan": 0
+        },
+        "mixed_vectors": 11,
+        "targets": 304,
+        "unique_vectors": 81
+      },
+      "shaw": {
+        "by_phase": {
+          "cracking": 71,
+          "dirb": 0,
+          "dnsteal": 32,
+          "network_scans": 1,
+          "privilege_escalation": 2,
+          "reverse_shell": 2,
+          "service_scans": 0,
+          "service_stop": 0,
+          "webshell": 1,
+          "wpscan": 0
+        },
+        "mixed_vectors": 5,
+        "targets": 109,
+        "unique_vectors": 57
+      },
+      "wardbeck": {
+        "by_phase": {
+          "cracking": 98,
+          "dirb": 0,
+          "dnsteal": 10,
+          "network_scans": 1,
+          "privilege_escalation": 1,
+          "reverse_shell": 2,
+          "service_scans": 0,
+          "service_stop": 0,
+          "webshell": 6,
+          "wpscan": 1
+        },
+        "mixed_vectors": 6,
+        "targets": 119,
+        "unique_vectors": 59
+      },
+      "wheeler": {
+        "by_phase": {
+          "cracking": 0,
+          "dirb": 0,
+          "dnsteal": 43,
+          "network_scans": 13,
+          "privilege_escalation": 2,
+          "reverse_shell": 1,
+          "service_scans": 0,
+          "service_stop": 0,
+          "webshell": 3,
+          "wpscan": 2
+        },
+        "mixed_vectors": 4,
+        "targets": 64,
+        "unique_vectors": 926
+      },
+      "wilson": {
+        "by_phase": {
+          "cracking": 195,
+          "dirb": 1,
+          "dnsteal": 428,
+          "network_scans": 4,
+          "privilege_escalation": 3,
+          "reverse_shell": 2,
+          "service_scans": 2,
+          "service_stop": 0,
+          "webshell": 5,
+          "wpscan": 2
+        },
+        "mixed_vectors": 19,
+        "targets": 642,
+        "unique_vectors": 933
+      }
+    }
+  }
+}

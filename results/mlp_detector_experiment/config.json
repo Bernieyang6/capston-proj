@@ -1,0 +1,73 @@
+{
+  "candidate": "Original 21 counts + source-qualified Wazuh rule ID and wrapped Suricata gid/signature/revision; AMiner detector class counts.",
+  "candidate_families": 1,
+  "epochs": 150,
+  "evaluation": "Same 8020 targets, unchanged labels and eight leave-one-scenario-out folds. No tuning/early stopping; exploratory repeatedly examined development data.",
+  "history_seconds": 0,
+  "metric": "Pooled macro F1 over positive true support, unrounded; seed arithmetic mean and sample SD (ddof=1). Scenario metrics use supported classes; confusion matrices retain all classes.",
+  "packages": {
+    "numpy": "2.5.4",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.18.1",
+    "threadpoolctl": "3.7.0"
+  },
+  "parameters": {
+    "activation": "relu",
+    "alpha": 0.001,
+    "batch_size": 256,
+    "beta_1": 0.9,
+    "beta_2": 0.999,
+    "early_stopping": false,
+    "epsilon": 1e-08,
+    "hidden_layer_sizes": [
+      64,
+      32
+    ],
+    "learning_rate": "constant",
+    "learning_rate_init": 0.001,
+    "max_fun": 15000,
+    "max_iter": 150,
+    "momentum": 0.9,
+    "n_iter_no_change": 10,
+    "nesterovs_momentum": true,
+    "power_t": 0.5,
+    "random_state": 0,
+    "shuffle": true,
+    "solver": "adam",
+    "tol": 0.0001,
+    "validation_fraction": 0.1,
+    "verbose": false,
+    "warm_start": false
+  },
+  "preprocessing": "log1p, training-only StandardScaler; no imputation needed for nonnegative counts",
+  "prohibited": "No labels, scenario identifiers, absolute timestamps, source filenames, literal entities, component numbers or free text as predictors.",
+  "python": "3.12.15",
+  "question": "Do structured current-second detector counts improve the unchanged MLP on the same LOSO development targets?",
+  "rationale": "Raw audit shows distinct signatures inside some identical broad vectors, while the large Dovecot vector remains indistinguishable by detector. Test a bounded addition, without assuming a large gain.",
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "source_sha256": {
+    "/home/ugrads/majors/ybernie/capston/scripts/run_mlp_detector_experiment.py": "d50ff49daba10d688750007303e47f46dda5b30b9f36c9b2f8fe26942e92f22e",
+    "data/processed/windows_1s.jsonl": "27d576930364c5c14d108c9bfd58c2e7afdb69ca53da678a00af97a169794617",
+    "outputs/rich_features/current_detector_observations.jsonl": "439a65e4ab68630870a28347e14eddd539be5a53d52602761d7e7c3663692c74",
+    "results/mlp_detector_experiment/audit_examples.json": "69c9db64a8cb1687fa4cb6012b3f2baa85bb23142fd632669a866f7ef647fb79",
+    "results/mlp_detector_experiment/selection.json": "2c83e9dcd4599a176d16fddd9afc3ed2db1ca6f3d072358950a3839ef55949b5",
+    "scripts/audit_mlp_conflicts.py": "8ea04e5426dbcb385d1809efd89da6e4fccfd78a880a3e4658dab6ca4edfe6d8",
+    "src/triage/model_only.py": "5b783571d8dfae6299a4dfe986beda2ff99e93903b05787e499a3dfcf99068fb",
+    "src/triage/rich_features.py": "525b3845af69047b11dc1bc0a1a874af308c1da11ab89d60046725288f31f2fa"
+  },
+  "variants": [
+    "original",
+    "original_plus_detector"
+  ],
+  "vocabulary": {
+    "fit_scope": "Labeled training scenarios only",
+    "max_features": 128,
+    "min_training_windows": 2,
+    "ordering": "Frequency descending, lexical tie-break; selected names lexical; six fixed missing/unknown columns"
+  },
+  "weighting": "training-only balanced sample weights n/(k*n_class)"
+}
