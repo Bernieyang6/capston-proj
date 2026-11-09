@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "csv_metric_rows": 285,
+  "confusion_csvs": 15,
+  "examples": 63,
+  "example_evidence_records": 18095,
+  "historical_files_unchanged": 563,
+  "checks": [
+    "Saved metric CSVs and seed accuracy summaries",
+    "Phase/scenario means and rare-phase contributions",
+    "Deterministic example selection and all feature values",
+    "Every example record and locator against complete context evidence",
+    "Frozen input/code hashes, original archive hash and historical file preservation"
+  ]
+}

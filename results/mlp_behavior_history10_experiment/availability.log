@@ -1,0 +1,17 @@
+Audited data/raw/ait_ads/fox_aminer.json: 10581 records
+Audited data/raw/ait_ads/fox_wazuh.json: 462523 records
+Audited data/raw/ait_ads/harrison_aminer.json: 10194 records
+Audited data/raw/ait_ads/harrison_wazuh.json: 583754 records
+Audited data/raw/ait_ads/russellmitchell_aminer.json: 4056 records
+Audited data/raw/ait_ads/russellmitchell_wazuh.json: 41488 records
+Audited data/raw/ait_ads/santos_aminer.json: 4266 records
+Audited data/raw/ait_ads/santos_wazuh.json: 126513 records
+Audited data/raw/ait_ads/shaw_aminer.json: 2243 records
+Audited data/raw/ait_ads/shaw_wazuh.json: 68539 records
+Audited data/raw/ait_ads/wardbeck_aminer.json: 3053 records
+Audited data/raw/ait_ads/wardbeck_wazuh.json: 88204 records
+Audited data/raw/ait_ads/wheeler_aminer.json: 12222 records
+Audited data/raw/ait_ads/wheeler_wazuh.json: 603939 records
+Audited data/raw/ait_ads/wilson_aminer.json: 8943 records
+Audited data/raw/ait_ads/wilson_wazuh.json: 625303 records
+Prior audit keys: ['all_target_detector_counts_conserved', 'current_and_history_vectors_match', 'examples', 'labels_rechecked', 'member_sha256', 'passed', 'raw_retention_policy', 'retained_alerts_traced', 'selected_canonical_multiset_match', 'selected_seconds_including_history']

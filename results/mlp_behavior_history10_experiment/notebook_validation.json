@@ -1,0 +1,7 @@
+{
+  "passed": true,
+  "executed_code_cells": 6,
+  "execution": "Sequential Python execution with saved stdout and embedded Matplotlib PNG; no nbclient/nbformat installed",
+  "structural_checks": "Required nbformat 4.5 fields, unique IDs, ordered execution counts, JSON roundtrip",
+  "presentation": "All six executed cell outputs inspected. Standalone comparison.png visually inspected: labels, axes, seed-SD whiskers and source note are readable and unclipped. Full notebook-viewer rendering was not checked; see REPRODUCE.md for the Jupyter HTML check."
+}

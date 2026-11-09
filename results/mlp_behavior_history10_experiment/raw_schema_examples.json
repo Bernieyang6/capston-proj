@@ -1,0 +1,3914 @@
+{
+  "aminer:AMiner: CPU value deviates from average in monitoring logs.": {
+    "member": "data/raw/ait_ads/fox_aminer.json",
+    "object_position": 124,
+    "raw": {
+      "AMiner": {
+        "ID": "10.35.35.204"
+      },
+      "AnalysisComponent": {
+        "AffectedLogAtomPaths": [
+          "/model",
+          "/model/version",
+          "/model/agent/version",
+          "/model/event/version",
+          "/model/metricset/version",
+          "/model/time",
+          "/model/service/version",
+          "/model/version/0",
+          "/model/version/1",
+          "/model/agent/version/0",
+          "/model/agent/version/1",
+          "/model/agent/version/2",
+          "/model/agent/version/3",
+          "/model/agent/version/4",
+          "/model/system/cpu/val",
+          "/model/system/cpu/iowait/version",
+          "/model/system/cpu/iowait/norm/version",
+          "/model/system/cpu/nice/val",
+          "/model/system/cpu/nice/norm/val",
+          "/model/system/cpu/softirq/version",
+          "/model/system/cpu/softirq/norm/version",
+          "/model/system/cpu/idle/version",
+          "/model/system/cpu/idle/norm/version",
+          "/model/system/cpu/system/val",
+          "/model/system/cpu/system/norm/val",
+          "/model/system/cpu/steal/version",
+          "/model/system/cpu/steal/norm/version",
+          "/model/system/cpu/total/val",
+          "/model/system/cpu/total/norm/val",
+          "/model/system/cpu/user/version",
+          "/model/system/cpu/user/norm/version",
+          "/model/system/cpu/irq/version",
+          "/model/system/cpu/irq/norm/version",
+          "/model/event/version/0",
+          "/model/event/version/1",
+          "/model/event/version/2",
+          "/model/metricset/version/0",
+          "/model/metricset/version/1",
+          "/model/ecs/version",
+          "/model/host/cpu/version",
+          "/model/host/version"
+        ],
+        "AnalysisComponentIdentifier": 36,
+        "AnalysisComponentName": "AMiner: CPU value deviates from average in monitoring logs.",
+        "AnalysisComponentType": "MatchValueAverageChangeDetector",
+        "AnomalyScores": [
+          {
+            "AnalysisData": {
+              "New": {
+                "Avg": 0.067609,
+                "N": 100,
+                "Var": 6.510527171717167e-05
+              },
+              "Old": {
+                "Avg": 0.0611,
+                "N": 100,
+                "Var": 6.2676767676767686e-06
+              }
+            },
+            "Path": "/model/system/cpu/total/norm/val"
+          }
+        ],
+        "DebugMode": false,
+        "Message": "Statistical data report",
+        "MinBinElements": 100,
+        "MinBinTime": 10,
+        "PersistenceFileName": "Default",
+        "TrainingMode": true
+      },
+      "LogData": {
+        "DetectionTimestamp": [
+          1642213794.32
+        ],
+        "LogLinesCount": 1,
+        "LogResources": [
+          "/var/log/logstash/intranet-server/system.cpu.log"
+        ],
+        "RawLogData": [
+          "{\"@timestamp\":\"2022-01-15T02:29:54.322Z\",\"service\":{\"type\":\"system\"},\"tags\":[\"beats_input_raw_event\"],\"@version\":\"1\",\"agent\":{\"type\":\"metricbeat\",\"hostname\":\"intranet-server\",\"version\":\"7.13.2\",\"id\":\"a0c41e4e-ff4a-481f-adda-21fc96889b28\",\"name\":\"intranet-server\",\"ephemeral_id\":\"ae20c47b-0a81-4e05-a749-cbe0dacd5e36\"},\"system\":{\"cpu\":{\"cores\":1,\"iowait\":{\"pct\":0.0021,\"norm\":{\"pct\":0.0021}},\"nice\":{\"pct\":0,\"norm\":{\"pct\":0}},\"softirq\":{\"pct\":0.0019,\"norm\":{\"pct\":0.0019}},\"idle\":{\"pct\":0.9237,\"norm\":{\"pct\":0.9237}},\"system\":{\"pct\":0.0406,\"norm\":{\"pct\":0.0406}},\"steal\":{\"pct\":0.0028,\"norm\":{\"pct\":0.0028}},\"total\":{\"pct\":0.0742,\"norm\":{\"pct\":0.0742}},\"user\":{\"pct\":0.0288,\"norm\":{\"pct\":0.0288}},\"irq\":{\"pct\":0,\"norm\":{\"pct\":0}}}},\"event\":{\"duration\":1462701,\"dataset\":\"system.cpu\",\"module\":\"system\"},\"metricset\":{\"name\":\"cpu\",\"period\":45000},\"ecs\":{\"version\":\"1.9.0\"},\"host\":{\"cpu\":{\"pct\":0.0742},\"name\":\"intranet-server\"}}"
+        ],
+        "Timestamps": [
+          1642213794.32
+        ]
+      }
+    },
+    "scenario": "fox"
+  },
+  "aminer:AMiner: CPU value out of expected range in monitoring logs.": {
+    "member": "data/raw/ait_ads/fox_aminer.json",
+    "object_position": 28,
+    "raw": {
+      "AMiner": {
+        "ID": "10.35.35.204"
+      },
+      "AnalysisComponent": {
+        "AffectedLogAtomPaths": [
+          "/model/system/cpu/total/norm/val"
+        ],
+        "AffectedLogAtomValues": [
+          0.0655
+        ],
+        "AnalysisComponentIdentifier": 35,
+        "AnalysisComponentName": "AMiner: CPU value out of expected range in monitoring logs.",
+        "AnalysisComponentType": "ValueRangeDetector",
+        "IDpaths": [],
+        "IDvalues": [],
+        "Message": "Value range anomaly detected",
+        "PersistenceFileName": "range_cpu",
+        "Range": [
+          0.0642,
+          0.0642
+        ],
+        "TrainingMode": true
+      },
+      "LogData": {
+        "DetectionTimestamp": [
+          1642204884.32
+        ],
+        "LogLinesCount": 1,
+        "LogResources": [
+          "/var/log/logstash/intranet-server/system.cpu.log"
+        ],
+        "RawLogData": [
+          "{\"@timestamp\":\"2022-01-15T00:01:24.322Z\",\"service\":{\"type\":\"system\"},\"tags\":[\"beats_input_raw_event\"],\"@version\":\"1\",\"agent\":{\"type\":\"metricbeat\",\"hostname\":\"intranet-server\",\"version\":\"7.13.2\",\"id\":\"a0c41e4e-ff4a-481f-adda-21fc96889b28\",\"name\":\"intranet-server\",\"ephemeral_id\":\"ae20c47b-0a81-4e05-a749-cbe0dacd5e36\"},\"system\":{\"cpu\":{\"softirq\":{\"pct\":0.0014,\"norm\":{\"pct\":0.0014}},\"cores\":1,\"nice\":{\"pct\":0,\"norm\":{\"pct\":0}},\"iowait\":{\"pct\":0.0014,\"norm\":{\"pct\":0.0014}},\"idle\":{\"pct\":0.9331,\"norm\":{\"pct\":0.9331}},\"system\":{\"pct\":0.0332,\"norm\":{\"pct\":0.0332}},\"steal\":{\"pct\":0.0026,\"norm\":{\"pct\":0.0026}},\"total\":{\"pct\":0.0655,\"norm\":{\"pct\":0.0655}},\"user\":{\"pct\":0.0282,\"norm\":{\"pct\":0.0282}},\"irq\":{\"pct\":0,\"norm\":{\"pct\":0}}}},\"event\":{\"duration\":1063945,\"dataset\":\"system.cpu\",\"module\":\"system\"},\"metricset\":{\"name\":\"cpu\",\"period\":45000},\"ecs\":{\"version\":\"1.9.0\"},\"host\":{\"cpu\":{\"pct\":0.0655},\"name\":\"intranet-server\"}}"
+        ],
+        "Timestamps": [
+          1642204884.32
+        ]
+      }
+    },
+    "scenario": "fox"
+  },
+  "aminer:AMiner: High entropy in Apache Access referer.": {
+    "member": "data/raw/ait_ads/fox_aminer.json",
+    "object_position": 280,
+    "raw": {
+      "AMiner": {
+        "ID": "10.35.35.206"
+      },
+      "AnalysisComponent": {
+        "AffectedLogAtomPaths": [
+          "/model/combined/combined/referer"
+        ],
+        "AffectedLogAtomValues": [
+          "-"
+        ],
+        "AnalysisComponentIdentifier": 8,
+        "AnalysisComponentName": "AMiner: High entropy in Apache Access referer.",
+        "AnalysisComponentType": "EntropyDetector",
+        "CriticalValue": 0.0,
+        "Message": "Value entropy anomaly detected",
+        "PersistenceFileName": "entropy_referer",
+        "ProbabilityThreshold": 0.05,
+        "TrainingMode": true
+      },
+      "LogData": {
+        "DetectionTimestamp": [
+          1642227614
+        ],
+        "LogLinesCount": 1,
+        "LogResources": [
+          "/var/log/apache2/intranet-access.log"
+        ],
+        "RawLogData": [
+          "10.35.35.202 - - [15/Jan/2022:06:20:14 +0000] \"GET / HTTP/1.1\" 200 6128 \"-\" \"Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:86.0) Gecko/20100101 Firefox/86.0\""
+        ],
+        "Timestamps": [
+          1642227614
+        ]
+      }
+    },
+    "scenario": "fox"
+  },
+  "aminer:AMiner: High entropy in Apache Access request.": {
+    "member": "data/raw/ait_ads/fox_aminer.json",
+    "object_position": 279,
+    "raw": {
+      "AMiner": {
+        "ID": "10.35.35.206"
+      },
+      "AnalysisComponent": {
+        "AffectedLogAtomPaths": [
+          "/model/fm/request/request"
+        ],
+        "AffectedLogAtomValues": [
+          "/"
+        ],
+        "AnalysisComponentIdentifier": 6,
+        "AnalysisComponentName": "AMiner: High entropy in Apache Access request.",
+        "AnalysisComponentType": "EntropyDetector",
+        "CriticalValue": 0.0,
+        "Message": "Value entropy anomaly detected",
+        "PersistenceFileName": "entropy_request",
+        "ProbabilityThreshold": 0.05,
+        "TrainingMode": true
+      },
+      "LogData": {
+        "DetectionTimestamp": [
+          1642227614
+        ],
+        "LogLinesCount": 1,
+        "LogResources": [
+          "/var/log/apache2/intranet-access.log"
+        ],
+        "RawLogData": [
+          "10.35.35.202 - - [15/Jan/2022:06:20:14 +0000] \"GET / HTTP/1.1\" 200 6128 \"-\" \"Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:86.0) Gecko/20100101 Firefox/86.0\""
+        ],
+        "Timestamps": [
+          1642227614
+        ]
+      }
+    },
+    "scenario": "fox"
+  },
+  "aminer:AMiner: High entropy in Apache Access user agent.": {
+    "member": "data/raw/ait_ads/fox_aminer.json",
+    "object_position": 281,
+    "raw": {
+      "AMiner": {
+        "ID": "10.35.35.206"
+      },
+      "AnalysisComponent": {
+        "AffectedLogAtomPaths": [
+          "/model/combined/combined/user_agent"
+        ],
+        "AffectedLogAtomValues": [
+          "Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:86.0) Gecko/20100101 Firefox/86.0"
+        ],
+        "AnalysisComponentIdentifier": 10,
+        "AnalysisComponentName": "AMiner: High entropy in Apache Access user agent.",
+        "AnalysisComponentType": "EntropyDetector",
+        "CriticalValue": 0.0,
+        "Message": "Value entropy anomaly detected",
+        "PersistenceFileName": "entropy_agent",
+        "ProbabilityThreshold": 0.05,
+        "TrainingMode": true
+      },
+      "LogData": {
+        "DetectionTimestamp": [
+          1642227614
+        ],
+        "LogLinesCount": 1,
+        "LogResources": [
+          "/var/log/apache2/intranet-access.log"
+        ],
+        "RawLogData": [
+          "10.35.35.202 - - [15/Jan/2022:06:20:14 +0000] \"GET / HTTP/1.1\" 200 6128 \"-\" \"Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:86.0) Gecko/20100101 Firefox/86.0\""
+        ],
+        "Timestamps": [
+          1642227614
+        ]
+      }
+    },
+    "scenario": "fox"
+  },
+  "aminer:AMiner: High entropy in DNS domain.": {
+    "member": "data/raw/ait_ads/fox_aminer.json",
+    "object_position": 13,
+    "raw": {
+      "AMiner": {
+        "ID": "192.168.255.254"
+      },
+      "AnalysisComponent": {
+        "AffectedLogAtomPaths": [
+          "/model/type/query/domain",
+          "/model/type/reply/domain",
+          "/model/type/forwarded/domain"
+        ],
+        "AffectedLogAtomValues": [
+          "3x6-.546-.2PoxC1PkS*qtk0p2kKZGSYsWe2X*u678tHnPA6vJb6cp7itF6Qlb7/ZNOUZ*-.tO4afCcp4TpC6S0KJF27aqpRaGLcHzZCkPnUWPug2PpcImBWfcLFKlm5p5r3-.Ewvg4xYu8FqM2a/lO4V8qfcNr2i1bRY/u8wZM19IvDh7deB7cBxUezv5CAKT-.customers_2018.xlsx.ycgjslfptkev.com"
+        ],
+        "AnalysisComponentIdentifier": 30,
+        "AnalysisComponentName": "AMiner: High entropy in DNS domain.",
+        "AnalysisComponentType": "EntropyDetector",
+        "CriticalValue": 0.0,
+        "Message": "Value entropy anomaly detected",
+        "PersistenceFileName": "entropy_dns_domain",
+        "ProbabilityThreshold": 0.015,
+        "TrainingMode": true
+      },
+      "LogData": {
+        "DetectionTimestamp": [
+          1642204803
+        ],
+        "LogLinesCount": 1,
+        "LogResources": [
+          "/var/log/dnsmasq.log"
+        ],
+        "RawLogData": [
+          "Jan 15 00:00:03 dnsmasq[14460]: query[A] 3x6-.546-.2PoxC1PkS*qtk0p2kKZGSYsWe2X*u678tHnPA6vJb6cp7itF6Qlb7/ZNOUZ*-.tO4afCcp4TpC6S0KJF27aqpRaGLcHzZCkPnUWPug2PpcImBWfcLFKlm5p5r3-.Ewvg4xYu8FqM2a/lO4V8qfcNr2i1bRY/u8wZM19IvDh7deB7cBxUezv5CAKT-.customers_2018.xlsx.ycgjslfptkev.com from 192.168.128.4"
+        ],
+        "Timestamps": [
+          1642204803
+        ]
+      }
+    },
+    "scenario": "fox"
+  },
+  "aminer:AMiner: New apparmor parameter combination in Audit logs.": {
+    "member": "data/raw/ait_ads/fox_aminer.json",
+    "object_position": 46,
+    "raw": {
+      "AMiner": {
+        "ID": "192.168.128.195"
+      },
+      "AnalysisComponent": {
+        "AffectedLogAtomPaths": [
+          "/model/type/avc/apparmor",
+          "/model/type/avc/operation"
+        ],
+        "AffectedLogAtomValues": [
+          "None",
+          "None"
+        ],
+        "AnalysisComponentIdentifier": 26,
+        "AnalysisComponentName": "AMiner: New apparmor parameter combination in Audit logs.",
+        "AnalysisComponentType": "NewMatchPathValueComboDetector",
+        "Message": "New value combination(s) detected",
+        "PersistenceFileName": "nmpvcd_avc",
+        "TrainingMode": true
+      },
+      "LogData": {
+        "DetectionTimestamp": [
+          1642205197
+        ],
+        "LogLinesCount": 1,
+        "LogResources": [
+          "/var/log/exim4/mainlog"
+        ],
+        "RawLogData": [
+          "2022-01-15 00:06:37 Start queue run: pid=3222"
+        ],
+        "Timestamps": [
+          1642205197
+        ]
+      }
+    },
+    "scenario": "fox"
+  },
+  "aminer:AMiner: New characters in Apache Access referer.": {
+    "member": "data/raw/ait_ads/fox_aminer.json",
+    "object_position": 300,
+    "raw": {
+      "AMiner": {
+        "ID": "10.35.35.206"
+      },
+      "AnalysisComponent": {
+        "AffectedLogAtomPaths": [
+          "/model/combined/combined/referer"
+        ],
+        "AffectedLogAtomValues": [
+          "http://intranet.price.fox.org/"
+        ],
+        "AnalysisComponentIdentifier": 9,
+        "AnalysisComponentName": "AMiner: New characters in Apache Access referer.",
+        "AnalysisComponentType": "CharsetDetector",
+        "Message": "New character(s) detected",
+        "MissingCharacters": [
+          "a",
+          "c",
+          "e",
+          "f",
+          "g",
+          "h",
+          "i",
+          "n",
+          "/",
+          "p",
+          ".",
+          "r",
+          "o",
+          "t",
+          "x",
+          ":"
+        ],
+        "PersistenceFileName": "charset_referer",
+        "TrainingMode": true
+      },
+      "LogData": {
+        "DetectionTimestamp": [
+          1642227620
+        ],
+        "LogLinesCount": 1,
+        "LogResources": [
+          "/var/log/apache2/intranet-access.log"
+        ],
+        "RawLogData": [
+          "10.35.35.202 - - [15/Jan/2022:06:20:20 +0000] \"GET /wp-includes/css/dist/block-library/style.min.css?ver=5.8.3 HTTP/1.1\" 200 10846 \"http://intranet.price.fox.org/\" \"Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:86.0) Gecko/20100101 Firefox/86.0\""
+        ],
+        "Timestamps": [
+          1642227620
+        ]
+      }
+    },
+    "scenario": "fox"
+  },
+  "aminer:AMiner: New characters in Apache Access request.": {
+    "member": "data/raw/ait_ads/fox_aminer.json",
+    "object_position": 285,
+    "raw": {
+      "AMiner": {
+        "ID": "10.35.35.206"
+      },
+      "AnalysisComponent": {
+        "AffectedLogAtomPaths": [
+          "/model/fm/request/request"
+        ],
+        "AffectedLogAtomValues": [
+          "/wp-cron.php?doing_wp_cron=1642227614.8406538963317871093750"
+        ],
+        "AnalysisComponentIdentifier": 7,
+        "AnalysisComponentName": "AMiner: New characters in Apache Access request.",
+        "AnalysisComponentType": "CharsetDetector",
+        "Message": "New character(s) detected",
+        "MissingCharacters": [
+          "-",
+          ".",
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "=",
+          "?",
+          "_",
+          "c",
+          "d",
+          "g",
+          "h",
+          "i",
+          "n",
+          "o",
+          "p",
+          "r",
+          "w"
+        ],
+        "PersistenceFileName": "charset_request",
+        "TrainingMode": true
+      },
+      "LogData": {
+        "DetectionTimestamp": [
+          1642227619
+        ],
+        "LogLinesCount": 1,
+        "LogResources": [
+          "/var/log/apache2/intranet-access.log"
+        ],
+        "RawLogData": [
+          "10.35.35.206 - - [15/Jan/2022:06:20:19 +0000] \"POST /wp-cron.php?doing_wp_cron=1642227614.8406538963317871093750 HTTP/1.1\" 200 150 \"-\" \"WordPress/5.8.3; https://intranet.price.fox.org\""
+        ],
+        "Timestamps": [
+          1642227619
+        ]
+      }
+    },
+    "scenario": "fox"
+  },
+  "aminer:AMiner: New characters in DNS domain.": {
+    "member": "data/raw/ait_ads/fox_aminer.json",
+    "object_position": 75,
+    "raw": {
+      "AMiner": {
+        "ID": "192.168.255.254"
+      },
+      "AnalysisComponent": {
+        "AffectedLogAtomPaths": [
+          "/model/type/query/domain",
+          "/model/type/reply/domain",
+          "/model/type/forwarded/domain"
+        ],
+        "AffectedLogAtomValues": [
+          "3x6-.704-.*2pRfFEh/LcOWL79ZyD/7yH8n8SrP/zN7L9a4V8XyX8jJoH6f4jtTQwNHez/-.7wn9p8H4/zudme9QVnlmIIBMKigA5n/rcOn/0*H/7kpeCgLy353QXx/ZL9lV-.2/*j*b8AVPxo3xN2AQA=-.customers_2018.xlsx.ycgjslfptkev.com"
+        ],
+        "AnalysisComponentIdentifier": 29,
+        "AnalysisComponentName": "AMiner: New characters in DNS domain.",
+        "AnalysisComponentType": "CharsetDetector",
+        "Message": "New character(s) detected",
+        "MissingCharacters": [
+          "="
+        ],
+        "PersistenceFileName": "charset_dns_domain",
+        "TrainingMode": true
+      },
+      "LogData": {
+        "DetectionTimestamp": [
+          1642207063
+        ],
+        "LogLinesCount": 1,
+        "LogResources": [
+          "/var/log/dnsmasq.log"
+        ],
+        "RawLogData": [
+          "Jan 15 00:37:43 dnsmasq[14460]: query[A] 3x6-.704-.*2pRfFEh/LcOWL79ZyD/7yH8n8SrP/zN7L9a4V8XyX8jJoH6f4jtTQwNHez/-.7wn9p8H4/zudme9QVnlmIIBMKigA5n/rcOn/0*H/7kpeCgLy353QXx/ZL9lV-.2/*j*b8AVPxo3xN2AQA=-.customers_2018.xlsx.ycgjslfptkev.com from 192.168.128.4"
+        ],
+        "Timestamps": [
+          1642207063
+        ]
+      }
+    },
+    "scenario": "fox"
+  },
+  "aminer:AMiner: New cred_acq parameter combination in Audit logs.": {
+    "member": "data/raw/ait_ads/fox_aminer.json",
+    "object_position": 4,
+    "raw": {
+      "AMiner": {
+        "ID": "172.17.129.140"
+      },
+      "AnalysisComponent": {
+        "AffectedLogAtomPaths": [
+          "/model/type/cred_acq/uid",
+          "/model/type/cred_acq/msg2",
+          "/model/type/cred_acq/fm/acct/acct",
+          "/model/type/cred_acq/opt/opt_seq/exe"
+        ],
+        "AffectedLogAtomValues": [
+          "0",
+          "'op=PAM:setcred",
+          "\"www-data\"",
+          "\"/usr/sbin/cron\""
+        ],
+        "AnalysisComponentIdentifier": 25,
+        "AnalysisComponentName": "AMiner: New cred_acq parameter combination in Audit logs.",
+        "AnalysisComponentType": "NewMatchPathValueComboDetector",
+        "Message": "New value combination(s) detected",
+        "PersistenceFileName": "nmpvcd_cred_acq",
+        "TrainingMode": true
+      },
+      "LogData": {
+        "DetectionTimestamp": [
+          1642204801.16
+        ],
+        "LogLinesCount": 1,
+        "LogResources": [
+          "/var/log/audit/audit.log"
+        ],
+        "RawLogData": [
+          "type=CRED_ACQ msg=audit(1642204801.163:658): pid=5790 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:setcred acct=\"www-data\" exe=\"/usr/sbin/cron\" hostname=? addr=? terminal=cron res=success'"
+        ],
+        "Timestamps": [
+          1642204801.16
+        ]
+      }
+    },
+    "scenario": "fox"
+  },
+  "aminer:AMiner: New cred_disp parameter combination in Audit logs.": {
+    "member": "data/raw/ait_ads/fox_aminer.json",
+    "object_position": 20,
+    "raw": {
+      "AMiner": {
+        "ID": "172.17.129.140"
+      },
+      "AnalysisComponent": {
+        "AffectedLogAtomPaths": [
+          "/model/type/cred_disp/uid",
+          "/model/type/cred_disp/msg2",
+          "/model/type/cred_disp/fm/acct/acct",
+          "/model/type/cred_disp/opt/opt_seq/exe"
+        ],
+        "AffectedLogAtomValues": [
+          "0",
+          "'op=PAM:setcred",
+          "\"www-data\"",
+          "\"/usr/sbin/cron\""
+        ],
+        "AnalysisComponentIdentifier": 22,
+        "AnalysisComponentName": "AMiner: New cred_disp parameter combination in Audit logs.",
+        "AnalysisComponentType": "NewMatchPathValueComboDetector",
+        "Message": "New value combination(s) detected",
+        "PersistenceFileName": "nmpvcd_cred_disp",
+        "TrainingMode": true
+      },
+      "LogData": {
+        "DetectionTimestamp": [
+          1642204803.23
+        ],
+        "LogLinesCount": 1,
+        "LogResources": [
+          "/var/log/audit/audit.log"
+        ],
+        "RawLogData": [
+          "type=CRED_DISP msg=audit(1642204803.231:661): pid=5790 uid=0 auid=33 ses=115 msg='op=PAM:setcred acct=\"www-data\" exe=\"/usr/sbin/cron\" hostname=? addr=? terminal=cron res=success'"
+        ],
+        "Timestamps": [
+          1642204803.23
+        ]
+      }
+    },
+    "scenario": "fox"
+  },
+  "aminer:AMiner: New cred_refr parameter combination in Audit logs.": {
+    "member": "data/raw/ait_ads/fox_aminer.json",
+    "object_position": 37,
+    "raw": {
+      "AMiner": {
+        "ID": "192.168.128.195"
+      },
+      "AnalysisComponent": {
+        "AffectedLogAtomPaths": [
+          "/model/type/cred_refr/uid",
+          "/model/type/cred_refr/msg2",
+          "/model/type/cred_refr/fm/acct/acct",
+          "/model/type/cred_refr/opt/opt_seq/exe"
+        ],
+        "AffectedLogAtomValues": [
+          "None",
+          "None",
+          "None",
+          "None"
+        ],
+        "AnalysisComponentIdentifier": 17,
+        "AnalysisComponentName": "AMiner: New cred_refr parameter combination in Audit logs.",
+        "AnalysisComponentType": "NewMatchPathValueComboDetector",
+        "Message": "New value combination(s) detected",
+        "PersistenceFileName": "nmpvcd_cred_refr",
+        "TrainingMode": true
+      },
+      "LogData": {
+        "DetectionTimestamp": [
+          1642205197
+        ],
+        "LogLinesCount": 1,
+        "LogResources": [
+          "/var/log/exim4/mainlog"
+        ],
+        "RawLogData": [
+          "2022-01-15 00:06:37 Start queue run: pid=3222"
+        ],
+        "Timestamps": [
+          1642205197
+        ]
+      }
+    },
+    "scenario": "fox"
+  },
+  "aminer:AMiner: New event type.": {
+    "member": "data/raw/ait_ads/fox_aminer.json",
+    "object_position": 1,
+    "raw": {
+      "AMiner": {
+        "ID": "172.17.129.140"
+      },
+      "AnalysisComponent": {
+        "AffectedLogAtomPaths": [
+          "/model/type_str",
+          "/model/type/user_acct",
+          "/model/type/user_acct/msg1_str",
+          "/model/type/user_acct/audit_str",
+          "/model/type/user_acct/time",
+          "/model/type/user_acct/colon_str",
+          "/model/type/user_acct/id",
+          "/model/type/user_acct/pid_str",
+          "/model/type/user_acct/pid",
+          "/model/type/user_acct/uid_str",
+          "/model/type/user_acct/uid",
+          "/model/type/user_acct/auid_str",
+          "/model/type/user_acct/auid",
+          "/model/type/user_acct/ses_str",
+          "/model/type/user_acct/ses",
+          "/model/type/user_acct/msg2_str",
+          "/model/type/user_acct/msg2",
+          "/model/type/user_acct/fm/acct",
+          "/model/type/user_acct/opt",
+          "/model/type/user_acct/terminal_str",
+          "/model/type/user_acct/terminal",
+          "/model/type/user_acct/res_str",
+          "/model/type/user_acct/res",
+          "/model/type/user_acct/opt/opt_seq",
+          "/model/type/user_acct/opt/opt_seq/exe_str",
+          "/model/type/user_acct/opt/opt_seq/exe",
+          "/model/type/user_acct/opt/opt_seq/hostname_str",
+          "/model/type/user_acct/opt/opt_seq/hostname",
+          "/model/type/user_acct/opt/opt_seq/addr_str",
+          "/model/type/user_acct/opt/opt_seq/addr",
+          "/model/type/user_acct/fm/acct/acct_str",
+          "/model/type/user_acct/fm/acct/acct"
+        ],
+        "AnalysisComponentIdentifier": 3,
+        "AnalysisComponentName": "AMiner: New event type.",
+        "AnalysisComponentType": "NewMatchPathDetector",
+        "Message": "New path(es) detected",
+        "PersistenceFileName": "nmpd",
+        "TrainingMode": true
+      },
+      "LogData": {
+        "DetectionTimestamp": [
+          1642204801.16
+        ],
+        "LogLinesCount": 1,
+        "LogResources": [
+          "/var/log/audit/audit.log"
+        ],
+        "RawLogData": [
+          "type=USER_ACCT msg=audit(1642204801.159:657): pid=5790 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:accounting acct=\"www-data\" exe=\"/usr/sbin/cron\" hostname=? addr=? terminal=cron res=success'"
+        ],
+        "Timestamps": [
+          1642204801.16
+        ]
+      }
+    },
+    "scenario": "fox"
+  },
+  "aminer:AMiner: New ip address in DNS logs.": {
+    "member": "data/raw/ait_ads/fox_aminer.json",
+    "object_position": 11,
+    "raw": {
+      "AMiner": {
+        "ID": "192.168.255.254"
+      },
+      "AnalysisComponent": {
+        "AffectedLogAtomPaths": [
+          "/model/type/query/ip"
+        ],
+        "AffectedLogAtomValues": [
+          "192.168.128.4"
+        ],
+        "AnalysisComponentIdentifier": 27,
+        "AnalysisComponentName": "AMiner: New ip address in DNS logs.",
+        "AnalysisComponentType": "NewMatchPathValueDetector",
+        "Message": "New value(s) detected",
+        "PersistenceFileName": "nmpvd_dns_ip",
+        "TrainingMode": true
+      },
+      "LogData": {
+        "DetectionTimestamp": [
+          1642204803
+        ],
+        "LogLinesCount": 1,
+        "LogResources": [
+          "/var/log/dnsmasq.log"
+        ],
+        "RawLogData": [
+          "Jan 15 00:00:03 dnsmasq[14460]: query[A] 3x6-.546-.2PoxC1PkS*qtk0p2kKZGSYsWe2X*u678tHnPA6vJb6cp7itF6Qlb7/ZNOUZ*-.tO4afCcp4TpC6S0KJF27aqpRaGLcHzZCkPnUWPug2PpcImBWfcLFKlm5p5r3-.Ewvg4xYu8FqM2a/lO4V8qfcNr2i1bRY/u8wZM19IvDh7deB7cBxUezv5CAKT-.customers_2018.xlsx.ycgjslfptkev.com from 192.168.128.4"
+        ],
+        "Timestamps": [
+          1642204803
+        ]
+      }
+    },
+    "scenario": "fox"
+  },
+  "aminer:AMiner: New login parameter combination in Audit logs.": {
+    "member": "data/raw/ait_ads/fox_aminer.json",
+    "object_position": 6,
+    "raw": {
+      "AMiner": {
+        "ID": "172.17.129.140"
+      },
+      "AnalysisComponent": {
+        "AffectedLogAtomPaths": [
+          "/model/type/login/uid",
+          "/model/type/login/auid"
+        ],
+        "AffectedLogAtomValues": [
+          "0",
+          "33"
+        ],
+        "AnalysisComponentIdentifier": 16,
+        "AnalysisComponentName": "AMiner: New login parameter combination in Audit logs.",
+        "AnalysisComponentType": "NewMatchPathValueComboDetector",
+        "Message": "New value combination(s) detected",
+        "PersistenceFileName": "nmpvcd_login",
+        "TrainingMode": true
+      },
+      "LogData": {
+        "DetectionTimestamp": [
+          1642204801.16
+        ],
+        "LogLinesCount": 1,
+        "LogResources": [
+          "/var/log/audit/audit.log"
+        ],
+        "RawLogData": [
+          "type=LOGIN msg=audit(1642204801.163:659): pid=5790 uid=0 old-auid=4294967295 auid=33 tty=(none) old-ses=4294967295 ses=115 res=1"
+        ],
+        "Timestamps": [
+          1642204801.16
+        ]
+      }
+    },
+    "scenario": "fox"
+  },
+  "aminer:AMiner: New query record in DNS logs.": {
+    "member": "data/raw/ait_ads/fox_aminer.json",
+    "object_position": 12,
+    "raw": {
+      "AMiner": {
+        "ID": "192.168.255.254"
+      },
+      "AnalysisComponent": {
+        "AffectedLogAtomPaths": [
+          "/model/type/query/record"
+        ],
+        "AffectedLogAtomValues": [
+          "A"
+        ],
+        "AnalysisComponentIdentifier": 28,
+        "AnalysisComponentName": "AMiner: New query record in DNS logs.",
+        "AnalysisComponentType": "NewMatchPathValueComboDetector",
+        "Message": "New value combination(s) detected",
+        "PersistenceFileName": "nmpvcd_dns_record",
+        "TrainingMode": true
+      },
+      "LogData": {
+        "DetectionTimestamp": [
+          1642204803
+        ],
+        "LogLinesCount": 1,
+        "LogResources": [
+          "/var/log/dnsmasq.log"
+        ],
+        "RawLogData": [
+          "Jan 15 00:00:03 dnsmasq[14460]: query[A] 3x6-.546-.2PoxC1PkS*qtk0p2kKZGSYsWe2X*u678tHnPA6vJb6cp7itF6Qlb7/ZNOUZ*-.tO4afCcp4TpC6S0KJF27aqpRaGLcHzZCkPnUWPug2PpcImBWfcLFKlm5p5r3-.Ewvg4xYu8FqM2a/lO4V8qfcNr2i1bRY/u8wZM19IvDh7deB7cBxUezv5CAKT-.customers_2018.xlsx.ycgjslfptkev.com from 192.168.128.4"
+        ],
+        "Timestamps": [
+          1642204803
+        ]
+      }
+    },
+    "scenario": "fox"
+  },
+  "aminer:AMiner: New request method in Apache Access log.": {
+    "member": "data/raw/ait_ads/fox_aminer.json",
+    "object_position": 278,
+    "raw": {
+      "AMiner": {
+        "ID": "10.35.35.206"
+      },
+      "AnalysisComponent": {
+        "AffectedLogAtomPaths": [
+          "/model/fm/request/method"
+        ],
+        "AffectedLogAtomValues": [
+          "0"
+        ],
+        "AnalysisComponentIdentifier": 5,
+        "AnalysisComponentName": "AMiner: New request method in Apache Access log.",
+        "AnalysisComponentType": "NewMatchPathValueDetector",
+        "Message": "New value(s) detected",
+        "PersistenceFileName": "nmpvd_request_method",
+        "TrainingMode": true
+      },
+      "LogData": {
+        "DetectionTimestamp": [
+          1642227614
+        ],
+        "LogLinesCount": 1,
+        "LogResources": [
+          "/var/log/apache2/intranet-access.log"
+        ],
+        "RawLogData": [
+          "10.35.35.202 - - [15/Jan/2022:06:20:14 +0000] \"GET / HTTP/1.1\" 200 6128 \"-\" \"Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:86.0) Gecko/20100101 Firefox/86.0\""
+        ],
+        "Timestamps": [
+          1642227614
+        ]
+      }
+    },
+    "scenario": "fox"
+  },
+  "aminer:AMiner: New service_start parameter combination in Audit logs.": {
+    "member": "data/raw/ait_ads/fox_aminer.json",
+    "object_position": 34,
+    "raw": {
+      "AMiner": {
+        "ID": "192.168.128.195"
+      },
+      "AnalysisComponent": {
+        "AffectedLogAtomPaths": [
+          "/model/type/service_start/uid",
+          "/model/type/service_start/msg2",
+          "/model/type/service_start/fm/comm/comm",
+          "/model/type/service_start/opt/opt_seq/exe"
+        ],
+        "AffectedLogAtomValues": [
+          "None",
+          "None",
+          "None",
+          "None"
+        ],
+        "AnalysisComponentIdentifier": 14,
+        "AnalysisComponentName": "AMiner: New service_start parameter combination in Audit logs.",
+        "AnalysisComponentType": "NewMatchPathValueComboDetector",
+        "Message": "New value combination(s) detected",
+        "PersistenceFileName": "nmpvcd_service_start",
+        "TrainingMode": true
+      },
+      "LogData": {
+        "DetectionTimestamp": [
+          1642205197
+        ],
+        "LogLinesCount": 1,
+        "LogResources": [
+          "/var/log/exim4/mainlog"
+        ],
+        "RawLogData": [
+          "2022-01-15 00:06:37 Start queue run: pid=3222"
+        ],
+        "Timestamps": [
+          1642205197
+        ]
+      }
+    },
+    "scenario": "fox"
+  },
+  "aminer:AMiner: New service_stop parameter combination in Audit logs.": {
+    "member": "data/raw/ait_ads/fox_aminer.json",
+    "object_position": 35,
+    "raw": {
+      "AMiner": {
+        "ID": "192.168.128.195"
+      },
+      "AnalysisComponent": {
+        "AffectedLogAtomPaths": [
+          "/model/type/service_stop/uid",
+          "/model/type/service_stop/msg2",
+          "/model/type/service_stop/fm/comm/comm",
+          "/model/type/service_stop/opt/opt_seq/exe"
+        ],
+        "AffectedLogAtomValues": [
+          "None",
+          "None",
+          "None",
+          "None"
+        ],
+        "AnalysisComponentIdentifier": 15,
+        "AnalysisComponentName": "AMiner: New service_stop parameter combination in Audit logs.",
+        "AnalysisComponentType": "NewMatchPathValueComboDetector",
+        "Message": "New value combination(s) detected",
+        "PersistenceFileName": "nmpvcd_service_stop",
+        "TrainingMode": true
+      },
+      "LogData": {
+        "DetectionTimestamp": [
+          1642205197
+        ],
+        "LogLinesCount": 1,
+        "LogResources": [
+          "/var/log/exim4/mainlog"
+        ],
+        "RawLogData": [
+          "2022-01-15 00:06:37 Start queue run: pid=3222"
+        ],
+        "Timestamps": [
+          1642205197
+        ]
+      }
+    },
+    "scenario": "fox"
+  },
+  "aminer:AMiner: New status code in Apache Access log.": {
+    "member": "data/raw/ait_ads/fox_aminer.json",
+    "object_position": 277,
+    "raw": {
+      "AMiner": {
+        "ID": "10.35.35.206"
+      },
+      "AnalysisComponent": {
+        "AffectedLogAtomPaths": [
+          "/model/status_code"
+        ],
+        "AffectedLogAtomValues": [
+          "200"
+        ],
+        "AnalysisComponentIdentifier": 4,
+        "AnalysisComponentName": "AMiner: New status code in Apache Access log.",
+        "AnalysisComponentType": "NewMatchPathValueDetector",
+        "Message": "New value(s) detected",
+        "PersistenceFileName": "nmpvd_status_code",
+        "TrainingMode": true
+      },
+      "LogData": {
+        "DetectionTimestamp": [
+          1642227614
+        ],
+        "LogLinesCount": 1,
+        "LogResources": [
+          "/var/log/apache2/intranet-access.log"
+        ],
+        "RawLogData": [
+          "10.35.35.202 - - [15/Jan/2022:06:20:14 +0000] \"GET / HTTP/1.1\" 200 6128 \"-\" \"Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:86.0) Gecko/20100101 Firefox/86.0\""
+        ],
+        "Timestamps": [
+          1642227614
+        ]
+      }
+    },
+    "scenario": "fox"
+  },
+  "aminer:AMiner: New syscall parameter combination in Audit logs.": {
+    "member": "data/raw/ait_ads/fox_aminer.json",
+    "object_position": 228,
+    "raw": {
+      "AMiner": {
+        "ID": "172.17.130.37"
+      },
+      "AnalysisComponent": {
+        "AffectedLogAtomPaths": [
+          "/model/type/syscall/syscall",
+          "/model/type/syscall/uid",
+          "/model/type/syscall/comm",
+          "/model/type/syscall/exe"
+        ],
+        "AffectedLogAtomValues": [
+          "1",
+          "0",
+          "\"apparmor_parser\"",
+          "\"/sbin/apparmor_parser\""
+        ],
+        "AnalysisComponentIdentifier": 13,
+        "AnalysisComponentName": "AMiner: New syscall parameter combination in Audit logs.",
+        "AnalysisComponentType": "NewMatchPathValueComboDetector",
+        "Message": "New value combination(s) detected",
+        "PersistenceFileName": "nmpvcd_syscall",
+        "TrainingMode": true
+      },
+      "LogData": {
+        "DetectionTimestamp": [
+          1642227181.53
+        ],
+        "LogLinesCount": 1,
+        "LogResources": [
+          "/var/log/audit/audit.log"
+        ],
+        "RawLogData": [
+          "type=SYSCALL msg=audit(1642227181.529:499): arch=c000003e syscall=1 success=yes exit=44953 a0=6 a1=55bd545b9910 a2=af99 a3=0 items=0 ppid=18056 pid=18057 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=pts0 ses=4294967295 comm=\"apparmor_parser\" exe=\"/sbin/apparmor_parser\" key=(null)"
+        ],
+        "Timestamps": [
+          1642227181.53
+        ]
+      }
+    },
+    "scenario": "fox"
+  },
+  "aminer:AMiner: New user_acct parameter combination in Audit logs.": {
+    "member": "data/raw/ait_ads/fox_aminer.json",
+    "object_position": 2,
+    "raw": {
+      "AMiner": {
+        "ID": "172.17.129.140"
+      },
+      "AnalysisComponent": {
+        "AffectedLogAtomPaths": [
+          "/model/type/user_acct/uid",
+          "/model/type/user_acct/msg2",
+          "/model/type/user_acct/fm/acct/acct",
+          "/model/type/user_acct/opt/opt_seq/exe"
+        ],
+        "AffectedLogAtomValues": [
+          "0",
+          "'op=PAM:accounting",
+          "\"www-data\"",
+          "\"/usr/sbin/cron\""
+        ],
+        "AnalysisComponentIdentifier": 19,
+        "AnalysisComponentName": "AMiner: New user_acct parameter combination in Audit logs.",
+        "AnalysisComponentType": "NewMatchPathValueComboDetector",
+        "Message": "New value combination(s) detected",
+        "PersistenceFileName": "nmpvcd_user_acct",
+        "TrainingMode": true
+      },
+      "LogData": {
+        "DetectionTimestamp": [
+          1642204801.16
+        ],
+        "LogLinesCount": 1,
+        "LogResources": [
+          "/var/log/audit/audit.log"
+        ],
+        "RawLogData": [
+          "type=USER_ACCT msg=audit(1642204801.159:657): pid=5790 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:accounting acct=\"www-data\" exe=\"/usr/sbin/cron\" hostname=? addr=? terminal=cron res=success'"
+        ],
+        "Timestamps": [
+          1642204801.16
+        ]
+      }
+    },
+    "scenario": "fox"
+  },
+  "aminer:AMiner: New user_auth parameter combination in Audit logs.": {
+    "member": "data/raw/ait_ads/fox_aminer.json",
+    "object_position": 40,
+    "raw": {
+      "AMiner": {
+        "ID": "192.168.128.195"
+      },
+      "AnalysisComponent": {
+        "AffectedLogAtomPaths": [
+          "/model/type/user_auth/uid",
+          "/model/type/user_auth/msg2",
+          "/model/type/user_auth/fm/acct/acct",
+          "/model/type/user_auth/opt/opt_seq/exe"
+        ],
+        "AffectedLogAtomValues": [
+          "None",
+          "None",
+          "None",
+          "None"
+        ],
+        "AnalysisComponentIdentifier": 20,
+        "AnalysisComponentName": "AMiner: New user_auth parameter combination in Audit logs.",
+        "AnalysisComponentType": "NewMatchPathValueComboDetector",
+        "Message": "New value combination(s) detected",
+        "PersistenceFileName": "nmpvcd_user_auth",
+        "TrainingMode": true
+      },
+      "LogData": {
+        "DetectionTimestamp": [
+          1642205197
+        ],
+        "LogLinesCount": 1,
+        "LogResources": [
+          "/var/log/exim4/mainlog"
+        ],
+        "RawLogData": [
+          "2022-01-15 00:06:37 Start queue run: pid=3222"
+        ],
+        "Timestamps": [
+          1642205197
+        ]
+      }
+    },
+    "scenario": "fox"
+  },
+  "aminer:AMiner: New user_cmd parameter combination in Audit logs.": {
+    "member": "data/raw/ait_ads/fox_aminer.json",
+    "object_position": 44,
+    "raw": {
+      "AMiner": {
+        "ID": "192.168.128.195"
+      },
+      "AnalysisComponent": {
+        "AffectedLogAtomPaths": [
+          "/model/type/user_cmd/uid"
+        ],
+        "AffectedLogAtomValues": [
+          "None"
+        ],
+        "AnalysisComponentIdentifier": 24,
+        "AnalysisComponentName": "AMiner: New user_cmd parameter combination in Audit logs.",
+        "AnalysisComponentType": "NewMatchPathValueComboDetector",
+        "Message": "New value combination(s) detected",
+        "PersistenceFileName": "nmpvcd_user_cmd",
+        "TrainingMode": true
+      },
+      "LogData": {
+        "DetectionTimestamp": [
+          1642205197
+        ],
+        "LogLinesCount": 1,
+        "LogResources": [
+          "/var/log/exim4/mainlog"
+        ],
+        "RawLogData": [
+          "2022-01-15 00:06:37 Start queue run: pid=3222"
+        ],
+        "Timestamps": [
+          1642205197
+        ]
+      }
+    },
+    "scenario": "fox"
+  },
+  "aminer:AMiner: New user_end parameter combination in Audit logs.": {
+    "member": "data/raw/ait_ads/fox_aminer.json",
+    "object_position": 22,
+    "raw": {
+      "AMiner": {
+        "ID": "172.17.129.140"
+      },
+      "AnalysisComponent": {
+        "AffectedLogAtomPaths": [
+          "/model/type/user_end/uid",
+          "/model/type/user_end/msg2",
+          "/model/type/user_end/fm/acct/acct",
+          "/model/type/user_end/opt/opt_seq/exe"
+        ],
+        "AffectedLogAtomValues": [
+          "0",
+          "'op=PAM:session_close",
+          "\"www-data\"",
+          "\"/usr/sbin/cron\""
+        ],
+        "AnalysisComponentIdentifier": 23,
+        "AnalysisComponentName": "AMiner: New user_end parameter combination in Audit logs.",
+        "AnalysisComponentType": "NewMatchPathValueComboDetector",
+        "Message": "New value combination(s) detected",
+        "PersistenceFileName": "nmpvcd_user_end",
+        "TrainingMode": true
+      },
+      "LogData": {
+        "DetectionTimestamp": [
+          1642204803.23
+        ],
+        "LogLinesCount": 1,
+        "LogResources": [
+          "/var/log/audit/audit.log"
+        ],
+        "RawLogData": [
+          "type=USER_END msg=audit(1642204803.235:662): pid=5790 uid=0 auid=33 ses=115 msg='op=PAM:session_close acct=\"www-data\" exe=\"/usr/sbin/cron\" hostname=? addr=? terminal=cron res=success'"
+        ],
+        "Timestamps": [
+          1642204803.23
+        ]
+      }
+    },
+    "scenario": "fox"
+  },
+  "aminer:AMiner: New user_login parameter combination in Audit logs.": {
+    "member": "data/raw/ait_ads/fox_aminer.json",
+    "object_position": 41,
+    "raw": {
+      "AMiner": {
+        "ID": "192.168.128.195"
+      },
+      "AnalysisComponent": {
+        "AffectedLogAtomPaths": [
+          "/model/type/user_login/uid",
+          "/model/type/user_login/msg2",
+          "/model/type/user_login/opt/opt_seq/exe"
+        ],
+        "AffectedLogAtomValues": [
+          "None",
+          "None",
+          "None"
+        ],
+        "AnalysisComponentIdentifier": 21,
+        "AnalysisComponentName": "AMiner: New user_login parameter combination in Audit logs.",
+        "AnalysisComponentType": "NewMatchPathValueComboDetector",
+        "Message": "New value combination(s) detected",
+        "PersistenceFileName": "nmpvcd_user_login",
+        "TrainingMode": true
+      },
+      "LogData": {
+        "DetectionTimestamp": [
+          1642205197
+        ],
+        "LogLinesCount": 1,
+        "LogResources": [
+          "/var/log/exim4/mainlog"
+        ],
+        "RawLogData": [
+          "2022-01-15 00:06:37 Start queue run: pid=3222"
+        ],
+        "Timestamps": [
+          1642205197
+        ]
+      }
+    },
+    "scenario": "fox"
+  },
+  "aminer:AMiner: New user_start parameter combination in Audit logs.": {
+    "member": "data/raw/ait_ads/fox_aminer.json",
+    "object_position": 8,
+    "raw": {
+      "AMiner": {
+        "ID": "172.17.129.140"
+      },
+      "AnalysisComponent": {
+        "AffectedLogAtomPaths": [
+          "/model/type/user_start/uid",
+          "/model/type/user_start/msg2",
+          "/model/type/user_start/fm/acct/acct",
+          "/model/type/user_start/opt/opt_seq/exe"
+        ],
+        "AffectedLogAtomValues": [
+          "0",
+          "'op=PAM:session_open",
+          "\"www-data\"",
+          "\"/usr/sbin/cron\""
+        ],
+        "AnalysisComponentIdentifier": 18,
+        "AnalysisComponentName": "AMiner: New user_start parameter combination in Audit logs.",
+        "AnalysisComponentType": "NewMatchPathValueComboDetector",
+        "Message": "New value combination(s) detected",
+        "PersistenceFileName": "nmpvcd_user_start",
+        "TrainingMode": true
+      },
+      "LogData": {
+        "DetectionTimestamp": [
+          1642204801.16
+        ],
+        "LogLinesCount": 1,
+        "LogResources": [
+          "/var/log/audit/audit.log"
+        ],
+        "RawLogData": [
+          "type=USER_START msg=audit(1642204801.163:660): pid=5790 uid=0 auid=33 ses=115 msg='op=PAM:session_open acct=\"www-data\" exe=\"/usr/sbin/cron\" hostname=? addr=? terminal=cron res=success'"
+        ],
+        "Timestamps": [
+          1642204801.16
+        ]
+      }
+    },
+    "scenario": "fox"
+  },
+  "aminer:AMiner: Unusual occurrence frequencies of Apache Access logs.": {
+    "member": "data/raw/ait_ads/fox_aminer.json",
+    "object_position": 712,
+    "raw": {
+      "AMiner": {
+        "ID": "172.17.130.37"
+      },
+      "AnalysisComponent": {
+        "AffectedLogAtomPaths": [
+          "/model/client_id"
+        ],
+        "AffectedLogAtomValues": [
+          "-"
+        ],
+        "AnalysisComponentIdentifier": 12,
+        "AnalysisComponentName": "AMiner: Unusual occurrence frequencies of Apache Access logs.",
+        "AnalysisComponentType": "EventFrequencyDetector",
+        "Message": "Frequency anomaly detected",
+        "PersistenceFileName": "efd_access",
+        "TrainingMode": true
+      },
+      "FrequencyData": {
+        "Confidence": 0.6885446392172849,
+        "ConfidenceFactor": 0.2,
+        "ExpectedLogAtomValuesFrequency": 1528.0,
+        "ExpectedLogAtomValuesFrequencyRange": [
+          1363.0,
+          1693.0
+        ],
+        "LogAtomValuesFrequency": 4906,
+        "WindowSize": 3600
+      },
+      "LogData": {
+        "DetectionTimestamp": [
+          1642238423
+        ],
+        "LogLinesCount": 1,
+        "LogResources": [
+          "/var/log/apache2/mail-access.log"
+        ],
+        "RawLogData": [
+          "172.17.130.196 - - [15/Jan/2022:09:20:23 +0000] \"POST /nag/task/save.php HTTP/1.1\" 302 1016 \"https://mail.price.fox.org/nag/task.php?actionID=add_task\" \"Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:86.0) Gecko/20100101 Firefox/86.0\""
+        ],
+        "Timestamps": [
+          1642238423
+        ]
+      }
+    },
+    "scenario": "fox"
+  },
+  "aminer:AMiner: Unusual occurrence frequencies of Apache Access request methods.": {
+    "member": "data/raw/ait_ads/fox_aminer.json",
+    "object_position": 416,
+    "raw": {
+      "AMiner": {
+        "ID": "172.17.130.37"
+      },
+      "AnalysisComponent": {
+        "AffectedIdValues": [],
+        "AffectedLogAtomFrequencies": [
+          258,
+          14,
+          7
+        ],
+        "AffectedLogAtomPaths": [
+          "/model/fm/request/method"
+        ],
+        "AffectedLogAtomValues": [
+          [
+            "0"
+          ],
+          [
+            "1"
+          ],
+          [
+            "6"
+          ]
+        ],
+        "AnalysisComponentIdentifier": 11,
+        "AnalysisComponentName": "AMiner: Unusual occurrence frequencies of Apache Access request methods.",
+        "AnalysisComponentType": "EventCountClusterDetector",
+        "Message": "Frequency anomaly detected",
+        "PersistenceFileName": "eccd_request_method",
+        "TrainingMode": true
+      },
+      "CountData": {
+        "Confidence": 1,
+        "ConfidenceFactor": 0.5
+      },
+      "LogData": {
+        "DetectionTimestamp": [
+          1642228227
+        ],
+        "LogLinesCount": 1,
+        "LogResources": [
+          "/var/log/apache2/mail-access.log"
+        ],
+        "RawLogData": [
+          "172.17.130.196 - - [15/Jan/2022:06:30:27 +0000] \"POST /services/ajax.php/imp/sendMessage HTTP/1.1\" 200 1073 \"https://mail.price.fox.org/imp/dynamic.php?page=compose&type=new&token=WOUQ5fwzdeDYwhn3MdWFbdr&uniq=1642228123818\" \"Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:86.0) Gecko/20100101 Firefox/86.0\""
+        ],
+        "Timestamps": [
+          1642228227
+        ]
+      }
+    },
+    "scenario": "fox"
+  },
+  "aminer:AMiner: Unusual occurrence frequencies of DNS log events.": {
+    "member": "data/raw/ait_ads/fox_aminer.json",
+    "object_position": 64,
+    "raw": {
+      "AMiner": {
+        "ID": "192.168.255.254"
+      },
+      "AnalysisComponent": {
+        "AffectedIdValues": [],
+        "AffectedLogAtomFrequencies": [
+          44,
+          42,
+          42,
+          2
+        ],
+        "AffectedLogAtomPaths": [],
+        "AffectedLogAtomValues": [
+          [
+            "/model",
+            "/model/time",
+            "/model/service",
+            "/model/br_open",
+            "/model/pid",
+            "/model/br_close",
+            "/model/type/query",
+            "/model/type/query/query",
+            "/model/type/query/record",
+            "/model/type/query/br_close",
+            "/model/type/query/domain",
+            "/model/type/query/from",
+            "/model/type/query/ip"
+          ],
+          [
+            "/model",
+            "/model/time",
+            "/model/service",
+            "/model/br_open",
+            "/model/pid",
+            "/model/br_close",
+            "/model/type/forwarded",
+            "/model/type/forwarded/reply",
+            "/model/type/forwarded/domain",
+            "/model/type/forwarded/to",
+            "/model/type/forwarded/ip"
+          ],
+          [
+            "/model",
+            "/model/time",
+            "/model/service",
+            "/model/br_open",
+            "/model/pid",
+            "/model/br_close",
+            "/model/type/reply",
+            "/model/type/reply/reply",
+            "/model/type/reply/domain",
+            "/model/type/reply/is",
+            "/model/type/reply/ip"
+          ],
+          [
+            "/model",
+            "/model/time",
+            "/model/service",
+            "/model/br_open",
+            "/model/pid",
+            "/model/br_close",
+            "/model/type/cached",
+            "/model/type/cached/cached",
+            "/model/type/cached/domain",
+            "/model/type/cached/is",
+            "/model/type/cached/ip"
+          ]
+        ],
+        "AnalysisComponentIdentifier": 32,
+        "AnalysisComponentName": "AMiner: Unusual occurrence frequencies of DNS log events.",
+        "AnalysisComponentType": "EventCountClusterDetector",
+        "Message": "Frequency anomaly detected",
+        "PersistenceFileName": "eccd_dns",
+        "TrainingMode": true
+      },
+      "CountData": {
+        "Confidence": 1,
+        "ConfidenceFactor": 0.5
+      },
+      "LogData": {
+        "DetectionTimestamp": [
+          1642205407
+        ],
+        "LogLinesCount": 1,
+        "LogResources": [
+          "/var/log/dnsmasq.log"
+        ],
+        "RawLogData": [
+          "Jan 15 00:10:07 dnsmasq[14460]: query[A] 3x6-.588-.FzGG8wajqTZL28BqDwQLIowNu/xRqMg6rvPSpd4t1OpSsz4I1E2du5ohMA8T-.BpGfxidZD*SbXKYFEOrUDi78Tr/FqmszYMwN6XjtDaa9hnVo0HtxVEqEiYZJ-.2ToPVTfJFFg4EKJHTpz2zKxoLsBx7gUyTrv*nsUkUuiUDpSIx0wfpJSoHUHk-.customers_2018.xlsx.ycgjslfptkev.com from 192.168.128.4"
+        ],
+        "Timestamps": [
+          1642205407
+        ]
+      }
+    },
+    "scenario": "fox"
+  },
+  "aminer:AMiner: Unusual occurrence frequencies of DNS query IPs.": {
+    "member": "data/raw/ait_ads/fox_aminer.json",
+    "object_position": 95,
+    "raw": {
+      "AMiner": {
+        "ID": "192.168.255.254"
+      },
+      "AnalysisComponent": {
+        "AffectedIdValues": [],
+        "AffectedLogAtomFrequencies": [
+          271,
+          3,
+          3,
+          3,
+          3,
+          2,
+          257,
+          20,
+          2
+        ],
+        "AffectedLogAtomPaths": [
+          "/model/type/query/ip"
+        ],
+        "AffectedLogAtomValues": [
+          [
+            "192.168.128.4"
+          ],
+          [
+            "192.168.128.195"
+          ],
+          [
+            "192.168.131.228"
+          ],
+          [
+            "192.168.128.170"
+          ],
+          [
+            "192.168.129.212"
+          ],
+          [
+            "192.168.130.110"
+          ],
+          [
+            "10.35.33.111"
+          ],
+          [
+            "172.17.131.81"
+          ],
+          [
+            "10.35.35.118"
+          ]
+        ],
+        "AnalysisComponentIdentifier": 33,
+        "AnalysisComponentName": "AMiner: Unusual occurrence frequencies of DNS query IPs.",
+        "AnalysisComponentType": "EventCountClusterDetector",
+        "Message": "Frequency anomaly detected",
+        "PersistenceFileName": "eccd_query_ip",
+        "TrainingMode": true
+      },
+      "CountData": {
+        "Confidence": 1,
+        "ConfidenceFactor": 0.5
+      },
+      "LogData": {
+        "DetectionTimestamp": [
+          1642208411
+        ],
+        "LogLinesCount": 1,
+        "LogResources": [
+          "/var/log/dnsmasq.log"
+        ],
+        "RawLogData": [
+          "Jan 15 01:00:11 dnsmasq[14460]: query[A] 3x6-.97-.ZCQRhpsTmsNYWJ8IgBtV9oGyx5Y9FcRwL/lgFbb5Jdq/WWQ05ZUaEvREiFoQ-.66503vY2X9wemzaiPq2ylGsry26f5XFuwRfG9jMVeAPtoqzZH1V4sXHAG*Jn-.ku/4WajV17adtCXvrpm*gNCvcHEnG2pbPbrKzZHcyIszza2fdy59Lf4w7xEM-.customers_2020.xlsx.ycgjslfptkev.com from 192.168.128.4"
+        ],
+        "Timestamps": [
+          1642208411
+        ]
+      }
+    },
+    "scenario": "fox"
+  },
+  "aminer:AMiner: Unusual occurrence frequencies of DNS query records.": {
+    "member": "data/raw/ait_ads/fox_aminer.json",
+    "object_position": 96,
+    "raw": {
+      "AMiner": {
+        "ID": "192.168.255.254"
+      },
+      "AnalysisComponent": {
+        "AffectedIdValues": [],
+        "AffectedLogAtomFrequencies": [
+          526,
+          22,
+          16
+        ],
+        "AffectedLogAtomPaths": [
+          "/model/type/query/record"
+        ],
+        "AffectedLogAtomValues": [
+          [
+            "A"
+          ],
+          [
+            "AAAA"
+          ],
+          [
+            "TXT"
+          ]
+        ],
+        "AnalysisComponentIdentifier": 34,
+        "AnalysisComponentName": "AMiner: Unusual occurrence frequencies of DNS query records.",
+        "AnalysisComponentType": "EventCountClusterDetector",
+        "Message": "Frequency anomaly detected",
+        "PersistenceFileName": "eccd_dns_record",
+        "TrainingMode": true
+      },
+      "CountData": {
+        "Confidence": 1,
+        "ConfidenceFactor": 0.3
+      },
+      "LogData": {
+        "DetectionTimestamp": [
+          1642208411
+        ],
+        "LogLinesCount": 1,
+        "LogResources": [
+          "/var/log/dnsmasq.log"
+        ],
+        "RawLogData": [
+          "Jan 15 01:00:11 dnsmasq[14460]: query[A] 3x6-.97-.ZCQRhpsTmsNYWJ8IgBtV9oGyx5Y9FcRwL/lgFbb5Jdq/WWQ05ZUaEvREiFoQ-.66503vY2X9wemzaiPq2ylGsry26f5XFuwRfG9jMVeAPtoqzZH1V4sXHAG*Jn-.ku/4WajV17adtCXvrpm*gNCvcHEnG2pbPbrKzZHcyIszza2fdy59Lf4w7xEM-.customers_2020.xlsx.ycgjslfptkev.com from 192.168.128.4"
+        ],
+        "Timestamps": [
+          1642208411
+        ]
+      }
+    },
+    "scenario": "fox"
+  },
+  "aminer:AMiner: Unusual occurrence frequencies of query records in DNS logs.": {
+    "member": "data/raw/ait_ads/fox_aminer.json",
+    "object_position": 147,
+    "raw": {
+      "AMiner": {
+        "ID": "10.35.32.1"
+      },
+      "AnalysisComponent": {
+        "AffectedLogAtomPaths": [
+          "/model/type/query/record"
+        ],
+        "AffectedLogAtomValues": [
+          "SRV"
+        ],
+        "AnalysisComponentIdentifier": 31,
+        "AnalysisComponentName": "AMiner: Unusual occurrence frequencies of query records in DNS logs.",
+        "AnalysisComponentType": "EventFrequencyDetector",
+        "Message": "Frequency exceeds range for the first time",
+        "PersistenceFileName": "efd_dns_record",
+        "TrainingMode": true
+      },
+      "FrequencyData": {
+        "ConfidenceFactor": 0.25,
+        "ExpectedLogAtomValuesFrequency": 1.5,
+        "ExpectedLogAtomValuesFrequencyRange": [
+          0.0,
+          7.0
+        ],
+        "LogAtomValuesFrequency": 8,
+        "WindowSize": 3600
+      },
+      "LogData": {
+        "DetectionTimestamp": [
+          1642218339
+        ],
+        "LogLinesCount": 1,
+        "LogResources": [
+          "/var/log/dnsmasq.log"
+        ],
+        "RawLogData": [
+          "Jan 15 03:45:39 dnsmasq[14522]: query[SRV] _https._tcp.build.openvpn.net from 172.17.130.196"
+        ],
+        "Timestamps": [
+          1642218339
+        ]
+      }
+    },
+    "scenario": "fox"
+  },
+  "wazuh:20100": {
+    "member": "data/raw/ait_ads/fox_wazuh.json",
+    "object_position": 46,
+    "raw": {
+      "@timestamp": "2022-01-15T03:47:30.879895Z",
+      "agent": {
+        "id": "29",
+        "ip": "10.35.32.1",
+        "name": "wazuh-client"
+      },
+      "data": {
+        "dstip": "91.189.88.142:80",
+        "id": "1:2013504:6",
+        "srcip": "192.168.128.4"
+      },
+      "decoder": {
+        "name": "snort",
+        "parent": "snort"
+      },
+      "full_log": "01/15/2022-03:47:30.879895  [**] [1:2013504:6] ET POLICY GNU/Linux APT User-Agent Outbound likely related to package management [**] [Classification: Not Suspicious Traffic] [Priority: 3] {TCP} 192.168.128.4:43566 -> 91.189.88.142:80",
+      "id": "1686151692.129407",
+      "input": {
+        "type": "log"
+      },
+      "location": "/var/log/suricata/fast.log",
+      "manager": {
+        "name": "wazuh.manager"
+      },
+      "predecoder": {
+        "timestamp": "01/15/2022-03:47:30.879895"
+      },
+      "rule": {
+        "description": "First time this IDS alert is generated.",
+        "firedtimes": 1,
+        "groups": [
+          "ids",
+          "fts"
+        ],
+        "id": "20100",
+        "level": 8,
+        "mail": false
+      }
+    },
+    "scenario": "fox"
+  },
+  "wazuh:20101": {
+    "member": "data/raw/ait_ads/fox_wazuh.json",
+    "object_position": 20,
+    "raw": {
+      "@timestamp": "2022-01-15T03:45:39.681006Z",
+      "agent": {
+        "id": "29",
+        "ip": "10.35.32.1",
+        "name": "wazuh-client"
+      },
+      "data": {
+        "dstip": "91.189.95.85:80",
+        "id": "1:2013504:6",
+        "srcip": "192.168.128.4"
+      },
+      "decoder": {
+        "name": "snort",
+        "parent": "snort"
+      },
+      "full_log": "01/15/2022-03:45:39.681006  [**] [1:2013504:6] ET POLICY GNU/Linux APT User-Agent Outbound likely related to package management [**] [Classification: Not Suspicious Traffic] [Priority: 3] {TCP} 192.168.128.4:56852 -> 91.189.95.85:80",
+      "id": "1686151580.106246",
+      "input": {
+        "type": "log"
+      },
+      "location": "/var/log/suricata/fast.log",
+      "manager": {
+        "name": "wazuh.manager"
+      },
+      "predecoder": {
+        "timestamp": "01/15/2022-03:45:39.681006"
+      },
+      "rule": {
+        "description": "IDS event.",
+        "firedtimes": 1,
+        "groups": [
+          "ids"
+        ],
+        "id": "20101",
+        "level": 6,
+        "mail": false
+      }
+    },
+    "scenario": "fox"
+  },
+  "wazuh:20151": {
+    "member": "data/raw/ait_ads/fox_wazuh.json",
+    "object_position": 132,
+    "raw": {
+      "@timestamp": "2022-01-15T06:15:34.774192Z",
+      "agent": {
+        "id": "29",
+        "ip": "10.35.32.1",
+        "name": "wazuh-client"
+      },
+      "data": {
+        "dstip": "91.189.91.39:80",
+        "id": "1:2013504:6",
+        "srcip": "192.168.128.4"
+      },
+      "decoder": {
+        "name": "snort",
+        "parent": "snort"
+      },
+      "full_log": "01/15/2022-06:15:34.774192  [**] [1:2013504:6] ET POLICY GNU/Linux APT User-Agent Outbound likely related to package management [**] [Classification: Not Suspicious Traffic] [Priority: 3] {TCP} 192.168.128.4:48946 -> 91.189.91.39:80",
+      "id": "1686160574.205333",
+      "input": {
+        "type": "log"
+      },
+      "location": "/var/log/suricata/fast.log",
+      "manager": {
+        "name": "wazuh.manager"
+      },
+      "predecoder": {
+        "timestamp": "01/15/2022-06:15:34.774192"
+      },
+      "rule": {
+        "description": "Multiple IDS events from same source ip.",
+        "firedtimes": 1,
+        "frequency": 10,
+        "gdpr": [
+          "IV_35.7.d"
+        ],
+        "groups": [
+          "ids"
+        ],
+        "hipaa": [
+          "164.312.b"
+        ],
+        "id": "20151",
+        "level": 10,
+        "mail": false,
+        "nist_800_53": [
+          "AU.6",
+          "SI.4"
+        ],
+        "pci_dss": [
+          "10.6.1",
+          "11.4"
+        ],
+        "tsc": [
+          "CC7.2",
+          "CC7.3",
+          "CC6.1",
+          "CC6.8"
+        ]
+      }
+    },
+    "scenario": "fox"
+  },
+  "wazuh:20152": {
+    "member": "data/raw/ait_ads/fox_wazuh.json",
+    "object_position": 34,
+    "raw": {
+      "@timestamp": "2022-01-15T03:45:39.809577Z",
+      "agent": {
+        "id": "19",
+        "ip": "172.17.130.196",
+        "name": "wazuh-client"
+      },
+      "data": {
+        "dstip": "91.189.88.152:80",
+        "id": "1:2013504:6",
+        "srcip": "172.17.130.196"
+      },
+      "decoder": {
+        "name": "snort",
+        "parent": "snort"
+      },
+      "full_log": "01/15/2022-03:45:39.809577  [**] [1:2013504:6] ET POLICY GNU/Linux APT User-Agent Outbound likely related to package management [**] [Classification: Not Suspicious Traffic] [Priority: 3] {TCP} 172.17.130.196:51422 -> 91.189.88.152:80",
+      "id": "1686151580.110255",
+      "input": {
+        "type": "log"
+      },
+      "location": "/var/log/suricata/fast.log",
+      "manager": {
+        "name": "wazuh.manager"
+      },
+      "predecoder": {
+        "timestamp": "01/15/2022-03:45:39.809577"
+      },
+      "rule": {
+        "description": "Multiple IDS alerts for same id.",
+        "firedtimes": 1,
+        "frequency": 10,
+        "gdpr": [
+          "IV_35.7.d"
+        ],
+        "groups": [
+          "ids"
+        ],
+        "hipaa": [
+          "164.312.b"
+        ],
+        "id": "20152",
+        "level": 10,
+        "mail": false,
+        "nist_800_53": [
+          "AU.6",
+          "SI.4"
+        ],
+        "pci_dss": [
+          "10.6.1",
+          "11.4"
+        ],
+        "tsc": [
+          "CC7.2",
+          "CC7.3",
+          "CC6.1",
+          "CC6.8"
+        ]
+      }
+    },
+    "scenario": "fox"
+  },
+  "wazuh:20161": {
+    "member": "data/raw/ait_ads/harrison_wazuh.json",
+    "object_position": 17254,
+    "raw": {
+      "@timestamp": "2022-02-04T11:40:04.140930Z",
+      "agent": {
+        "id": "27",
+        "ip": "192.168.128.1",
+        "name": "wazuh-client"
+      },
+      "data": {
+        "dstip": "172.28.255.254:53",
+        "id": "1:2027863:4",
+        "srcip": "172.28.192.4"
+      },
+      "decoder": {
+        "name": "snort",
+        "parent": "snort"
+      },
+      "full_log": "02/04/2022-11:40:04.140930  [**] [1:2027863:4] ET INFO Observed DNS Query to .biz TLD [**] [Classification: Potentially Bad Traffic] [Priority: 2] {UDP} 172.28.192.4:30733 -> 172.28.255.254:53",
+      "id": "1686695062.20940585",
+      "input": {
+        "type": "log"
+      },
+      "location": "/var/log/suricata/fast.log",
+      "manager": {
+        "name": "wazuh.manager"
+      },
+      "predecoder": {
+        "timestamp": "02/04/2022-11:40:04.140930"
+      },
+      "previous_output": "02/04/2022-11:39:51.383917  [**] [1:2230010:1] SURICATA TLS invalid record/traffic [**] [Classification: Generic Protocol Command Decode] [Priority: 3] {TCP} 172.28.192.4:37142 -> 198.47.127.18:443\n02/04/2022-11:39:51.383917  [**] [1:2230003:1] SURICATA TLS invalid handshake message [**] [Classification: Generic Protocol Command Decode] [Priority: 3] {TCP} 172.28.192.4:37142 -> 198.47.127.18:443\n02/04/2022-11:39:49.094139  [**] [1:2027863:4] ET INFO Observed DNS Query to .biz TLD [**] [Classification: Potentially Bad Traffic] [Priority: 2] {UDP} 172.28.192.4:1816 -> 172.28.255.254:53\n02/04/2022-11:39:47.989943  [**] [1:2230010:1] SURICATA TLS invalid record/traffic [**] [Classification: Generic Protocol Command Decode] [Priority: 3] {TCP} 172.28.192.4:37684 -> 18.203.131.238:443\n02/04/2022-11:39:47.989943  [**] [1:2230003:1] SURICATA TLS invalid handshake message [**] [Classification: Generic Protocol Command Decode] [Priority: 3] {TCP} 172.28.192.4:37684 -> 18.203.131.238:443\n02/04/2022-11:39:46.460008  [**] [1:2230010:1] SURICATA TLS invalid record/traffic [**] [Classification: Generic Protocol Command Decode] [Priority: 3] {TCP} 172.28.192.4:37668 -> 18.203.131.238:443\n02/04/2022-11:39:46.460008  [**] [1:2230003:1] SURICATA TLS invalid handshake message [**] [Classification: Generic Protocol Command Decode] [Priority: 3] {TCP} 172.28.192.4:37668 -> 18.203.131.238:443\n02/04/2022-11:39:45.764830  [**] [1:2230010:1] SURICATA TLS invalid record/traffic [**] [Classification: Generic Protocol Command Decode] [Priority: 3] {TCP} 172.28.192.4:52362 -> 3.224.175.188:443\n02/04/2022-11:39:45.764830  [**] [1:2230003:1] SURICATA TLS invalid handshake message [**] [Classification: Generic Protocol Command Decode] [Priority: 3] {TCP} 172.28.192.4:52362 -> 3.224.175.188:443",
+      "rule": {
+        "description": "Multiple IDS events from same source ip (ignoring now this srcip and id).",
+        "firedtimes": 1,
+        "frequency": 5,
+        "gdpr": [
+          "IV_35.7.d"
+        ],
+        "groups": [
+          "ids"
+        ],
+        "id": "20161",
+        "level": 11,
+        "mail": false,
+        "pci_dss": [
+          "10.6.1",
+          "11.4"
+        ]
+      }
+    },
+    "scenario": "harrison"
+  },
+  "wazuh:20162": {
+    "member": "data/raw/ait_ads/fox_wazuh.json",
+    "object_position": 1915,
+    "raw": {
+      "@timestamp": "2022-01-15T09:44:36.303754Z",
+      "agent": {
+        "id": "19",
+        "ip": "172.17.130.196",
+        "name": "wazuh-client"
+      },
+      "data": {
+        "dstip": "54.229.130.245:443",
+        "id": "1:2230003:1",
+        "srcip": "172.17.130.196"
+      },
+      "decoder": {
+        "name": "snort",
+        "parent": "snort"
+      },
+      "full_log": "01/15/2022-09:44:36.303754  [**] [1:2230003:1] SURICATA TLS invalid handshake message [**] [Classification: Generic Protocol Command Decode] [Priority: 3] {TCP} 172.17.130.196:51320 -> 54.229.130.245:443",
+      "id": "1686173116.1438092",
+      "input": {
+        "type": "log"
+      },
+      "location": "/var/log/suricata/fast.log",
+      "manager": {
+        "name": "wazuh.manager"
+      },
+      "predecoder": {
+        "timestamp": "01/15/2022-09:44:36.303754"
+      },
+      "previous_output": "01/15/2022-09:44:36.268006  [**] [1:2230003:1] SURICATA TLS invalid handshake message [**] [Classification: Generic Protocol Command Decode] [Priority: 3] {TCP} 172.17.130.196:51318 -> 54.229.130.245:443\n01/15/2022-09:44:36.260478  [**] [1:2230003:1] SURICATA TLS invalid handshake message [**] [Classification: Generic Protocol Command Decode] [Priority: 3] {TCP} 54.229.130.245:443 -> 172.17.130.196:51320\n01/15/2022-09:44:36.226511  [**] [1:2230003:1] SURICATA TLS invalid handshake message [**] [Classification: Generic Protocol Command Decode] [Priority: 3] {TCP} 54.229.130.245:443 -> 172.17.130.196:51318\n01/15/2022-09:44:35.752347  [**] [1:2230003:1] SURICATA TLS invalid handshake message [**] [Classification: Generic Protocol Command Decode] [Priority: 3] {TCP} 172.17.130.196:40340 -> 151.101.193.108:443\n01/15/2022-09:44:35.738728  [**] [1:2230003:1] SURICATA TLS invalid handshake message [**] [Classification: Generic Protocol Command Decode] [Priority: 3] {TCP} 151.101.193.108:443 -> 172.17.130.196:40340\n01/15/2022-09:44:36.303906  [**] [1:2230003:1] SURICATA TLS invalid handshake message [**] [Classification: Generic Protocol Command Decode] [Priority: 3] {TCP} 192.168.128.4:51320 -> 54.229.130.245:443\n01/15/2022-09:44:36.268219  [**] [1:2230003:1] SURICATA TLS invalid handshake message [**] [Classification: Generic Protocol Command Decode] [Priority: 3] {TCP} 192.168.128.4:51318 -> 54.229.130.245:443\n01/15/2022-09:44:36.260176  [**] [1:2230003:1] SURICATA TLS invalid handshake message [**] [Classification: Generic Protocol Command Decode] [Priority: 3] {TCP} 54.229.130.245:443 -> 192.168.128.4:51320\n01/15/2022-09:44:36.226225  [**] [1:2230003:1] SURICATA TLS invalid handshake message [**] [Classification: Generic Protocol Command Decode] [Priority: 3] {TCP} 54.229.130.245:443 -> 192.168.128.4:51318",
+      "rule": {
+        "description": "Multiple IDS alerts for same id (ignoring now this id).",
+        "firedtimes": 1,
+        "frequency": 5,
+        "gdpr": [
+          "IV_35.7.d"
+        ],
+        "groups": [
+          "ids"
+        ],
+        "id": "20162",
+        "level": 11,
+        "mail": false,
+        "pci_dss": [
+          "10.6.1",
+          "11.4"
+        ]
+      }
+    },
+    "scenario": "fox"
+  },
+  "wazuh:2501": {
+    "member": "data/raw/ait_ads/fox_wazuh.json",
+    "object_position": 1066,
+    "raw": {
+      "@timestamp": "2022-01-15T08:57:17.000000Z",
+      "agent": {
+        "id": "8",
+        "ip": "192.168.128.195",
+        "name": "wazuh-client"
+      },
+      "decoder": {},
+      "full_log": "Jan 15 08:57:17 whittaker-mail HORDE: [horde] FAILED LOGIN for john.hammond to horde (192.168.131.165) [pid 5803 on line 198 of \"/usr/share/horde/login.php\"]",
+      "id": "1686170277.802850",
+      "input": {
+        "type": "log"
+      },
+      "location": "/var/log/syslog",
+      "manager": {
+        "name": "wazuh.manager"
+      },
+      "predecoder": {
+        "hostname": "whittaker-mail",
+        "program_name": "HORDE",
+        "timestamp": "Jan 15 08:57:17"
+      },
+      "rule": {
+        "description": "syslog: User authentication failure.",
+        "firedtimes": 1,
+        "gdpr": [
+          "IV_35.7.d",
+          "IV_32.2"
+        ],
+        "gpg13": [
+          "7.8"
+        ],
+        "groups": [
+          "syslog",
+          "access_control",
+          "authentication_failed"
+        ],
+        "hipaa": [
+          "164.312.b"
+        ],
+        "id": "2501",
+        "level": 5,
+        "mail": false,
+        "nist_800_53": [
+          "AU.14",
+          "AC.7"
+        ],
+        "pci_dss": [
+          "10.2.4",
+          "10.2.5"
+        ],
+        "tsc": [
+          "CC6.1",
+          "CC6.8",
+          "CC7.2",
+          "CC7.3"
+        ]
+      }
+    },
+    "scenario": "fox"
+  },
+  "wazuh:30305": {
+    "member": "data/raw/ait_ads/fox_wazuh.json",
+    "object_position": 35631,
+    "raw": {
+      "@timestamp": "2022-01-18T12:17:21.681580Z",
+      "agent": {
+        "id": "20",
+        "ip": "172.17.130.37",
+        "name": "wazuh-client"
+      },
+      "data": {
+        "id": "AH01630",
+        "srcip": "172.17.130.196",
+        "srcport": "34750"
+      },
+      "decoder": {
+        "name": "apache-errorlog",
+        "parent": "apache-errorlog"
+      },
+      "full_log": "[Tue Jan 18 12:17:21.681580 2022] [authz_core:error] [pid 25381] [client 172.17.130.196:34750] AH01630: client denied by server configuration: /var/www/html/",
+      "id": "1686441482.7003993",
+      "input": {
+        "type": "log"
+      },
+      "location": "/var/log/apache2/proxy-error-error.log",
+      "manager": {
+        "name": "wazuh.manager"
+      },
+      "rule": {
+        "description": "Apache: Attempt to access forbidden file or directory.",
+        "firedtimes": 1,
+        "gdpr": [
+          "IV_35.7.d"
+        ],
+        "groups": [
+          "apache",
+          "web",
+          "access_denied"
+        ],
+        "hipaa": [
+          "164.312.b"
+        ],
+        "id": "30305",
+        "level": 5,
+        "mail": false,
+        "nist_800_53": [
+          "SA.11",
+          "AU.14",
+          "AC.7"
+        ],
+        "pci_dss": [
+          "6.5.8",
+          "10.2.4"
+        ],
+        "tsc": [
+          "CC6.6",
+          "CC7.1",
+          "CC6.1",
+          "CC6.8",
+          "CC7.2",
+          "CC7.3"
+        ]
+      }
+    },
+    "scenario": "fox"
+  },
+  "wazuh:30306": {
+    "member": "data/raw/ait_ads/fox_wazuh.json",
+    "object_position": 35773,
+    "raw": {
+      "@timestamp": "2022-01-18T12:17:52.452415Z",
+      "agent": {
+        "id": "27",
+        "ip": "10.35.35.206",
+        "name": "wazuh-client"
+      },
+      "data": {
+        "id": "AH01276",
+        "srcip": "172.17.130.196",
+        "srcport": "55208"
+      },
+      "decoder": {
+        "name": "apache-errorlog",
+        "parent": "apache-errorlog"
+      },
+      "full_log": "[Tue Jan 18 12:17:52.452415 2022] [autoindex:error] [pid 28490] [client 172.17.130.196:55208] AH01276: Cannot serve directory /var/www/intranet.price.fox.org/wp-content/uploads/: No matching DirectoryIndex (index.html,index.cgi,index.pl,index.php,index.xhtml,index.htm) found, and server-generated directory index forbidden by Options directive, referer: https://intranet.price.fox.org",
+      "id": "1686441512.7137785",
+      "input": {
+        "type": "log"
+      },
+      "location": "/var/log/apache2/intranet-error.log",
+      "manager": {
+        "name": "wazuh.manager"
+      },
+      "rule": {
+        "description": "Apache: Attempt to access forbidden directory index.",
+        "firedtimes": 1,
+        "gdpr": [
+          "IV_35.7.d"
+        ],
+        "groups": [
+          "apache",
+          "web",
+          "access_denied"
+        ],
+        "hipaa": [
+          "164.312.b"
+        ],
+        "id": "30306",
+        "level": 5,
+        "mail": false,
+        "mitre": {
+          "id": [
+            "T1190"
+          ],
+          "tactic": [
+            "Initial Access"
+          ],
+          "technique": [
+            "Exploit Public-Facing Application"
+          ]
+        },
+        "nist_800_53": [
+          "SA.11",
+          "AU.14",
+          "AC.7"
+        ],
+        "pci_dss": [
+          "6.5.8",
+          "10.2.4"
+        ],
+        "tsc": [
+          "CC6.6",
+          "CC7.1",
+          "CC6.1",
+          "CC6.8",
+          "CC7.2",
+          "CC7.3"
+        ]
+      }
+    },
+    "scenario": "fox"
+  },
+  "wazuh:31101": {
+    "member": "data/raw/ait_ads/fox_wazuh.json",
+    "object_position": 4193,
+    "raw": {
+      "@timestamp": "2022-01-15T12:42:38.000000Z",
+      "agent": {
+        "id": "23",
+        "ip": "172.17.129.140",
+        "name": "wazuh-client"
+      },
+      "data": {
+        "id": "404",
+        "protocol": "GET",
+        "srcip": "172.17.130.37",
+        "url": "/remote.php/dav/files/mdavis/Teotihuacan.jpg?x=32&y=32&forceIcon=0&preview=1"
+      },
+      "decoder": {
+        "name": "web-accesslog",
+        "parent": "web-accesslog"
+      },
+      "full_log": "cloud.dmz.price.fox.org:443 172.17.130.37 - - [15/Jan/2022:12:42:38 +0000] \"GET /remote.php/dav/files/mdavis/Teotihuacan.jpg?x=32&y=32&forceIcon=0&preview=1 HTTP/1.1\" 404 8826 \"-\" \"Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:86.0) Gecko/20100101 Firefox/86.0\"",
+      "id": "1686183797.253027",
+      "input": {
+        "type": "log"
+      },
+      "location": "/var/log/apache2/other_vhosts_access.log",
+      "manager": {
+        "name": "wazuh.manager"
+      },
+      "rule": {
+        "description": "Web server 400 error code.",
+        "firedtimes": 1,
+        "gdpr": [
+          "IV_35.7.d"
+        ],
+        "groups": [
+          "web",
+          "accesslog",
+          "attack"
+        ],
+        "id": "31101",
+        "level": 5,
+        "mail": false,
+        "nist_800_53": [
+          "SA.11",
+          "SI.4"
+        ],
+        "pci_dss": [
+          "6.5",
+          "11.4"
+        ],
+        "tsc": [
+          "CC6.6",
+          "CC7.1",
+          "CC8.1",
+          "CC6.1",
+          "CC6.8",
+          "CC7.2",
+          "CC7.3"
+        ]
+      }
+    },
+    "scenario": "fox"
+  },
+  "wazuh:31104": {
+    "member": "data/raw/ait_ads/fox_wazuh.json",
+    "object_position": 40530,
+    "raw": {
+      "@timestamp": "2022-01-18T12:18:30.000000Z",
+      "agent": {
+        "id": "27",
+        "ip": "10.35.35.206",
+        "name": "wazuh-client"
+      },
+      "data": {
+        "id": "404",
+        "protocol": "GET",
+        "srcip": "172.17.130.196",
+        "url": "/_mem_bin"
+      },
+      "decoder": {
+        "name": "web-accesslog"
+      },
+      "full_log": "172.17.130.196 - - [18/Jan/2022:12:18:30 +0000] \"GET /_mem_bin HTTP/1.1\" 404 363 \"-\" \"Mozilla/4.0 (compatible; MSIE 6.0; Windows NT 5.1)\"",
+      "id": "1686441550.10806262",
+      "input": {
+        "type": "log"
+      },
+      "location": "/var/log/apache2/intranet-access.log",
+      "manager": {
+        "name": "wazuh.manager"
+      },
+      "rule": {
+        "description": "Common web attack.",
+        "firedtimes": 1,
+        "gdpr": [
+          "IV_35.7.d"
+        ],
+        "groups": [
+          "web",
+          "accesslog",
+          "attack"
+        ],
+        "id": "31104",
+        "level": 6,
+        "mail": false,
+        "mitre": {
+          "id": [
+            "T1055",
+            "T1083",
+            "T1190"
+          ],
+          "tactic": [
+            "Defense Evasion",
+            "Privilege Escalation",
+            "Discovery",
+            "Initial Access"
+          ],
+          "technique": [
+            "Process Injection",
+            "File and Directory Discovery",
+            "Exploit Public-Facing Application"
+          ]
+        },
+        "nist_800_53": [
+          "SA.11",
+          "SI.4"
+        ],
+        "pci_dss": [
+          "6.5",
+          "11.4",
+          "6.5.1"
+        ],
+        "tsc": [
+          "CC6.6",
+          "CC7.1",
+          "CC8.1",
+          "CC6.1",
+          "CC6.8",
+          "CC7.2",
+          "CC7.3"
+        ]
+      }
+    },
+    "scenario": "fox"
+  },
+  "wazuh:31122": {
+    "member": "data/raw/ait_ads/fox_wazuh.json",
+    "object_position": 10048,
+    "raw": {
+      "@timestamp": "2022-01-15T21:56:26.000000Z",
+      "agent": {
+        "id": "23",
+        "ip": "172.17.129.140",
+        "name": "wazuh-client"
+      },
+      "data": {
+        "id": "500",
+        "protocol": "GET",
+        "srcip": "172.17.130.37",
+        "url": "/ocs/v2.php/apps/files_sharing/api/v1/shares?format=json&path=%2FManagement&shared_with_me=true"
+      },
+      "decoder": {
+        "name": "web-accesslog",
+        "parent": "web-accesslog"
+      },
+      "full_log": "cloud.dmz.price.fox.org:443 172.17.130.37 - - [15/Jan/2022:21:56:26 +0000] \"GET /ocs/v2.php/apps/files_sharing/api/v1/shares?format=json&path=%2FManagement&shared_with_me=true HTTP/1.1\" 500 4228 \"-\" \"Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:86.0) Gecko/20100101 Firefox/86.0\"",
+      "id": "1686217026.5093114",
+      "input": {
+        "type": "log"
+      },
+      "location": "/var/log/apache2/other_vhosts_access.log",
+      "manager": {
+        "name": "wazuh.manager"
+      },
+      "rule": {
+        "description": "Web server 500 error code (Internal Error).",
+        "firedtimes": 1,
+        "groups": [
+          "web",
+          "accesslog",
+          "system_error"
+        ],
+        "id": "31122",
+        "level": 5,
+        "mail": false
+      }
+    },
+    "scenario": "fox"
+  },
+  "wazuh:31151": {
+    "member": "data/raw/ait_ads/fox_wazuh.json",
+    "object_position": 35666,
+    "raw": {
+      "@timestamp": "2022-01-18T12:17:29.000000Z",
+      "agent": {
+        "id": "20",
+        "ip": "172.17.130.37",
+        "name": "wazuh-client"
+      },
+      "data": {
+        "id": "403",
+        "protocol": "GET",
+        "srcip": "192.168.130.77",
+        "url": "/HNAP1"
+      },
+      "decoder": {
+        "name": "web-accesslog"
+      },
+      "full_log": "192.168.130.77 - - [18/Jan/2022:12:17:29 +0000] \"GET /HNAP1 HTTP/1.1\" 403 3260 \"-\" \"Mozilla/5.0 (compatible; Nmap Scripting Engine; https://nmap.org/book/nse.html)\"",
+      "id": "1686441490.7080342",
+      "input": {
+        "type": "log"
+      },
+      "location": "/var/log/apache2/proxy-access-access.log",
+      "manager": {
+        "name": "wazuh.manager"
+      },
+      "previous_output": "192.168.130.77 - - [18/Jan/2022:12:17:29 +0000] \"GET / HTTP/1.1\" 403 344 \"-\" \"-\"\n192.168.130.77 - - [18/Jan/2022:12:17:29 +0000] \"GET /HNAP1 HTTP/1.1\" 403 363 \"-\" \"Mozilla/5.0 (compatible; Nmap Scripting Engine; https://nmap.org/book/nse.html)\"\n192.168.130.77 - - [18/Jan/2022:12:17:29 +0000] \"POST /sdk HTTP/1.1\" 403 3260 \"-\" \"Mozilla/5.0 (compatible; Nmap Scripting Engine; https://nmap.org/book/nse.html)\"\n192.168.130.77 - - [18/Jan/2022:12:17:29 +0000] \"GET /nmaplowercheck1642508249 HTTP/1.1\" 403 363 \"-\" \"Mozilla/5.0 (compatible; Nmap Scripting Engine; https://nmap.org/book/nse.html)\"\n192.168.130.77 - - [18/Jan/2022:12:17:29 +0000] \"POST /sdk HTTP/1.1\" 403 363 \"-\" \"Mozilla/5.0 (compatible; Nmap Scripting Engine; https://nmap.org/book/nse.html)\"\n192.168.130.77 - - [18/Jan/2022:12:17:29 +0000] \"GET /nmaplowercheck1642508249 HTTP/1.1\" 403 3260 \"-\" \"Mozilla/5.0 (compatible; Nmap Scripting Engine; https://nmap.org/book/nse.html)\"\n192.168.130.77 - - [18/Jan/2022:12:17:29 +0000] \"GET / HTTP/1.0\" 403 3260 \"-\" \"-\"\n192.168.130.77 - - [18/Jan/2022:12:17:29 +0000] \"GET / HTTP/1.0\" 403 363 \"-\" \"-\"\n192.168.130.77 - - [18/Jan/2022:12:17:30 +0000] \"GET /HNAP1 HTTP/1.1\" 404 3986 \"-\" \"Mozilla/5.0 (compatible; Nmap Scripting Engine; https://nmap.org/book/nse.html)\"\n192.168.130.77 - - [18/Jan/2022:12:17:29 +0000] \"GET /nmaplowercheck1642508249 HTTP/1.1\" 404 3986 \"-\" \"Mozilla/5.0 (compatible; Nmap Scripting Engine; https://nmap.org/book/nse.html)\"\n192.168.130.77 - - [18/Jan/2022:12:17:29 +0000] \"POST /sdk HTTP/1.1\" 404 3986 \"-\" \"Mozilla/5.0 (compatible; Nmap Scripting Engine; https://nmap.org/book/nse.html)\"",
+      "rule": {
+        "description": "Multiple web server 400 error codes from same source ip.",
+        "firedtimes": 1,
+        "frequency": 14,
+        "gdpr": [
+          "IV_35.7.d"
+        ],
+        "groups": [
+          "web",
+          "accesslog",
+          "web_scan",
+          "recon"
+        ],
+        "id": "31151",
+        "level": 10,
+        "mail": false,
+        "mitre": {
+          "id": [
+            "T1595.002"
+          ],
+          "tactic": [
+            "Reconnaissance"
+          ],
+          "technique": [
+            "Vulnerability Scanning"
+          ]
+        },
+        "nist_800_53": [
+          "SA.11",
+          "SI.4"
+        ],
+        "pci_dss": [
+          "6.5",
+          "11.4"
+        ],
+        "tsc": [
+          "CC6.6",
+          "CC7.1",
+          "CC8.1",
+          "CC6.1",
+          "CC6.8",
+          "CC7.2",
+          "CC7.3"
+        ]
+      }
+    },
+    "scenario": "fox"
+  },
+  "wazuh:31509": {
+    "member": "data/raw/ait_ads/fox_wazuh.json",
+    "object_position": 775,
+    "raw": {
+      "@timestamp": "2022-01-15T08:39:51.000000Z",
+      "agent": {
+        "id": "27",
+        "ip": "10.35.35.206",
+        "name": "wazuh-client"
+      },
+      "data": {
+        "id": "302",
+        "protocol": "POST",
+        "srcip": "10.35.35.118",
+        "url": "/wp-login.php"
+      },
+      "decoder": {
+        "name": "web-accesslog"
+      },
+      "full_log": "10.35.35.118 - - [15/Jan/2022:08:39:51 +0000] \"POST /wp-login.php HTTP/1.1\" 302 1167 \"https://intranet.price.fox.org/wp-login.php?redirect_to=https%3A%2F%2Fintranet.price.fox.org%2Fwp-admin%2F&reauth=1\" \"Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:86.0) Gecko/20100101 Firefox/86.0\"",
+      "id": "1686169230.640388",
+      "input": {
+        "type": "log"
+      },
+      "location": "/var/log/apache2/intranet-access.log",
+      "manager": {
+        "name": "wazuh.manager"
+      },
+      "rule": {
+        "description": "CMS (WordPress or Joomla) login attempt.",
+        "firedtimes": 1,
+        "gdpr": [
+          "IV_35.7.d",
+          "IV_32.2"
+        ],
+        "groups": [
+          "web",
+          "appsec",
+          "attack"
+        ],
+        "hipaa": [
+          "164.312.b"
+        ],
+        "id": "31509",
+        "level": 3,
+        "mail": false,
+        "mitre": {
+          "id": [
+            "T1110.001"
+          ],
+          "tactic": [
+            "Credential Access"
+          ],
+          "technique": [
+            "Password Guessing"
+          ]
+        },
+        "nist_800_53": [
+          "SA.11",
+          "SI.4",
+          "AU.14",
+          "AC.7"
+        ],
+        "pci_dss": [
+          "6.5",
+          "11.4",
+          "6.5.10",
+          "10.2.4",
+          "10.2.5"
+        ],
+        "tsc": [
+          "CC6.6",
+          "CC7.1",
+          "CC8.1",
+          "CC6.1",
+          "CC6.8",
+          "CC7.2",
+          "CC7.3"
+        ]
+      }
+    },
+    "scenario": "fox"
+  },
+  "wazuh:31510": {
+    "member": "data/raw/ait_ads/wardbeck_wazuh.json",
+    "object_position": 75150,
+    "raw": {
+      "@timestamp": "2022-01-23T12:11:41.000000Z",
+      "agent": {
+        "id": "12",
+        "ip": "172.21.241.88",
+        "name": "wazuh-client"
+      },
+      "data": {
+        "id": "200",
+        "protocol": "POST",
+        "srcip": "10.132.56.81",
+        "url": "/wp-login.php"
+      },
+      "decoder": {
+        "name": "web-accesslog"
+      },
+      "full_log": "10.132.56.81 - - [23/Jan/2022:12:11:41 +0000] \"POST /wp-login.php HTTP/1.1\" 200 2678 \"https://intranet.hurstwong.wardbeck.info\" \"WPScan v3.8.20 (https://wpscan.com/wordpress-security-scanner)\"",
+      "id": "1688761345.7236405",
+      "input": {
+        "type": "log"
+      },
+      "location": "/var/log/apache2/intranet-access.log",
+      "manager": {
+        "name": "wazuh.manager"
+      },
+      "previous_output": "10.132.56.81 - - [23/Jan/2022:12:11:41 +0000] \"POST /wp-login.php HTTP/1.1\" 200 2680 \"https://intranet.hurstwong.wardbeck.info\" \"WPScan v3.8.20 (https://wpscan.com/wordpress-security-scanner)\"\n10.132.56.81 - - [23/Jan/2022:12:11:41 +0000] \"POST /wp-login.php HTTP/1.1\" 200 2681 \"https://intranet.hurstwong.wardbeck.info\" \"WPScan v3.8.20 (https://wpscan.com/wordpress-security-scanner)\"\n10.132.56.81 - - [23/Jan/2022:12:11:41 +0000] \"POST /wp-login.php HTTP/1.1\" 200 2682 \"https://intranet.hurstwong.wardbeck.info\" \"WPScan v3.8.20 (https://wpscan.com/wordpress-security-scanner)\"\n10.132.56.81 - - [23/Jan/2022:12:11:41 +0000] \"POST /wp-login.php HTTP/1.1\" 200 2682 \"https://intranet.hurstwong.wardbeck.info\" \"WPScan v3.8.20 (https://wpscan.com/wordpress-security-scanner)\"\n10.132.56.81 - - [23/Jan/2022:12:11:41 +0000] \"POST /wp-login.php HTTP/1.1\" 200 2680 \"https://intranet.hurstwong.wardbeck.info\" \"WPScan v3.8.20 (https://wpscan.com/wordpress-security-scanner)\"\n10.132.56.81 - - [23/Jan/2022:12:11:41 +0000] \"POST /wp-login.php HTTP/1.1\" 200 2645 \"https://intranet.hurstwong.wardbeck.info\" \"WPScan v3.8.20 (https://wpscan.com/wordpress-security-scanner)\"\n10.132.56.81 - - [23/Jan/2022:12:11:40 +0000] \"POST /wp-login.php HTTP/1.1\" 200 2678 \"https://intranet.hurstwong.wardbeck.info\" \"WPScan v3.8.20 (https://wpscan.com/wordpress-security-scanner)\"",
+      "rule": {
+        "description": "CMS (WordPress or Joomla) brute force attempt.",
+        "firedtimes": 1,
+        "frequency": 8,
+        "gdpr": [
+          "IV_35.7.d",
+          "IV_32.2"
+        ],
+        "groups": [
+          "web",
+          "appsec",
+          "attack"
+        ],
+        "hipaa": [
+          "164.312.b"
+        ],
+        "id": "31510",
+        "level": 8,
+        "mail": false,
+        "mitre": {
+          "id": [
+            "T1110"
+          ],
+          "tactic": [
+            "Credential Access"
+          ],
+          "technique": [
+            "Brute Force"
+          ]
+        },
+        "nist_800_53": [
+          "SA.11",
+          "SI.4",
+          "AU.14",
+          "AC.7"
+        ],
+        "pci_dss": [
+          "6.5",
+          "11.4",
+          "6.5.10",
+          "10.2.4",
+          "10.2.5"
+        ],
+        "tsc": [
+          "CC6.6",
+          "CC7.1",
+          "CC8.1",
+          "CC6.1",
+          "CC6.8",
+          "CC7.2",
+          "CC7.3"
+        ]
+      }
+    },
+    "scenario": "wardbeck"
+  },
+  "wazuh:31516": {
+    "member": "data/raw/ait_ads/fox_wazuh.json",
+    "object_position": 40111,
+    "raw": {
+      "@timestamp": "2022-01-18T12:18:12.000000Z",
+      "agent": {
+        "id": "27",
+        "ip": "10.35.35.206",
+        "name": "wazuh-client"
+      },
+      "data": {
+        "id": "404",
+        "protocol": "HEAD",
+        "srcip": "172.17.130.196",
+        "url": "/.wp-config.swp"
+      },
+      "decoder": {
+        "name": "web-accesslog"
+      },
+      "full_log": "172.17.130.196 - - [18/Jan/2022:12:18:12 +0000] \"HEAD /.wp-config.swp HTTP/1.1\" 404 146 \"https://intranet.price.fox.org\" \"WPScan v3.8.20 (https://wpscan.com/wordpress-security-scanner)\"",
+      "id": "1686441532.10593923",
+      "input": {
+        "type": "log"
+      },
+      "location": "/var/log/apache2/intranet-access.log",
+      "manager": {
+        "name": "wazuh.manager"
+      },
+      "rule": {
+        "description": "Suspicious URL access.",
+        "firedtimes": 1,
+        "gdpr": [
+          "IV_35.7.d"
+        ],
+        "groups": [
+          "web",
+          "appsec",
+          "attack"
+        ],
+        "id": "31516",
+        "level": 6,
+        "mail": false,
+        "mitre": {
+          "id": [
+            "T1055"
+          ],
+          "tactic": [
+            "Defense Evasion",
+            "Privilege Escalation"
+          ],
+          "technique": [
+            "Process Injection"
+          ]
+        },
+        "nist_800_53": [
+          "SA.11",
+          "SI.4"
+        ],
+        "pci_dss": [
+          "6.5",
+          "11.4"
+        ],
+        "tsc": [
+          "CC6.6",
+          "CC7.1",
+          "CC8.1",
+          "CC6.1",
+          "CC6.8",
+          "CC7.2",
+          "CC7.3"
+        ]
+      }
+    },
+    "scenario": "fox"
+  },
+  "wazuh:52507": {
+    "member": "data/raw/ait_ads/fox_wazuh.json",
+    "object_position": 1,
+    "raw": {
+      "@timestamp": "2022-01-15T02:32:32.000000Z",
+      "agent": {
+        "id": "18",
+        "ip": "172.17.131.81",
+        "name": "wazuh-client"
+      },
+      "decoder": {
+        "name": "freshclam"
+      },
+      "full_log": "Jan 15 02:32:32 mail freshclam[29266]: Sat Jan 15 02:32:32 2022 -> ClamAV update process started at Sat Jan 15 02:32:32 2022",
+      "id": "1686147193.86593",
+      "input": {
+        "type": "log"
+      },
+      "location": "/var/log/syslog",
+      "manager": {
+        "name": "wazuh.manager"
+      },
+      "predecoder": {
+        "hostname": "mail",
+        "program_name": "freshclam",
+        "timestamp": "Jan 15 02:32:32"
+      },
+      "rule": {
+        "description": "ClamAV database update",
+        "firedtimes": 1,
+        "gdpr": [
+          "IV_35.7.d"
+        ],
+        "gpg13": [
+          "4.4"
+        ],
+        "groups": [
+          "clamd",
+          "freshclam",
+          "virus"
+        ],
+        "id": "52507",
+        "level": 3,
+        "mail": false,
+        "nist_800_53": [
+          "SI.3"
+        ],
+        "pci_dss": [
+          "5.2"
+        ],
+        "tsc": [
+          "A1.2"
+        ]
+      }
+    },
+    "scenario": "fox"
+  },
+  "wazuh:5304": {
+    "member": "data/raw/ait_ads/fox_wazuh.json",
+    "object_position": 447148,
+    "raw": {
+      "@timestamp": "2022-01-18T13:14:31.000000Z",
+      "agent": {
+        "id": "27",
+        "ip": "10.35.35.206",
+        "name": "wazuh-client"
+      },
+      "data": {
+        "dstuser": "data:phopkins",
+        "srcuser": "www"
+      },
+      "decoder": {
+        "name": "su",
+        "parent": "su"
+      },
+      "full_log": "Jan 18 13:14:31 intranet-server su[28816]: + /dev/pts/1 www-data:phopkins",
+      "id": "1686444911.263244326",
+      "input": {
+        "type": "log"
+      },
+      "location": "/var/log/auth.log",
+      "manager": {
+        "name": "wazuh.manager"
+      },
+      "predecoder": {
+        "hostname": "intranet-server",
+        "program_name": "su",
+        "timestamp": "Jan 18 13:14:31"
+      },
+      "rule": {
+        "description": "User successfully changed UID.",
+        "firedtimes": 1,
+        "gdpr": [
+          "IV_35.7.d",
+          "IV_32.2"
+        ],
+        "gpg13": [
+          "7.6",
+          "7.8"
+        ],
+        "groups": [
+          "syslog",
+          "su",
+          "authentication_success"
+        ],
+        "hipaa": [
+          "164.312.b"
+        ],
+        "id": "5304",
+        "level": 3,
+        "mail": false,
+        "mitre": {
+          "id": [
+            "T1078"
+          ],
+          "tactic": [
+            "Defense Evasion",
+            "Persistence",
+            "Privilege Escalation",
+            "Initial Access"
+          ],
+          "technique": [
+            "Valid Accounts"
+          ]
+        },
+        "nist_800_53": [
+          "AU.14",
+          "AC.7"
+        ],
+        "pci_dss": [
+          "10.2.5"
+        ],
+        "tsc": [
+          "CC6.8",
+          "CC7.2",
+          "CC7.3"
+        ]
+      }
+    },
+    "scenario": "fox"
+  },
+  "wazuh:5402": {
+    "member": "data/raw/ait_ads/fox_wazuh.json",
+    "object_position": 300,
+    "raw": {
+      "@timestamp": "2022-01-15T07:13:47.000000Z",
+      "agent": {
+        "id": "27",
+        "ip": "10.35.35.206",
+        "name": "wazuh-client"
+      },
+      "data": {
+        "command": "/usr/bin/tail /var/log/syslog",
+        "dstuser": "root",
+        "pwd": "/home/phopkins",
+        "srcuser": "phopkins",
+        "tty": "pts/0"
+      },
+      "decoder": {
+        "ftscomment": "First time user executed the sudo command",
+        "name": "sudo",
+        "parent": "sudo"
+      },
+      "full_log": "Jan 15 07:13:47 intranet-server sudo: phopkins : TTY=pts/0 ; PWD=/home/phopkins ; USER=root ; COMMAND=/usr/bin/tail /var/log/syslog",
+      "id": "1686164068.371893",
+      "input": {
+        "type": "log"
+      },
+      "location": "/var/log/auth.log",
+      "manager": {
+        "name": "wazuh.manager"
+      },
+      "predecoder": {
+        "hostname": "intranet-server",
+        "program_name": "sudo",
+        "timestamp": "Jan 15 07:13:47"
+      },
+      "rule": {
+        "description": "Successful sudo to ROOT executed.",
+        "firedtimes": 1,
+        "gdpr": [
+          "IV_32.2"
+        ],
+        "gpg13": [
+          "7.6",
+          "7.8",
+          "7.13"
+        ],
+        "groups": [
+          "syslog",
+          "sudo"
+        ],
+        "hipaa": [
+          "164.312.b"
+        ],
+        "id": "5402",
+        "level": 3,
+        "mail": false,
+        "mitre": {
+          "id": [
+            "T1548.003"
+          ],
+          "tactic": [
+            "Privilege Escalation",
+            "Defense Evasion"
+          ],
+          "technique": [
+            "Sudo and Sudo Caching"
+          ]
+        },
+        "nist_800_53": [
+          "AU.14",
+          "AC.7",
+          "AC.6"
+        ],
+        "pci_dss": [
+          "10.2.5",
+          "10.2.2"
+        ],
+        "tsc": [
+          "CC6.8",
+          "CC7.2",
+          "CC7.3"
+        ]
+      }
+    },
+    "scenario": "fox"
+  },
+  "wazuh:5403": {
+    "member": "data/raw/ait_ads/fox_wazuh.json",
+    "object_position": 273,
+    "raw": {
+      "@timestamp": "2022-01-15T07:10:08.000000Z",
+      "agent": {
+        "id": "27",
+        "ip": "10.35.35.206",
+        "name": "wazuh-client"
+      },
+      "data": {
+        "command": "/usr/bin/tail /var/log/syslog",
+        "dstuser": "root",
+        "pwd": "/home/phopkins",
+        "srcuser": "phopkins",
+        "tty": "pts/0"
+      },
+      "decoder": {
+        "ftscomment": "First time user executed the sudo command",
+        "name": "sudo",
+        "parent": "sudo"
+      },
+      "full_log": "Jan 15 07:10:08 intranet-server sudo: phopkins : TTY=pts/0 ; PWD=/home/phopkins ; USER=root ; COMMAND=/usr/bin/tail /var/log/syslog",
+      "id": "1686163847.339755",
+      "input": {
+        "type": "log"
+      },
+      "location": "/var/log/auth.log",
+      "manager": {
+        "name": "wazuh.manager"
+      },
+      "predecoder": {
+        "hostname": "intranet-server",
+        "program_name": "sudo",
+        "timestamp": "Jan 15 07:10:08"
+      },
+      "rule": {
+        "description": "First time user executed sudo.",
+        "firedtimes": 1,
+        "groups": [
+          "syslog",
+          "sudo"
+        ],
+        "id": "5403",
+        "level": 4,
+        "mail": false,
+        "mitre": {
+          "id": [
+            "T1548.003"
+          ],
+          "tactic": [
+            "Privilege Escalation",
+            "Defense Evasion"
+          ],
+          "technique": [
+            "Sudo and Sudo Caching"
+          ]
+        }
+      }
+    },
+    "scenario": "fox"
+  },
+  "wazuh:5501": {
+    "member": "data/raw/ait_ads/fox_wazuh.json",
+    "object_position": 247,
+    "raw": {
+      "@timestamp": "2022-01-15T06:53:50.000000Z",
+      "agent": {
+        "id": "18",
+        "ip": "172.17.131.81",
+        "name": "wazuh-client"
+      },
+      "data": {
+        "dstuser": "phopkins",
+        "uid": "0"
+      },
+      "decoder": {
+        "name": "pam",
+        "parent": "pam"
+      },
+      "full_log": "Jan 15 06:53:50 mail sshd[9296]: pam_unix(sshd:session): session opened for user phopkins by (uid=0)",
+      "id": "1686162869.314923",
+      "input": {
+        "type": "log"
+      },
+      "location": "/var/log/auth.log",
+      "manager": {
+        "name": "wazuh.manager"
+      },
+      "predecoder": {
+        "hostname": "mail",
+        "program_name": "sshd",
+        "timestamp": "Jan 15 06:53:50"
+      },
+      "rule": {
+        "description": "PAM: Login session opened.",
+        "firedtimes": 1,
+        "gdpr": [
+          "IV_32.2"
+        ],
+        "gpg13": [
+          "7.8",
+          "7.9"
+        ],
+        "groups": [
+          "pam",
+          "syslog",
+          "authentication_success"
+        ],
+        "hipaa": [
+          "164.312.b"
+        ],
+        "id": "5501",
+        "level": 3,
+        "mail": false,
+        "mitre": {
+          "id": [
+            "T1078"
+          ],
+          "tactic": [
+            "Defense Evasion",
+            "Persistence",
+            "Privilege Escalation",
+            "Initial Access"
+          ],
+          "technique": [
+            "Valid Accounts"
+          ]
+        },
+        "nist_800_53": [
+          "AU.14",
+          "AC.7"
+        ],
+        "pci_dss": [
+          "10.2.5"
+        ],
+        "tsc": [
+          "CC6.8",
+          "CC7.2",
+          "CC7.3"
+        ]
+      }
+    },
+    "scenario": "fox"
+  },
+  "wazuh:5502": {
+    "member": "data/raw/ait_ads/fox_wazuh.json",
+    "object_position": 172,
+    "raw": {
+      "@timestamp": "2022-01-15T06:33:58.000000Z",
+      "agent": {
+        "id": "18",
+        "ip": "172.17.131.81",
+        "name": "wazuh-client"
+      },
+      "data": {
+        "dstuser": "hwarren"
+      },
+      "decoder": {
+        "name": "pam",
+        "parent": "pam"
+      },
+      "full_log": "Jan 15 06:33:58 mail systemd: pam_unix(systemd-user:session): session closed for user hwarren",
+      "id": "1686161679.249233",
+      "input": {
+        "type": "log"
+      },
+      "location": "/var/log/auth.log",
+      "manager": {
+        "name": "wazuh.manager"
+      },
+      "predecoder": {
+        "hostname": "mail",
+        "program_name": "systemd",
+        "timestamp": "Jan 15 06:33:58"
+      },
+      "rule": {
+        "description": "PAM: Login session closed.",
+        "firedtimes": 2,
+        "gdpr": [
+          "IV_32.2"
+        ],
+        "gpg13": [
+          "7.8",
+          "7.9"
+        ],
+        "groups": [
+          "pam",
+          "syslog"
+        ],
+        "hipaa": [
+          "164.312.b"
+        ],
+        "id": "5502",
+        "level": 3,
+        "mail": false,
+        "nist_800_53": [
+          "AU.14",
+          "AC.7"
+        ],
+        "pci_dss": [
+          "10.2.5"
+        ],
+        "tsc": [
+          "CC6.8",
+          "CC7.2",
+          "CC7.3"
+        ]
+      }
+    },
+    "scenario": "fox"
+  },
+  "wazuh:5503": {
+    "member": "data/raw/ait_ads/fox_wazuh.json",
+    "object_position": 1063,
+    "raw": {
+      "@timestamp": "2022-01-15T08:57:12.000000Z",
+      "agent": {
+        "id": "8",
+        "ip": "192.168.128.195",
+        "name": "wazuh-client"
+      },
+      "data": {
+        "dstuser": "john.hammond",
+        "euid": "0",
+        "srcip": "192.168.131.228",
+        "srcuser": "john.hammond",
+        "tty": "dovecot",
+        "uid": "0"
+      },
+      "decoder": {
+        "name": "pam"
+      },
+      "full_log": "Jan 15 08:57:12 whittaker-mail auth: pam_unix(dovecot:auth): authentication failure; logname= uid=0 euid=0 tty=dovecot ruser=john.hammond rhost=192.168.131.228  user=john.hammond",
+      "id": "1686170273.800982",
+      "input": {
+        "type": "log"
+      },
+      "location": "/var/log/auth.log",
+      "manager": {
+        "name": "wazuh.manager"
+      },
+      "predecoder": {
+        "hostname": "whittaker-mail",
+        "program_name": "auth",
+        "timestamp": "Jan 15 08:57:12"
+      },
+      "rule": {
+        "description": "PAM: User login failed.",
+        "firedtimes": 1,
+        "gdpr": [
+          "IV_35.7.d",
+          "IV_32.2"
+        ],
+        "gpg13": [
+          "7.8"
+        ],
+        "groups": [
+          "pam",
+          "syslog",
+          "authentication_failed"
+        ],
+        "hipaa": [
+          "164.312.b"
+        ],
+        "id": "5503",
+        "level": 5,
+        "mail": false,
+        "mitre": {
+          "id": [
+            "T1110.001"
+          ],
+          "tactic": [
+            "Credential Access"
+          ],
+          "technique": [
+            "Password Guessing"
+          ]
+        },
+        "nist_800_53": [
+          "AU.14",
+          "AC.7"
+        ],
+        "pci_dss": [
+          "10.2.4",
+          "10.2.5"
+        ],
+        "tsc": [
+          "CC6.1",
+          "CC6.8",
+          "CC7.2",
+          "CC7.3"
+        ]
+      }
+    },
+    "scenario": "fox"
+  },
+  "wazuh:5551": {
+    "member": "data/raw/ait_ads/fox_wazuh.json",
+    "object_position": 3898,
+    "raw": {
+      "@timestamp": "2022-01-15T12:21:45.000000Z",
+      "agent": {
+        "id": "18",
+        "ip": "172.17.131.81",
+        "name": "wazuh-client"
+      },
+      "data": {
+        "dstuser": "michael.davis",
+        "euid": "0",
+        "srcip": "172.17.131.81",
+        "srcuser": "michael.davis",
+        "tty": "dovecot",
+        "uid": "0"
+      },
+      "decoder": {
+        "name": "pam"
+      },
+      "full_log": "Jan 15 12:21:45 mail auth: pam_unix(dovecot:auth): authentication failure; logname= uid=0 euid=0 tty=dovecot ruser=michael.davis rhost=172.17.131.81  user=michael.davis",
+      "id": "1686182545.10422",
+      "input": {
+        "type": "log"
+      },
+      "location": "/var/log/auth.log",
+      "manager": {
+        "name": "wazuh.manager"
+      },
+      "predecoder": {
+        "hostname": "mail",
+        "program_name": "auth",
+        "timestamp": "Jan 15 12:21:45"
+      },
+      "previous_output": "Jan 15 12:21:41 mail auth: pam_unix(dovecot:auth): authentication failure; logname= uid=0 euid=0 tty=dovecot ruser=michael.davis rhost=172.17.131.81  user=michael.davis\nJan 15 12:21:36 mail auth: pam_unix(dovecot:auth): authentication failure; logname= uid=0 euid=0 tty=dovecot ruser=michael.davis rhost=172.17.131.81  user=michael.davis\nJan 15 12:21:32 mail auth: pam_unix(dovecot:auth): authentication failure; logname= uid=0 euid=0 tty=dovecot ruser=michael.davis rhost=172.17.131.81  user=michael.davis\nJan 15 12:21:28 mail auth: pam_unix(dovecot:auth): authentication failure; logname= uid=0 euid=0 tty=dovecot ruser=michael.davis rhost=172.17.131.81  user=michael.davis\nJan 15 12:21:25 mail auth: pam_unix(dovecot:auth): authentication failure; logname= uid=0 euid=0 tty=dovecot ruser=michael.davis rhost=172.17.131.81  user=michael.davis\nJan 15 12:21:17 mail auth: pam_unix(dovecot:auth): authentication failure; logname= uid=0 euid=0 tty=dovecot ruser=michael.davis rhost=172.17.131.81  user=michael.davis\nJan 15 12:21:09 mail auth: pam_unix(dovecot:auth): authentication failure; logname= uid=0 euid=0 tty=dovecot ruser=michael.davis rhost=172.17.131.81  user=michael.davis",
+      "rule": {
+        "description": "PAM: Multiple failed logins in a small period of time.",
+        "firedtimes": 1,
+        "frequency": 8,
+        "gdpr": [
+          "IV_35.7.d",
+          "IV_32.2"
+        ],
+        "gpg13": [
+          "7.8"
+        ],
+        "groups": [
+          "pam",
+          "syslog",
+          "authentication_failures"
+        ],
+        "hipaa": [
+          "164.312.b"
+        ],
+        "id": "5551",
+        "level": 10,
+        "mail": false,
+        "mitre": {
+          "id": [
+            "T1110"
+          ],
+          "tactic": [
+            "Credential Access"
+          ],
+          "technique": [
+            "Brute Force"
+          ]
+        },
+        "nist_800_53": [
+          "AU.14",
+          "AC.7",
+          "SI.4"
+        ],
+        "pci_dss": [
+          "10.2.4",
+          "10.2.5",
+          "11.4"
+        ],
+        "tsc": [
+          "CC6.1",
+          "CC6.8",
+          "CC7.2",
+          "CC7.3"
+        ]
+      }
+    },
+    "scenario": "fox"
+  },
+  "wazuh:5706": {
+    "member": "data/raw/ait_ads/fox_wazuh.json",
+    "object_position": 35625,
+    "raw": {
+      "@timestamp": "2022-01-18T12:17:15.000000Z",
+      "agent": {
+        "id": "1",
+        "ip": "10.35.33.111",
+        "name": "wazuh-client"
+      },
+      "data": {
+        "srcip": "172.17.130.196",
+        "srcport": "55898"
+      },
+      "decoder": {
+        "name": "sshd",
+        "parent": "sshd"
+      },
+      "full_log": "Jan 18 12:17:15 internal-share sshd[28182]: Did not receive identification string from 172.17.130.196 port 55898",
+      "id": "1686441476.7001731",
+      "input": {
+        "type": "log"
+      },
+      "location": "/var/log/auth.log",
+      "manager": {
+        "name": "wazuh.manager"
+      },
+      "predecoder": {
+        "hostname": "internal-share",
+        "program_name": "sshd",
+        "timestamp": "Jan 18 12:17:15"
+      },
+      "rule": {
+        "description": "sshd: insecure connection attempt (scan).",
+        "firedtimes": 2,
+        "gdpr": [
+          "IV_35.7.d"
+        ],
+        "gpg13": [
+          "4.12"
+        ],
+        "groups": [
+          "syslog",
+          "sshd",
+          "recon"
+        ],
+        "id": "5706",
+        "level": 6,
+        "mail": false,
+        "mitre": {
+          "id": [
+            "T1021.004"
+          ],
+          "tactic": [
+            "Lateral Movement"
+          ],
+          "technique": [
+            "SSH"
+          ]
+        },
+        "nist_800_53": [
+          "SI.4"
+        ],
+        "pci_dss": [
+          "11.4"
+        ],
+        "tsc": [
+          "CC6.1",
+          "CC6.8",
+          "CC7.2",
+          "CC7.3"
+        ]
+      }
+    },
+    "scenario": "fox"
+  },
+  "wazuh:5715": {
+    "member": "data/raw/ait_ads/fox_wazuh.json",
+    "object_position": 246,
+    "raw": {
+      "@timestamp": "2022-01-15T06:53:50.000000Z",
+      "agent": {
+        "id": "18",
+        "ip": "172.17.131.81",
+        "name": "wazuh-client"
+      },
+      "data": {
+        "dstuser": "phopkins",
+        "srcip": "10.35.35.202",
+        "srcport": "55218"
+      },
+      "decoder": {
+        "name": "sshd",
+        "parent": "sshd"
+      },
+      "full_log": "Jan 15 06:53:50 mail sshd[9296]: Accepted publickey for phopkins from 10.35.35.202 port 55218 ssh2: RSA SHA256:8wFbiaYPevKS/wYKnePO20v0iymTcrRh4Kr+1uRS1UM",
+      "id": "1686162869.314388",
+      "input": {
+        "type": "log"
+      },
+      "location": "/var/log/auth.log",
+      "manager": {
+        "name": "wazuh.manager"
+      },
+      "predecoder": {
+        "hostname": "mail",
+        "program_name": "sshd",
+        "timestamp": "Jan 15 06:53:50"
+      },
+      "rule": {
+        "description": "sshd: authentication success.",
+        "firedtimes": 1,
+        "gdpr": [
+          "IV_32.2"
+        ],
+        "gpg13": [
+          "7.1",
+          "7.2"
+        ],
+        "groups": [
+          "syslog",
+          "sshd",
+          "authentication_success"
+        ],
+        "hipaa": [
+          "164.312.b"
+        ],
+        "id": "5715",
+        "level": 3,
+        "mail": false,
+        "mitre": {
+          "id": [
+            "T1078",
+            "T1021"
+          ],
+          "tactic": [
+            "Defense Evasion",
+            "Persistence",
+            "Privilege Escalation",
+            "Initial Access",
+            "Lateral Movement"
+          ],
+          "technique": [
+            "Valid Accounts",
+            "Remote Services"
+          ]
+        },
+        "nist_800_53": [
+          "AU.14",
+          "AC.7"
+        ],
+        "pci_dss": [
+          "10.2.5"
+        ],
+        "tsc": [
+          "CC6.8",
+          "CC7.2",
+          "CC7.3"
+        ]
+      }
+    },
+    "scenario": "fox"
+  },
+  "wazuh:80730": {
+    "member": "data/raw/ait_ads/fox_wazuh.json",
+    "object_position": 89,
+    "raw": {
+      "@timestamp": "2022-01-15T06:13:01.000000Z",
+      "agent": {
+        "id": "20",
+        "ip": "172.17.130.37",
+        "name": "wazuh-client"
+      },
+      "data": {
+        "audit": {
+          "auid": "4294967295",
+          "command": "apparmor_parser",
+          "euid": "0",
+          "exe": "/sbin/apparmor_parser",
+          "gid": "0",
+          "id": "500",
+          "pid": "18057",
+          "session": "4294967295",
+          "type": "AVC",
+          "uid": "0"
+        }
+      },
+      "decoder": {
+        "name": "auditd"
+      },
+      "full_log": "type=AVC msg=audit(1642227181.529:500): apparmor=\"STATUS\" operation=\"profile_replace\" info=\"same as current profile, skipping\" profile=\"unconfined\" name=\"/usr/lib/NetworkManager/nm-dhcp-client.action\" pid=18057 comm=\"apparmor_parser\" type=SYSCALL msg=audit(1642227181.529:500): arch=c000003e syscall=1 success=yes exit=24993 a0=6 a1=55bd545a6550 a2=61a1 a3=0 items=0 ppid=18056 pid=18057 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=pts0 ses=4294967295 comm=\"apparmor_parser\" exe=\"/sbin/apparmor_parser\" key=(null) type=PROCTITLE msg=audit(1642227181.529:500): proctitle=61707061726D6F725F706172736572002D72002D54002D57002F6574632F61707061726D6F722E642F7362696E2E6468636C69656E74",
+      "id": "1686160422.164080",
+      "input": {
+        "type": "log"
+      },
+      "location": "/var/log/audit/audit.log",
+      "manager": {
+        "name": "wazuh.manager"
+      },
+      "rule": {
+        "description": "Auditd: SELinux permission check.",
+        "firedtimes": 2,
+        "gdpr": [
+          "IV_30.1.g",
+          "IV_35.7.d"
+        ],
+        "groups": [
+          "audit",
+          "audit_selinux"
+        ],
+        "hipaa": [
+          "164.312.b"
+        ],
+        "id": "80730",
+        "level": 3,
+        "mail": false,
+        "nist_800_53": [
+          "AU.6"
+        ],
+        "pci_dss": [
+          "10.6.1"
+        ],
+        "tsc": [
+          "CC7.2",
+          "CC7.3"
+        ]
+      }
+    },
+    "scenario": "fox"
+  },
+  "wazuh:86601": {
+    "member": "data/raw/ait_ads/fox_wazuh.json",
+    "object_position": 21,
+    "raw": {
+      "@timestamp": "2022-01-15T03:45:39.681006Z",
+      "agent": {
+        "id": "29",
+        "ip": "10.35.32.1",
+        "name": "wazuh-client"
+      },
+      "data": {
+        "alert": {
+          "action": "allowed",
+          "category": "Not Suspicious Traffic",
+          "gid": "1",
+          "metadata": {
+            "created_at": [
+              "2011_08_31"
+            ],
+            "former_category": [
+              "POLICY"
+            ],
+            "updated_at": [
+              "2020_04_22"
+            ]
+          },
+          "rev": "6",
+          "severity": "3",
+          "signature": "ET POLICY GNU/Linux APT User-Agent Outbound likely related to package management",
+          "signature_id": "2013504"
+        },
+        "app_proto": "http",
+        "dest_ip": "91.189.95.85",
+        "dest_port": "80",
+        "event_type": "alert",
+        "flow": {
+          "bytes_toclient": "449",
+          "bytes_toserver": "508",
+          "pkts_toclient": "3",
+          "pkts_toserver": "4",
+          "start": "2022-01-15T03:45:39.627870+0000"
+        },
+        "flow_id": "124443513033886.000000",
+        "http": {
+          "hostname": "ppa.launchpad.net",
+          "http_method": "GET",
+          "http_user_agent": "Debian APT-HTTP/1.3 (1.6.12ubuntu0.2)",
+          "length": "0",
+          "protocol": "HTTP/1.1",
+          "status": "304",
+          "url": "/oisf/suricata-stable/ubuntu/dists/bionic/InRelease"
+        },
+        "in_iface": "ens3",
+        "proto": "TCP",
+        "src_ip": "192.168.128.4",
+        "src_port": "56852",
+        "timestamp": "2022-01-15T03:45:39.681006+0000",
+        "tx_id": "0"
+      },
+      "decoder": {
+        "name": "json"
+      },
+      "id": "1686151580.93608",
+      "input": {
+        "type": "log"
+      },
+      "location": "/var/log/suricata/eve.json",
+      "manager": {
+        "name": "wazuh.manager"
+      },
+      "rule": {
+        "description": "Suricata: Alert - ET POLICY GNU/Linux APT User-Agent Outbound likely related to package management",
+        "firedtimes": 1,
+        "groups": [
+          "ids",
+          "suricata"
+        ],
+        "id": "86601",
+        "level": 3,
+        "mail": false
+      }
+    },
+    "scenario": "fox"
+  },
+  "wazuh:9701": {
+    "member": "data/raw/ait_ads/fox_wazuh.json",
+    "object_position": 145,
+    "raw": {
+      "@timestamp": "2022-01-15T06:26:59.000000Z",
+      "agent": {
+        "id": "18",
+        "ip": "172.17.131.81",
+        "name": "wazuh-client"
+      },
+      "decoder": {
+        "name": "dovecot",
+        "parent": "dovecot"
+      },
+      "full_log": "Jan 15 06:26:59 mail dovecot: imap-login: Login: user=<daniel.morgan>, method=PLAIN, rip=172.17.131.81, lip=172.17.131.81, mpid=9147, TLS, session=<AaW8AZnV5LmsEYNR>",
+      "id": "1686161260.233003",
+      "input": {
+        "type": "log"
+      },
+      "location": "/var/log/mail.info",
+      "manager": {
+        "name": "wazuh.manager"
+      },
+      "predecoder": {
+        "hostname": "mail",
+        "program_name": "dovecot",
+        "timestamp": "Jan 15 06:26:59"
+      },
+      "rule": {
+        "description": "Dovecot Authentication Success.",
+        "firedtimes": 1,
+        "gdpr": [
+          "IV_32.2"
+        ],
+        "gpg13": [
+          "7.1",
+          "7.2"
+        ],
+        "groups": [
+          "dovecot",
+          "authentication_success"
+        ],
+        "hipaa": [
+          "164.312.b"
+        ],
+        "id": "9701",
+        "level": 3,
+        "mail": false,
+        "mitre": {
+          "id": [
+            "T1078"
+          ],
+          "tactic": [
+            "Defense Evasion",
+            "Persistence",
+            "Privilege Escalation",
+            "Initial Access"
+          ],
+          "technique": [
+            "Valid Accounts"
+          ]
+        },
+        "nist_800_53": [
+          "AU.14",
+          "AC.7"
+        ],
+        "pci_dss": [
+          "10.2.5"
+        ],
+        "tsc": [
+          "CC6.8",
+          "CC7.2",
+          "CC7.3"
+        ]
+      }
+    },
+    "scenario": "fox"
+  },
+  "wazuh:9705": {
+    "member": "data/raw/ait_ads/fox_wazuh.json",
+    "object_position": 1064,
+    "raw": {
+      "@timestamp": "2022-01-15T08:57:17.000000Z",
+      "agent": {
+        "id": "8",
+        "ip": "192.168.128.195",
+        "name": "wazuh-client"
+      },
+      "data": {
+        "dstip": "192.168.131.228",
+        "srcip": "192.168.131.228",
+        "srcuser": "<john.hammond>"
+      },
+      "decoder": {
+        "name": "dovecot",
+        "parent": "dovecot"
+      },
+      "full_log": "Jan 15 08:57:17 whittaker-mail dovecot: imap-login: Disconnected (auth failed, 1 attempts in 5 secs): user=<john.hammond>, method=PLAIN, rip=192.168.131.228, lip=192.168.131.228, TLS, session=<Ozr1GpvVdpvAqIPk>",
+      "id": "1686170277.801583",
+      "input": {
+        "type": "log"
+      },
+      "location": "/var/log/mail.info",
+      "manager": {
+        "name": "wazuh.manager"
+      },
+      "predecoder": {
+        "hostname": "whittaker-mail",
+        "program_name": "dovecot",
+        "timestamp": "Jan 15 08:57:17"
+      },
+      "rule": {
+        "description": "Dovecot Invalid User Login Attempt.",
+        "firedtimes": 1,
+        "gdpr": [
+          "IV_35.7.d",
+          "IV_32.2"
+        ],
+        "gpg13": [
+          "7.1"
+        ],
+        "groups": [
+          "dovecot",
+          "invalid_login",
+          "authentication_failed"
+        ],
+        "hipaa": [
+          "164.312.b"
+        ],
+        "id": "9705",
+        "level": 5,
+        "mail": false,
+        "nist_800_53": [
+          "AU.14",
+          "AC.7"
+        ],
+        "pci_dss": [
+          "10.2.4",
+          "10.2.5"
+        ],
+        "tsc": [
+          "CC6.1",
+          "CC6.8",
+          "CC7.2",
+          "CC7.3"
+        ]
+      }
+    },
+    "scenario": "fox"
+  },
+  "wazuh:9751": {
+    "member": "data/raw/ait_ads/fox_wazuh.json",
+    "object_position": 5574,
+    "raw": {
+      "@timestamp": "2022-01-15T14:14:50.000000Z",
+      "agent": {
+        "id": "18",
+        "ip": "172.17.131.81",
+        "name": "wazuh-client"
+      },
+      "data": {
+        "dstip": "172.17.131.81",
+        "srcip": "172.17.131.81",
+        "srcuser": "<michael.davis>"
+      },
+      "decoder": {
+        "name": "dovecot",
+        "parent": "dovecot"
+      },
+      "full_log": "Jan 15 14:14:50 mail dovecot: imap-login: Disconnected (auth failed, 4 attempts in 22 secs): user=<michael.davis>, method=PLAIN, rip=172.17.131.81, lip=172.17.131.81, TLS, session=<U2yUiZ/V4L6sEYNR>",
+      "id": "1686189330.1438832",
+      "input": {
+        "type": "log"
+      },
+      "location": "/var/log/mail.log",
+      "manager": {
+        "name": "wazuh.manager"
+      },
+      "predecoder": {
+        "hostname": "mail",
+        "program_name": "dovecot",
+        "timestamp": "Jan 15 14:14:50"
+      },
+      "previous_output": "Jan 15 14:14:50 mail dovecot: imap-login: Disconnected (auth failed, 4 attempts in 22 secs): user=<michael.davis>, method=PLAIN, rip=172.17.131.81, lip=172.17.131.81, TLS, session=<U2yUiZ/V4L6sEYNR>\nJan 15 14:13:07 mail dovecot: imap-login: Disconnected (auth failed, 3 attempts in 11 secs): user=<michael.davis>, method=PLAIN, rip=172.17.131.81, lip=172.17.131.81, TLS, session=<Up4VhJ/Vzr6sEYNR>\nJan 15 14:13:07 mail dovecot: imap-login: Disconnected (auth failed, 3 attempts in 11 secs): user=<michael.davis>, method=PLAIN, rip=172.17.131.81, lip=172.17.131.81, TLS, session=<Up4VhJ/Vzr6sEYNR>\nJan 15 14:13:07 mail dovecot: imap-login: Disconnected (auth failed, 3 attempts in 11 secs): user=<michael.davis>, method=PLAIN, rip=172.17.131.81, lip=172.17.131.81, TLS, session=<Up4VhJ/Vzr6sEYNR>\nJan 15 14:12:52 mail dovecot: imap-login: Disconnected (auth failed, 4 attempts in 24 secs): user=<michael.davis>, method=PLAIN, rip=172.17.131.81, lip=172.17.131.81, TLS, session=<AI1zgp/VyL6sEYNR>\nJan 15 14:12:52 mail dovecot: imap-login: Disconnected (auth failed, 4 attempts in 24 secs): user=<michael.davis>, method=PLAIN, rip=172.17.131.81, lip=172.17.131.81, TLS, session=<AI1zgp/VyL6sEYNR>\nJan 15 14:12:52 mail dovecot: imap-login: Disconnected (auth failed, 4 attempts in 24 secs): user=<michael.davis>, method=PLAIN, rip=172.17.131.81, lip=172.17.131.81, TLS, session=<AI1zgp/VyL6sEYNR>",
+      "rule": {
+        "description": "Dovecot brute force attack (multiple auth failures).",
+        "firedtimes": 1,
+        "frequency": 8,
+        "gdpr": [
+          "IV_35.7.d",
+          "IV_32.2"
+        ],
+        "gpg13": [
+          "7.1"
+        ],
+        "groups": [
+          "dovecot",
+          "authentication_failures"
+        ],
+        "hipaa": [
+          "164.312.b"
+        ],
+        "id": "9751",
+        "level": 10,
+        "mail": false,
+        "mitre": {
+          "id": [
+            "T1110"
+          ],
+          "tactic": [
+            "Credential Access"
+          ],
+          "technique": [
+            "Brute Force"
+          ]
+        },
+        "nist_800_53": [
+          "AU.14",
+          "AC.7",
+          "SI.4"
+        ],
+        "pci_dss": [
+          "10.2.4",
+          "10.2.5",
+          "11.4"
+        ],
+        "tsc": [
+          "CC6.1",
+          "CC6.8",
+          "CC7.2",
+          "CC7.3"
+        ]
+      }
+    },
+    "scenario": "fox"
+  }
+}

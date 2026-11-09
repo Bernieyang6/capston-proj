@@ -1,0 +1,8 @@
+Parsed 250000 context records
+Parsed 500000 context records
+Parsed 750000 context records
+Parsed 1000000 context records
+Parsed 1250000 context records
+Parsed 1500000 context records
+Parsed 1750000 context records
+Built {'auth': 40, 'network': 38, 'dynamics': 63} matched triplets 2327

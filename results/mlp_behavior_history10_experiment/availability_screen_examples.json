@@ -1,0 +1,1658 @@
+{
+  "fox/aminer/auth_outcome": {
+    "member": "data/raw/ait_ads/fox_aminer.json",
+    "object_position": 405,
+    "raw": {
+      "AnalysisComponent": {
+        "AnalysisComponentIdentifier": 3,
+        "AnalysisComponentType": "NewMatchPathDetector",
+        "AnalysisComponentName": "AMiner: New event type.",
+        "Message": "New path(es) detected",
+        "PersistenceFileName": "nmpd",
+        "TrainingMode": true,
+        "AffectedLogAtomPaths": [
+          "/model/type/user_auth",
+          "/model/type/user_auth/msg1_str",
+          "/model/type/user_auth/audit_str",
+          "/model/type/user_auth/time",
+          "/model/type/user_auth/colon_str",
+          "/model/type/user_auth/id",
+          "/model/type/user_auth/pid_str",
+          "/model/type/user_auth/pid",
+          "/model/type/user_auth/uid_str",
+          "/model/type/user_auth/uid",
+          "/model/type/user_auth/auid_str",
+          "/model/type/user_auth/auid",
+          "/model/type/user_auth/ses_str",
+          "/model/type/user_auth/ses",
+          "/model/type/user_auth/msg2_str",
+          "/model/type/user_auth/msg2",
+          "/model/type/user_auth/fm/acct",
+          "/model/type/user_auth/opt",
+          "/model/type/user_auth/terminal_str",
+          "/model/type/user_auth/terminal",
+          "/model/type/user_auth/res_str",
+          "/model/type/user_auth/res",
+          "/model/type/user_auth/opt/opt_seq",
+          "/model/type/user_auth/opt/opt_seq/exe_str",
+          "/model/type/user_auth/opt/opt_seq/exe",
+          "/model/type/user_auth/opt/opt_seq/hostname_str",
+          "/model/type/user_auth/opt/opt_seq/hostname",
+          "/model/type/user_auth/opt/opt_seq/addr_str",
+          "/model/type/user_auth/opt/opt_seq/addr",
+          "/model/type/user_auth/fm/acct/acct_str",
+          "/model/type/user_auth/fm/acct/acct"
+        ]
+      },
+      "LogData": {
+        "RawLogData": [
+          "type=USER_AUTH msg=audit(1642228019.416:2022): pid=9145 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:authentication acct=\"daniel.morgan\" exe=\"/usr/lib/dovecot/auth\" hostname=172.17.131.81 addr=172.17.131.81 terminal=dovecot res=success'"
+        ],
+        "Timestamps": [
+          1642228019.42
+        ],
+        "DetectionTimestamp": [
+          1642228019.42
+        ],
+        "LogLinesCount": 1,
+        "LogResources": [
+          "/var/log/audit/audit.log"
+        ]
+      },
+      "AMiner": {
+        "ID": "172.17.131.81"
+      }
+    }
+  },
+  "fox/wazuh/auth_outcome": {
+    "member": "data/raw/ait_ads/fox_wazuh.json",
+    "object_position": 145,
+    "raw": {
+      "predecoder": {
+        "hostname": "mail",
+        "program_name": "dovecot",
+        "timestamp": "Jan 15 06:26:59"
+      },
+      "agent": {
+        "ip": "172.17.131.81",
+        "name": "wazuh-client",
+        "id": "18"
+      },
+      "manager": {
+        "name": "wazuh.manager"
+      },
+      "rule": {
+        "mail": false,
+        "level": 3,
+        "pci_dss": [
+          "10.2.5"
+        ],
+        "hipaa": [
+          "164.312.b"
+        ],
+        "tsc": [
+          "CC6.8",
+          "CC7.2",
+          "CC7.3"
+        ],
+        "description": "Dovecot Authentication Success.",
+        "groups": [
+          "dovecot",
+          "authentication_success"
+        ],
+        "nist_800_53": [
+          "AU.14",
+          "AC.7"
+        ],
+        "gdpr": [
+          "IV_32.2"
+        ],
+        "firedtimes": 1,
+        "mitre": {
+          "technique": [
+            "Valid Accounts"
+          ],
+          "id": [
+            "T1078"
+          ],
+          "tactic": [
+            "Defense Evasion",
+            "Persistence",
+            "Privilege Escalation",
+            "Initial Access"
+          ]
+        },
+        "id": "9701",
+        "gpg13": [
+          "7.1",
+          "7.2"
+        ]
+      },
+      "decoder": {
+        "parent": "dovecot",
+        "name": "dovecot"
+      },
+      "full_log": "Jan 15 06:26:59 mail dovecot: imap-login: Login: user=<daniel.morgan>, method=PLAIN, rip=172.17.131.81, lip=172.17.131.81, mpid=9147, TLS, session=<AaW8AZnV5LmsEYNR>",
+      "input": {
+        "type": "log"
+      },
+      "@timestamp": "2022-01-15T06:26:59.000000Z",
+      "location": "/var/log/mail.info",
+      "id": "1686161260.233003"
+    }
+  },
+  "fox/wazuh/command": {
+    "member": "data/raw/ait_ads/fox_wazuh.json",
+    "object_position": 273,
+    "raw": {
+      "predecoder": {
+        "hostname": "intranet-server",
+        "program_name": "sudo",
+        "timestamp": "Jan 15 07:10:08"
+      },
+      "agent": {
+        "ip": "10.35.35.206",
+        "name": "wazuh-client",
+        "id": "27"
+      },
+      "manager": {
+        "name": "wazuh.manager"
+      },
+      "data": {
+        "srcuser": "phopkins",
+        "dstuser": "root",
+        "tty": "pts/0",
+        "pwd": "/home/phopkins",
+        "command": "/usr/bin/tail /var/log/syslog"
+      },
+      "rule": {
+        "firedtimes": 1,
+        "mail": false,
+        "level": 4,
+        "description": "First time user executed sudo.",
+        "groups": [
+          "syslog",
+          "sudo"
+        ],
+        "mitre": {
+          "technique": [
+            "Sudo and Sudo Caching"
+          ],
+          "id": [
+            "T1548.003"
+          ],
+          "tactic": [
+            "Privilege Escalation",
+            "Defense Evasion"
+          ]
+        },
+        "id": "5403"
+      },
+      "decoder": {
+        "parent": "sudo",
+        "name": "sudo",
+        "ftscomment": "First time user executed the sudo command"
+      },
+      "full_log": "Jan 15 07:10:08 intranet-server sudo: phopkins : TTY=pts/0 ; PWD=/home/phopkins ; USER=root ; COMMAND=/usr/bin/tail /var/log/syslog",
+      "input": {
+        "type": "log"
+      },
+      "@timestamp": "2022-01-15T07:10:08.000000Z",
+      "location": "/var/log/auth.log",
+      "id": "1686163847.339755"
+    }
+  },
+  "harrison/aminer/auth_outcome": {
+    "member": "data/raw/ait_ads/harrison_aminer.json",
+    "object_position": 190,
+    "raw": {
+      "AnalysisComponent": {
+        "AnalysisComponentIdentifier": 3,
+        "AnalysisComponentType": "NewMatchPathDetector",
+        "AnalysisComponentName": "AMiner: New event type.",
+        "Message": "New path(es) detected",
+        "PersistenceFileName": "nmpd",
+        "TrainingMode": true,
+        "AffectedLogAtomPaths": [
+          "/model/type/user_auth",
+          "/model/type/user_auth/msg1_str",
+          "/model/type/user_auth/audit_str",
+          "/model/type/user_auth/time",
+          "/model/type/user_auth/colon_str",
+          "/model/type/user_auth/id",
+          "/model/type/user_auth/pid_str",
+          "/model/type/user_auth/pid",
+          "/model/type/user_auth/uid_str",
+          "/model/type/user_auth/uid",
+          "/model/type/user_auth/auid_str",
+          "/model/type/user_auth/auid",
+          "/model/type/user_auth/ses_str",
+          "/model/type/user_auth/ses",
+          "/model/type/user_auth/msg2_str",
+          "/model/type/user_auth/msg2",
+          "/model/type/user_auth/fm/acct",
+          "/model/type/user_auth/opt",
+          "/model/type/user_auth/terminal_str",
+          "/model/type/user_auth/terminal",
+          "/model/type/user_auth/res_str",
+          "/model/type/user_auth/res",
+          "/model/type/user_auth/opt/opt_seq",
+          "/model/type/user_auth/opt/opt_seq/exe_str",
+          "/model/type/user_auth/opt/opt_seq/exe",
+          "/model/type/user_auth/opt/opt_seq/hostname_str",
+          "/model/type/user_auth/opt/opt_seq/hostname",
+          "/model/type/user_auth/opt/opt_seq/addr_str",
+          "/model/type/user_auth/opt/opt_seq/addr",
+          "/model/type/user_auth/fm/acct/acct_str",
+          "/model/type/user_auth/fm/acct/acct"
+        ]
+      },
+      "LogData": {
+        "RawLogData": [
+          "type=USER_AUTH msg=audit(1643952563.191:1227): pid=8615 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:authentication acct=\"joann.moreno\" exe=\"/usr/lib/dovecot/auth\" hostname=10.237.2.255 addr=10.237.2.255 terminal=dovecot res=success'"
+        ],
+        "Timestamps": [
+          1643952563.19
+        ],
+        "DetectionTimestamp": [
+          1643952563.19
+        ],
+        "LogLinesCount": 1,
+        "LogResources": [
+          "/var/log/audit/audit.log"
+        ]
+      },
+      "AMiner": {
+        "ID": "10.237.2.255"
+      }
+    }
+  },
+  "harrison/wazuh/auth_outcome": {
+    "member": "data/raw/ait_ads/harrison_wazuh.json",
+    "object_position": 4965,
+    "raw": {
+      "predecoder": {
+        "hostname": "mail",
+        "program_name": "dovecot",
+        "timestamp": "Feb  4 05:29:23"
+      },
+      "agent": {
+        "ip": "10.237.2.255",
+        "name": "wazuh-client",
+        "id": "22"
+      },
+      "manager": {
+        "name": "wazuh.manager"
+      },
+      "rule": {
+        "mail": false,
+        "level": 3,
+        "pci_dss": [
+          "10.2.5"
+        ],
+        "hipaa": [
+          "164.312.b"
+        ],
+        "tsc": [
+          "CC6.8",
+          "CC7.2",
+          "CC7.3"
+        ],
+        "description": "Dovecot Authentication Success.",
+        "groups": [
+          "dovecot",
+          "authentication_success"
+        ],
+        "nist_800_53": [
+          "AU.14",
+          "AC.7"
+        ],
+        "gdpr": [
+          "IV_32.2"
+        ],
+        "firedtimes": 1,
+        "mitre": {
+          "technique": [
+            "Valid Accounts"
+          ],
+          "id": [
+            "T1078"
+          ],
+          "tactic": [
+            "Defense Evasion",
+            "Persistence",
+            "Privilege Escalation",
+            "Initial Access"
+          ]
+        },
+        "id": "9701",
+        "gpg13": [
+          "7.1",
+          "7.2"
+        ]
+      },
+      "decoder": {
+        "parent": "dovecot",
+        "name": "dovecot"
+      },
+      "full_log": "Feb  4 05:29:23 mail dovecot: imap-login: Login: user=<joann.moreno>, method=PLAIN, rip=10.237.2.255, lip=10.237.2.255, mpid=8617, TLS, session=<bD2OiCrX1MYK7QL/>",
+      "input": {
+        "type": "log"
+      },
+      "@timestamp": "2022-02-04T05:29:23.000000Z",
+      "location": "/var/log/mail.info",
+      "id": "1686672820.6888865"
+    }
+  },
+  "harrison/wazuh/command": {
+    "member": "data/raw/ait_ads/harrison_wazuh.json",
+    "object_position": 570685,
+    "raw": {
+      "predecoder": {
+        "hostname": "intranet-server",
+        "program_name": "sudo",
+        "timestamp": "Feb  8 08:36:54"
+      },
+      "agent": {
+        "ip": "192.168.131.215",
+        "name": "wazuh-client",
+        "id": "21"
+      },
+      "manager": {
+        "name": "wazuh.manager"
+      },
+      "data": {
+        "srcuser": "jward",
+        "dstuser": "root",
+        "tty": "pts/0",
+        "pwd": "/var/www/intranet.mannsmith.harrison.com/wp-content/uploads/2022/02",
+        "command": "list"
+      },
+      "rule": {
+        "firedtimes": 1,
+        "mail": false,
+        "level": 4,
+        "description": "First time user executed sudo.",
+        "groups": [
+          "syslog",
+          "sudo"
+        ],
+        "mitre": {
+          "technique": [
+            "Sudo and Sudo Caching"
+          ],
+          "id": [
+            "T1548.003"
+          ],
+          "tactic": [
+            "Privilege Escalation",
+            "Defense Evasion"
+          ]
+        },
+        "id": "5403"
+      },
+      "decoder": {
+        "parent": "sudo",
+        "name": "sudo",
+        "ftscomment": "First time user executed the sudo command"
+      },
+      "full_log": "Feb  8 08:36:54 intranet-server sudo:    jward : TTY=pts/0 ; PWD=/var/www/intranet.mannsmith.harrison.com/wp-content/uploads/2022/02 ; USER=root ; COMMAND=list",
+      "input": {
+        "type": "log"
+      },
+      "@timestamp": "2022-02-08T08:36:54.000000Z",
+      "location": "/var/log/auth.log",
+      "id": "1687029672.312097648"
+    }
+  },
+  "russellmitchell/aminer/auth_outcome": {
+    "member": "data/raw/ait_ads/russellmitchell_aminer.json",
+    "object_position": 265,
+    "raw": {
+      "AnalysisComponent": {
+        "AnalysisComponentIdentifier": 3,
+        "AnalysisComponentType": "NewMatchPathDetector",
+        "AnalysisComponentName": "AMiner: New event type.",
+        "Message": "New path(es) detected",
+        "PersistenceFileName": "nmpd",
+        "TrainingMode": true,
+        "AffectedLogAtomPaths": [
+          "/model/type/user_auth",
+          "/model/type/user_auth/msg1_str",
+          "/model/type/user_auth/audit_str",
+          "/model/type/user_auth/time",
+          "/model/type/user_auth/colon_str",
+          "/model/type/user_auth/id",
+          "/model/type/user_auth/pid_str",
+          "/model/type/user_auth/pid",
+          "/model/type/user_auth/uid_str",
+          "/model/type/user_auth/uid",
+          "/model/type/user_auth/auid_str",
+          "/model/type/user_auth/auid",
+          "/model/type/user_auth/ses_str",
+          "/model/type/user_auth/ses",
+          "/model/type/user_auth/msg2_str",
+          "/model/type/user_auth/msg2",
+          "/model/type/user_auth/fm/acct",
+          "/model/type/user_auth/opt",
+          "/model/type/user_auth/terminal_str",
+          "/model/type/user_auth/terminal",
+          "/model/type/user_auth/res_str",
+          "/model/type/user_auth/res",
+          "/model/type/user_auth/opt/opt_seq",
+          "/model/type/user_auth/opt/opt_seq/exe_str",
+          "/model/type/user_auth/opt/opt_seq/exe",
+          "/model/type/user_auth/opt/opt_seq/hostname_str",
+          "/model/type/user_auth/opt/opt_seq/hostname",
+          "/model/type/user_auth/opt/opt_seq/addr_str",
+          "/model/type/user_auth/opt/opt_seq/addr",
+          "/model/type/user_auth/fm/acct/acct_str",
+          "/model/type/user_auth/fm/acct/acct"
+        ]
+      },
+      "LogData": {
+        "RawLogData": [
+          "type=USER_AUTH msg=audit(1642746620.929:1467): pid=8461 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:authentication acct=\"toby.white\" exe=\"/usr/lib/dovecot/auth\" hostname=172.19.130.4 addr=172.19.130.4 terminal=dovecot res=success'"
+        ],
+        "Timestamps": [
+          1642746620.93
+        ],
+        "DetectionTimestamp": [
+          1642746620.93
+        ],
+        "LogLinesCount": 1,
+        "LogResources": [
+          "/var/log/audit/audit.log"
+        ]
+      },
+      "AMiner": {
+        "ID": "172.19.130.4"
+      }
+    }
+  },
+  "russellmitchell/wazuh/auth_outcome": {
+    "member": "data/raw/ait_ads/russellmitchell_wazuh.json",
+    "object_position": 80,
+    "raw": {
+      "predecoder": {
+        "hostname": "davey-mail",
+        "program_name": "dovecot",
+        "timestamp": "Jan 21 05:20:17"
+      },
+      "agent": {
+        "ip": "192.168.231.56",
+        "name": "wazuh-client",
+        "id": "8"
+      },
+      "manager": {
+        "name": "wazuh.manager"
+      },
+      "rule": {
+        "mail": false,
+        "level": 3,
+        "pci_dss": [
+          "10.2.5"
+        ],
+        "hipaa": [
+          "164.312.b"
+        ],
+        "tsc": [
+          "CC6.8",
+          "CC7.2",
+          "CC7.3"
+        ],
+        "description": "Dovecot Authentication Success.",
+        "groups": [
+          "dovecot",
+          "authentication_success"
+        ],
+        "nist_800_53": [
+          "AU.14",
+          "AC.7"
+        ],
+        "gdpr": [
+          "IV_32.2"
+        ],
+        "firedtimes": 1,
+        "mitre": {
+          "technique": [
+            "Valid Accounts"
+          ],
+          "id": [
+            "T1078"
+          ],
+          "tactic": [
+            "Defense Evasion",
+            "Persistence",
+            "Privilege Escalation",
+            "Initial Access"
+          ]
+        },
+        "id": "9701",
+        "gpg13": [
+          "7.1",
+          "7.2"
+        ]
+      },
+      "decoder": {
+        "parent": "dovecot",
+        "name": "dovecot"
+      },
+      "full_log": "Jan 21 05:20:17 davey-mail dovecot: imap-login: Login: user=<andrea.moss>, method=PLAIN, rip=192.168.231.56, lip=192.168.231.56, mpid=6298, TLS, session=<b8lFxhDWlObAqOc4>",
+      "input": {
+        "type": "log"
+      },
+      "@timestamp": "2022-01-21T05:20:17.000000Z",
+      "location": "/var/log/mail.info",
+      "id": "1685734448.58517"
+    }
+  },
+  "russellmitchell/wazuh/command": {
+    "member": "data/raw/ait_ads/russellmitchell_wazuh.json",
+    "object_position": 33190,
+    "raw": {
+      "predecoder": {
+        "hostname": "intranet-server",
+        "program_name": "sudo",
+        "timestamp": "Jan 24 04:37:58"
+      },
+      "agent": {
+        "ip": "10.143.2.4",
+        "name": "wazuh-client",
+        "id": "10"
+      },
+      "manager": {
+        "name": "wazuh.manager"
+      },
+      "data": {
+        "srcuser": "jhall",
+        "dstuser": "root",
+        "tty": "pts/1",
+        "pwd": "/var/www/intranet.smith.russellmitchell.com/wp-content/uploads/2022/01",
+        "command": "list"
+      },
+      "rule": {
+        "mail": false,
+        "level": 3,
+        "pci_dss": [
+          "10.2.5",
+          "10.2.2"
+        ],
+        "hipaa": [
+          "164.312.b"
+        ],
+        "tsc": [
+          "CC6.8",
+          "CC7.2",
+          "CC7.3"
+        ],
+        "description": "Successful sudo to ROOT executed.",
+        "groups": [
+          "syslog",
+          "sudo"
+        ],
+        "nist_800_53": [
+          "AU.14",
+          "AC.7",
+          "AC.6"
+        ],
+        "gdpr": [
+          "IV_32.2"
+        ],
+        "firedtimes": 1,
+        "mitre": {
+          "technique": [
+            "Sudo and Sudo Caching"
+          ],
+          "id": [
+            "T1548.003"
+          ],
+          "tactic": [
+            "Privilege Escalation",
+            "Defense Evasion"
+          ]
+        },
+        "id": "5402",
+        "gpg13": [
+          "7.6",
+          "7.8",
+          "7.13"
+        ]
+      },
+      "decoder": {
+        "parent": "sudo",
+        "name": "sudo",
+        "ftscomment": "First time user executed the sudo command"
+      },
+      "full_log": "Jan 24 04:37:58 intranet-server sudo:    jhall : TTY=pts/1 ; PWD=/var/www/intranet.smith.russellmitchell.com/wp-content/uploads/2022/01 ; USER=root ; COMMAND=list",
+      "input": {
+        "type": "log"
+      },
+      "@timestamp": "2022-01-24T04:37:58.000000Z",
+      "location": "/var/log/auth.log",
+      "id": "1685991109.12215278"
+    }
+  },
+  "santos/aminer/auth_outcome": {
+    "member": "data/raw/ait_ads/santos_aminer.json",
+    "object_position": 175,
+    "raw": {
+      "AnalysisComponent": {
+        "AnalysisComponentIdentifier": 3,
+        "AnalysisComponentType": "NewMatchPathDetector",
+        "AnalysisComponentName": "AMiner: New event type.",
+        "Message": "New path(es) detected",
+        "PersistenceFileName": "nmpd",
+        "TrainingMode": true,
+        "AffectedLogAtomPaths": [
+          "/model/type/user_auth",
+          "/model/type/user_auth/msg1_str",
+          "/model/type/user_auth/audit_str",
+          "/model/type/user_auth/time",
+          "/model/type/user_auth/colon_str",
+          "/model/type/user_auth/id",
+          "/model/type/user_auth/pid_str",
+          "/model/type/user_auth/pid",
+          "/model/type/user_auth/uid_str",
+          "/model/type/user_auth/uid",
+          "/model/type/user_auth/auid_str",
+          "/model/type/user_auth/auid",
+          "/model/type/user_auth/ses_str",
+          "/model/type/user_auth/ses",
+          "/model/type/user_auth/msg2_str",
+          "/model/type/user_auth/msg2",
+          "/model/type/user_auth/fm/acct",
+          "/model/type/user_auth/opt",
+          "/model/type/user_auth/terminal_str",
+          "/model/type/user_auth/terminal",
+          "/model/type/user_auth/res_str",
+          "/model/type/user_auth/res",
+          "/model/type/user_auth/opt/opt_seq",
+          "/model/type/user_auth/opt/opt_seq/exe_str",
+          "/model/type/user_auth/opt/opt_seq/exe",
+          "/model/type/user_auth/opt/opt_seq/hostname_str",
+          "/model/type/user_auth/opt/opt_seq/hostname",
+          "/model/type/user_auth/opt/opt_seq/addr_str",
+          "/model/type/user_auth/opt/opt_seq/addr",
+          "/model/type/user_auth/fm/acct/acct_str",
+          "/model/type/user_auth/fm/acct/acct"
+        ]
+      },
+      "LogData": {
+        "RawLogData": [
+          "type=USER_AUTH msg=audit(1642137860.459:1446): pid=7886 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:authentication acct=\"danny.jarvis\" exe=\"/usr/lib/dovecot/auth\" hostname=172.21.131.50 addr=172.21.131.50 terminal=dovecot res=failed'"
+        ],
+        "Timestamps": [
+          1642137860.46
+        ],
+        "DetectionTimestamp": [
+          1642137860.46
+        ],
+        "LogLinesCount": 1,
+        "LogResources": [
+          "/var/log/audit/audit.log"
+        ]
+      },
+      "AMiner": {
+        "ID": "172.21.131.50"
+      }
+    }
+  },
+  "santos/wazuh/auth_outcome": {
+    "member": "data/raw/ait_ads/santos_wazuh.json",
+    "object_position": 5195,
+    "raw": {
+      "predecoder": {
+        "hostname": "mail",
+        "program_name": "auth",
+        "timestamp": "Jan 14 05:24:18"
+      },
+      "agent": {
+        "ip": "172.21.131.50",
+        "name": "wazuh-client",
+        "id": "22"
+      },
+      "manager": {
+        "name": "wazuh.manager"
+      },
+      "data": {
+        "srcuser": "danny.jarvis",
+        "uid": "0",
+        "srcip": "172.21.131.50",
+        "euid": "0",
+        "dstuser": "danny.jarvis",
+        "tty": "dovecot"
+      },
+      "rule": {
+        "mail": false,
+        "level": 5,
+        "pci_dss": [
+          "10.2.4",
+          "10.2.5"
+        ],
+        "hipaa": [
+          "164.312.b"
+        ],
+        "tsc": [
+          "CC6.1",
+          "CC6.8",
+          "CC7.2",
+          "CC7.3"
+        ],
+        "description": "PAM: User login failed.",
+        "groups": [
+          "pam",
+          "syslog",
+          "authentication_failed"
+        ],
+        "nist_800_53": [
+          "AU.14",
+          "AC.7"
+        ],
+        "gdpr": [
+          "IV_35.7.d",
+          "IV_32.2"
+        ],
+        "firedtimes": 1,
+        "mitre": {
+          "technique": [
+            "Password Guessing"
+          ],
+          "id": [
+            "T1110.001"
+          ],
+          "tactic": [
+            "Credential Access"
+          ]
+        },
+        "id": "5503",
+        "gpg13": [
+          "7.8"
+        ]
+      },
+      "decoder": {
+        "name": "pam"
+      },
+      "full_log": "Jan 14 05:24:18 mail auth: pam_unix(dovecot:auth): authentication failure; logname= uid=0 euid=0 tty=dovecot ruser=danny.jarvis rhost=172.21.131.50  user=danny.jarvis",
+      "input": {
+        "type": "log"
+      },
+      "@timestamp": "2022-01-14T05:24:18.000000Z",
+      "location": "/var/log/auth.log",
+      "id": "1687194844.7605584"
+    }
+  },
+  "santos/wazuh/command": {
+    "member": "data/raw/ait_ads/santos_wazuh.json",
+    "object_position": 88941,
+    "raw": {
+      "predecoder": {
+        "hostname": "mail",
+        "program_name": "sudo",
+        "timestamp": "Jan 16 08:27:38"
+      },
+      "agent": {
+        "ip": "172.21.131.50",
+        "name": "wazuh-client",
+        "id": "22"
+      },
+      "manager": {
+        "name": "wazuh.manager"
+      },
+      "data": {
+        "srcuser": "gmorgan",
+        "dstuser": "root",
+        "tty": "pts/0",
+        "pwd": "/home/gmorgan",
+        "command": "/usr/bin/tail /var/log/syslog"
+      },
+      "rule": {
+        "firedtimes": 1,
+        "mail": false,
+        "level": 4,
+        "description": "First time user executed sudo.",
+        "groups": [
+          "syslog",
+          "sudo"
+        ],
+        "mitre": {
+          "technique": [
+            "Sudo and Sudo Caching"
+          ],
+          "id": [
+            "T1548.003"
+          ],
+          "tactic": [
+            "Privilege Escalation",
+            "Defense Evasion"
+          ]
+        },
+        "id": "5403"
+      },
+      "decoder": {
+        "parent": "sudo",
+        "name": "sudo",
+        "ftscomment": "First time user executed the sudo command"
+      },
+      "full_log": "Jan 16 08:27:38 mail sudo:  gmorgan : TTY=pts/0 ; PWD=/home/gmorgan ; USER=root ; COMMAND=/usr/bin/tail /var/log/syslog",
+      "input": {
+        "type": "log"
+      },
+      "@timestamp": "2022-01-16T08:27:38.000000Z",
+      "location": "/var/log/auth.log",
+      "id": "1687378644.35118047"
+    }
+  },
+  "shaw/aminer/auth_outcome": {
+    "member": "data/raw/ait_ads/shaw_aminer.json",
+    "object_position": 182,
+    "raw": {
+      "AnalysisComponent": {
+        "AnalysisComponentIdentifier": 3,
+        "AnalysisComponentType": "NewMatchPathDetector",
+        "AnalysisComponentName": "AMiner: New event type.",
+        "Message": "New path(es) detected",
+        "PersistenceFileName": "nmpd",
+        "TrainingMode": true,
+        "AffectedLogAtomPaths": [
+          "/model/type/user_auth",
+          "/model/type/user_auth/msg1_str",
+          "/model/type/user_auth/audit_str",
+          "/model/type/user_auth/time",
+          "/model/type/user_auth/colon_str",
+          "/model/type/user_auth/id",
+          "/model/type/user_auth/pid_str",
+          "/model/type/user_auth/pid",
+          "/model/type/user_auth/uid_str",
+          "/model/type/user_auth/uid",
+          "/model/type/user_auth/auid_str",
+          "/model/type/user_auth/auid",
+          "/model/type/user_auth/ses_str",
+          "/model/type/user_auth/ses",
+          "/model/type/user_auth/msg2_str",
+          "/model/type/user_auth/msg2",
+          "/model/type/user_auth/fm/acct",
+          "/model/type/user_auth/opt",
+          "/model/type/user_auth/terminal_str",
+          "/model/type/user_auth/terminal",
+          "/model/type/user_auth/res_str",
+          "/model/type/user_auth/res",
+          "/model/type/user_auth/opt/opt_seq",
+          "/model/type/user_auth/opt/opt_seq/exe_str",
+          "/model/type/user_auth/opt/opt_seq/exe",
+          "/model/type/user_auth/opt/opt_seq/hostname_str",
+          "/model/type/user_auth/opt/opt_seq/hostname",
+          "/model/type/user_auth/opt/opt_seq/addr_str",
+          "/model/type/user_auth/opt/opt_seq/addr",
+          "/model/type/user_auth/fm/acct/acct_str",
+          "/model/type/user_auth/fm/acct/acct"
+        ]
+      },
+      "LogData": {
+        "RawLogData": [
+          "type=USER_AUTH msg=audit(1643089184.904:1240): pid=7193 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:authentication acct=\"howard.palmer\" exe=\"/usr/lib/dovecot/auth\" hostname=172.24.251.90 addr=172.24.251.90 terminal=dovecot res=success'"
+        ],
+        "Timestamps": [
+          1643089184.9
+        ],
+        "DetectionTimestamp": [
+          1643089184.9
+        ],
+        "LogLinesCount": 1,
+        "LogResources": [
+          "/var/log/audit/audit.log"
+        ]
+      },
+      "AMiner": {
+        "ID": "10.38.242.195"
+      }
+    }
+  },
+  "shaw/wazuh/auth_outcome": {
+    "member": "data/raw/ait_ads/shaw_wazuh.json",
+    "object_position": 79,
+    "raw": {
+      "predecoder": {
+        "hostname": "mail",
+        "program_name": "dovecot",
+        "timestamp": "Jan 25 05:39:44"
+      },
+      "agent": {
+        "ip": "10.38.242.195",
+        "name": "wazuh-client",
+        "id": "20"
+      },
+      "manager": {
+        "name": "wazuh.manager"
+      },
+      "rule": {
+        "mail": false,
+        "level": 3,
+        "pci_dss": [
+          "10.2.5"
+        ],
+        "hipaa": [
+          "164.312.b"
+        ],
+        "tsc": [
+          "CC6.8",
+          "CC7.2",
+          "CC7.3"
+        ],
+        "description": "Dovecot Authentication Success.",
+        "groups": [
+          "dovecot",
+          "authentication_success"
+        ],
+        "nist_800_53": [
+          "AU.14",
+          "AC.7"
+        ],
+        "gdpr": [
+          "IV_32.2"
+        ],
+        "firedtimes": 1,
+        "mitre": {
+          "technique": [
+            "Valid Accounts"
+          ],
+          "id": [
+            "T1078"
+          ],
+          "tactic": [
+            "Defense Evasion",
+            "Persistence",
+            "Privilege Escalation",
+            "Initial Access"
+          ]
+        },
+        "id": "9701",
+        "gpg13": [
+          "7.1",
+          "7.2"
+        ]
+      },
+      "decoder": {
+        "parent": "dovecot",
+        "name": "dovecot"
+      },
+      "full_log": "Jan 25 05:39:44 mail dovecot: imap-login: Login: user=<howard.palmer>, method=PLAIN, rip=172.24.251.90, lip=172.24.251.90, mpid=7195, TLS, session=<cSozg2HW0sWsGPta>",
+      "input": {
+        "type": "log"
+      },
+      "@timestamp": "2022-01-25T05:39:44.000000Z",
+      "location": "/var/log/mail.info",
+      "id": "1687783391.58114"
+    }
+  },
+  "shaw/wazuh/command": {
+    "member": "data/raw/ait_ads/shaw_wazuh.json",
+    "object_position": 50078,
+    "raw": {
+      "predecoder": {
+        "hostname": "intranet-server",
+        "program_name": "sudo",
+        "timestamp": "Jan 29 15:21:02"
+      },
+      "agent": {
+        "ip": "192.168.188.179",
+        "name": "wazuh-client",
+        "id": "21"
+      },
+      "manager": {
+        "name": "wazuh.manager"
+      },
+      "data": {
+        "srcuser": "gmarsh",
+        "dstuser": "root",
+        "tty": "pts/0",
+        "pwd": "/var/www/intranet.thomasmurray.shaw.info/wp-content/uploads/2022/01",
+        "command": "list"
+      },
+      "rule": {
+        "firedtimes": 1,
+        "mail": false,
+        "level": 4,
+        "description": "First time user executed sudo.",
+        "groups": [
+          "syslog",
+          "sudo"
+        ],
+        "mitre": {
+          "technique": [
+            "Sudo and Sudo Caching"
+          ],
+          "id": [
+            "T1548.003"
+          ],
+          "tactic": [
+            "Privilege Escalation",
+            "Defense Evasion"
+          ]
+        },
+        "id": "5403"
+      },
+      "decoder": {
+        "parent": "sudo",
+        "name": "sudo",
+        "ftscomment": "First time user executed the sudo command"
+      },
+      "full_log": "Jan 29 15:21:02 intranet-server sudo:   gmarsh : TTY=pts/0 ; PWD=/var/www/intranet.thomasmurray.shaw.info/wp-content/uploads/2022/01 ; USER=root ; COMMAND=list",
+      "input": {
+        "type": "log"
+      },
+      "@timestamp": "2022-01-29T15:21:02.000000Z",
+      "location": "/var/log/auth.log",
+      "id": "1688163870.10471638"
+    }
+  },
+  "wardbeck/aminer/auth_outcome": {
+    "member": "data/raw/ait_ads/wardbeck_aminer.json",
+    "object_position": 232,
+    "raw": {
+      "AnalysisComponent": {
+        "AnalysisComponentIdentifier": 3,
+        "AnalysisComponentType": "NewMatchPathDetector",
+        "AnalysisComponentName": "AMiner: New event type.",
+        "Message": "New path(es) detected",
+        "PersistenceFileName": "nmpd",
+        "TrainingMode": true,
+        "AffectedLogAtomPaths": [
+          "/model/type/user_auth",
+          "/model/type/user_auth/msg1_str",
+          "/model/type/user_auth/audit_str",
+          "/model/type/user_auth/time",
+          "/model/type/user_auth/colon_str",
+          "/model/type/user_auth/id",
+          "/model/type/user_auth/pid_str",
+          "/model/type/user_auth/pid",
+          "/model/type/user_auth/uid_str",
+          "/model/type/user_auth/uid",
+          "/model/type/user_auth/auid_str",
+          "/model/type/user_auth/auid",
+          "/model/type/user_auth/ses_str",
+          "/model/type/user_auth/ses",
+          "/model/type/user_auth/msg2_str",
+          "/model/type/user_auth/msg2",
+          "/model/type/user_auth/fm/acct",
+          "/model/type/user_auth/opt",
+          "/model/type/user_auth/terminal_str",
+          "/model/type/user_auth/terminal",
+          "/model/type/user_auth/res_str",
+          "/model/type/user_auth/res",
+          "/model/type/user_auth/opt/opt_seq",
+          "/model/type/user_auth/opt/opt_seq/exe_str",
+          "/model/type/user_auth/opt/opt_seq/exe",
+          "/model/type/user_auth/opt/opt_seq/hostname_str",
+          "/model/type/user_auth/opt/opt_seq/hostname",
+          "/model/type/user_auth/opt/opt_seq/addr_str",
+          "/model/type/user_auth/opt/opt_seq/addr",
+          "/model/type/user_auth/fm/acct/acct_str",
+          "/model/type/user_auth/fm/acct/acct"
+        ]
+      },
+      "LogData": {
+        "RawLogData": [
+          "type=USER_AUTH msg=audit(1642569504.363:2184): pid=11850 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:authentication acct=\"deborah.hunt\" exe=\"/usr/lib/dovecot/auth\" hostname=10.132.56.171 addr=10.132.56.171 terminal=dovecot res=success'"
+        ],
+        "Timestamps": [
+          1642569504.36
+        ],
+        "DetectionTimestamp": [
+          1642569504.36
+        ],
+        "LogLinesCount": 1,
+        "LogResources": [
+          "/var/log/audit/audit.log"
+        ]
+      },
+      "AMiner": {
+        "ID": "10.132.56.171"
+      }
+    }
+  },
+  "wardbeck/wazuh/auth_outcome": {
+    "member": "data/raw/ait_ads/wardbeck_wazuh.json",
+    "object_position": 178,
+    "raw": {
+      "predecoder": {
+        "hostname": "mail",
+        "program_name": "dovecot",
+        "timestamp": "Jan 19 05:18:24"
+      },
+      "agent": {
+        "ip": "10.132.56.171",
+        "name": "wazuh-client",
+        "id": "25"
+      },
+      "manager": {
+        "name": "wazuh.manager"
+      },
+      "rule": {
+        "mail": false,
+        "level": 3,
+        "pci_dss": [
+          "10.2.5"
+        ],
+        "hipaa": [
+          "164.312.b"
+        ],
+        "tsc": [
+          "CC6.8",
+          "CC7.2",
+          "CC7.3"
+        ],
+        "description": "Dovecot Authentication Success.",
+        "groups": [
+          "dovecot",
+          "authentication_success"
+        ],
+        "nist_800_53": [
+          "AU.14",
+          "AC.7"
+        ],
+        "gdpr": [
+          "IV_32.2"
+        ],
+        "firedtimes": 1,
+        "mitre": {
+          "technique": [
+            "Valid Accounts"
+          ],
+          "id": [
+            "T1078"
+          ],
+          "tactic": [
+            "Defense Evasion",
+            "Persistence",
+            "Privilege Escalation",
+            "Initial Access"
+          ]
+        },
+        "id": "9701",
+        "gpg13": [
+          "7.1",
+          "7.2"
+        ]
+      },
+      "decoder": {
+        "parent": "dovecot",
+        "name": "dovecot"
+      },
+      "full_log": "Jan 19 05:18:24 mail dovecot: imap-login: Login: user=<deborah.hunt>, method=PLAIN, rip=10.132.56.171, lip=10.132.56.171, mpid=11852, TLS, session=<AVzTg+jVHtAKhDir>",
+      "input": {
+        "type": "log"
+      },
+      "@timestamp": "2022-01-19T05:18:24.000000Z",
+      "location": "/var/log/mail.info",
+      "id": "1688390948.186303"
+    }
+  },
+  "wardbeck/wazuh/command": {
+    "member": "data/raw/ait_ads/wardbeck_wazuh.json",
+    "object_position": 36150,
+    "raw": {
+      "predecoder": {
+        "hostname": "intranet-server",
+        "program_name": "sudo",
+        "timestamp": "Jan 21 08:49:32"
+      },
+      "agent": {
+        "ip": "172.21.241.88",
+        "name": "wazuh-client",
+        "id": "12"
+      },
+      "manager": {
+        "name": "wazuh.manager"
+      },
+      "data": {
+        "srcuser": "hwhite",
+        "dstuser": "root",
+        "tty": "pts/0",
+        "pwd": "/home/hwhite",
+        "command": "/usr/bin/tail /var/log/syslog"
+      },
+      "rule": {
+        "firedtimes": 1,
+        "mail": false,
+        "level": 4,
+        "description": "First time user executed sudo.",
+        "groups": [
+          "syslog",
+          "sudo"
+        ],
+        "mitre": {
+          "technique": [
+            "Sudo and Sudo Caching"
+          ],
+          "id": [
+            "T1548.003"
+          ],
+          "tactic": [
+            "Privilege Escalation",
+            "Defense Evasion"
+          ]
+        },
+        "id": "5403"
+      },
+      "decoder": {
+        "parent": "sudo",
+        "name": "sudo",
+        "ftscomment": "First time user executed the sudo command"
+      },
+      "full_log": "Jan 21 08:49:32 intranet-server sudo:   hwhite : TTY=pts/0 ; PWD=/home/hwhite ; USER=root ; COMMAND=/usr/bin/tail /var/log/syslog",
+      "input": {
+        "type": "log"
+      },
+      "@timestamp": "2022-01-21T08:49:32.000000Z",
+      "location": "/var/log/auth.log",
+      "id": "1688576416.5955349"
+    }
+  },
+  "wheeler/aminer/auth_outcome": {
+    "member": "data/raw/ait_ads/wheeler_aminer.json",
+    "object_position": 191,
+    "raw": {
+      "AnalysisComponent": {
+        "AnalysisComponentIdentifier": 3,
+        "AnalysisComponentType": "NewMatchPathDetector",
+        "AnalysisComponentName": "AMiner: New event type.",
+        "Message": "New path(es) detected",
+        "PersistenceFileName": "nmpd",
+        "TrainingMode": true,
+        "AffectedLogAtomPaths": [
+          "/model/type/user_auth",
+          "/model/type/user_auth/msg1_str",
+          "/model/type/user_auth/audit_str",
+          "/model/type/user_auth/time",
+          "/model/type/user_auth/colon_str",
+          "/model/type/user_auth/id",
+          "/model/type/user_auth/pid_str",
+          "/model/type/user_auth/pid",
+          "/model/type/user_auth/uid_str",
+          "/model/type/user_auth/uid",
+          "/model/type/user_auth/auid_str",
+          "/model/type/user_auth/auid",
+          "/model/type/user_auth/ses_str",
+          "/model/type/user_auth/ses",
+          "/model/type/user_auth/msg2_str",
+          "/model/type/user_auth/msg2",
+          "/model/type/user_auth/fm/acct",
+          "/model/type/user_auth/opt",
+          "/model/type/user_auth/terminal_str",
+          "/model/type/user_auth/terminal",
+          "/model/type/user_auth/res_str",
+          "/model/type/user_auth/res",
+          "/model/type/user_auth/opt/opt_seq",
+          "/model/type/user_auth/opt/opt_seq/exe_str",
+          "/model/type/user_auth/opt/opt_seq/exe",
+          "/model/type/user_auth/opt/opt_seq/hostname_str",
+          "/model/type/user_auth/opt/opt_seq/hostname",
+          "/model/type/user_auth/opt/opt_seq/addr_str",
+          "/model/type/user_auth/opt/opt_seq/addr",
+          "/model/type/user_auth/fm/acct/acct_str",
+          "/model/type/user_auth/fm/acct/acct"
+        ]
+      },
+      "LogData": {
+        "RawLogData": [
+          "type=USER_AUTH msg=audit(1643174246.856:2349): pid=15159 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:authentication acct=\"daniel.hopkins\" exe=\"/usr/lib/dovecot/auth\" hostname=10.38.242.195 addr=10.38.242.195 terminal=dovecot res=success'"
+        ],
+        "Timestamps": [
+          1643174246.86
+        ],
+        "DetectionTimestamp": [
+          1643174246.86
+        ],
+        "LogLinesCount": 1,
+        "LogResources": [
+          "/var/log/audit/audit.log"
+        ]
+      },
+      "AMiner": {
+        "ID": "10.38.242.195"
+      }
+    }
+  },
+  "wheeler/wazuh/auth_outcome": {
+    "member": "data/raw/ait_ads/wheeler_wazuh.json",
+    "object_position": 243,
+    "raw": {
+      "predecoder": {
+        "hostname": "mail",
+        "program_name": "dovecot",
+        "timestamp": "Jan 26 05:17:26"
+      },
+      "agent": {
+        "ip": "10.38.242.195",
+        "name": "wazuh-client",
+        "id": "31"
+      },
+      "manager": {
+        "name": "wazuh.manager"
+      },
+      "rule": {
+        "mail": false,
+        "level": 3,
+        "pci_dss": [
+          "10.2.5"
+        ],
+        "hipaa": [
+          "164.312.b"
+        ],
+        "tsc": [
+          "CC6.8",
+          "CC7.2",
+          "CC7.3"
+        ],
+        "description": "Dovecot Authentication Success.",
+        "groups": [
+          "dovecot",
+          "authentication_success"
+        ],
+        "nist_800_53": [
+          "AU.14",
+          "AC.7"
+        ],
+        "gdpr": [
+          "IV_32.2"
+        ],
+        "firedtimes": 8,
+        "mitre": {
+          "technique": [
+            "Valid Accounts"
+          ],
+          "id": [
+            "T1078"
+          ],
+          "tactic": [
+            "Defense Evasion",
+            "Persistence",
+            "Privilege Escalation",
+            "Initial Access"
+          ]
+        },
+        "id": "9701",
+        "gpg13": [
+          "7.1",
+          "7.2"
+        ]
+      },
+      "decoder": {
+        "parent": "dovecot",
+        "name": "dovecot"
+      },
+      "full_log": "Jan 26 05:17:26 mail dovecot: imap-login: Login: user=<daniel.hopkins>, method=PLAIN, rip=10.38.242.195, lip=10.38.242.195, mpid=15165, TLS, session=<O0RKUXXW8ogKJvLD>",
+      "input": {
+        "type": "log"
+      },
+      "@timestamp": "2022-01-26T05:17:26.000000Z",
+      "location": "/var/log/syslog",
+      "id": "1688994081.260453"
+    }
+  },
+  "wheeler/wazuh/command": {
+    "member": "data/raw/ait_ads/wheeler_wazuh.json",
+    "object_position": 598657,
+    "raw": {
+      "predecoder": {
+        "hostname": "intranet-server",
+        "program_name": "sudo",
+        "timestamp": "Jan 30 17:52:07"
+      },
+      "agent": {
+        "ip": "192.168.2.114",
+        "name": "wazuh-client",
+        "id": "32"
+      },
+      "manager": {
+        "name": "wazuh.manager"
+      },
+      "data": {
+        "srcuser": "kford",
+        "dstuser": "root",
+        "tty": "pts/2",
+        "pwd": "/var/www/intranet.flores.wheeler.biz/wp-content/uploads/2022/01",
+        "command": "list"
+      },
+      "rule": {
+        "firedtimes": 1,
+        "mail": false,
+        "level": 4,
+        "description": "First time user executed sudo.",
+        "groups": [
+          "syslog",
+          "sudo"
+        ],
+        "mitre": {
+          "technique": [
+            "Sudo and Sudo Caching"
+          ],
+          "id": [
+            "T1548.003"
+          ],
+          "tactic": [
+            "Privilege Escalation",
+            "Defense Evasion"
+          ]
+        },
+        "id": "5403"
+      },
+      "decoder": {
+        "parent": "sudo",
+        "name": "sudo",
+        "ftscomment": "First time user executed the sudo command"
+      },
+      "full_log": "Jan 30 17:52:07 intranet-server sudo:    kford : TTY=pts/2 ; PWD=/var/www/intranet.flores.wheeler.biz/wp-content/uploads/2022/01 ; USER=root ; COMMAND=list",
+      "input": {
+        "type": "log"
+      },
+      "@timestamp": "2022-01-30T17:52:07.000000Z",
+      "location": "/var/log/auth.log",
+      "id": "1689384963.3531192"
+    }
+  },
+  "wilson/aminer/auth_outcome": {
+    "member": "data/raw/ait_ads/wilson_aminer.json",
+    "object_position": 184,
+    "raw": {
+      "AnalysisComponent": {
+        "AnalysisComponentIdentifier": 3,
+        "AnalysisComponentType": "NewMatchPathDetector",
+        "AnalysisComponentName": "AMiner: New event type.",
+        "Message": "New path(es) detected",
+        "PersistenceFileName": "nmpd",
+        "TrainingMode": true,
+        "AffectedLogAtomPaths": [
+          "/model/type/user_auth",
+          "/model/type/user_auth/msg1_str",
+          "/model/type/user_auth/audit_str",
+          "/model/type/user_auth/time",
+          "/model/type/user_auth/colon_str",
+          "/model/type/user_auth/id",
+          "/model/type/user_auth/pid_str",
+          "/model/type/user_auth/pid",
+          "/model/type/user_auth/uid_str",
+          "/model/type/user_auth/uid",
+          "/model/type/user_auth/auid_str",
+          "/model/type/user_auth/auid",
+          "/model/type/user_auth/ses_str",
+          "/model/type/user_auth/ses",
+          "/model/type/user_auth/msg2_str",
+          "/model/type/user_auth/msg2",
+          "/model/type/user_auth/fm/acct",
+          "/model/type/user_auth/opt",
+          "/model/type/user_auth/terminal_str",
+          "/model/type/user_auth/terminal",
+          "/model/type/user_auth/res_str",
+          "/model/type/user_auth/res",
+          "/model/type/user_auth/opt/opt_seq",
+          "/model/type/user_auth/opt/opt_seq/exe_str",
+          "/model/type/user_auth/opt/opt_seq/exe",
+          "/model/type/user_auth/opt/opt_seq/hostname_str",
+          "/model/type/user_auth/opt/opt_seq/hostname",
+          "/model/type/user_auth/opt/opt_seq/addr_str",
+          "/model/type/user_auth/opt/opt_seq/addr",
+          "/model/type/user_auth/fm/acct/acct_str",
+          "/model/type/user_auth/fm/acct/acct"
+        ]
+      },
+      "LogData": {
+        "RawLogData": [
+          "type=USER_AUTH msg=audit(1643865051.215:1616): pid=11250 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:authentication acct=\"shirley.brooks\" exe=\"/usr/lib/dovecot/auth\" hostname=10.182.193.181 addr=10.182.193.181 terminal=dovecot res=success'"
+        ],
+        "Timestamps": [
+          1643865051.21
+        ],
+        "DetectionTimestamp": [
+          1643865051.21
+        ],
+        "LogLinesCount": 1,
+        "LogResources": [
+          "/var/log/audit/audit.log"
+        ]
+      },
+      "AMiner": {
+        "ID": "10.182.193.181"
+      }
+    }
+  },
+  "wilson/wazuh/auth_outcome": {
+    "member": "data/raw/ait_ads/wilson_wazuh.json",
+    "object_position": 41,
+    "raw": {
+      "predecoder": {
+        "hostname": "lane-mail",
+        "program_name": "dovecot",
+        "timestamp": "Feb  3 05:06:17"
+      },
+      "agent": {
+        "ip": "192.168.226.198",
+        "name": "wazuh-client",
+        "id": "15"
+      },
+      "manager": {
+        "name": "wazuh.manager"
+      },
+      "rule": {
+        "mail": false,
+        "level": 3,
+        "pci_dss": [
+          "10.2.5"
+        ],
+        "hipaa": [
+          "164.312.b"
+        ],
+        "tsc": [
+          "CC6.8",
+          "CC7.2",
+          "CC7.3"
+        ],
+        "description": "Dovecot Authentication Success.",
+        "groups": [
+          "dovecot",
+          "authentication_success"
+        ],
+        "nist_800_53": [
+          "AU.14",
+          "AC.7"
+        ],
+        "gdpr": [
+          "IV_32.2"
+        ],
+        "firedtimes": 1,
+        "mitre": {
+          "technique": [
+            "Valid Accounts"
+          ],
+          "id": [
+            "T1078"
+          ],
+          "tactic": [
+            "Defense Evasion",
+            "Persistence",
+            "Privilege Escalation",
+            "Initial Access"
+          ]
+        },
+        "id": "9701",
+        "gpg13": [
+          "7.1",
+          "7.2"
+        ]
+      },
+      "decoder": {
+        "parent": "dovecot",
+        "name": "dovecot"
+      },
+      "full_log": "Feb  3 05:06:17 lane-mail dovecot: imap-login: Login: user=<shelby.webster>, method=PLAIN, rip=192.168.226.198, lip=192.168.226.198, mpid=5987, TLS, session=<yycXGBbXIN/AqOLG>",
+      "input": {
+        "type": "log"
+      },
+      "@timestamp": "2022-02-03T05:06:17.000000Z",
+      "location": "/var/log/mail.info",
+      "id": "1689689665.15330"
+    }
+  },
+  "wilson/wazuh/command": {
+    "member": "data/raw/ait_ads/wilson_wazuh.json",
+    "object_position": 10958,
+    "raw": {
+      "predecoder": {
+        "hostname": "intranet-server",
+        "program_name": "sudo",
+        "timestamp": "Feb  3 10:30:18"
+      },
+      "agent": {
+        "ip": "172.26.243.167",
+        "name": "wazuh-client",
+        "id": "28"
+      },
+      "manager": {
+        "name": "wazuh.manager"
+      },
+      "data": {
+        "srcuser": "ckhan",
+        "dstuser": "root",
+        "tty": "pts/1",
+        "pwd": "/home/ckhan",
+        "command": "/usr/bin/tail /var/log/syslog"
+      },
+      "rule": {
+        "firedtimes": 1,
+        "mail": false,
+        "level": 4,
+        "description": "First time user executed sudo.",
+        "groups": [
+          "syslog",
+          "sudo"
+        ],
+        "mitre": {
+          "technique": [
+            "Sudo and Sudo Caching"
+          ],
+          "id": [
+            "T1548.003"
+          ],
+          "tactic": [
+            "Privilege Escalation",
+            "Defense Evasion"
+          ]
+        },
+        "id": "5403"
+      },
+      "decoder": {
+        "parent": "sudo",
+        "name": "sudo",
+        "ftscomment": "First time user executed the sudo command"
+      },
+      "full_log": "Feb  3 10:30:18 intranet-server sudo:    ckhan : TTY=pts/1 ; PWD=/home/ckhan ; USER=root ; COMMAND=/usr/bin/tail /var/log/syslog",
+      "input": {
+        "type": "log"
+      },
+      "@timestamp": "2022-02-03T10:30:18.000000Z",
+      "location": "/var/log/auth.log",
+      "id": "1689709106.10947278"
+    }
+  }
+}

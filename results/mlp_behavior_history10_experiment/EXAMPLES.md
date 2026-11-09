@@ -1,0 +1,69 @@
+# Deterministic paired examples
+
+Every example is a seed-0 prediction change relative to the matched baseline. First scenario/second in each condition/true-phase/outcome stratum, with complete stratum size. These are associations with an input change and retraining, not causal feature attribution. The labels are attack-interval proxies: mail, TLS and DNS alone do not prove cracking, scans or reverse shells. [examples.json](examples.json) retains all current/history features and source locators; [example_evidence.jsonl.gz](example_evidence.jsonl.gz) preserves the corresponding raw payloads and hashes from the [original archive](../../data/raw/ait_ads_original_exports.tar.gz). Positions are one-based JSON objects in the original archive members.
+
+| Condition | True phase | Outcome | Scenario / second | Baseline → candidate | Available | Current / past alerts | First current evidence |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| plus_auth | cracking | correction | fox / 1642509615 | dnsteal → cracking | 48 | 4 / 18 | data/raw/ait_ads/fox_aminer.json:object=10411 |
+| plus_auth | cracking | new_error | fox / 1642509803 | cracking → dnsteal | 17 | 1 / 3 | data/raw/ait_ads/fox_wazuh.json:object=446732 |
+| plus_auth | dirb | correction | harrison / 1644305417 | network_scans → dirb | 4 | 277 / 2377 | data/raw/ait_ads/harrison_aminer.json:object=5699 |
+| plus_auth | dirb | new_error | russellmitchell / 1642996646 | dirb → service_scans | 17 | 168 / 100 | data/raw/ait_ads/russellmitchell_aminer.json:object=626 |
+| plus_auth | dnsteal | correction | fox / 1642411513 | network_scans → dnsteal | 58 | 1 / 0 | data/raw/ait_ads/fox_wazuh.json:object=24222 |
+| plus_auth | dnsteal | new_error | fox / 1642411765 | dnsteal → cracking | 103 | 3 / 6 | data/raw/ait_ads/fox_wazuh.json:object=24289 |
+| plus_auth | network_scans | correction | harrison / 1644303922 | reverse_shell → network_scans | 28 | 4 / 0 | data/raw/ait_ads/harrison_wazuh.json:object=151994 |
+| plus_auth | network_scans | new_error | harrison / 1644303967 | network_scans → dnsteal | 3 | 15 / 0 | data/raw/ait_ads/harrison_wazuh.json:object=152005 |
+| plus_auth | reverse_shell | correction | russellmitchell / 1642999045 | webshell → reverse_shell | 1 | 3 / 0 | data/raw/ait_ads/russellmitchell_aminer.json:object=3881 |
+| plus_auth | reverse_shell | new_error | harrison / 1644309367 | reverse_shell → network_scans | 3 | 4 / 0 | data/raw/ait_ads/harrison_wazuh.json:object=570652 |
+| plus_auth | service_scans | correction | fox / 1642508263 | cracking → service_scans | 7 | 36 / 0 | data/raw/ait_ads/fox_wazuh.json:object=35726 |
+| plus_auth | service_scans | new_error | shaw / 1643467118 | service_scans → cracking | 2 | 2 / 0 | data/raw/ait_ads/shaw_aminer.json:object=735 |
+| plus_auth | webshell | correction | russellmitchell / 1642996735 | wpscan → webshell | 1 | 4 / 0 | data/raw/ait_ads/russellmitchell_wazuh.json:object=33174 |
+| plus_auth | webshell | new_error | wheeler / 1643529417 | webshell → cracking | 2 | 1 / 9 | data/raw/ait_ads/wheeler_aminer.json:object=12159 |
+| plus_auth | wpscan | correction | harrison / 1644305330 | reverse_shell → wpscan | 10 | 4 / 34 | data/raw/ait_ads/harrison_wazuh.json:object=153066 |
+| plus_auth | wpscan | new_error | harrison / 1644305362 | wpscan → dirb | 16 | 291 / 3163 | data/raw/ait_ads/harrison_aminer.json:object=4713 |
+| plus_network | cracking | correction | fox / 1642509608 | dnsteal → cracking | 41 | 12 / 3 | data/raw/ait_ads/fox_wazuh.json:object=446622 |
+| plus_network | cracking | new_error | fox / 1642509813 | cracking → dnsteal | 16 | 4 / 2 | data/raw/ait_ads/fox_wazuh.json:object=446734 |
+| plus_network | dirb | correction | fox / 1642508310 | service_scans → dirb | 5 | 274 / 6 | data/raw/ait_ads/fox_aminer.json:object=5927 |
+| plus_network | dirb | new_error | harrison / 1644306115 | dirb → dnsteal | 9 | 267 / 2736 | data/raw/ait_ads/harrison_wazuh.json:object=351198 |
+| plus_network | dnsteal | correction | fox / 1642411513 | network_scans → dnsteal | 36 | 1 / 0 | data/raw/ait_ads/fox_wazuh.json:object=24222 |
+| plus_network | dnsteal | new_error | harrison / 1644311733 | dnsteal → cracking | 241 | 3 / 0 | data/raw/ait_ads/harrison_wazuh.json:object=572278 |
+| plus_network | network_scans | correction | harrison / 1644303900 | dnsteal → network_scans | 13 | 11 / 8 | data/raw/ait_ads/harrison_wazuh.json:object=151980 |
+| plus_network | network_scans | new_error | fox / 1642507603 | network_scans → cracking | 10 | 32 / 32 | data/raw/ait_ads/fox_wazuh.json:object=35364 |
+| plus_network | reverse_shell | new_error | harrison / 1644309372 | reverse_shell → network_scans | 2 | 8 / 4 | data/raw/ait_ads/harrison_wazuh.json:object=570656 |
+| plus_network | service_scans | correction | fox / 1642508263 | cracking → service_scans | 7 | 36 / 0 | data/raw/ait_ads/fox_wazuh.json:object=35726 |
+| plus_network | webshell | correction | santos / 1642418654 | cracking → webshell | 1 | 2 / 0 | data/raw/ait_ads/santos_aminer.json:object=4156 |
+| plus_network | webshell | new_error | santos / 1642418603 | webshell → cracking | 4 | 4 / 0 | data/raw/ait_ads/santos_wazuh.json:object=115882 |
+| plus_network | wpscan | correction | wardbeck / 1642939889 | cracking → wpscan | 9 | 2 / 3 | data/raw/ait_ads/wardbeck_aminer.json:object=2139 |
+| plus_network | wpscan | new_error | harrison / 1644305323 | wpscan → dnsteal | 19 | 6 / 9 | data/raw/ait_ads/harrison_aminer.json:object=690 |
+| plus_dynamics | cracking | correction | fox / 1642509630 | dnsteal → cracking | 35 | 3 / 3 | data/raw/ait_ads/fox_wazuh.json:object=446649 |
+| plus_dynamics | cracking | new_error | fox / 1642509803 | cracking → dnsteal | 23 | 1 / 3 | data/raw/ait_ads/fox_wazuh.json:object=446732 |
+| plus_dynamics | dirb | correction | fox / 1642508310 | service_scans → dirb | 7 | 274 / 6 | data/raw/ait_ads/fox_aminer.json:object=5927 |
+| plus_dynamics | dirb | new_error | harrison / 1644305647 | dirb → dnsteal | 4 | 283 / 2684 | data/raw/ait_ads/harrison_wazuh.json:object=227462 |
+| plus_dynamics | dnsteal | correction | fox / 1642410498 | webshell → dnsteal | 75 | 12 / 0 | data/raw/ait_ads/fox_wazuh.json:object=24192 |
+| plus_dynamics | dnsteal | new_error | fox / 1642411620 | dnsteal → cracking | 109 | 3 / 3 | data/raw/ait_ads/fox_wazuh.json:object=24253 |
+| plus_dynamics | network_scans | correction | harrison / 1644303922 | reverse_shell → network_scans | 29 | 4 / 0 | data/raw/ait_ads/harrison_wazuh.json:object=151994 |
+| plus_dynamics | network_scans | new_error | fox / 1642507603 | network_scans → dnsteal | 13 | 32 / 32 | data/raw/ait_ads/fox_wazuh.json:object=35364 |
+| plus_dynamics | privilege_escalation | new_error | harrison / 1644309430 | privilege_escalation → dnsteal | 1 | 3 / 17 | data/raw/ait_ads/harrison_wazuh.json:object=570707 |
+| plus_dynamics | reverse_shell | correction | russellmitchell / 1642999045 | webshell → reverse_shell | 1 | 3 / 0 | data/raw/ait_ads/russellmitchell_aminer.json:object=3881 |
+| plus_dynamics | reverse_shell | new_error | harrison / 1644309367 | reverse_shell → network_scans | 2 | 4 / 0 | data/raw/ait_ads/harrison_wazuh.json:object=570652 |
+| plus_dynamics | service_scans | correction | fox / 1642508263 | cracking → service_scans | 5 | 36 / 0 | data/raw/ait_ads/fox_wazuh.json:object=35726 |
+| plus_dynamics | service_scans | new_error | russellmitchell / 1642996622 | service_scans → cracking | 3 | 18 / 131 | data/raw/ait_ads/russellmitchell_aminer.json:object=530 |
+| plus_dynamics | webshell | correction | wardbeck / 1642939956 | cracking → webshell | 1 | 1 / 7 | data/raw/ait_ads/wardbeck_aminer.json:object=2961 |
+| plus_dynamics | webshell | new_error | wheeler / 1643529417 | webshell → cracking | 1 | 1 / 9 | data/raw/ait_ads/wheeler_aminer.json:object=12159 |
+| plus_dynamics | wpscan | correction | harrison / 1644305321 | reverse_shell → wpscan | 6 | 2 / 7 | data/raw/ait_ads/harrison_aminer.json:object=689 |
+| plus_dynamics | wpscan | new_error | harrison / 1644305323 | wpscan → dnsteal | 13 | 6 / 9 | data/raw/ait_ads/harrison_aminer.json:object=690 |
+| combined | cracking | correction | fox / 1642509630 | dnsteal → cracking | 93 | 3 / 3 | data/raw/ait_ads/fox_wazuh.json:object=446649 |
+| combined | cracking | new_error | fox / 1642509818 | cracking → dnsteal | 22 | 1 / 11 | data/raw/ait_ads/fox_wazuh.json:object=446744 |
+| combined | dirb | correction | fox / 1642509475 | wpscan → dirb | 9 | 3 / 1490 | data/raw/ait_ads/fox_wazuh.json:object=446591 |
+| combined | dirb | new_error | fox / 1642508414 | dirb → dnsteal | 6 | 377 / 3047 | data/raw/ait_ads/fox_aminer.json:object=6389 |
+| combined | dnsteal | correction | fox / 1642410498 | webshell → dnsteal | 85 | 12 / 0 | data/raw/ait_ads/fox_wazuh.json:object=24192 |
+| combined | dnsteal | new_error | fox / 1642411620 | dnsteal → cracking | 353 | 3 / 3 | data/raw/ait_ads/fox_wazuh.json:object=24253 |
+| combined | network_scans | correction | harrison / 1644304047 | reverse_shell → network_scans | 2 | 8 / 4 | data/raw/ait_ads/harrison_wazuh.json:object=152074 |
+| combined | network_scans | new_error | fox / 1642507603 | network_scans → dnsteal | 13 | 32 / 32 | data/raw/ait_ads/fox_wazuh.json:object=35364 |
+| combined | reverse_shell | correction | wheeler / 1643565101 | webshell → reverse_shell | 1 | 1 / 0 | data/raw/ait_ads/wheeler_aminer.json:object=12170 |
+| combined | reverse_shell | new_error | harrison / 1644309372 | reverse_shell → network_scans | 2 | 8 / 4 | data/raw/ait_ads/harrison_wazuh.json:object=570656 |
+| combined | service_scans | correction | harrison / 1644304580 | reverse_shell → service_scans | 7 | 15 / 8 | data/raw/ait_ads/harrison_aminer.json:object=629 |
+| combined | service_scans | new_error | shaw / 1643467118 | service_scans → network_scans | 2 | 2 / 0 | data/raw/ait_ads/shaw_aminer.json:object=735 |
+| combined | webshell | correction | russellmitchell / 1642996735 | wpscan → webshell | 2 | 4 / 0 | data/raw/ait_ads/russellmitchell_wazuh.json:object=33174 |
+| combined | webshell | new_error | wheeler / 1643529412 | webshell → cracking | 2 | 1 / 16 | data/raw/ait_ads/wheeler_aminer.json:object=12158 |
+| combined | wpscan | correction | fox / 1642508272 | service_scans → wpscan | 9 | 26 / 38 | data/raw/ait_ads/fox_aminer.json:object=1150 |
+| combined | wpscan | new_error | harrison / 1644305323 | wpscan → dnsteal | 12 | 6 / 9 | data/raw/ait_ads/harrison_aminer.json:object=690 |

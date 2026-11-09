@@ -1,0 +1,238 @@
+fox baseline seed 0: 7.7s
+fox baseline seed 1: 7.7s
+fox baseline seed 2: 7.7s
+fox plus_auth seed 0: 8.4s
+fox plus_auth seed 1: 8.3s
+fox plus_auth seed 2: 8.3s
+fox plus_network seed 0: 8.2s
+fox plus_network seed 1: 8.2s
+fox plus_network seed 2: 8.2s
+fox plus_dynamics seed 0: 8.7s
+fox plus_dynamics seed 1: 8.7s
+fox plus_dynamics seed 2: 9.1s
+fox combined seed 0: 10.2s
+fox combined seed 1: 10.3s
+fox combined seed 2: 10.3s
+harrison baseline seed 0: 6.8s
+harrison baseline seed 1: 6.8s
+harrison baseline seed 2: 6.8s
+harrison plus_auth seed 0: 7.0s
+harrison plus_auth seed 1: 7.0s
+harrison plus_auth seed 2: 6.9s
+harrison plus_network seed 0: 6.9s
+harrison plus_network seed 1: 6.9s
+harrison plus_network seed 2: 6.9s
+harrison plus_dynamics seed 0: 7.2s
+harrison plus_dynamics seed 1: 7.2s
+harrison plus_dynamics seed 2: 7.4s
+harrison combined seed 0: 8.5s
+harrison combined seed 1: 8.5s
+harrison combined seed 2: 8.5s
+russellmitchell baseline seed 0: 9.6s
+russellmitchell baseline seed 1: 9.6s
+russellmitchell baseline seed 2: 9.3s
+russellmitchell plus_auth seed 0: 10.3s
+russellmitchell plus_auth seed 1: 9.9s
+russellmitchell plus_auth seed 2: 9.9s
+russellmitchell plus_network seed 0: 10.1s
+russellmitchell plus_network seed 1: 10.2s
+russellmitchell plus_network seed 2: 10.2s
+russellmitchell plus_dynamics seed 0: 10.4s
+russellmitchell plus_dynamics seed 1: 10.3s
+russellmitchell plus_dynamics seed 2: 10.4s
+russellmitchell combined seed 0: 11.7s
+russellmitchell combined seed 1: 12.1s
+russellmitchell combined seed 2: 12.1s
+santos baseline seed 0: 9.1s
+santos baseline seed 1: 9.3s
+santos baseline seed 2: 9.4s
+santos plus_auth seed 0: 10.1s
+santos plus_auth seed 1: 10.0s
+santos plus_auth seed 2: 10.0s
+fox baseline seed 0: 7.7s
+fox baseline seed 1: 7.7s
+fox baseline seed 2: 7.7s
+fox plus_auth seed 0: 8.4s
+fox plus_auth seed 1: 8.3s
+fox plus_auth seed 2: 8.3s
+fox plus_network seed 0: 8.2s
+fox plus_network seed 1: 8.2s
+fox plus_network seed 2: 8.2s
+fox plus_dynamics seed 0: 8.7s
+fox plus_dynamics seed 1: 8.7s
+fox plus_dynamics seed 2: 9.1s
+fox combined seed 0: 10.2s
+fox combined seed 1: 10.3s
+fox combined seed 2: 10.3s
+harrison baseline seed 0: 6.8s
+harrison baseline seed 1: 6.8s
+harrison baseline seed 2: 6.8s
+harrison plus_auth seed 0: 7.0s
+harrison plus_auth seed 1: 7.0s
+harrison plus_auth seed 2: 6.9s
+harrison plus_network seed 0: 6.9s
+harrison plus_network seed 1: 6.9s
+harrison plus_network seed 2: 6.9s
+harrison plus_dynamics seed 0: 7.2s
+harrison plus_dynamics seed 1: 7.2s
+harrison plus_dynamics seed 2: 7.4s
+harrison combined seed 0: 8.5s
+harrison combined seed 1: 8.5s
+harrison combined seed 2: 8.5s
+russellmitchell baseline seed 0: 9.6s
+russellmitchell baseline seed 1: 9.6s
+russellmitchell baseline seed 2: 9.3s
+russellmitchell plus_auth seed 0: 10.3s
+russellmitchell plus_auth seed 1: 9.9s
+russellmitchell plus_auth seed 2: 9.9s
+russellmitchell plus_network seed 0: 10.1s
+russellmitchell plus_network seed 1: 10.2s
+russellmitchell plus_network seed 2: 10.2s
+russellmitchell plus_dynamics seed 0: 10.4s
+russellmitchell plus_dynamics seed 1: 10.3s
+russellmitchell plus_dynamics seed 2: 10.4s
+russellmitchell combined seed 0: 11.7s
+russellmitchell combined seed 1: 12.1s
+russellmitchell combined seed 2: 12.1s
+santos baseline seed 0: 9.1s
+santos baseline seed 1: 9.3s
+santos baseline seed 2: 9.4s
+santos plus_auth seed 0: 10.1s
+santos plus_auth seed 1: 10.0s
+santos plus_auth seed 2: 10.0s
+santos plus_network seed 0: 9.6s
+santos plus_network seed 1: 9.7s
+santos plus_network seed 2: 9.7s
+santos plus_dynamics seed 0: 10.6s
+santos plus_dynamics seed 1: 10.6s
+santos plus_dynamics seed 2: 10.6s
+santos combined seed 0: 12.0s
+santos combined seed 1: 11.9s
+santos combined seed 2: 11.6s
+shaw baseline seed 0: 9.3s
+shaw baseline seed 1: 9.2s
+shaw baseline seed 2: 9.3s
+shaw plus_auth seed 0: 10.0s
+shaw plus_auth seed 1: 10.0s
+shaw plus_auth seed 2: 10.2s
+shaw plus_network seed 0: 9.9s
+shaw plus_network seed 1: 9.9s
+shaw plus_network seed 2: 10.0s
+shaw plus_dynamics seed 0: 10.4s
+shaw plus_dynamics seed 1: 10.5s
+shaw plus_dynamics seed 2: 10.5s
+shaw combined seed 0: 12.3s
+shaw combined seed 1: 12.3s
+shaw combined seed 2: 12.3s
+wardbeck baseline seed 0: 9.6s
+wardbeck baseline seed 1: 9.2s
+wardbeck baseline seed 2: 9.3s
+wardbeck plus_auth seed 0: 9.9s
+wardbeck plus_auth seed 1: 10.1s
+wardbeck plus_auth seed 2: 10.3s
+wardbeck plus_network seed 0: 10.0s
+wardbeck plus_network seed 1: 10.2s
+wardbeck plus_network seed 2: 10.3s
+wardbeck plus_dynamics seed 0: 10.8s
+wardbeck plus_dynamics seed 1: 10.8s
+wardbeck plus_dynamics seed 2: 10.8s
+wardbeck combined seed 0: 11.9s
+wardbeck combined seed 1: 12.3s
+wardbeck combined seed 2: 12.3s
+wheeler baseline seed 0: 8.5s
+wheeler baseline seed 1: 8.4s
+wheeler baseline seed 2: 8.4s
+wheeler plus_auth seed 0: 9.1s
+wheeler plus_auth seed 1: 9.1s
+wheeler plus_auth seed 2: 9.1s
+wheeler plus_network seed 0: 9.0s
+wheeler plus_network seed 1: 9.0s
+wheeler plus_network seed 2: 9.1s
+wheeler plus_dynamics seed 0: 9.2s
+wheeler plus_dynamics seed 1: 9.5s
+wheeler plus_dynamics seed 2: 9.3s
+wheeler combined seed 0: 10.8s
+wheeler combined seed 1: 10.8s
+wheeler combined seed 2: 10.8s
+wilson baseline seed 0: 7.2s
+wilson baseline seed 1: 7.2s
+wilson baseline seed 2: 7.2s
+wilson plus_auth seed 0: 7.8s
+wilson plus_auth seed 1: 7.7s
+wilson plus_auth seed 2: 7.7s
+wilson plus_network seed 0: 7.8s
+wilson plus_network seed 1: 8.0s
+wilson plus_network seed 2: 8.1s
+wilson plus_dynamics seed 0: 8.4s
+wilson plus_dynamics seed 1: 8.4s
+wilson plus_dynamics seed 2: 8.4s
+wilson combined seed 0: 9.6s
+wilson combined seed 1: 9.6s
+wilson combined seed 2: 9.6s
+{
+  "baseline": {
+    "mean": 0.5086862457682026,
+    "sample_sd": 0.0047315785672162125,
+    "seeds": [
+      0.5041349512964576,
+      0.5135795493435011,
+      0.5083442366646492
+    ],
+    "accuracy_mean": 0.7962177888611804,
+    "accuracy_sample_sd": 0.018819395488175017,
+    "paired_delta_mean": 0.0,
+    "paired_delta_sample_sd": 0.0
+  },
+  "plus_auth": {
+    "mean": 0.5148598398252195,
+    "sample_sd": 0.009496589966877612,
+    "seeds": [
+      0.5150942908262975,
+      0.5052481951457591,
+      0.524237033503602
+    ],
+    "accuracy_mean": 0.7896508728179551,
+    "accuracy_sample_sd": 0.01933392190080218,
+    "paired_delta_mean": 0.006173594057016896,
+    "paired_delta_sample_sd": 0.012801558231720639
+  },
+  "plus_network": {
+    "mean": 0.5073578719293308,
+    "sample_sd": 0.015886743812301072,
+    "seeds": [
+      0.4934051721273299,
+      0.5040201413994775,
+      0.524648302261185
+    ],
+    "accuracy_mean": 0.7919368246051537,
+    "accuracy_sample_sd": 0.01177121636240242,
+    "paired_delta_mean": -0.0013283738388718547,
+    "paired_delta_sample_sd": 0.01528134917255756
+  },
+  "plus_dynamics": {
+    "mean": 0.5027036977503857,
+    "sample_sd": 0.0026014183217123996,
+    "seeds": [
+      0.50565928925581,
+      0.5007614276449492,
+      0.5016903763503979
+    ],
+    "accuracy_mean": 0.7843308395677472,
+    "accuracy_sample_sd": 0.014257238290939668,
+    "paired_delta_mean": -0.005982548017816909,
+    "paired_delta_sample_sd": 0.0071947572863274275
+  },
+  "combined": {
+    "mean": 0.4939209318404763,
+    "sample_sd": 0.0034408502490577498,
+    "seeds": [
+      0.49049811702877166,
+      0.49737953829338144,
+      0.49388514019927576
+    ],
+    "accuracy_mean": 0.7786367414796342,
+    "accuracy_sample_sd": 0.011119184067865244,
+    "paired_delta_mean": -0.014765313927726361,
+    "paired_delta_sample_sd": 0.0013087381919961254
+  }
+}

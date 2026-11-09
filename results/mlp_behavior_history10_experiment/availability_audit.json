@@ -1,0 +1,104 @@
+{
+  "all_original_windows_rebuilt": 158025,
+  "archive_sha256": "2b7aeea393f189d42a0c3d530dcba58b9fad45d4de597ba4672cf4b73f2fbd89",
+  "context_evidence_sha256": "77ff133e6883d0a35be1b4ebbda92078293b8a4b939de2dddc33a54df2eb5475",
+  "context_records": {
+    "fox/aminer": 9396,
+    "fox/wazuh": 412255,
+    "harrison/aminer": 9504,
+    "harrison/wazuh": 421994,
+    "russellmitchell/aminer": 3444,
+    "russellmitchell/wazuh": 8537,
+    "santos/aminer": 3432,
+    "santos/wazuh": 9569,
+    "shaw/aminer": 929,
+    "shaw/wazuh": 5966,
+    "wardbeck/aminer": 945,
+    "wardbeck/wazuh": 6072,
+    "wheeler/aminer": 11336,
+    "wheeler/wazuh": 420981,
+    "wilson/aminer": 7909,
+    "wilson/wazuh": 432185
+  },
+  "context_seconds": 8028,
+  "current_detector_counts_match": true,
+  "exact_raw_duplicates": {
+    "fox/aminer": 21,
+    "harrison/aminer": 8,
+    "russellmitchell/aminer": 34,
+    "santos/aminer": 10,
+    "shaw/aminer": 211,
+    "wardbeck/aminer": 267,
+    "wheeler/aminer": 17,
+    "wilson/aminer": 17
+  },
+  "members": {
+    "data/raw/ait_ads/fox_aminer.json": {
+      "raw_records": 10581,
+      "sha256": "3de2f6d87c843b99dbc5ca3d5225fcd42f60938187d6391dc33d01c216fffcb4"
+    },
+    "data/raw/ait_ads/fox_wazuh.json": {
+      "raw_records": 462523,
+      "sha256": "e03787f1a4402b034c4c2648c0632d92c5982aecaa6146837695ca7aa3023b51"
+    },
+    "data/raw/ait_ads/harrison_aminer.json": {
+      "raw_records": 10194,
+      "sha256": "bf10cf4aae7513f02da68b6bf5221c8bdc2a7ecffde25d534455da7f1823dd92"
+    },
+    "data/raw/ait_ads/harrison_wazuh.json": {
+      "raw_records": 583754,
+      "sha256": "6c5571aca9b55812f7497a929008a740515c9f866f026f25ddf94cc01ac1ad10"
+    },
+    "data/raw/ait_ads/russellmitchell_aminer.json": {
+      "raw_records": 4056,
+      "sha256": "f8f7698833836d0e24624d53981474795ec6f8991a1b33d5fb2e9e411c24752f"
+    },
+    "data/raw/ait_ads/russellmitchell_wazuh.json": {
+      "raw_records": 41488,
+      "sha256": "da4b882de7df765d4fbedd772a5bf892e7a440580d3654c585d6d124bfb94832"
+    },
+    "data/raw/ait_ads/santos_aminer.json": {
+      "raw_records": 4266,
+      "sha256": "45d9e531e66b047df69dfe128548e1d8f314b8c6c2df976a026cc47709b7df9f"
+    },
+    "data/raw/ait_ads/santos_wazuh.json": {
+      "raw_records": 126513,
+      "sha256": "df298d52ab555a75b1e6a60e80aae973e845d85ba9875d001bd2f5f4f3b5097b"
+    },
+    "data/raw/ait_ads/shaw_aminer.json": {
+      "raw_records": 2243,
+      "sha256": "1e18cd6b3f94ec32c72741351887f975c3157c7c271adcd5e4589617c70c161c"
+    },
+    "data/raw/ait_ads/shaw_wazuh.json": {
+      "raw_records": 68539,
+      "sha256": "45e34b65ce08c6a49b0ba52a4f36dbe5829d26240a2acccf8b3842201b6afca8"
+    },
+    "data/raw/ait_ads/wardbeck_aminer.json": {
+      "raw_records": 3053,
+      "sha256": "cc4f073ff9f7bea57b17aa263d58c7cc0b4a7a3b9499cdf3491cf1510d3a98bd"
+    },
+    "data/raw/ait_ads/wardbeck_wazuh.json": {
+      "raw_records": 88204,
+      "sha256": "b4e483c67e4de2a20b1b559692981e912fb83f1d1831b6e1f7e5760b16fe7117"
+    },
+    "data/raw/ait_ads/wheeler_aminer.json": {
+      "raw_records": 12222,
+      "sha256": "aa2f2240d627f6cd37916f1ab7ad6452edf51a01f8ab831b29f9d0e2567b357e"
+    },
+    "data/raw/ait_ads/wheeler_wazuh.json": {
+      "raw_records": 603939,
+      "sha256": "3dbbb2da0d190eb5d0b9384a724806c1c65d170e8e84955650b778f3019e40fc"
+    },
+    "data/raw/ait_ads/wilson_aminer.json": {
+      "raw_records": 8943,
+      "sha256": "08f87d83a5b4095b7fc7b2fb07ed105bc3cfd5bf23ca25529f2f1b932d51613f"
+    },
+    "data/raw/ait_ads/wilson_wazuh.json": {
+      "raw_records": 625303,
+      "sha256": "dddc4b891425750c25bfe7fceb95f68e0dd5bd4e93f7a1d16577024703c41478"
+    }
+  },
+  "passed": true,
+  "targets": 8020,
+  "windows_sha256": "27d576930364c5c14d108c9bfd58c2e7afdb69ca53da678a00af97a169794617"
+}

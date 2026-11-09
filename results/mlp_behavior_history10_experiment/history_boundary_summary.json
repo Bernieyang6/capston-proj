@@ -1,0 +1,1 @@
+{"note":"Label comparisons are audit metadata only; never predictors. Every history row is same scenario with t-10 <= u < t.","targets":8020,"targets_with_no_observed_history":1145,"targets_with_observations_at_t_minus_10":5350,"targets_with_other_phase_history":76,"targets_with_unknown_label_history":8}
