@@ -1,0 +1,13 @@
+condition,seed,added_evidence_present,targets,both_correct,both_wrong,correction,new_error
+targeted,0,False,7937,6271,1456,98,112
+targeted,0,True,83,46,10,24,3
+targeted,1,False,7937,6062,1383,97,395
+targeted,1,True,83,50,9,23,1
+targeted,2,False,7937,6065,1460,310,102
+targeted,2,True,83,48,9,24,2
+targeted_capacity,0,False,7937,6290,1452,102,93
+targeted_capacity,0,True,83,48,12,22,1
+targeted_capacity,1,False,7937,6027,1367,113,430
+targeted_capacity,1,True,83,49,11,21,2
+targeted_capacity,2,False,7937,6031,1298,472,136
+targeted_capacity,2,True,83,49,10,23,1

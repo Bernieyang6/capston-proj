@@ -1,0 +1,17 @@
+scenario,phase,second,kind,reporting_id,http_client,requested_callback,resource,member,object_position
+fox,cracking,1642509551,hash_crack_request,10.35.35.206,172.17.130.196,,/var/log/apache2/intranet-access.log,data/raw/ait_ads/fox_aminer.json,10410
+fox,reverse_shell,1642511658,shell_tcp_request,10.35.35.206,172.17.130.196,192.168.130.77:51898,/var/log/apache2/intranet-access.log,data/raw/ait_ads/fox_aminer.json,10415
+harrison,cracking,1644307026,hash_crack_request,192.168.131.215,10.237.1.238,,/var/log/apache2/intranet-access.log,data/raw/ait_ads/harrison_aminer.json,10086
+harrison,reverse_shell,1644309388,shell_tcp_request,192.168.131.215,10.237.1.238,172.28.192.242:11341,/var/log/apache2/intranet-access.log,data/raw/ait_ads/harrison_aminer.json,10090
+russellmitchell,cracking,1642996788,hash_crack_request,10.143.2.4,172.19.131.174,,/var/log/apache2/intranet-access.log,data/raw/ait_ads/russellmitchell_aminer.json,3878
+russellmitchell,reverse_shell,1642999045,shell_tcp_request,10.143.2.4,172.19.131.174,192.168.230.122:47124,/var/log/apache2/intranet-access.log,data/raw/ait_ads/russellmitchell_aminer.json,3881
+russellmitchell,reverse_shell,1642999045,shell_tcp_request,10.143.2.4,172.19.131.174,192.168.230.122:47124,/var/log/apache2/intranet-access.log,data/raw/ait_ads/russellmitchell_aminer.json,3882
+russellmitchell,reverse_shell,1642999045,shell_tcp_request,10.143.2.4,172.19.131.174,192.168.230.122:47124,/var/log/apache2/intranet-access.log,data/raw/ait_ads/russellmitchell_aminer.json,3883
+santos,cracking,1642418685,hash_crack_request,192.168.104.155,172.21.128.119,,/var/log/apache2/intranet-access.log,data/raw/ait_ads/santos_aminer.json,4159
+santos,reverse_shell,1642420684,shell_tcp_request,192.168.104.155,172.21.128.119,10.229.2.216:16486,/var/log/apache2/intranet-access.log,data/raw/ait_ads/santos_aminer.json,4162
+shaw,cracking,1643467228,hash_crack_request,192.168.188.179,172.24.249.224,,/var/log/apache2/intranet-access.log,data/raw/ait_ads/shaw_aminer.json,1552
+shaw,reverse_shell,1643469639,shell_tcp_request,192.168.188.179,172.24.249.224,10.70.33.202:55801,/var/log/apache2/intranet-access.log,data/raw/ait_ads/shaw_aminer.json,1657
+wardbeck,cracking,1642940054,hash_crack_request,172.21.241.88,10.132.56.81,,/var/log/apache2/intranet-access.log,data/raw/ait_ads/wardbeck_aminer.json,2964
+wheeler,reverse_shell,1643565101,shell_tcp_request,192.168.2.114,10.38.243.125,172.27.181.218:34572,/var/log/apache2/intranet-access.log,data/raw/ait_ads/wheeler_aminer.json,12170
+wilson,cracking,1644232863,hash_crack_request,172.26.243.167,10.182.193.78,,/var/log/apache2/intranet-access.log,data/raw/ait_ads/wilson_aminer.json,8786
+wilson,reverse_shell,1644234488,shell_tcp_request,172.26.243.167,10.182.193.78,192.168.226.71:43294,/var/log/apache2/intranet-access.log,data/raw/ait_ads/wilson_aminer.json,8788

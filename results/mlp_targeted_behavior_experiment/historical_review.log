@@ -1,0 +1,32 @@
+{
+  "baseline": {
+    "mean_macro_f1": 0.5086862457682026,
+    "sample_sd": 0.0047315785672162125,
+    "lower_training_loss_than_baseline": 0,
+    "matched_fits": 24
+  },
+  "combined": {
+    "mean_macro_f1": 0.4939209318404763,
+    "sample_sd": 0.0034408502490577493,
+    "lower_training_loss_than_baseline": 24,
+    "matched_fits": 24
+  },
+  "plus_auth": {
+    "mean_macro_f1": 0.5148598398252195,
+    "sample_sd": 0.009496589966877612,
+    "lower_training_loss_than_baseline": 24,
+    "matched_fits": 24
+  },
+  "plus_dynamics": {
+    "mean_macro_f1": 0.5027036977503857,
+    "sample_sd": 0.0026014183217123996,
+    "lower_training_loss_than_baseline": 24,
+    "matched_fits": 24
+  },
+  "plus_network": {
+    "mean_macro_f1": 0.5073578719293308,
+    "sample_sd": 0.015886743812301075,
+    "lower_training_loss_than_baseline": 23,
+    "matched_fits": 24
+  }
+}

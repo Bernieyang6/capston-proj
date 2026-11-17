@@ -1,0 +1,13 @@
+condition,seed,phase,outcome,targets,with_added_evidence
+targeted,0,cracking,correction,41,11
+targeted,0,cracking,new_error,12,1
+targeted,0,network_scans,correction,6,0
+targeted,0,network_scans,new_error,1,0
+targeted,0,reverse_shell,correction,8,8
+targeted,0,reverse_shell,new_error,1,0
+targeted_capacity,0,cracking,correction,36,10
+targeted_capacity,0,cracking,new_error,14,0
+targeted_capacity,0,network_scans,correction,6,0
+targeted_capacity,0,network_scans,new_error,1,0
+targeted_capacity,0,reverse_shell,correction,7,7
+targeted_capacity,0,reverse_shell,new_error,1,0

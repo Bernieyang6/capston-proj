@@ -1,0 +1,168 @@
+fox baseline seed 0: 7.8s
+fox baseline seed 1: 7.7s
+fox baseline seed 2: 7.7s
+fox targeted seed 0: 7.9s
+fox targeted seed 1: 7.9s
+fox targeted seed 2: 7.9s
+fox targeted_capacity seed 0: 7.7s
+fox targeted_capacity seed 1: 7.8s
+fox targeted_capacity seed 2: 7.7s
+harrison baseline seed 0: 6.5s
+harrison baseline seed 1: 6.4s
+harrison baseline seed 2: 6.4s
+harrison targeted seed 0: 6.6s
+harrison targeted seed 1: 6.6s
+harrison targeted seed 2: 6.6s
+harrison targeted_capacity seed 0: 6.4s
+harrison targeted_capacity seed 1: 6.4s
+harrison targeted_capacity seed 2: 6.4s
+russellmitchell baseline seed 0: 9.2s
+russellmitchell baseline seed 1: 9.1s
+russellmitchell baseline seed 2: 9.1s
+russellmitchell targeted seed 0: 9.3s
+russellmitchell targeted seed 1: 9.4s
+russellmitchell targeted seed 2: 9.3s
+russellmitchell targeted_capacity seed 0: 9.1s
+russellmitchell targeted_capacity seed 1: 9.1s
+russellmitchell targeted_capacity seed 2: 9.1s
+santos baseline seed 0: 8.9s
+santos baseline seed 1: 8.9s
+santos baseline seed 2: 8.9s
+santos targeted seed 0: 9.1s
+santos targeted seed 1: 9.1s
+santos targeted seed 2: 9.1s
+santos targeted_capacity seed 0: 9.0s
+santos targeted_capacity seed 1: 9.0s
+santos targeted_capacity seed 2: 8.9s
+shaw baseline seed 0: 9.2s
+shaw baseline seed 1: 9.1s
+shaw baseline seed 2: 9.2s
+shaw targeted seed 0: 9.4s
+shaw targeted seed 1: 9.4s
+shaw targeted seed 2: 9.4s
+shaw targeted_capacity seed 0: 9.2s
+shaw targeted_capacity seed 1: 9.2s
+shaw targeted_capacity seed 2: 9.2s
+wardbeck baseline seed 0: 9.2s
+wardbeck baseline seed 1: 9.1s
+wardbeck baseline seed 2: 9.2s
+wardbeck targeted seed 0: 9.4s
+wardbeck targeted seed 1: 9.4s
+wardbeck targeted seed 2: 9.3s
+wardbeck targeted_capacity seed 0: 9.2s
+wardbeck targeted_capacity seed 1: 9.2s
+wardbeck targeted_capacity seed 2: 9.1s
+wheeler baseline seed 0: 8.1s
+fox baseline seed 0: 7.8s
+fox baseline seed 1: 7.7s
+fox baseline seed 2: 7.7s
+fox targeted seed 0: 7.9s
+fox targeted seed 1: 7.9s
+fox targeted seed 2: 7.9s
+fox targeted_capacity seed 0: 7.7s
+fox targeted_capacity seed 1: 7.8s
+fox targeted_capacity seed 2: 7.7s
+harrison baseline seed 0: 6.5s
+harrison baseline seed 1: 6.4s
+harrison baseline seed 2: 6.4s
+harrison targeted seed 0: 6.6s
+harrison targeted seed 1: 6.6s
+harrison targeted seed 2: 6.6s
+harrison targeted_capacity seed 0: 6.4s
+harrison targeted_capacity seed 1: 6.4s
+harrison targeted_capacity seed 2: 6.4s
+russellmitchell baseline seed 0: 9.2s
+russellmitchell baseline seed 1: 9.1s
+russellmitchell baseline seed 2: 9.1s
+russellmitchell targeted seed 0: 9.3s
+russellmitchell targeted seed 1: 9.4s
+russellmitchell targeted seed 2: 9.3s
+russellmitchell targeted_capacity seed 0: 9.1s
+russellmitchell targeted_capacity seed 1: 9.1s
+russellmitchell targeted_capacity seed 2: 9.1s
+santos baseline seed 0: 8.9s
+santos baseline seed 1: 8.9s
+santos baseline seed 2: 8.9s
+santos targeted seed 0: 9.1s
+santos targeted seed 1: 9.1s
+santos targeted seed 2: 9.1s
+santos targeted_capacity seed 0: 9.0s
+santos targeted_capacity seed 1: 9.0s
+santos targeted_capacity seed 2: 8.9s
+shaw baseline seed 0: 9.2s
+shaw baseline seed 1: 9.1s
+shaw baseline seed 2: 9.2s
+shaw targeted seed 0: 9.4s
+shaw targeted seed 1: 9.4s
+shaw targeted seed 2: 9.4s
+shaw targeted_capacity seed 0: 9.2s
+shaw targeted_capacity seed 1: 9.2s
+shaw targeted_capacity seed 2: 9.2s
+wardbeck baseline seed 0: 9.2s
+wardbeck baseline seed 1: 9.1s
+wardbeck baseline seed 2: 9.2s
+wardbeck targeted seed 0: 9.4s
+wardbeck targeted seed 1: 9.4s
+wardbeck targeted seed 2: 9.3s
+wardbeck targeted_capacity seed 0: 9.2s
+wardbeck targeted_capacity seed 1: 9.2s
+wardbeck targeted_capacity seed 2: 9.1s
+wheeler baseline seed 0: 8.1s
+wheeler baseline seed 1: 8.2s
+wheeler baseline seed 2: 8.1s
+wheeler targeted seed 0: 8.3s
+wheeler targeted seed 1: 8.3s
+wheeler targeted seed 2: 8.3s
+wheeler targeted_capacity seed 0: 8.2s
+wheeler targeted_capacity seed 1: 8.1s
+wheeler targeted_capacity seed 2: 8.0s
+wilson baseline seed 0: 7.1s
+wilson baseline seed 1: 7.2s
+wilson baseline seed 2: 7.2s
+wilson targeted seed 0: 7.4s
+wilson targeted seed 1: 7.4s
+wilson targeted seed 2: 7.4s
+wilson targeted_capacity seed 0: 7.3s
+wilson targeted_capacity seed 1: 7.2s
+wilson targeted_capacity seed 2: 7.2s
+{
+  "baseline": {
+    "mean": 0.5086862457682026,
+    "sample_sd": 0.0047315785672162125,
+    "seeds": [
+      0.5041349512964576,
+      0.5135795493435011,
+      0.5083442366646492
+    ],
+    "accuracy_mean": 0.7962177888611804,
+    "accuracy_sample_sd": 0.018819395488175017,
+    "paired_delta_mean": 0.0,
+    "paired_delta_sample_sd": 0.0
+  },
+  "targeted": {
+    "mean": 0.5324021150011429,
+    "sample_sd": 0.01511322565611921,
+    "seeds": [
+      0.5292401893337636,
+      0.5191199940603173,
+      0.5488461616093476
+    ],
+    "accuracy_mean": 0.7945968412302578,
+    "accuracy_sample_sd": 0.015197825346744074,
+    "paired_delta_mean": 0.023715869232940185,
+    "paired_delta_sample_sd": 0.017522101306266302
+  },
+  "targeted_capacity": {
+    "mean": 0.5267125378209743,
+    "sample_sd": 0.0069694886265546105,
+    "seeds": [
+      0.5275204073773349,
+      0.5193743199651714,
+      0.5332428861204166
+    ],
+    "accuracy_mean": 0.7999584372402327,
+    "accuracy_sample_sd": 0.023299143014163696,
+    "paired_delta_mean": 0.01802629205277162,
+    "paired_delta_sample_sd": 0.01061979406283721
+  }
+}
