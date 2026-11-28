@@ -5,6 +5,41 @@ This capstone project builds an **offline security-alert triage prototype**. It 
 
 Separate machine-learning experiments compare **completed observation-window durations** using fixed Logistic Regression, then **models on identical one-second windows** using Logistic Regression, Random Forest, and histogram gradient boosting. Predictions do not determine incident severity. All AIT interval labels are phase proxies, and all eight scenarios have already informed development.
 
+## Present the frozen MLP on a Fox incident card
+
+On `pawpaw.rlogin`, launch the existing Streamlit viewer with the verified saved prediction:
+
+```bash
+cd /home/ugrads/majors/ybernie/capston
+TRIAGE_CARD_FILE=outputs/ait_ads_v3_15m/fox_incidents.json \
+TRIAGE_PREDICTIONS=results/final_mlp_runtime_validation/runs/run-quQ2D5Ra/cli.jsonl \
+PYTHONPATH=src .venv/bin/python -m streamlit run src/triage/viewer.py
+```
+
+From your own machine, run `ssh -N -L 8501:127.0.0.1:8501 ybernie@pawpaw.rlogin` and open [the local viewer](http://127.0.0.1:8501). On the first card page, choose **incident-1016 · fox** under **Inspect candidate on this page**. Its high rule-based priority is 68/100. Under **Candidate phase**, the Fox development demonstration shows **cracking**, model `final-mlp-v1`, for **[2022-01-18T12:39:11Z, 2022-01-18T12:39:12Z)**. The panel labels this prediction as scenario-level context for analyst review.
+
+Use **Inspect prediction evidence** to open each reference and its original JSON. The viewer checks the archive member, one-based object position, scenario, source, timestamp and canonical raw SHA256. Nine references resolve to seven original records:
+
+| Evidence menu | UTC on 2022-01-18 | Original source and object | Card |
+| --- | --- | --- | --- |
+| 1–3 · Target second | 12:39:11 | `fox_aminer.json` 10410, referenced once as an observation and twice as a feature witness | incident-1016 |
+| 4–6 · Preceding history | 12:39:03 | `fox_wazuh.json` 446597–446599 | incident-1017, shown as scenario context |
+| 7–9 · Preceding history | 12:39:06 | `fox_wazuh.json` 446600–446602 | incident-1016 |
+
+Five bounded Fox cards overlap the target second (1013, 1015, 1016, 1017 and 1018). Card 1016 contains the retained target alert. Enter `aminer-5049c3fee5bb60e9` in **Evidence ID, reference, or message contains** to see the same source locator in its ordinary timeline. The preceding history covers [12:39:01Z, 12:39:11Z). Each prediction is displayed only over its saved target interval.
+
+The sidebar accepts another saved prediction JSONL. To regenerate the development example, run `results/final_mlp_runtime_validation/demo.sh` and enter the path it prints. Card and filter changes read saved results. For the on-host Streamlit UI harness check, run:
+
+```bash
+cd /home/ugrads/majors/ybernie/capston
+FOX_DEMO_PREDICTIONS="$(results/final_mlp_runtime_validation/demo.sh)" \
+PYTHONPATH=src .venv/bin/python -m pytest -q tests/test_phase_review.py
+```
+
+On pawpaw, Streamlit returned HTTP 200 on its loopback health endpoint. Streamlit AppTest opened the Fox card, selected each of its nine references and compared each displayed raw object with the packaged example. All 14 phase-review and existing viewer checks passed. The synthetic checks cover wrong-scenario and history-only overlaps, a single-second card, an unmatched card, gaps between predictions and unresolved references.
+
+For historical comparisons, the full checkout run had 270 passes, three skips, one failure and three setup errors. The frozen MLP manifest includes the historical viewer checksum. Run its inference contract tests with `PYTHONPATH=results/final_mlp_runtime_validation/extracted/final_mlp_v1/src .venv/bin/python -m pytest -q tests/test_final_mlp.py` to use the verified package, as the demo launcher does. All 13 passed there. The separate frozen-candidate configuration test requires Python 3.12.15, and pawpaw's current environment uses 3.12.16.
+
 ## Current study: reference cases and controlled experiments (October 24, 2026)
 
 Read [the incident-method research and field mapping](results/REFERENCE_INCIDENT_METHODS.md) and [the controlled experimental report](results/CONTROLLED_EXPERIMENTS.md) for sources, policies, comparison tables, per-class/per-scenario results, confusion matrices, timings, limitations and reproduction commands.
@@ -483,7 +518,7 @@ PYTHONPATH=src .venv/bin/python -m pytest -q
 
 The viewer initially loads `outputs/demo_v3.json`. Enter another local JSON path or output directory in its sidebar. Directory mode loads one scenario file at a time. Scenario, priority, overlapping UTC time range and case-insensitive entity filters operate on all cards in the loaded file. Unknown time ranges can be included explicitly. Card pages contain 10, 25 or 50 rows; entity and evidence pages contain at most 100. Select a card, ATT&CK technique, evidence page and individual alert to inspect all normalized details. Evidence search accepts a native alert ID, unambiguous reference or message substring. Empty outputs and legacy missing fields are supported; legacy native-ID annotations can be ambiguous.
 
-`.streamlit/config.toml` binds to `127.0.0.1` and disables usage telemetry. On a remote class machine, use an SSH tunnel (`ssh -L 8501:127.0.0.1:8501 your-host`) and open the same local URL. There are no feedback controls, ML predictions, live ingestion or remote APIs in this viewer.
+`.streamlit/config.toml` binds to `127.0.0.1` and disables usage telemetry. On a remote class machine, use an SSH tunnel (`ssh -L 8501:127.0.0.1:8501 your-host`) and open the same local URL. The optional phase panel reads saved inference JSONL and resolves evidence from the local original-export archive.
 
 ### Boundary configuration and tradeoffs
 

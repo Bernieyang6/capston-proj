@@ -3,10 +3,12 @@ from __future__ import annotations
 
 import json
 import math
+import os
 import re
 from pathlib import Path
 
 from triage.correlate import ENTITY_FIELDS, _parse_timestamp
+from triage.phase_review import load_predictions, matching_predictions, resolve_evidence, utc
 from triage.repeated import add_repeated_groups, chronological_indices, member_page
 
 
@@ -174,6 +176,80 @@ def render_experiment_results(st) -> None:
     )
 
 
+def render_phase_review(st, root, prediction_file, cards, selected, source_identity):
+    st.subheader("Candidate phase")
+    predictions = {}
+    if prediction_file:
+        path = root / Path(prediction_file).expanduser()
+        try:
+            stat = path.stat()
+            cached_load = st.cache_resource(max_entries=2)(
+                lambda path, modified, size: load_predictions(path))
+            predictions = cached_load(path, stat.st_mtime_ns, stat.st_size)
+        except (OSError, ValueError) as error:
+            st.warning(f"Cannot load saved phase predictions: {error}")
+            return
+    card = cards[selected]
+    matches = matching_predictions(card, predictions)
+    if not matches:
+        st.info("No phase prediction available for this interval.")
+        return
+    st.caption("Scenario-level context for analyst review")
+    intervals = [f"[{utc(row['target_start'])}, {utc(row['target_end'])})" for row in matches]
+    st.dataframe([{"Target interval (UTC)": interval, "Candidate phase": row["predicted_phase"],
+                   "Model version": row["model_version"]} for interval, row in zip(intervals, matches)],
+                 hide_index=True)
+    index = st.selectbox("Inspect predicted interval", range(len(matches)),
+                         format_func=intervals.__getitem__) if len(matches) > 1 else 0
+    row = matches[index]
+    if (row["scenario"], row["target_start"], row["target_end"], row["model_version"]) == (
+            "fox", 1642509551, 1642509552, "final-mlp-v1"):
+        st.caption("Fox development demonstration")
+    st.caption(f"Preceding history (UTC) [{utc(row['history_start'])}, {utc(row['history_end'])})")
+    archive = root / "data/raw/ait_ads_original_exports.tar.gz"
+    # Card membership and archive reads are independent of the selected card and its filters.
+    try:
+        stat = archive.stat()
+        signature = (stat.st_mtime_ns, stat.st_size)
+    except OSError:
+        signature = None
+    cached_evidence = st.cache_resource(max_entries=4)(
+        lambda source_identity, archive, signature, row, _cards: resolve_evidence(_cards, row, archive))
+    entries = cached_evidence(source_identity, archive, signature, row, cards)
+    resolved = sum(entry["error"] is None for entry in entries)
+    st.write(f"Prediction evidence · {resolved} of {len(entries)} references resolved")
+    if not entries:
+        return
+
+    def label(i):
+        entry = entries[i]
+        ref = entry["reference"]
+        if not isinstance(ref, dict):
+            return f"{i+1}. Unresolved reference"
+        scope = {"current": "Target second", "history": "Preceding history"}.get(ref.get("scope"), "Unknown scope")
+        locator = entry.get("locator", (ref.get("member"), ref.get("object_position")))
+        if entry["error"]:
+            membership = "Unresolved"
+        elif card.get("incident_id") in entry["cards"]:
+            membership = "This card"
+        else:
+            membership = "Scenario context"
+            if entry["cards"]:
+                membership += " · " + ", ".join(entry["cards"])
+        field = f" · {ref['field']}" if ref.get("field") else ""
+        return f"{i+1}. {scope} · {ref.get('source')} object {locator[1]}{field} · {membership}"
+
+    choice = st.selectbox("Inspect prediction evidence", range(len(entries)), format_func=label)
+    entry = entries[choice]
+    st.json(entry["reference"])
+    if entry["error"]:
+        st.warning(f"Unresolved reference · {entry['error']}")
+    else:
+        member, position = entry["locator"]
+        st.caption(f"Original record · {member} · object {position} · raw SHA256 verified")
+        st.json(entry["raw"])
+
+
 def main() -> None:
     import streamlit as st
 
@@ -203,7 +279,7 @@ def main() -> None:
             key="saved-card-file",
         )
         if chosen_file == "Enter a path below":
-            path_text = st.sidebar.text_input("Card file or directory", "outputs/demo_v3.json")
+            path_text = st.sidebar.text_input("Card file or directory", os.environ.get("TRIAGE_CARD_FILE", "outputs/demo_v3.json"))
             path = Path(path_text).expanduser()
             if not path.is_absolute():
                 path = root / path
@@ -254,6 +330,8 @@ def main() -> None:
     entity = st.sidebar.text_input("Entity contains")
     start_text = st.sidebar.text_input("Start UTC (inclusive, optional)", placeholder="2026-01-01T00:00:00Z")
     end_text = st.sidebar.text_input("End UTC (inclusive, optional)", placeholder="2026-01-02T00:00:00Z")
+    prediction_file = st.sidebar.text_input("Saved phase predictions (optional JSONL)",
+                                            os.environ.get("TRIAGE_PREDICTIONS", "")).strip()
     include_unknown = st.sidebar.checkbox("Include unknown time ranges", value=True)
     start, end = _parse_timestamp(start_text), _parse_timestamp(end_text)
     if (start_text and start is None) or (end_text and end is None) or (start and end and start > end):
@@ -284,6 +362,7 @@ def main() -> None:
     with st.expander("Candidate summary and evidence", expanded=True):
         st.write(card.get("summary") or "Legacy card: no readable summary was saved. Review the supporting evidence below.")
         st.caption("Observation groups are a presentation layer. Every original alert remains available; scores and incident boundaries are unchanged.")
+        render_phase_review(st, root, prediction_file, cards, selected, source_identity)
         if st.checkbox("Show repeated observations", value=card.get("schema_version", 2) >= 3, key=f"show-groups-{selected}"):
             cached_groups = st.cache_resource(max_entries=1)(
                 lambda name, modified, size, index, _card: _card
