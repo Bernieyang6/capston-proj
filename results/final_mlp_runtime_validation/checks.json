@@ -1,0 +1,52 @@
+{
+  "passed": true,
+  "host": "pawpaw.rlogin",
+  "platform": "Linux-6.12.0-211.67.1.el10_2.x86_64-x86_64-with-glibc2.39",
+  "python": "3.12.16",
+  "executable": "/home/ugrads/majors/ybernie/capston/results/final_mlp_runtime_validation/../../.venv/bin/python",
+  "packages": {
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.9.1",
+    "threadpoolctl": "3.7.0",
+    "joblib": "1.6.0"
+  },
+  "threads": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  },
+  "manifest_sha256": "96c636e5683aaccc4baafec2bbfbe61caddee58ac3ea797a9e55e30d3b0ba209",
+  "verified_artifacts": 62,
+  "verified_inference_sources": 40,
+  "bundle_types": {
+    "estimator": "MLPClassifier",
+    "scaler": "StandardScaler",
+    "vocabulary": "DetectorVocabulary"
+  },
+  "features": 160,
+  "tolerance": {
+    "rtol": 1e-12,
+    "atol": 1e-14
+  },
+  "targets": [
+    {
+      "scenario": "fox",
+      "target": [
+        1642509551,
+        1642509552
+      ],
+      "history": [
+        1642509541,
+        1642509551
+      ],
+      "prediction_time": 1642509552,
+      "phase": "cracking",
+      "scores": 10,
+      "max_abs_delta_saved": 0.0,
+      "max_abs_delta_cli_api": 0,
+      "evidence_references": 9,
+      "semantic_features": 12
+    }
+  ]
+}
