@@ -1,0 +1,48 @@
+{
+  "passed": true,
+  "targets": 8020,
+  "predictions": 72180,
+  "folds": 72,
+  "classes": [
+    "cracking",
+    "dirb",
+    "dnsteal",
+    "network_scans",
+    "privilege_escalation",
+    "reverse_shell",
+    "service_scans",
+    "service_stop",
+    "webshell",
+    "wpscan"
+  ],
+  "scenarios": [
+    "fox",
+    "harrison",
+    "russellmitchell",
+    "santos",
+    "shaw",
+    "wardbeck",
+    "wheeler",
+    "wilson"
+  ],
+  "source_files_verified": 373,
+  "summary": {
+    "baseline": {
+      "macro_f1_mean": 0.5086862457682026,
+      "macro_f1_seed_sd": 0.0047315785672162125,
+      "accuracy_mean": 0.7962177888611804
+    },
+    "targeted": {
+      "macro_f1_mean": 0.5324021150011429,
+      "macro_f1_seed_sd": 0.01511322565611921,
+      "accuracy_mean": 0.7945968412302578
+    },
+    "targeted_capacity": {
+      "macro_f1_mean": 0.5267125378209743,
+      "macro_f1_seed_sd": 0.0069694886265546105,
+      "accuracy_mean": 0.7999584372402327
+    }
+  },
+  "predictions_sha256": "bdd5639e647183a487e4c988ae0a89f00444bb99cedae5daf6d6c717e0f81e2d",
+  "metric_convention": "Pooled per seed, then arithmetic mean and sample SD. Scenario ranges use seed means, positive true support only; absent-class metrics null, confusions retained."
+}

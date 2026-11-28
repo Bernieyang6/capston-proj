@@ -1,0 +1,46 @@
+........................................................................ [ 26%]
+......F................................................................. [ 53%]
+.............................ss...s..................................... [ 80%]
+.....................................................                    [100%]
+=================================== FAILURES ===================================
+_________ test_frozen_configuration_matches_prior_experiment_and_code __________
+
+    def test_frozen_configuration_matches_prior_experiment_and_code():
+        manifest = json.loads((ROOT / "results/frozen_candidates_v1.json").read_text())
+>       verify_manifest(manifest, ROOT, check_sources=False)
+
+tests/test_frozen_candidates.py:23: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+manifest = {'schema_version': 1, 'protocol_id': 'frozen_candidates_v1', 'frozen_date': '2026-10-17', 'frozen_before_new_data_discovery': True, ...}
+root = PosixPath('/home/ugrads/majors/ybernie/capston'), check_sources = False
+
+    def verify_manifest(manifest: dict, root: Path, *, check_sources: bool = True) -> None:
+        if manifest["schema_version"] != 1 or manifest["protocol_id"] != "frozen_candidates_v1":
+            raise ValueError("Unsupported frozen protocol")
+        if set(manifest["candidates"]) != set(CANDIDATES):
+            raise ValueError("Frozen candidate set changed")
+        previous = json.loads((root / "results/temporal_context_comparison.json").read_text())
+        if (manifest["class_order"] != previous["classes"]
+                or manifest["label_mapping"] != {c: c for c in previous["classes"]}
+                or manifest["development_scenarios"] != sorted(f["held_out_scenario"] for f in previous["folds"])):
+            raise ValueError("Frozen class mapping or development scenarios changed")
+        versions = {"python": models.platform.python_version(), "numpy": models.np.__version__,
+                    "scipy": models.scipy.__version__, "scikit_learn": models.sklearn.__version__,
+                    "threadpoolctl": models.threadpoolctl.__version__}
+        if manifest["versions"] != versions:
+>           raise ValueError("Dependency versions differ from the frozen environment")
+E           ValueError: Dependency versions differ from the frozen environment
+
+src/triage/frozen_spec.py:101: ValueError
+=============================== warnings summary ===============================
+tests/test_model_only_resume.py::test_recovery_preserves_originals_and_excludes_orphan_rows
+tests/test_model_only_resume.py::test_recovery_preserves_originals_and_excludes_orphan_rows
+tests/test_model_only_resume.py::test_recovery_rejects_invalid_checkpoint[wrong_metric]
+  /home/ugrads/majors/ybernie/capston/.venv/lib64/python3.12/site-packages/sklearn/metrics/_classification.py:614: UserWarning: A single label was found in 'y_true' and 'y_pred'. For the confusion matrix to have the correct shape, use the 'labels' parameter to pass all known labels.
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_frozen_candidates.py::test_frozen_configuration_matches_prior_experiment_and_code
+1 failed, 265 passed, 3 skipped, 3 warnings in 11.68s

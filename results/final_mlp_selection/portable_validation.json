@@ -1,0 +1,26 @@
+{
+  "passed": true,
+  "extracted_directory": "/tmp/final-mlp-portable-vycvzqd7/final_mlp_v1",
+  "command": [
+    "python",
+    "-m",
+    "triage.final_mlp",
+    "--model",
+    ".",
+    "--alerts",
+    "example/alerts.jsonl",
+    "--targets",
+    "example/targets.jsonl",
+    "--input-kind",
+    "complete-context",
+    "--output",
+    "/tmp/final-mlp-portable-vycvzqd7/prediction.jsonl"
+  ],
+  "portable_cli_prediction_matches_full_archive": true,
+  "portable_cli_all_model_scores_exact": true,
+  "evidence_references_exact": true,
+  "overwrite_refused": true,
+  "predicted_phase": "cracking",
+  "model_version": "final-mlp-v1",
+  "configuration_sha256": "69decbe4aa54dd90ec8943cad7a94a39a63845950eb6556c0586afa7cfa62f5d"
+}

@@ -1,0 +1,116 @@
+{
+  "model_version": "final-mlp-v1",
+  "condition": "targeted",
+  "final_seed": 0,
+  "epochs": 150,
+  "parameters": {
+    "activation": "relu",
+    "alpha": 0.001,
+    "batch_size": 256,
+    "beta_1": 0.9,
+    "beta_2": 0.999,
+    "early_stopping": false,
+    "epsilon": 1e-08,
+    "hidden_layer_sizes": [
+      64,
+      32
+    ],
+    "learning_rate": "constant",
+    "learning_rate_init": 0.001,
+    "max_fun": 15000,
+    "max_iter": 150,
+    "momentum": 0.9,
+    "n_iter_no_change": 10,
+    "nesterovs_momentum": true,
+    "power_t": 0.5,
+    "random_state": 0,
+    "shuffle": true,
+    "solver": "adam",
+    "tol": 0.0001,
+    "validation_fraction": 0.1,
+    "verbose": false,
+    "warm_start": false
+  },
+  "classes": [
+    "cracking",
+    "dirb",
+    "dnsteal",
+    "network_scans",
+    "privilege_escalation",
+    "reverse_shell",
+    "service_scans",
+    "service_stop",
+    "webshell",
+    "wpscan"
+  ],
+  "scenarios": [
+    "fox",
+    "harrison",
+    "russellmitchell",
+    "santos",
+    "shaw",
+    "wardbeck",
+    "wheeler",
+    "wilson"
+  ],
+  "targets": 8020,
+  "vocabulary": {
+    "fit_scope": "One document per labeled training target: union of current and preceding 10s tokens; unknown-label history can supply observations. No held-out scenarios.",
+    "max_features": 128,
+    "min_windows": 2
+  },
+  "additional_features": [
+    "current_decoded_request_seen",
+    "current_hash_crack_request",
+    "current_shell_tcp_request",
+    "current_cpu_seen",
+    "current_cpu_total_max",
+    "current_cpu_user_max",
+    "history_decoded_request_seen",
+    "history_hash_crack_request",
+    "history_shell_tcp_request",
+    "history_cpu_seen",
+    "history_cpu_total_max",
+    "history_cpu_user_max"
+  ],
+  "preprocessing": "Nonnegative fixed features: log1p then training-only StandardScaler. No learned imputation: missing counts/ratios/ages use zero with explicit availability/observed indicators.",
+  "target_seconds": 1,
+  "history_seconds": 10,
+  "prediction_at": "t+1",
+  "sample_weights": "n / (number_of_classes * class_training_count)",
+  "selection_status": "Exploratory choice from repeatedly examined development LOSO results; not independent validation.",
+  "selection_reason": "B preserves strong WPScan and privilege-escalation performance better than C while directory enumeration remains strong; accepts DNS-exfiltration and service-stop regressions and higher seed variation. No candidate dominates.",
+  "final_fit_scope": "All 8020 labeled nonempty development targets across eight scenarios; same-scenario unknown-label seconds may supply history. No benign class inferred.",
+  "final_fit_is_test": false,
+  "capacity_rule_applied": false,
+  "packages": {
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.9.1",
+    "threadpoolctl": "3.7.0",
+    "joblib": "1.6.0"
+  },
+  "python": "3.12.16",
+  "historical_packages": {
+    "numpy": "2.5.4",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.18.1",
+    "threadpoolctl": "3.7.0"
+  },
+  "historical_python": "3.12.15",
+  "environment_difference": "Historical NumPy 2.5.4 / Python 3.12.15; final runtime NumPy 2.5.3 / Python 3.12.16. Held-out predictions are reused, not refitted or represented as numerically identical training under this runtime. Final runtime is pinned separately.",
+  "training_input_paths": [
+    "results/mlp_behavior_history10_experiment/features.npz",
+    "results/mlp_targeted_behavior_experiment/features.npz",
+    "results/mlp_targeted_behavior_experiment/target_detector_counts.jsonl.gz"
+  ],
+  "limitations": [
+    "Attack-interval proxy labels, not confirmed alert maliciousness.",
+    "Only observed nonempty targets evaluated; no benign false-positive rate or empty-second validation.",
+    "Model scores are uncalibrated; no abstention policy evaluated.",
+    "Request intent does not establish execution. CPU measurements are sparse, nonspecific and report 45000 ms periods.",
+    "History bounds record retrieval, not CPU internal measurement interval.",
+    "Complete exports/context required; sensor uptime and online arrival latency unverified.",
+    "No untouched scenario evaluation; weak phases remain weak."
+  ]
+}

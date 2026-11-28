@@ -1,0 +1,15 @@
+{
+  "focused_tests": {
+    "passed": 19,
+    "failed": 0
+  },
+  "repository_suite": {
+    "passed": 265,
+    "skipped": 3,
+    "failed": 1,
+    "failure": "tests/test_frozen_candidates.py::test_frozen_configuration_matches_prior_experiment_and_code",
+    "reason": "Existing frozen-candidate manifest requires Python 3.12.15; current environment is Python 3.12.16. The four numerical dependency versions for that older manifest still match. Historical source/configuration were not modified.",
+    "log": "tests.log"
+  },
+  "targeted_experiment_environment_difference": "NumPy 2.5.4/Python 3.12.15 historically; final NumPy 2.5.3/Python 3.12.16, explicitly frozen separately."
+}

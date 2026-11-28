@@ -1,0 +1,8 @@
+{
+  "archive": "models/final_mlp_v1.tar.gz",
+  "sha256": "4727c4dd095005c90e39d696ca68b1bb0bdc4b9e5aff2bcba14c8cf69cf4bbe9",
+  "bytes": 587959,
+  "model_sha256": "bc7659671f61935666b3bcc4c1aeeb611d352ce877ed4d0263743adc1647457c",
+  "manifest_sha256": "96c636e5683aaccc4baafec2bbfbe61caddee58ac3ea797a9e55e30d3b0ba209",
+  "contents": "Single classifier, preprocessing, ordered features/classes, config, pinned dependencies, source, example and all-phase evaluation evidence"
+}
