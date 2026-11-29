@@ -5,6 +5,24 @@ This capstone project builds an **offline security-alert triage prototype**. It 
 
 Separate machine-learning experiments compare **completed observation-window durations** using fixed Logistic Regression, then **models on identical one-second windows** using Logistic Regression, Random Forest, and histogram gradient boosting. Predictions do not determine incident severity. All AIT interval labels are phase proxies, and all eight scenarios have already informed development.
 
+## Review a batch of alerts on pawpaw
+
+In a VS Code Remote SSH terminal connected to `pawpaw.rlogin`, run:
+
+```bash
+cd /home/ugrads/majors/ybernie/capston
+PYTHONPATH=src .venv/bin/python -m streamlit run src/triage/viewer.py --server.address 127.0.0.1 --server.port 8501
+```
+
+In VS Code’s **Ports** panel, forward port **8501** to local port **8501**. Open [Batch alert review](http://127.0.0.1:8501/Batch_alert_review) in your browser.
+
+1. Under **Review alerts**, select **Choose a server dataset**. Choose **Russellmitchell** under **Server scenarios**, then click **Analyze alerts**. You can also select several names or use the picker’s select-all option. The picker reads the loose exports and the original alert archive under `data/raw/`.
+2. Read the counts, then the first card. The full Russellmitchell pair produced **45,544** input records, **45,510** after exact deduplication, and **879** incidents. The first card is **High · 70/100** and covers **42 alerts** from **08:59:29 to 09:14:21 UTC on January 21, 2022**.
+3. Filter by priority, scenario, event type, or **Host, user, or IP**. **Clear filters** restores the full ranking. **Next** and **Previous** move through 12 cards at a time.
+4. Open **Show details** on the first card to inspect **incident-103** and its score. Choose an alert from its timeline, then click **View original alert**. The page checks the selected file’s record position and SHA-256 fingerprint before displaying its JSON.
+
+**Use sample data** loads the bundled example. **Upload files** accepts multiple JSON or JSONL files. Detector filenames such as `russellmitchell_wazuh.json` identify their scenario. Other filenames use the record’s `scenario` field, with missing scenarios shown as *Unassigned*. Uploads stay available for evidence review during the session. Batch ranking uses the existing 15-minute bounded groups and rule-based score and runs without model files. For the saved Fox phase investigation, use the incident explorer below.
+
 ## Present the frozen MLP on a Fox incident card
 
 On `pawpaw.rlogin`, launch the existing Streamlit viewer with the verified saved prediction:

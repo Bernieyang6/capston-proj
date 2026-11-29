@@ -14,7 +14,9 @@ def alert_fingerprint(alert: Mapping[str, Any]) -> str:
     return hashlib.sha256(encoded.encode("utf-8")).hexdigest()
 
 
-def deduplicate_alerts(alerts: Iterable[Mapping[str, Any]]) -> list[dict[str, Any]]:
+def deduplicate_alerts(
+    alerts: Iterable[Mapping[str, Any]], *, keep_raw: bool = True,
+) -> list[dict[str, Any]]:
     """Keep each canonical raw JSON object once per scenario, with a stable ref."""
     seen: set[tuple] = set()
     unique: list[dict[str, Any]] = []
@@ -24,6 +26,8 @@ def deduplicate_alerts(alerts: Iterable[Mapping[str, Any]]) -> list[dict[str, An
         if key not in seen:
             seen.add(key)
             retained = dict(alert)
+            if not keep_raw:
+                retained.pop("raw", None)
             retained["raw_fingerprint"] = fingerprint
             retained["evidence_ref"] = "evidence-" + hashlib.sha256(
                 json.dumps(key, separators=(",", ":")).encode("utf-8")

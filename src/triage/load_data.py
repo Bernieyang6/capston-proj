@@ -37,16 +37,29 @@ def iter_raw_records(path: str | Path) -> Iterator[Mapping[str, Any]]:
             return
         if first_nonspace == "{":
             # A single JSON object is valid, but AIT-ADS itself is JSON-lines.
+            first_object = True
             for line_number, line in enumerate(handle, start=1):
                 if not line.strip():
                     continue
                 try:
                     record = json.loads(line)
                 except json.JSONDecodeError as error:
+                    # A standalone JSON object may span several lines.
+                    if first_object:
+                        handle.seek(0)
+                        try:
+                            record = json.load(handle)
+                        except json.JSONDecodeError as document_error:
+                            raise ValueError(
+                                f"Invalid JSON in {file_path.name} on line {document_error.lineno}"
+                            ) from document_error
+                        yield record
+                        return
                     raise ValueError(f"Invalid JSON on line {line_number} of {file_path}") from error
                 if not isinstance(record, Mapping):
                     raise ValueError(f"Expected a JSON object on line {line_number} of {file_path}")
                 yield record
+                first_object = False
             return
     raise ValueError(f"No JSON data found in {file_path}")
 
