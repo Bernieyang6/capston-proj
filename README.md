@@ -16,12 +16,32 @@ PYTHONPATH=src .venv/bin/python -m streamlit run src/triage/viewer.py --server.a
 
 In VS Code’s **Ports** panel, forward port **8501** to local port **8501**. Open [Batch alert review](http://127.0.0.1:8501/Batch_alert_review) in your browser.
 
-1. Under **Review alerts**, select **Choose a server dataset**. Choose **Russellmitchell** under **Server scenarios**, then click **Analyze alerts**. You can also select several names or use the picker’s select-all option. The picker reads the loose exports and the original alert archive under `data/raw/`.
-2. Read the counts, then the first card. The full Russellmitchell pair produced **45,544** input records, **45,510** after exact deduplication, and **879** incidents. The first card is **High · 70/100** and covers **42 alerts** from **08:59:29 to 09:14:21 UTC on January 21, 2022**.
-3. Filter by priority, scenario, event type, or **Host, user, or IP**. **Clear filters** restores the full ranking. **Next** and **Previous** move through 12 cards at a time.
-4. Open **Show details** on the first card to inspect **incident-103** and its score. Choose an alert from its timeline, then click **View original alert**. The page checks the selected file’s record position and SHA-256 fingerprint before displaying its JSON.
+1. Leave **Full dataset · Wazuh + AMiner** selected and click **Analyze alerts** once. The page checks for both detector exports for all eight AIT scenarios under `data/raw/`. Loose exports take precedence over matching members of `ait_ads_original_exports.tar.gz`. If an export is missing, the page names the scenario and detector.
+2. Read the run totals, then start with the first card. The rule-based priority orders the incidents. **Priority**, **Predicted phase**, and **Host, user, or IP** narrow the list. A phase matches when any target second linked to the card has that prediction. **Clear filters** returns to the first page of the full ranking.
+3. Open **Show details**. Under **Predicted phases**, choose a UTC target second to see its phase and prediction time. The frozen MLP scores each nonempty second in a named scenario using all observations in that second and the preceding ten seconds of that scenario. The prediction time is the end of the target second.
+4. Click **View supporting original alert** to see the source JSON, verified by its record position and SHA-256 fingerprint. When several alerts on the card contributed to that second, select a supporting alert number. **Alerts in time order** opens the rest of the card’s evidence. Filters, details, and pagination reuse the completed run in the current Streamlit session.
 
-**Use sample data** loads the bundled example. **Upload files** accepts multiple JSON or JSONL files. Detector filenames such as `russellmitchell_wazuh.json` identify their scenario. Other filenames use the record’s `scenario` field, with missing scenarios shown as *Unassigned*. Uploads stay available for evidence review during the session. Batch ranking uses the existing 15-minute bounded groups and rule-based score and runs without model files. For the saved Fox phase investigation, use the incident explorer below.
+**Upload files** accepts complete JSON or JSONL scenario exports. Detector filenames such as `russellmitchell_wazuh.json` identify their scenario. Other filenames use the record’s `scenario` field. Records without an assigned scenario or a valid timestamp remain available on incident cards.
+
+### Verified full run on pawpaw
+
+The one-click Streamlit run took **11 min 19 s** from button press to ranked cards. All 16 exports came from the original archive, one Wazuh and one AMiner export each for Fox, Harrison, Russellmitchell, Santos, Shaw, Wardbeck, Wheeler, and Wilson.
+
+| Scenarios | Records received | After exact deduplication | Incidents | Eligible one-second targets | Successful predictions |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 8 | 2,655,821 | 2,655,236 | 12,404 | 158,025 | 158,025 |
+
+The eligible and scored sets matched in every scenario. Each distinct nonempty scenario-second counted once across all its linked cards. Every server card had at least one target. An upload with undated and unassigned alerts exercised the **No eligible prediction for this incident.** view.
+
+**Presenter example.** With filters cleared, open the first card, **Santos · incident-085 · Critical priority · 80/100**. Its first target is **2022-01-14T05:24:13Z**, and the predicted phase is **dnsteal** at **05:24:14Z**. Choose **View supporting original alert** to open record **165** in `santos_aminer.json`. The displayed object matched the original export and its SHA-256 fingerprint.
+
+A separate invocation of the frozen CLI on the same target and its complete scenario context returned the same phase. The largest absolute difference across the ten model scores was **1.2 × 10⁻²¹**. Filtering by phase, clearing filters, changing pages, and opening that original alert used the single completed analysis.
+
+To repeat the full page and model comparison on the server, run this command from the checkout.
+
+```bash
+RUN_FULL_BATCH=1 PYTHONPATH=src .venv/bin/python -m pytest -qs tests/test_full_batch_demo.py
+```
 
 ## Present the frozen MLP on a Fox incident card
 

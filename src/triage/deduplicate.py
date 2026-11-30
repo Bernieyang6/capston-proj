@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import json
-from typing import Any, Iterable, Mapping
+from typing import Any, Iterable, Iterator, Mapping
 
 
 def alert_fingerprint(alert: Mapping[str, Any]) -> str:
@@ -14,12 +14,11 @@ def alert_fingerprint(alert: Mapping[str, Any]) -> str:
     return hashlib.sha256(encoded.encode("utf-8")).hexdigest()
 
 
-def deduplicate_alerts(
+def iter_unique_alerts(
     alerts: Iterable[Mapping[str, Any]], *, keep_raw: bool = True,
-) -> list[dict[str, Any]]:
+) -> Iterator[dict[str, Any]]:
     """Keep each canonical raw JSON object once per scenario, with a stable ref."""
     seen: set[tuple] = set()
-    unique: list[dict[str, Any]] = []
     for alert in alerts:
         fingerprint = alert_fingerprint(alert)
         key = (alert.get("scenario"), fingerprint)
@@ -32,5 +31,10 @@ def deduplicate_alerts(
             retained["evidence_ref"] = "evidence-" + hashlib.sha256(
                 json.dumps(key, separators=(",", ":")).encode("utf-8")
             ).hexdigest()
-            unique.append(retained)
-    return unique
+            yield retained
+
+
+def deduplicate_alerts(
+    alerts: Iterable[Mapping[str, Any]], *, keep_raw: bool = True,
+) -> list[dict[str, Any]]:
+    return list(iter_unique_alerts(alerts, keep_raw=keep_raw))

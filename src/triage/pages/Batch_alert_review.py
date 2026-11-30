@@ -9,9 +9,8 @@ import streamlit as st
 
 from triage import batch
 
-ROOT = Path(__file__).resolve().parents[3]
 PER_PAGE = 12
-FILTERS = ("priority", "scenario", "event", "entity")
+FILTERS = ("phase", "priority", "scenario", "event", "entity")
 POINTS = {
     "severity_points": "Highest alert severity",
     "alert_volume_points": "Alert count",
@@ -81,14 +80,13 @@ def version(path):
 
 
 def load_controls():
-    mode = st.radio("Alert source", ["Use sample data", "Upload files", "Choose a server dataset"],
-                    horizontal=True, label_visibility="collapsed")
-    sources, uploads = [], []
-    action = st
-    if mode == "Use sample data":
-        sources = [batch.Source(ROOT / "data/sample_alerts.json")]
-    elif mode == "Upload files":
+    full_label = "Full dataset · Wazuh + AMiner"
+    mode = st.radio("Alert source", [full_label, "Upload files"], horizontal=True, label_visibility="collapsed")
+    sources, uploads, missing = [], [], []
+    if mode == "Upload files":
         uploads = st.file_uploader("Alert files", type=["json", "jsonl"], accept_multiple_files=True)
+        st.caption("Use complete scenario exports for phase inference. Alerts without a scenario or valid time "
+                   "remain available for incident review.")
     else:
         directory = batch.RAW_DIR / "ait_ads"
         archive = batch.RAW_DIR / "ait_ads_original_exports.tar.gz"
@@ -97,18 +95,13 @@ def load_controls():
         except (OSError, EOFError, tarfile.TarError) as error:
             st.error(f"Could not read the server dataset. {error}")
             choices = {}
-        if choices:
-            picker, action = st.columns([3, 2], vertical_alignment="bottom")
-            chosen = picker.multiselect("Server scenarios", sorted(choices), format_func=str.capitalize,
-                                    default=["russellmitchell"] if "russellmitchell" in choices else [],
-                                    placeholder="Choose one or more scenarios", select_all=True)
-            sources = [src for scenario in chosen for src in choices[scenario]]
-        else:
-            st.info("No server scenarios are available. You can upload files or use the sample.")
-    if action.button("Analyze alerts", type="primary"):
+        sources, missing = batch.full_sources(choices)
+        if missing:
+            st.error("Missing detector exports: " + ", ".join(missing))
+    if st.button("Analyze alerts", type="primary", disabled=bool(missing)):
         progress = st.empty()
         try:
-            result = batch.analyze(sources, uploads, progress.progress)
+            result = batch.analyze(sources, uploads, progress.progress, full=mode == full_label)
         except (OSError, ValueError, EOFError, tarfile.TarError) as error:
             st.error(f"Analysis could not finish. {error}")
             if "br-result" in st.session_state:
@@ -120,13 +113,49 @@ def load_controls():
             progress.empty()
 
 
+def view_original(alert):
+    try:
+        raw = batch.original_alert(alert)
+    except ValueError as error:
+        st.error(str(error))
+    else:
+        st.caption(f"Fingerprint verified · {Path(alert['source_file']).name} · record {alert['source_record']:,}")
+        st.json(raw)
+
+
+def show_predictions(result, card, key):
+    st.markdown("**Predicted phases**")
+    if not card["targets"]:
+        st.info("No eligible prediction for this incident.")
+        return
+    predictions = result.predictions[card["scenario"]]
+    def label(stamp):
+        return f"{stamp} · {predictions[stamp]['predicted_phase']}"
+    stamp = st.selectbox("Target second (UTC) and predicted phase", card["targets"].keys(),
+                         format_func=label, key=key + "-target")
+    row = predictions[stamp]
+    t = row["target_start"]
+    st.caption(f"final-mlp-v1 · Predicted at {batch.utc(row['prediction_time'])} · "
+               f"Preceding scenario context from {batch.utc(t - 10)} up to {stamp} (exclusive).")
+    first, stop = card["targets"][stamp]
+    count = stop - first
+    choice = 1
+    if count > 1:
+        choice = st.number_input(f"Supporting target alert (1–{count})", min_value=1, max_value=count,
+                                 key=f"{key}-support-{stamp}")
+    if st.button("View supporting original alert", key=key + "-target-original"):
+        page, offset = divmod(first + choice - 1, batch.ALERT_PAGE_SIZE)
+        view_original(result.alerts(card, page)[offset])
+
+
 def show_details(result, card, key):
     st.write(card["incident_id"])
-    st.text(card["summary"])
+    show_predictions(result, card, key)
     points = card["risk_reason"]
-    st.markdown("**Score breakdown**")
+    st.markdown("**Rule-based priority score**")
     st.write(" + ".join(f"{points[field]} ({label})" for field, label in POINTS.items())
              + f" = {card['risk_score']}/{points['cap']}")
+    st.text(card["summary"])
     pages = len(card["pages"])
     st.markdown("**Alerts in time order**")
     page = 1
@@ -145,51 +174,45 @@ def show_details(result, card, key):
     choice = st.radio("Select an alert", range(len(alerts)), format_func=alert_label,
                       key=f"{key}-alert-{page}", label_visibility="collapsed")
     if st.button("View original alert", key=key + "-original"):
-        alert = alerts[choice]
-        try:
-            raw = batch.original_alert(alert)
-        except ValueError as error:
-            st.error(str(error))
-        else:
-            st.caption(f"Fingerprint verified · {Path(alert['source_file']).name} · record {alert['source_record']:,}")
-            st.json(raw)
+        view_original(alerts[choice])
 
 
 def show_card(result, card, index):
     key = f"br-{Path(result.files.name).name}-{index}"
-    points = card["risk_reason"]
-    strongest = sorted(POINTS, key=lambda k: -points[k])[:2]
-    why = " and ".join(f"{POINTS[k]} (+{points[k]})" for k in strongest if points[k])
     scenario = card["scenario"] or "Unassigned"
     count = card["alert_count"]
     with st.container(border=True, gap="xsmall"):
-        st.html(f"<strong>{card['risk_level'].title()} · {card['risk_score']}/100</strong>"
+        st.html(f"<strong>{card['risk_level'].title()} priority · {card['risk_score']}/100</strong>"
                 f"<h3 style='font-size:1.2rem;margin:0.2rem 0;padding:0'>{escape(card_title(card))}</h3>")
         st.caption(f"{scenario.capitalize()} · {time_range(card)} · {count:,} {'alert' if count == 1 else 'alerts'}")
-        st.write("Why this ranks here — " + why + ".")
         if st.toggle("Show details", key=key):
             show_details(result, card, key)
 
 
 def show_results(result):
     cards = result.cards
-    st.subheader("Ranked incidents")
-    st.markdown(f"**{result.received:,}** records received　·　**{result.retained:,}** after deduplication　·　"
-                f"**{len(cards):,}** incident cards")
+    st.subheader(f"{result.label} · Ranked incidents")
+    st.markdown(f"**{result.scenario_count}** scenarios　·　**{result.received:,}** records received　·　"
+                f"**{result.retained:,}** after deduplication　·　"
+                f"**{len(cards):,}** incidents　·　**{result.scored:,}** one-second targets scored")
     if not cards:
         st.info("This batch contains no alerts.")
         return
-    a, b, c, d = st.columns([1, 1.2, 1.8, 1.4])
+    a, phase_col, d = st.columns([1, 1.4, 2])
     def select(column, label, key, choices, fmt):
         return column.selectbox(label, choices, index=None, placeholder="All", format_func=fmt,
                                 key="br-" + key, on_change=first_page)
     priority = select(a, "Priority", "priority", ["critical", "high", "medium", "low"], str.title)
+    phases = sorted({phase for card in cards for phase in card["phases"]})
+    phase = select(phase_col, "Predicted phase", "phase", phases, str)
+    b, c = st.columns(2)
     scenario = select(b, "Scenario", "scenario", result.scenarios, str.capitalize)
     event = select(c, "Event type", "event", result.events,
                    lambda value: value.replace("_", " "))
     query = d.text_input("Host, user, or IP", key="br-entity", on_change=first_page).strip().casefold()
     matches = [(index, card) for index, card in enumerate(cards)
                if (not priority or card["risk_level"] == priority)
+               and (not phase or phase in card["phases"])
                and (not scenario or (card["scenario"] or "Unassigned") == scenario)
                and (not event or event in card["event_type_counts"])
                and (not query or any(query in value.casefold() for values in card["entities"].values() for value in values))]
