@@ -81,12 +81,22 @@ def version(path):
 
 def load_controls():
     full_label = "Full dataset · Wazuh + AMiner"
-    mode = st.radio("Alert source", [full_label, "Upload files"], horizontal=True, label_visibility="collapsed")
+    external_label = "AIT-LDS v1.1"
+    modes = [full_label, "Upload files"]
+    if batch.LDS_DIR.is_dir():
+        modes.append(external_label)
+    mode = st.radio("Alert source", modes, horizontal=True, label_visibility="collapsed")
     sources, uploads, missing = [], [], []
     if mode == "Upload files":
         uploads = st.file_uploader("Alert files", type=["json", "jsonl"], accept_multiple_files=True)
         st.caption("Use complete scenario exports for phase inference. Alerts without a scenario or valid time "
                    "remain available for incident review.")
+    elif mode == external_label:
+        server = st.selectbox("External server", batch.LDS_SERVERS)
+        sources = batch.lds_sources(server)
+        missing = [src.name for src in sources if not src.path.is_file()]
+        if missing:
+            st.error("Missing external exports: " + ", ".join(missing))
     else:
         directory = batch.RAW_DIR / "ait_ads"
         archive = batch.RAW_DIR / "ait_ads_original_exports.tar.gz"
@@ -107,6 +117,8 @@ def load_controls():
             if "br-result" in st.session_state:
                 st.info("Showing the last successful analysis.")
         else:
+            if mode == external_label:
+                result.label = f"{external_label} · {server}"
             st.session_state["br-result"] = result
             clear_filters()
         finally:

@@ -25,6 +25,13 @@ ALERT_PAGE_SIZE = 10
 RAW_DIR = Path(__file__).resolve().parents[2] / "data/raw"
 AIT_SCENARIOS = ("fox", "harrison", "russellmitchell", "santos", "shaw", "wardbeck", "wheeler", "wilson")
 DETECTORS = ("aminer", "wazuh")
+LDS_DIR = RAW_DIR.parent / "external/ait_lds_v11"
+LDS_SERVERS = ("cup", "onion", "insect", "spiral")
+LDS_FILES = {
+    name: (source, server)
+    for server in LDS_SERVERS
+    for source, name in (("aminer", f"aminer_{server}.txt"), ("wazuh", f"ossec_{server}.json"))
+}
 PACKAGE = Path(__file__).resolve().parents[2] / "models/final_mlp_v1"
 
 
@@ -131,8 +138,20 @@ class Batch:
             return json.loads(handle.readline())
 
 
+def batch_metadata(path):
+    if path.parent == LDS_DIR and path.name in LDS_FILES:
+        return LDS_FILES[path.name]
+    return infer_metadata(path)
+
+
+def lds_sources(server):
+    if server not in LDS_SERVERS:
+        raise ValueError(f"Unknown AIT-LDS v1.1 server: {server}")
+    return [Source(LDS_DIR / name) for name, (_, owner) in LDS_FILES.items() if owner == server]
+
+
 def normalized(path, *, require_records=False):
-    detector, scenario = infer_metadata(path)
+    detector, scenario = batch_metadata(path)
     number = 0
     for number, raw in enumerate(iter_raw_records(path), 1):
         source = detector
@@ -150,7 +169,7 @@ def normalized(path, *, require_records=False):
         alert = normalize_alert(raw, source=source, scenario=scenario)
         alert.update(source_file=str(path), source_record=number)
         yield alert
-    if require_records and not number:
+    if not number and (require_records or path.parent == LDS_DIR):
         raise ValueError(f"Empty detector export: {path.name}")
 
 
@@ -266,7 +285,7 @@ def analyze(sources, uploads=(), progress=lambda fraction, message: None, *, ful
         by_scenario = defaultdict(list)
         embedded = defaultdict(list)
         for path in paths:
-            _, scenario = infer_metadata(path)
+            _, scenario = batch_metadata(path)
             if scenario is not None:
                 by_scenario[scenario].append(path)
             else:

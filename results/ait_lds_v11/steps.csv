@@ -1,0 +1,25 @@
+server,step,executed,start_utc,end_utc,wazuh,aminer,first_rank,first_card,in_top_ten,comparable_phase,full_seconds,no_alert_seconds,eligible,scored,unusable,agreements,predictions
+cup,nmap,True,2020-03-04T19:17:00Z,2020-03-04T19:18:00Z,0,4,6,incident-001,True,,59,57,2,2,0,,
+cup,nikto,True,2020-03-04T19:18:00Z,2020-03-04T19:19:00Z,7039,12564,2,incident-005,True,,59,44,15,15,0,,
+cup,vrfy,True,2020-03-04T19:21:00Z,2020-03-04T19:22:00Z,2,332,2,incident-005,True,,59,50,9,9,0,,
+cup,hydra,True,2020-03-04T19:25:00Z,2020-03-04T19:31:00Z,879,355,1,incident-12899,True,,359,253,106,106,0,,
+cup,upload,True,2020-03-04T19:32:00Z,2020-03-04T19:33:00Z,2,12,2,incident-005,True,webshell,59,56,3,3,0,0,"{""cracking"": 1, ""reverse_shell"": 1, ""service_stop"": 1}"
+cup,exploit,True,2020-03-04T19:35:00Z,2020-03-04T19:40:00Z,4,8,3,incident-13260,True,privilege_escalation,299,295,4,4,0,1,"{""privilege_escalation"": 1, ""service_scans"": 1, ""service_stop"": 2}"
+onion,nmap,True,2020-03-04T18:43:00Z,2020-03-04T18:44:00Z,0,2,7,incident-001,True,,59,58,1,1,0,,
+onion,nikto,True,2020-03-04T18:46:00Z,2020-03-04T18:47:00Z,7595,12563,2,incident-002,True,,59,38,21,21,0,,
+onion,vrfy,False,2020-03-04T18:49:00Z,2020-03-04T18:50:00Z,0,0,,,False,,59,59,0,0,0,,
+onion,hydra,True,2020-03-04T18:50:00Z,2020-03-04T18:52:00Z,269,142,1,incident-12571,True,,119,109,10,10,0,,
+onion,upload,True,2020-03-04T18:55:00Z,2020-03-04T18:56:00Z,2,4,2,incident-002,True,webshell,59,57,2,2,0,0,"{""cracking"": 1, ""wpscan"": 1}"
+onion,exploit,True,2020-03-04T19:00:00Z,2020-03-04T19:05:00Z,4,8,3,incident-12658,True,privilege_escalation,299,296,3,3,0,0,"{""service_scans"": 1, ""service_stop"": 2}"
+insect,nmap,True,2020-03-04T13:51:00Z,2020-03-04T13:52:00Z,0,4,910,incident-001,False,,59,58,1,1,0,,
+insect,nikto,True,2020-03-04T13:54:00Z,2020-03-04T14:11:00Z,15,1185,2,incident-044,True,,1019,190,829,829,0,,
+insect,vrfy,True,2020-03-04T14:11:00Z,2020-03-04T14:12:00Z,0,234,1193,incident-1190,False,,59,53,6,6,0,,
+insect,hydra,True,2020-03-04T14:14:00Z,2020-03-04T14:17:00Z,474,179,1,incident-1440,True,,179,133,46,46,0,,
+insect,upload,True,2020-03-04T14:18:00Z,2020-03-04T14:20:00Z,2,4,3,incident-1441,True,webshell,119,117,2,2,0,0,"{""cracking"": 1, ""wpscan"": 1}"
+insect,exploit,True,2020-03-04T14:24:00Z,2020-03-04T14:29:00Z,4,8,3,incident-1441,True,privilege_escalation,299,295,4,4,0,0,"{""service_scans"": 1, ""service_stop"": 3}"
+spiral,nmap,True,2020-03-04T17:57:00Z,2020-03-04T17:58:00Z,0,4,903,incident-001,False,,59,57,2,2,0,,
+spiral,nikto,True,2020-03-04T18:01:00Z,2020-03-04T18:17:00Z,16,1191,2,incident-047,True,,959,138,821,821,0,,
+spiral,vrfy,True,2020-03-04T18:19:00Z,2020-03-04T18:20:00Z,0,400,1200,incident-1196,False,,59,49,10,10,0,,
+spiral,hydra,True,2020-03-04T18:23:00Z,2020-03-04T18:28:00Z,837,409,1,incident-1605,True,,299,214,85,85,0,,
+spiral,upload,True,2020-03-04T18:28:00Z,2020-03-04T18:30:00Z,6,5,1,incident-1605,True,webshell,119,114,5,5,0,0,"{""cracking"": 1, ""reverse_shell"": 2, ""service_stop"": 1, ""wpscan"": 1}"
+spiral,exploit,True,2020-03-04T18:33:00Z,2020-03-04T18:38:00Z,6,8,3,incident-1613,True,privilege_escalation,299,294,5,5,0,0,"{""reverse_shell"": 1, ""service_scans"": 1, ""service_stop"": 3}"

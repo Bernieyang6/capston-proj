@@ -1,0 +1,517 @@
+[
+  {
+    "file": "aminer_cup.txt",
+    "sample": {
+      "record": 1,
+      "utc": "2020-03-04T19:17:33Z",
+      "epoch": 1583349453,
+      "raw_sha256": "fb5884cbc2cdd7f8f78be8dd1ba61d67e6967810e79893293d0652cef009a9d3",
+      "token": "aminer:type=NewMatchPathDetector"
+    },
+    "clock_checks": {
+      "1 timestamp(s)": 13797
+    },
+    "records": {
+      "input_records": 13797,
+      "retained_records": 13275,
+      "context_records": 13275,
+      "duplicates_removed": 522
+    },
+    "detector_counts": {
+      "aminer:type=NewMatchPathDetector": 465,
+      "aminer:type=NewMatchPathValueComboDetector": 12727,
+      "aminer:type=NewMatchPathValueDetector": 83
+    },
+    "vocabulary": {
+      "alerts": 13275,
+      "missing_alerts": 0,
+      "out_of_vocabulary_alerts": 0,
+      "unseen_alerts": 0,
+      "training_seen_but_filtered_alerts": 0
+    },
+    "current_counts": {
+      "alert_count": 13275,
+      "source_wazuh": 0,
+      "source_aminer": 13275,
+      "source_other": 0,
+      "severity_unknown": 13275,
+      "severity_low": 0,
+      "severity_medium": 0,
+      "severity_high": 0,
+      "severity_critical": 0,
+      "type_failed_login": 0,
+      "type_successful_login": 0,
+      "type_powershell": 0,
+      "type_registry": 0,
+      "type_new_user": 0,
+      "type_web_server": 0,
+      "type_multiple_web_server": 0,
+      "type_suricata_tls": 0,
+      "type_et_info": 0,
+      "type_et_policy": 0,
+      "type_aminer_detector": 13275,
+      "type_other": 0
+    },
+    "semantic_nonzero_seconds": {},
+    "parsing": {
+      "request": 74,
+      "cpu_record": 0,
+      "invalid_cpu": 0,
+      "ambiguous_logs": 0
+    }
+  },
+  {
+    "file": "ossec_cup.json",
+    "sample": {
+      "record": 1,
+      "utc": "2020-03-04T19:18:35Z",
+      "epoch": 1583349515.196472,
+      "raw_sha256": "be6a69f0d33529d862d8f994a17c2e7830dd3367c7eb5ae9b30e53553b5aab9f",
+      "token": "wazuh:rule=20101"
+    },
+    "clock_checks": {},
+    "records": {
+      "input_records": 7926,
+      "retained_records": 7926,
+      "context_records": 7926
+    },
+    "detector_counts": {
+      "wazuh:rule=20101": 2027,
+      "wazuh:rule=86601|suricata=1:2221030:1": 5115,
+      "wazuh:rule=20152": 3,
+      "wazuh:rule=86601|suricata=1:2221028:1": 1,
+      "wazuh:rule=86601|suricata=1:2016184:5": 5,
+      "wazuh:rule=86601|suricata=1:2016182:6": 1,
+      "wazuh:rule=86601|suricata=1:2012887:3": 130,
+      "wazuh:rule=5503": 206,
+      "wazuh:rule=5551": 29,
+      "wazuh:rule=2501": 272,
+      "wazuh:rule=9705": 119,
+      "wazuh:rule=9751": 16,
+      "wazuh:rule=86601|suricata=1:2100498:7": 2
+    },
+    "vocabulary": {
+      "alerts": 7926,
+      "out_of_vocabulary_alerts": 5299,
+      "unseen_alerts": 5299,
+      "missing_alerts": 0,
+      "training_seen_but_filtered_alerts": 0
+    },
+    "current_counts": {
+      "alert_count": 7926,
+      "source_wazuh": 7926,
+      "source_aminer": 0,
+      "source_other": 0,
+      "severity_unknown": 0,
+      "severity_low": 5254,
+      "severity_medium": 2624,
+      "severity_high": 48,
+      "severity_critical": 0,
+      "type_failed_login": 642,
+      "type_successful_login": 0,
+      "type_powershell": 0,
+      "type_registry": 1,
+      "type_new_user": 0,
+      "type_web_server": 0,
+      "type_multiple_web_server": 0,
+      "type_suricata_tls": 0,
+      "type_et_info": 0,
+      "type_et_policy": 130,
+      "type_aminer_detector": 0,
+      "type_other": 7153
+    },
+    "semantic_nonzero_seconds": {},
+    "parsing": {
+      "request": 0,
+      "cpu_record": 0,
+      "invalid_cpu": 0,
+      "ambiguous_logs": 0
+    }
+  },
+  {
+    "file": "aminer_onion.txt",
+    "sample": {
+      "record": 1,
+      "utc": "2020-03-04T18:43:05Z",
+      "epoch": 1583347385,
+      "raw_sha256": "e3d94d5624b10bd2741b1575b472a94f26c5757e450f9be7ac7d1e55610f9a95",
+      "token": "aminer:type=NewMatchPathDetector"
+    },
+    "clock_checks": {
+      "1 timestamp(s)": 12719
+    },
+    "records": {
+      "input_records": 12719,
+      "retained_records": 12719,
+      "context_records": 12719
+    },
+    "detector_counts": {
+      "aminer:type=NewMatchPathDetector": 104,
+      "aminer:type=NewMatchPathValueComboDetector": 12615
+    },
+    "vocabulary": {
+      "alerts": 12719,
+      "missing_alerts": 0,
+      "out_of_vocabulary_alerts": 0,
+      "unseen_alerts": 0,
+      "training_seen_but_filtered_alerts": 0
+    },
+    "current_counts": {
+      "alert_count": 12719,
+      "source_wazuh": 0,
+      "source_aminer": 12719,
+      "source_other": 0,
+      "severity_unknown": 12719,
+      "severity_low": 0,
+      "severity_medium": 0,
+      "severity_high": 0,
+      "severity_critical": 0,
+      "type_failed_login": 0,
+      "type_successful_login": 0,
+      "type_powershell": 0,
+      "type_registry": 0,
+      "type_new_user": 0,
+      "type_web_server": 0,
+      "type_multiple_web_server": 0,
+      "type_suricata_tls": 0,
+      "type_et_info": 0,
+      "type_et_policy": 0,
+      "type_aminer_detector": 12719,
+      "type_other": 0
+    },
+    "semantic_nonzero_seconds": {},
+    "parsing": {
+      "request": 0,
+      "cpu_record": 0,
+      "invalid_cpu": 0,
+      "ambiguous_logs": 0
+    }
+  },
+  {
+    "file": "ossec_onion.json",
+    "sample": {
+      "record": 1,
+      "utc": "2020-03-04T18:46:13Z",
+      "epoch": 1583347573.160715,
+      "raw_sha256": "f3dcdb9bee98aeaa4371d8dee9a84bf56cee2e31a115bd1df26d7ae1405ffa46",
+      "token": "wazuh:rule=86601|suricata=1:2221030:1"
+    },
+    "clock_checks": {},
+    "records": {
+      "input_records": 7870,
+      "retained_records": 7870,
+      "context_records": 7870
+    },
+    "detector_counts": {
+      "wazuh:rule=86601|suricata=1:2221030:1": 5070,
+      "wazuh:rule=20100": 5,
+      "wazuh:rule=20101": 2561,
+      "wazuh:rule=20152": 2,
+      "wazuh:rule=86601|suricata=1:2221028:1": 1,
+      "wazuh:rule=86601|suricata=1:2016184:5": 3,
+      "wazuh:rule=20151": 1,
+      "wazuh:rule=86601|suricata=1:2012887:3": 37,
+      "wazuh:rule=2501": 94,
+      "wazuh:rule=9705": 42,
+      "wazuh:rule=9751": 5,
+      "wazuh:rule=5503": 42,
+      "wazuh:rule=5551": 5,
+      "wazuh:rule=86601|suricata=1:2100498:7": 2
+    },
+    "vocabulary": {
+      "alerts": 7870,
+      "out_of_vocabulary_alerts": 5123,
+      "unseen_alerts": 5123,
+      "missing_alerts": 0,
+      "training_seen_but_filtered_alerts": 0
+    },
+    "current_counts": {
+      "alert_count": 7870,
+      "source_wazuh": 7870,
+      "source_aminer": 0,
+      "source_other": 0,
+      "severity_unknown": 0,
+      "severity_low": 5113,
+      "severity_medium": 2739,
+      "severity_high": 18,
+      "severity_critical": 0,
+      "type_failed_login": 188,
+      "type_successful_login": 0,
+      "type_powershell": 0,
+      "type_registry": 1,
+      "type_new_user": 0,
+      "type_web_server": 0,
+      "type_multiple_web_server": 0,
+      "type_suricata_tls": 0,
+      "type_et_info": 0,
+      "type_et_policy": 37,
+      "type_aminer_detector": 0,
+      "type_other": 7644
+    },
+    "semantic_nonzero_seconds": {},
+    "parsing": {
+      "request": 0,
+      "cpu_record": 0,
+      "invalid_cpu": 0,
+      "ambiguous_logs": 0
+    }
+  },
+  {
+    "file": "aminer_insect.txt",
+    "sample": {
+      "record": 1,
+      "utc": "2020-03-04T13:51:48Z",
+      "epoch": 1583329908,
+      "raw_sha256": "8f15642d539a7702d03891ea1c2b587c4cacbfac19ad07344db68fad4bf1341d",
+      "token": "aminer:type=NewMatchPathDetector"
+    },
+    "clock_checks": {
+      "1 timestamp(s)": 6766
+    },
+    "records": {
+      "input_records": 6766,
+      "retained_records": 1614,
+      "context_records": 1614,
+      "duplicates_removed": 5152
+    },
+    "detector_counts": {
+      "aminer:type=NewMatchPathDetector": 1246,
+      "aminer:type=NewMatchPathValueDetector": 7,
+      "aminer:type=NewMatchPathValueComboDetector": 361
+    },
+    "vocabulary": {
+      "alerts": 1614,
+      "missing_alerts": 0,
+      "out_of_vocabulary_alerts": 0,
+      "unseen_alerts": 0,
+      "training_seen_but_filtered_alerts": 0
+    },
+    "current_counts": {
+      "alert_count": 1614,
+      "source_wazuh": 0,
+      "source_aminer": 1614,
+      "source_other": 0,
+      "severity_unknown": 1614,
+      "severity_low": 0,
+      "severity_medium": 0,
+      "severity_high": 0,
+      "severity_critical": 0,
+      "type_failed_login": 0,
+      "type_successful_login": 0,
+      "type_powershell": 0,
+      "type_registry": 0,
+      "type_new_user": 0,
+      "type_web_server": 0,
+      "type_multiple_web_server": 0,
+      "type_suricata_tls": 0,
+      "type_et_info": 0,
+      "type_et_policy": 0,
+      "type_aminer_detector": 1614,
+      "type_other": 0
+    },
+    "semantic_nonzero_seconds": {},
+    "parsing": {
+      "request": 0,
+      "cpu_record": 0,
+      "invalid_cpu": 0,
+      "ambiguous_logs": 0
+    }
+  },
+  {
+    "file": "ossec_insect.json",
+    "sample": {
+      "record": 1,
+      "utc": "2020-03-04T13:55:05Z",
+      "epoch": 1583330105.224939,
+      "raw_sha256": "fc662e0ab0e7152ce9269c60d5f94b2a7decb74a7a3992b567863a9e556408e9",
+      "token": "wazuh:rule=20100"
+    },
+    "clock_checks": {},
+    "records": {
+      "input_records": 497,
+      "retained_records": 497,
+      "context_records": 497
+    },
+    "detector_counts": {
+      "wazuh:rule=20100": 5,
+      "wazuh:rule=86601|suricata=1:2016184:5": 5,
+      "wazuh:rule=20101": 69,
+      "wazuh:rule=86601|suricata=1:2012887:3": 79,
+      "wazuh:rule=86601|suricata=1:2016182:6": 1,
+      "wazuh:rule=5503": 111,
+      "wazuh:rule=5551": 15,
+      "wazuh:rule=2501": 138,
+      "wazuh:rule=9705": 61,
+      "wazuh:rule=20152": 1,
+      "wazuh:rule=9751": 8,
+      "wazuh:rule=86601|suricata=1:2100498:7": 2,
+      "wazuh:rule=52507": 2
+    },
+    "vocabulary": {
+      "alerts": 497,
+      "out_of_vocabulary_alerts": 110,
+      "unseen_alerts": 110,
+      "missing_alerts": 0,
+      "training_seen_but_filtered_alerts": 0
+    },
+    "current_counts": {
+      "alert_count": 497,
+      "source_wazuh": 497,
+      "source_aminer": 0,
+      "source_other": 0,
+      "severity_unknown": 0,
+      "severity_low": 89,
+      "severity_medium": 379,
+      "severity_high": 29,
+      "severity_critical": 0,
+      "type_failed_login": 333,
+      "type_successful_login": 0,
+      "type_powershell": 0,
+      "type_registry": 0,
+      "type_new_user": 0,
+      "type_web_server": 0,
+      "type_multiple_web_server": 0,
+      "type_suricata_tls": 0,
+      "type_et_info": 0,
+      "type_et_policy": 79,
+      "type_aminer_detector": 0,
+      "type_other": 85
+    },
+    "semantic_nonzero_seconds": {},
+    "parsing": {
+      "request": 0,
+      "cpu_record": 0,
+      "invalid_cpu": 0,
+      "ambiguous_logs": 0
+    }
+  },
+  {
+    "file": "aminer_spiral.txt",
+    "sample": {
+      "record": 1,
+      "utc": "2020-03-04T17:57:56Z",
+      "epoch": 1583344676,
+      "raw_sha256": "cb85d1526291618602dd1361d1d34d725f577812d5d2f26003b297c5655c0e32",
+      "token": "aminer:type=NewMatchPathDetector"
+    },
+    "clock_checks": {
+      "1 timestamp(s)": 7326
+    },
+    "records": {
+      "input_records": 7326,
+      "retained_records": 2017,
+      "context_records": 2017,
+      "duplicates_removed": 5309
+    },
+    "detector_counts": {
+      "aminer:type=NewMatchPathDetector": 1417,
+      "aminer:type=NewMatchPathValueComboDetector": 589,
+      "aminer:type=NewMatchPathValueDetector": 11
+    },
+    "vocabulary": {
+      "alerts": 2017,
+      "missing_alerts": 0,
+      "out_of_vocabulary_alerts": 0,
+      "unseen_alerts": 0,
+      "training_seen_but_filtered_alerts": 0
+    },
+    "current_counts": {
+      "alert_count": 2017,
+      "source_wazuh": 0,
+      "source_aminer": 2017,
+      "source_other": 0,
+      "severity_unknown": 2017,
+      "severity_low": 0,
+      "severity_medium": 0,
+      "severity_high": 0,
+      "severity_critical": 0,
+      "type_failed_login": 0,
+      "type_successful_login": 0,
+      "type_powershell": 0,
+      "type_registry": 0,
+      "type_new_user": 0,
+      "type_web_server": 0,
+      "type_multiple_web_server": 0,
+      "type_suricata_tls": 0,
+      "type_et_info": 0,
+      "type_et_policy": 0,
+      "type_aminer_detector": 2017,
+      "type_other": 0
+    },
+    "semantic_nonzero_seconds": {},
+    "parsing": {
+      "request": 0,
+      "cpu_record": 0,
+      "invalid_cpu": 0,
+      "ambiguous_logs": 0
+    }
+  },
+  {
+    "file": "ossec_spiral.json",
+    "sample": {
+      "record": 1,
+      "utc": "2020-03-04T18:02:04Z",
+      "epoch": 1583344924.347123,
+      "raw_sha256": "1f8f7737313cc4588e1dfaf4ec2dcb1d08b0c3bd1448f1a49b2f450efd83b7b2",
+      "token": "wazuh:rule=86601|suricata=1:2221028:1"
+    },
+    "clock_checks": {},
+    "records": {
+      "input_records": 865,
+      "retained_records": 865,
+      "context_records": 865
+    },
+    "detector_counts": {
+      "wazuh:rule=86601|suricata=1:2221028:1": 1,
+      "wazuh:rule=20100": 6,
+      "wazuh:rule=86601|suricata=1:2016184:5": 5,
+      "wazuh:rule=20101": 120,
+      "wazuh:rule=86601|suricata=1:2012887:3": 129,
+      "wazuh:rule=86601|suricata=1:2016182:6": 1,
+      "wazuh:rule=5503": 206,
+      "wazuh:rule=5551": 29,
+      "wazuh:rule=2501": 242,
+      "wazuh:rule=9705": 106,
+      "wazuh:rule=9751": 15,
+      "wazuh:rule=20152": 3,
+      "wazuh:rule=86601|suricata=1:2100498:7": 2
+    },
+    "vocabulary": {
+      "alerts": 865,
+      "out_of_vocabulary_alerts": 182,
+      "unseen_alerts": 182,
+      "missing_alerts": 0,
+      "training_seen_but_filtered_alerts": 0
+    },
+    "current_counts": {
+      "alert_count": 865,
+      "source_wazuh": 865,
+      "source_aminer": 0,
+      "source_other": 0,
+      "severity_unknown": 0,
+      "severity_low": 138,
+      "severity_medium": 674,
+      "severity_high": 53,
+      "severity_critical": 0,
+      "type_failed_login": 598,
+      "type_successful_login": 0,
+      "type_powershell": 0,
+      "type_registry": 0,
+      "type_new_user": 0,
+      "type_web_server": 0,
+      "type_multiple_web_server": 0,
+      "type_suricata_tls": 0,
+      "type_et_info": 0,
+      "type_et_policy": 129,
+      "type_aminer_detector": 0,
+      "type_other": 138
+    },
+    "semantic_nonzero_seconds": {},
+    "parsing": {
+      "request": 0,
+      "cpu_record": 0,
+      "invalid_cpu": 0,
+      "ambiguous_logs": 0
+    }
+  }
+]

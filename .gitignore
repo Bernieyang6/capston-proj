@@ -4,6 +4,7 @@ __pycache__/
 
 # Dataset inputs and generated artifacts stay local.
 data/raw/ait_ads/
+data/external/ait_lds_v11/
 data/processed/
 outputs/
 models/
