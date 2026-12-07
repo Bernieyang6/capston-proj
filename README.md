@@ -1,6 +1,7 @@
 # Evidence-Linked Incident Cards for Security Alert Triage
 
-CS 4094 Capstone, Virginia Tech, Fall 2026, Group 1  
+CS 4094 Capstone, Virginia Tech, Fall 2026, Group 1
+
 Bernie Yang (ybernie@vt.edu) and Nathan Grunkemeyer (grunkemeyer@vt.edu)
 
 This tool turns raw security alerts into a short, ranked list of incident cards. Each card explains its score and links each alert to its original record. We also tested how far machine learning can go in naming the attack phase and measured where its predictions break down.
@@ -67,6 +68,8 @@ Download the paired scenario exports from the [AIT Alert Data Set](https://zenod
 
 - **Command line.** Pass a JSON Lines file to `triage.main --input`, or pass a directory containing paired `<scenario>_wazuh.json` and `<scenario>_aminer.json` files directly inside it. For example, use `--input data/raw/ait_ads/`. To apply the same card span as the batch page, add `--policy bounded --max-duration-minutes 15`.
 - **Batch alert review.** Put loose AIT-ADS exports directly in `data/raw/ait_ads/`, or put the archive at `data/raw/ait_ads_original_exports.tar.gz`. Loose files take precedence for each matching scenario and detector. The page also accepts JSON or JSONL uploads. For its AIT-LDS v1.1 option, place `ossec_<server>.json` and `aminer_<server>.txt` in `data/external/ait_lds_v11/`.
+
+The project code uses the [MIT License](LICENSE). The full AIT datasets retain their own licenses and are not redistributed here.
 
 ## Model
 

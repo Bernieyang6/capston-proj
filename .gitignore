@@ -3,8 +3,9 @@ __pycache__/
 *.py[cod]
 
 # Dataset inputs and generated artifacts stay local.
-data/raw/ait_ads/
-data/external/ait_lds_v11/
+/data/raw/*
+!/data/raw/.gitignore
+/data/external/
 data/processed/
 outputs/
 /models/*

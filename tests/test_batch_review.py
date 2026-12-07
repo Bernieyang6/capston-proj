@@ -14,9 +14,10 @@ PAGE = ROOT / "src/triage/pages/Batch_alert_review.py"
 
 
 @pytest.fixture(autouse=True)
-def local_exports(tmp_path, monkeypatch):
+def local_exports(tmp_path, monkeypatch, model_package):
     # Routine page tests never scan the real server archive.
     monkeypatch.setattr(batch, "RAW_DIR", tmp_path)
+    monkeypatch.setattr(batch, "PACKAGE", model_package)
 
 
 def start():
