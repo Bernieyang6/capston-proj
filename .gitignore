@@ -7,4 +7,5 @@ data/raw/ait_ads/
 data/external/ait_lds_v11/
 data/processed/
 outputs/
-models/
+/models/*
+!/models/final_mlp_v1.tar.gz
