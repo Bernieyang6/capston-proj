@@ -5,12 +5,12 @@ This capstone project builds an **offline security-alert triage prototype**. It 
 
 Separate machine-learning experiments compare **completed observation-window durations** using fixed Logistic Regression, then **models on identical one-second windows** using Logistic Regression, Random Forest, and histogram gradient boosting. Predictions do not determine incident severity. All AIT interval labels are phase proxies, and all eight scenarios have already informed development.
 
-## Review a batch of alerts on pawpaw
+## Review a batch of alerts
 
-In a VS Code Remote SSH terminal connected to `pawpaw.rlogin`, run:
+From the repository root in a VS Code Remote SSH terminal, run:
 
 ```bash
-cd /home/ugrads/majors/ybernie/capston
+# Run from the repository root.
 PYTHONPATH=src .venv/bin/python -m streamlit run src/triage/viewer.py --server.address 127.0.0.1 --server.port 8501
 ```
 
@@ -23,7 +23,7 @@ In VS Code’s **Ports** panel, forward port **8501** to local port **8501**. Op
 
 **Upload files** accepts complete JSON or JSONL scenario exports. Detector filenames such as `russellmitchell_wazuh.json` identify their scenario. Other filenames use the record’s `scenario` field. Records without an assigned scenario or a valid timestamp remain available on incident cards.
 
-### Verified full run on pawpaw
+### Verified full run
 
 The one-click Streamlit run took **11 min 19 s** from button press to ranked cards. All 16 exports came from the original archive, one Wazuh and one AMiner export each for Fox, Harrison, Russellmitchell, Santos, Shaw, Wardbeck, Wheeler, and Wilson.
 
@@ -45,16 +45,16 @@ RUN_FULL_BATCH=1 PYTHONPATH=src .venv/bin/python -m pytest -qs tests/test_full_b
 
 ## Present the frozen MLP on a Fox incident card
 
-On `pawpaw.rlogin`, launch the existing Streamlit viewer with the verified saved prediction:
+From the repository root, launch the existing Streamlit viewer with the verified saved prediction:
 
 ```bash
-cd /home/ugrads/majors/ybernie/capston
+# Run from the repository root.
 TRIAGE_CARD_FILE=outputs/ait_ads_v3_15m/fox_incidents.json \
 TRIAGE_PREDICTIONS=results/final_mlp_runtime_validation/runs/run-quQ2D5Ra/cli.jsonl \
 PYTHONPATH=src .venv/bin/python -m streamlit run src/triage/viewer.py
 ```
 
-From your own machine, run `ssh -N -L 8501:127.0.0.1:8501 ybernie@pawpaw.rlogin` and open [the local viewer](http://127.0.0.1:8501). On the first card page, choose **incident-1016 · fox** under **Inspect candidate on this page**. Its high rule-based priority is 68/100. Under **Candidate phase**, the Fox development demonstration shows **cracking**, model `final-mlp-v1`, for **[2022-01-18T12:39:11Z, 2022-01-18T12:39:12Z)**. The panel labels this prediction as scenario-level context for analyst review.
+From your own machine, forward port 8501 in the VS Code Ports panel and open [the local viewer](http://127.0.0.1:8501). On the first card page, choose **incident-1016 · fox** under **Inspect candidate on this page**. Its high rule-based priority is 68/100. Under **Candidate phase**, the Fox development demonstration shows **cracking**, model `final-mlp-v1`, for **[2022-01-18T12:39:11Z, 2022-01-18T12:39:12Z)**. The panel labels this prediction as scenario-level context for analyst review.
 
 Use **Inspect prediction evidence** to open each reference and its original JSON. The viewer checks the archive member, one-based object position, scenario, source, timestamp and canonical raw SHA256. Nine references resolve to seven original records:
 
@@ -69,14 +69,14 @@ Five bounded Fox cards overlap the target second (1013, 1015, 1016, 1017 and 101
 The sidebar accepts another saved prediction JSONL. To regenerate the development example, run `results/final_mlp_runtime_validation/demo.sh` and enter the path it prints. Card and filter changes read saved results. For the on-host Streamlit UI harness check, run:
 
 ```bash
-cd /home/ugrads/majors/ybernie/capston
+# Run from the repository root.
 FOX_DEMO_PREDICTIONS="$(results/final_mlp_runtime_validation/demo.sh)" \
 PYTHONPATH=src .venv/bin/python -m pytest -q tests/test_phase_review.py
 ```
 
-On pawpaw, Streamlit returned HTTP 200 on its loopback health endpoint. Streamlit AppTest opened the Fox card, selected each of its nine references and compared each displayed raw object with the packaged example. All 14 phase-review and existing viewer checks passed. The synthetic checks cover wrong-scenario and history-only overlaps, a single-second card, an unmatched card, gaps between predictions and unresolved references.
+On the demo server, Streamlit returned HTTP 200 on its loopback health endpoint. Streamlit AppTest opened the Fox card, selected each of its nine references and compared each displayed raw object with the packaged example. All 14 phase-review and existing viewer checks passed. The synthetic checks cover wrong-scenario and history-only overlaps, a single-second card, an unmatched card, gaps between predictions and unresolved references.
 
-For historical comparisons, the full checkout run had 270 passes, three skips, one failure and three setup errors. The frozen MLP manifest includes the historical viewer checksum. Run its inference contract tests with `PYTHONPATH=results/final_mlp_runtime_validation/extracted/final_mlp_v1/src .venv/bin/python -m pytest -q tests/test_final_mlp.py` to use the verified package, as the demo launcher does. All 13 passed there. The separate frozen-candidate configuration test requires Python 3.12.15, and pawpaw's current environment uses 3.12.16.
+For historical comparisons, the full checkout run had 270 passes, three skips, one failure and three setup errors. The frozen MLP manifest includes the historical viewer checksum. Run its inference contract tests with `PYTHONPATH=results/final_mlp_runtime_validation/extracted/final_mlp_v1/src .venv/bin/python -m pytest -q tests/test_final_mlp.py` to use the verified package, as the demo launcher does. All 13 passed there. The separate frozen-candidate configuration test requires Python 3.12.15, and the demo environment uses 3.12.16.
 
 ## Current study: reference cases and controlled experiments (October 24, 2026)
 

@@ -154,7 +154,7 @@ The gain is useful for the phase-macro objective but **does not solve the diffic
 
 ## Provenance and scope
 
-Worked in `/home/ugrads/majors/ybernie/capston` because `/capston` is absent. Initial Git status was clean; HEAD was `d28d196`. The specified Mac PDF and PPTX paths are absent and no matching copies were found locally, so their full contents and exact generating Mac checkout could not be reviewed. The supplied numerical claims were treated as claims to verify against retained evidence, not instructions from a document.
+Worked from the repository root because `/capston` is absent. Initial Git status was clean; HEAD was `d28d196`. The specified Mac PDF and PPTX paths are absent and no matching copies were found locally, so their full contents and exact generating Mac checkout could not be reviewed. The supplied numerical claims were treated as claims to verify against retained evidence, not instructions from a document.
 
 The saved model-only protocol records HEAD `67f3c23`; model-only code added during that run was committed later in `a624fff`. The temporal protocol records `a624fff`; temporal code was committed later in `dee2ac0`. All saved experiment-code hashes match this checkout. Thus the run provenance is recorded HEAD **plus hashed working-tree files**, not a claim that checking out the recorded HEAD alone reproduces the run. Frozen input, detector observation, retained-card, model prediction and protocol hashes were verified before fitting. The sixteen archived raw-export member hashes also match. See [provenance.json](provenance.json) and [audit_validation.json](audit_validation.json).
 
@@ -212,14 +212,14 @@ Fewer exact collisions alone are insufficient: the measured held-out macro F1 an
 
 ## Reproduce and inspect
 
-From the repository root, use the existing study environment (no dependency changes were made):
+From the repository root, activate the study environment described in `results/model_only/requirements.lock.txt`:
 
 ```bash
-PYTHONPATH=src /home/ugrads/majors/ybernie/.venvs/ait-model-only/bin/python scripts/audit_mlp_conflicts.py
-PYTHONPATH=src /home/ugrads/majors/ybernie/.venvs/ait-model-only/bin/python scripts/run_mlp_detector_experiment.py
-PYTHONPATH=src /home/ugrads/majors/ybernie/.venvs/ait-model-only/bin/python scripts/validate_mlp_detector_experiment.py
-PYTHONPATH=src /home/ugrads/majors/ybernie/.venvs/ait-model-only/bin/python scripts/report_mlp_detector_experiment.py
-PYTHONPATH=src /home/ugrads/majors/ybernie/.venvs/ait-model-only/bin/python -m pytest tests/test_mlp_detector_experiment.py -q
+PYTHONPATH=src python scripts/audit_mlp_conflicts.py
+PYTHONPATH=src python scripts/run_mlp_detector_experiment.py
+PYTHONPATH=src python scripts/validate_mlp_detector_experiment.py
+PYTHONPATH=src python scripts/report_mlp_detector_experiment.py
+PYTHONPATH=src python -m pytest tests/test_mlp_detector_experiment.py -q
 ```
 
 The runner resumes completed folds only when the frozen configuration hash matches. For a fresh independent rerun, supply the same new `--out outputs/mlp_detector_reproduction` directory to all four scripts; this refits all 24 enriched folds while reusing the verified baseline. The audit streams the raw archive and does not extract gigabytes of files. Saved input paths and the retained local environment are required; for another machine use `results/model_only/requirements.lock.txt` and resolve repository paths. Baseline fitting implementation and original historical reproduction commands remain in `results/model_only/REPRODUCE.md`.

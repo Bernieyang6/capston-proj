@@ -94,9 +94,9 @@ def provenance(out):
     result = dict(current_head=subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip(),
                   status_before_writes=subprocess.check_output(['git', 'status', '--short'], text=True),
                   code=code, verified_files=checks,
-                  missing_requested_documents=["/Users/bernie/Downloads/Bernie's Milestone2/Capston_Report (4).pdf",
-                                               "/Users/bernie/Downloads/Bernie's Milestone2/CS4094_Milestone_2_Presentation.pptx"],
-                  checkout_resolution='Requested /capston absent; used /home/ugrads/majors/ybernie/capston. Clean at initial inspection. Saved code hashes match; recorded HEAD alone is incomplete provenance.')
+                  missing_requested_documents=["Capston_Report (4).pdf",
+                                               "CS4094_Milestone_2_Presentation.pptx"],
+                  checkout_resolution='Requested /capston absent; used the repository root. Clean at initial inspection. Saved code hashes match; recorded HEAD alone is incomplete provenance.')
     out.mkdir(parents=True, exist_ok=True)
     write_json(out / 'provenance.json', result)
     return temporal
