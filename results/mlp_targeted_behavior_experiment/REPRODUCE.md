@@ -2,14 +2,43 @@
 
 Run from `/home/ugrads/majors/ybernie/capston`. The historical environment is `/home/ugrads/majors/ybernie/.venvs/ait-model-only/bin/python`; package versions are frozen in `config.json` and copied to `requirements.lock.txt`. No dependency upgrade is required. This experiment does not modify historical artifacts, original labels or original windows.
 
-For a fresh reproduction use a new output directory. Copy only the predeclared feature definitions and explanatory source snapshots; generate everything else from the unchanged archive and historical baseline artifacts:
+For a fresh reproduction use a new output directory. Copy the predeclared feature definitions and fetch the explanatory source snapshots as data; generate everything else from the unchanged archive and historical baseline artifacts:
 
 ```bash
 export MLP_PY=/home/ugrads/majors/ybernie/.venvs/ait-model-only/bin/python
 export MLP_OUT=results/mlp_targeted_behavior_reproduction
 mkdir -p "$MLP_OUT"
 cp results/mlp_targeted_behavior_experiment/FEATURE_DEFINITIONS.md "$MLP_OUT/"
-cp -R results/mlp_targeted_behavior_experiment/sources "$MLP_OUT/"
+.venv/bin/python - "$MLP_OUT" <<'PYTHON'
+import hashlib
+import json
+from pathlib import Path
+import sys
+from urllib.request import urlopen
+
+source_dir = Path(sys.argv[1]) / "sources"
+source_dir.mkdir(exist_ok=True)
+manifest = Path("results/mlp_targeted_behavior_experiment/source_manifest.json")
+kyoushi = "13fdbac51c63e40718588f469b7844a712ce2eaf"
+intervals = "efbb4cbcc0a69cc955216d77a56ad811a80f8550"
+for path, entry in json.loads(manifest.read_text())["files"].items():
+    url = entry["reference_url"].replace("https://github.com/", "https://raw.githubusercontent.com/")
+    url = url.replace("/blob/", "/").replace("alert-data-set/main/", f"alert-data-set/{intervals}/")
+    url = url.replace("/trees/main?", f"/trees/{kyoushi}?")
+    with urlopen(url, timeout=30) as response:
+        data = response.read()
+    if Path(path).name == "kyoushi_tree.json":
+        # GitHub also serves compact JSON. Restore the recorded formatting.
+        data = (json.dumps(json.loads(data), indent=2) + "\n").encode()
+    if hashlib.sha256(data).hexdigest() != entry["sha256"]:
+        raise ValueError(f"Source checksum mismatch for {path}")
+    (source_dir / Path(path).name).write_bytes(data)
+PYTHON
+```
+
+Continue only once every source checksum passes.
+
+```bash
 PYTHONPATH=src "$MLP_PY" scripts/audit_mlp_targeted_behavior.py --out "$MLP_OUT"
 PYTHONPATH=src "$MLP_PY" scripts/report_mlp_targeted_evidence.py --out "$MLP_OUT"
 PYTHONPATH=src "$MLP_PY" scripts/review_mlp_targeted_history.py --out "$MLP_OUT"
